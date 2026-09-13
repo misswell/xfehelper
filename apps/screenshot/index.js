@@ -1,5 +1,5 @@
 /**
- * XFeHelper，截图后的保存界面
+ * JsHelper，截图后的保存界面
  */
 new Vue({
     el: '#pageContainer',
@@ -17,7 +17,7 @@ new Vue({
             chrome.tabs.query({currentWindow: true,active: true, }, (tabs) => {
                 let activeTab = tabs.filter(tab => tab.active)[0];
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'request-page-content',
                     tabId: activeTab.id
                 }).then(resp => {
@@ -34,8 +34,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'screenshot'
             }, patch => {
                 if (patch) {
@@ -91,7 +91,7 @@ new Vue({
             }
             
             // 设置canvas尺寸
-            const canvas = document.getElementById('fehelper_resultCanvas');
+            const canvas = document.getElementById('jshelper_resultCanvas');
             if (!canvas) {
                 alert('无法找到画布元素，请刷新页面重试！');
                 return;
@@ -119,7 +119,7 @@ new Vue({
             
             img.onerror = () => {
                 alert('加载截图失败，请重试！');
-                $('#fehelper_loading').hide();
+                $('#jshelper_loading').hide();
             };
             
             img.src = dataUri;
@@ -181,7 +181,7 @@ new Vue({
                 
                 if (validScreenshots.length === 0) {
                     alert('没有有效的截图数据，请重试！');
-                    $('#fehelper_loading').hide();
+                    $('#jshelper_loading').hide();
                     return;
                 }
                 
@@ -192,10 +192,10 @@ new Vue({
                 const totalHeight = validScreenshots.reduce((sum, s) => sum + (s.height || s.img.height), 0);
                 
                 // 设置canvas尺寸
-                const canvas = document.getElementById('fehelper_resultCanvas');
+                const canvas = document.getElementById('jshelper_resultCanvas');
                 if (!canvas) {
                     alert('无法找到画布元素，请刷新页面重试！');
-                    $('#fehelper_loading').hide();
+                    $('#jshelper_loading').hide();
                     return;
                 }
                 
@@ -228,7 +228,7 @@ new Vue({
             })
             .catch(() => {
                 alert('处理截图出错，请重试！');
-                $('#fehelper_loading').hide();
+                $('#jshelper_loading').hide();
             });
         },
         
@@ -241,7 +241,7 @@ new Vue({
             $('.btn-toolbox').show();
             
             // 隐藏img元素，只显示canvas
-            const resultImg = document.getElementById('fehelper_resultImg');
+            const resultImg = document.getElementById('jshelper_resultImg');
             if (resultImg) {
                 resultImg.style.display = 'none';
             }
@@ -250,7 +250,7 @@ new Vue({
             canvas.style.display = 'block';
             
             // 隐藏加载提示
-            $('#fehelper_loading').hide();
+            $('#jshelper_loading').hide();
         },
 
         save: function () {
@@ -260,7 +260,7 @@ new Vue({
             }, (granted) => {
                 if (granted) {
                     try {
-                        const canvas = document.getElementById('fehelper_resultCanvas');
+                        const canvas = document.getElementById('jshelper_resultCanvas');
                         if (!canvas) {
                             throw new Error('找不到canvas元素');
                         }

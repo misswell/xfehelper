@@ -1,5 +1,5 @@
-const TOTP_VAULT_STORAGE_KEY = 'FH_TOTP_ENCRYPTED_VAULT';
-const TOTP_LEGACY_STORAGE_KEY = 'FH_TOTP_ACCOUNTS';
+const TOTP_VAULT_STORAGE_KEY = 'JH_TOTP_ENCRYPTED_VAULT';
+const TOTP_LEGACY_STORAGE_KEY = 'JH_TOTP_ACCOUNTS';
 const TOTP_CORE = window.FHTotpCore;
 
 new Vue({
@@ -74,14 +74,13 @@ new Vue({
             attrs: {id: 'pageContainer'}
         }, [
             h('header', {class: 'totp-header'}, [
-                h('a', {
-                    class: 'totp-brand',
-                    attrs: {href: 'https://fehelper.com', target: '_blank'}
+                h('span', {
+                    class: 'totp-brand'
                 }, [
                     h('img', {
-                        attrs: {src: '../static/img/fe-16.png', alt: 'XFeHelper'}
+                        attrs: {src: '../static/img/icon-16.png', alt: 'JsHelper'}
                     }),
-                    h('span', 'XFeHelper')
+                    h('span', 'JsHelper')
                 ]),
                 h('h1', '2FA 动态口令'),
                 vm.vaultReady ? h('button', {

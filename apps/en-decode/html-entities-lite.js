@@ -43,7 +43,7 @@
     }
 
     root.he = {
-        version: 'xfehelper-lite',
+        version: 'xjshelper-lite',
         encode,
         decode,
         escape: encode,

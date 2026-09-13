@@ -1,10 +1,8 @@
 /**
- * XFeHelper 右键菜单管理
+ * JsHelper 右键菜单管理
  * @type {{manage}}
- * @author zhaoxianlie
  */
 
-import CrxDownloader from './crx-download.js';
 import Awesome from './awesome.js';
 import toolMap from './tools.js';
 import Settings from '../options/settings.js';
@@ -21,7 +19,7 @@ const TOOL_MENU_GROUPS = [
     {
         id: 'encode-convert',
         title: '编解码转换',
-        tools: ['en-decode', 'timestamp', 'datetime-calc', 'trans-radix', 'trans-color', 'byte-unit', 'uuid-gen', 'totp-auth']
+        tools: ['en-decode', 'timestamp', 'datetime-calc', 'trans-radix', 'trans-color', 'byte-unit', 'uuid-gen', 'totp-auth', 'jwt']
     },
     {
         id: 'page-debug',
@@ -42,23 +40,16 @@ const TOOL_MENU_GROUPS = [
 
 export default (function () {
 
-    let FeJson = {
-        contextMenuId:"fhm_main",
+    let AppState = {
+        contextMenuId:"jhm_main",
         menuClickHandlers: {}
     };
 
-    // 邮件菜单配置项
+    // 右键菜单的系统级配置项
     let defaultMenuOptions = {
-        'download-crx': {
-            icon: 'DL',
-            text: '插件下载分享',
-            onClick: function (info, tab) {
-                CrxDownloader.downloadCrx(tab);
-            }
-        },
-        'fehelper-setting': {
+        'setting': {
             icon: 'SET',
-            text: 'XFeHelper设置',
+            text: 'JsHelper 设置',
             onClick: function (info, tab) {
                 chrome.runtime.openOptionsPage();
             }
@@ -79,7 +70,7 @@ export default (function () {
                             func: (text) => text
                         }, resp => {
                             if (chrome.runtime.lastError || !resp || !resp[0]) return;
-                            globalThis.FeHelperBg.DynamicToolRunner({
+                            globalThis.JsHelperBg.DynamicToolRunner({
                                 tool, withContent: resp[0].result
                             });
                         });
@@ -96,7 +87,7 @@ export default (function () {
                             func: (text) => text
                         }, resp => {
                             if (chrome.runtime.lastError || !resp || !resp[0]) return;
-                            globalThis.FeHelperBg.DynamicToolRunner({
+                            globalThis.JsHelperBg.DynamicToolRunner({
                                 tool, withContent: resp[0].result
                             });
                         });
@@ -111,7 +102,7 @@ export default (function () {
                             func: (text) => text
                         }, resp => {
                             if (chrome.runtime.lastError || !resp || !resp[0]) return;
-                            globalThis.FeHelperBg.DynamicToolRunner({
+                            globalThis.JsHelperBg.DynamicToolRunner({
                                 tool, withContent: resp[0].result
                             });
                         });
@@ -155,7 +146,7 @@ export default (function () {
                         if (toolMap[tool].noPage) {
                             runnerConfig.noPage = true;
                         }
-                        globalThis.FeHelperBg.DynamicToolRunner(runnerConfig);
+                        globalThis.JsHelperBg.DynamicToolRunner(runnerConfig);
                     };
                     break;
             }
@@ -164,7 +155,7 @@ export default (function () {
 
     // MV3: 单一全局监听器，通过 handler map 分发点击事件（避免 SW 重启后监听器丢失）
     chrome.contextMenus.onClicked.addListener((info, tab) => {
-        let handler = FeJson.menuClickHandlers[info.menuItemId];
+        let handler = AppState.menuClickHandlers[info.menuItemId];
         if (handler) {
             handler(info, tab);
         }
@@ -181,17 +172,17 @@ export default (function () {
     let _createItem = (toolName, menuList, parentId) => {
         menuList && menuList.forEach && menuList.forEach(menu => {
 
-            let menuItemId = 'fhm_c' + escape(menu.text).replace(/\W/g,'') + Date.now() + Math.floor(Math.random() * 1000);
+            let menuItemId = 'jhm_c' + escape(menu.text).replace(/\W/g,'') + Date.now() + Math.floor(Math.random() * 1000);
 
             chrome.contextMenus.create({
                 id: menuItemId,
                 title: menu.text,
                 contexts: menu.contexts || ['all'],
-                parentId: parentId || FeJson.contextMenuId
+                parentId: parentId || AppState.contextMenuId
             }, () => {
                 if (chrome.runtime.lastError) return;
-                FeJson.menuClickHandlers[menuItemId] = menu.onClick || (() => {
-                    globalThis.FeHelperBg.DynamicToolRunner({ tool: toolName });
+                AppState.menuClickHandlers[menuItemId] = menu.onClick || (() => {
+                    globalThis.JsHelperBg.DynamicToolRunner({ tool: toolName });
                 });
             });
         });
@@ -203,7 +194,7 @@ export default (function () {
                 icon: toolInfo.icon,
                 text: toolInfo.name,
                 onClick: (info, tab) => {
-                    globalThis.FeHelperBg.DynamicToolRunner({
+                    globalThis.JsHelperBg.DynamicToolRunner({
                         page: 'dynamic',
                         noPage: !!toolInfo.noPage,
                         query: `tool=${tool}`
@@ -222,7 +213,7 @@ export default (function () {
             id: groupId,
             title: title,
             contexts: ROOT_MENU_CONTEXTS,
-            parentId: FeJson.contextMenuId
+            parentId: AppState.contextMenuId
         }, () => { chrome.runtime.lastError; });
     };
 
@@ -233,9 +224,9 @@ export default (function () {
      */
     let _createSeparator = function (parentId) {
         chrome.contextMenus.create({
-            id: 'fhm_s' + Math.ceil(Math.random()*10e9),
+            id: 'jhm_s' + Math.ceil(Math.random()*10e9),
             type: 'separator',
-            parentId: parentId || FeJson.contextMenuId
+            parentId: parentId || AppState.contextMenuId
         }, () => { chrome.runtime.lastError; });
     };
 
@@ -249,11 +240,11 @@ export default (function () {
     };
 
     let _doInitMenus = function () {
-        FeJson.menuClickHandlers = {};
+        AppState.menuClickHandlers = {};
         _removeContextMenu(() => {
             chrome.contextMenus.create({
-                id: FeJson.contextMenuId,
-                title: "XFeHelper",
+                id: AppState.contextMenuId,
+                title: "JsHelper",
                 contexts: ROOT_MENU_CONTEXTS,
                 documentUrlPatterns: ROOT_DOCUMENT_PATTERNS
             }, () => {
@@ -264,7 +255,7 @@ export default (function () {
     };
 
     let _buildChildMenus = function () {
-        let sysMenu = ['download-crx', 'fehelper-setting'];
+        let sysMenu = ['setting'];
         let arrPromises = [Awesome.getInstalledTools()].concat(sysMenu.map(menu => Awesome.menuMgr(menu, 'get')));
 
         Promise.all(arrPromises).then(values => {
@@ -312,7 +303,7 @@ export default (function () {
             let groupTools = group.tools.filter(tool => allMenus.includes(tool));
             if (!groupTools.length) return;
 
-            let groupId = `fhm_g_${group.id}`;
+            let groupId = `jhm_g_${group.id}`;
             _createGroup(groupId, group.title);
             groupTools.forEach(tool => {
                 groupedTools.add(tool);
@@ -323,7 +314,7 @@ export default (function () {
 
         let otherTools = allMenus.filter(tool => !groupedTools.has(tool));
         if (otherTools.length) {
-            let groupId = 'fhm_g_other';
+            let groupId = 'jhm_g_other';
             _createGroup(groupId, '其他工具');
             otherTools.forEach(tool => {
                 itemCount += tools[tool].menuConfig.length;
@@ -336,8 +327,7 @@ export default (function () {
 
     let _buildSystemMenus = function (values, hasToolItems) {
         let sysMenuItems = [];
-        String(values[0]) === '1' && sysMenuItems.push(defaultMenuOptions['download-crx']);
-        String(values[1]) !== '0' && sysMenuItems.push(defaultMenuOptions['fehelper-setting']);
+        String(values[0]) !== '0' && sysMenuItems.push(defaultMenuOptions['setting']);
 
         if (sysMenuItems.length) {
             hasToolItems && _createSeparator();

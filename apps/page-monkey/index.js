@@ -219,7 +219,7 @@ new Vue({
         // 监听日志消息（来自 background 主动推送 - 暂未启用，预留）
         try {
             chrome.runtime.onMessage && chrome.runtime.onMessage.addListener && chrome.runtime.onMessage.addListener((msg) => {
-                if (msg && msg.type === 'fh-page-monkey-log-updated') {
+                if (msg && msg.type === 'jh-page-monkey-log-updated') {
                     this.loadLogs();
                 }
             });
@@ -238,7 +238,7 @@ new Vue({
             else if (saved === 'light') this.isDark = false;
             else {
                 // Keep the first-run experience aligned with the shared
-                // Ink + Volt shell.  tool-layout.js has already resolved the
+                // Ink + Volt shell.  tool-shell.js has already resolved the
                 // extension-wide preference on the body before Vue mounts;
                 // when no preference exists, the product default is dark.
                 this.isDark = document.body.classList.contains('theme-dark') ||
@@ -505,7 +505,7 @@ new Vue({
         },
         bulkExport() {
             let arr = this.cachedMonkeys.filter(c => this.selectedIds.includes(c.id));
-            this.downloadBackup(arr, `XFeHelper-Monkeys-${this.selectedIds.length}.json`);
+            this.downloadBackup(arr, `JsHelper-Monkeys-${this.selectedIds.length}.json`);
         },
 
         /* ============ 拖拽排序 ============ */
@@ -554,12 +554,12 @@ new Vue({
         },
 
         exportAll() {
-            this.downloadBackup(this.cachedMonkeys, `XFeHelper-Monkeys-Backup-${new Date().format('yyyyMMdd-HHmmss')}.json`);
+            this.downloadBackup(this.cachedMonkeys, `JsHelper-Monkeys-Backup-${new Date().format('yyyyMMdd-HHmmss')}.json`);
         },
 
         downloadBackup(arr, filename) {
             let payload = {
-                __format: 'fehelper-monkey-backup',
+                __format: 'jshelper-monkey-backup',
                 __version: 2,
                 __exportedAt: new Date().toISOString(),
                 monkeys: arr
@@ -619,7 +619,7 @@ new Vue({
         handleImportText(text, name) {
             text = String(text || '').trim();
             // 1) JSON 备份格式
-            if (text.startsWith('{') && /fehelper-monkey-backup/.test(text)) {
+            if (text.startsWith('{') && /jshelper-monkey-backup/.test(text)) {
                 try {
                     let payload = JSON.parse(text);
                     let arr = (payload.monkeys || []).map(migrate);
@@ -642,8 +642,8 @@ new Vue({
                     if (m) { window.TampermonkeyParser.parseFhExtras(text, m); this.mergeMonkeys([migrate(m)]); return; }
                 } catch (e) {}
             }
-            // 4) XFeHelper 旧导出 .js（FeHelperMonkey 格式）
-            if (/==FeHelperMonkey==/.test(text)) {
+            // 4) JsHelper 旧导出 .js（JsHelperMonkey 格式）
+            if (/==JsHelperMonkey==/.test(text)) {
                 try {
                     let m = this.parseLegacyFhJs(text);
                     if (m) { this.mergeMonkeys([migrate(m)]); return; }
@@ -653,7 +653,7 @@ new Vue({
         },
 
         parseLegacyFhJs(text) {
-            let parts = text.split('// ==/FeHelperMonkey==');
+            let parts = text.split('// ==/JsHelperMonkey==');
             let comments = parts[0]; let scripts = (parts[1] || '').trim();
             let m = newMonkey(); m.mScript = scripts; m.mIncludes = [];
             comments.split('\n').forEach(line => {
@@ -792,7 +792,7 @@ new Vue({
             r && r(false);
         },
 
-        /* ============ XFeHelper 集成 ============ */
+        /* ============ JsHelper 集成 ============ */
         openOptionsPage(e) {
             e && e.preventDefault();
             try { chrome.runtime.openOptionsPage(); } catch (err) {}

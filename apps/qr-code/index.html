@@ -5,21 +5,19 @@
     <meta charset="UTF-8">
     <link rel="shortcut icon" href="../static/img/favicon.ico">
     <link rel="stylesheet" href="index.css" />
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-    <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
     <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
 </head>
-<body class="fh-modern">
+<body class="jh-modern">
 
     <div class="wrapper" id="pageContainer">
         <header class="qr-topbar">
             <div class="panel-heading">
                 <h3 class="panel-title">
                     <span class="title-text-wrapper">
-                        <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                            <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a><span class="title-text-wrapper-text">{{codeType==='barcode'?'条形码':''}}{{codeType!=='barcode'?'二维码':''}}{{qrEncodeMode? '生成':'解码'}}器</span>
+                        <a class="x-a-high"> JsHelper</a><span class="title-text-wrapper-text">{{codeType==='barcode'?'条形码':''}}{{codeType!=='barcode'?'二维码':''}}{{qrEncodeMode? '生成':'解码'}}器</span>
                     </span>
-                    <span class="fh-tool-actions qr-header-actions">
+                    <span class="jh-tool-actions qr-header-actions">
                         <button type="button" class="x-switch qr-mode-switch" ref="btnSwitch" @click="trans">{{!qrEncodeMode? '生成二维码' : '解码/扫码'}}</button>
                         <a class="x-other-tools" @click="openOptionsPage($event)"><i class="icon-plus-circle"></i> 工具市场</a>
                     </span>
@@ -129,8 +127,8 @@
         </div>
 
         <div class="x-logo">
-            <img src="../static/img/fe-48.png" alt="#" id="logo_default" ref="logoDefault"/>
-            <img src="../static/img/fe-48.png" alt="#" id="logo" ref="logoCustom"/>
+            <img src="../static/img/icon-48.png" alt="#" id="logo_default" ref="logoDefault"/>
+            <img src="../static/img/icon-48.png" alt="#" id="logo" ref="logoCustom"/>
 
             <form action="#">
                 <input type="file" id="file" ref="fileBox" accept=".jpg,.jpeg,.gif,.png,.bmp" @change="fileChanged($event)">
@@ -145,7 +143,7 @@
     <script type="text/javascript" src="../static/vendor/jsbarcode/JsBarcode.all.min.js"></script>
     <script type="text/javascript" src="../html2markdown/libs/marked.js"></script>
     <script src="../static/js/dark-mode.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
     <script type="module" src="index.js"></script>
 </body>
 </html>

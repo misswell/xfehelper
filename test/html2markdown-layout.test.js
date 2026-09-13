@@ -41,9 +41,9 @@ describe('html2markdown preview layout', () => {
         expect(html).toContain('@click="copyMarkdown"');
         expect(html).toContain('@click="copyHtml"');
         expect(html).toContain('@click="clearContent"');
-        expect(source).toContain("const MARKDOWN_DRAFT_KEY = 'fh-html2markdown:draft';");
-        expect(source).toContain("const MARKDOWN_DRAFT_WINDOW_ID_KEY = 'fh-html2markdown:draft-window-id';");
-        expect(source).toContain("const MARKDOWN_DRAFT_INDEX_KEY = 'fh-html2markdown:draft-index';");
+        expect(source).toContain("const MARKDOWN_DRAFT_KEY = 'jh-html2markdown:draft';");
+        expect(source).toContain("const MARKDOWN_DRAFT_WINDOW_ID_KEY = 'jh-html2markdown:draft-window-id';");
+        expect(source).toContain("const MARKDOWN_DRAFT_INDEX_KEY = 'jh-html2markdown:draft-index';");
         expect(source).toContain("viewMode: 'split'");
         expect(source).toContain("editor.on('change', () => this.updateHashAndPreview());");
         expect(source).toContain("editor.on('scroll', () => this.syncPreviewScroll());");
@@ -87,7 +87,7 @@ describe('html2markdown preview layout', () => {
         expect(css).toContain('.toolbar-symbol-table');
         expect(css).toContain('.toolbar-symbol-download');
         expect(css).toContain('.mod-statusbar');
-        expect(css).toContain('body.fh-modern .mod-markdown.mode-h2m > .markdown-body');
+        expect(css).toContain('body.jh-modern .mod-markdown.mode-h2m > .markdown-body');
         expect(css).toContain('.mod-markdown.view-mode-preview .markdown-body');
         expect(css).toContain('.mod-markdown.view-mode-editor .mod-editor');
     });
@@ -95,18 +95,18 @@ describe('html2markdown preview layout', () => {
     it('lets wide preview tables scroll inside the preview pane', () => {
         const css = readSource('apps/html2markdown/index.css');
 
-        expect(css).toContain('body.fh-modern #pageContainer {\n    height: 100dvh;');
-        expect(css).toContain('body.fh-modern #pageContainer > .panel-body.mod-markdown');
-        expect(css).toContain('body.fh-modern .mod-markdown > .markdown-body {\n    max-width: none;');
+        expect(css).toContain('body.jh-modern #pageContainer {\n    height: 100dvh;');
+        expect(css).toContain('body.jh-modern #pageContainer > .panel-body.mod-markdown');
+        expect(css).toContain('body.jh-modern .mod-markdown > .markdown-body {\n    max-width: none;');
         expect(css).toContain('overflow: auto;');
         expect(css).toContain('overscroll-behavior: contain;');
-        expect(css).toContain('body.fh-modern .mod-markdown > .markdown-body table {');
+        expect(css).toContain('body.jh-modern .mod-markdown > .markdown-body table {');
         expect(css).toContain('width: max-content;');
         expect(css).toContain('min-width: 100%;');
         expect(css).toContain('max-width: none;');
         expect(css).toContain('overflow: visible;');
         expect(css).toContain('table-layout: auto;');
-        expect(css).toContain('body.fh-modern .mod-markdown > .markdown-body table th,');
+        expect(css).toContain('body.jh-modern .mod-markdown > .markdown-body table th,');
         expect(css).toContain('word-break: normal;');
     });
 });

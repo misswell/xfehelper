@@ -15,13 +15,11 @@ describe('popup open regressions', () => {
         expect(createdIndex).toBeGreaterThan(-1);
         expect(mountedIndex).toBeGreaterThan(createdIndex);
         expect(source.slice(createdIndex, mountedIndex)).toContain('this.loadTools();');
-        expect(source.slice(createdIndex, mountedIndex)).not.toContain('fh-popup-opened');
+        expect(source.slice(createdIndex, mountedIndex)).not.toContain('jh-popup-opened');
         expect(source.slice(createdIndex, mountedIndex)).not.toContain('loadPatchHotfix');
         expect(source).toContain('deferNonCriticalStartup()');
         expect(source).toContain('this.deferTask(() => this.notifyPopupOpened(), 120);');
         expect(source).toContain('this.deferTask(() => this.loadPatchHotfix(), 450);');
-        expect(source).toContain('this.deferTask(() => this.recordUsage(), 650);');
-        expect(source).toContain('Awesome.collectAndSendClientInfo();');
         expect(source).toContain('Promise.all([\n                    Awesome.getInstalledTools(),');
     });
 
@@ -34,7 +32,7 @@ describe('popup open regressions', () => {
         expect(popup).toContain('if (response && response.ok === false) {');
         expect(popup).toContain("throw new Error(response.error || '后台未能打开工具页面');");
         expect(popup).toContain('await chrome.tabs.create({');
-        expect(background).toContain('FeHelperBg.DynamicToolRunner = async function (configs)');
+        expect(background).toContain('JsHelperBg.DynamicToolRunner = async function (configs)');
         expect(background).toContain("return {ok: false, error: '工具配置无效'}");
         expect(background).toContain('return {ok: true, action: \'create\', tabId: tab && tab.id};');
         expect(background).toContain('return {ok: false, error};');

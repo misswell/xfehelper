@@ -1,6 +1,6 @@
 /**
- * XFeHelper Full Page Capture
- * @author XFeHelper
+ * JsHelper Full Page Capture
+ * @author JsHelper
  * @version 1.0.1
  */
 window.screenshotContentScript = function () {
@@ -228,18 +228,18 @@ window.screenshotContentScript = function () {
      */
     function createProgressUI(text = '正在截取网页...') {
         // 先检查是否已存在
-        let progressContainer = document.getElementById('fehelper-screenshot-progress');
+        let progressContainer = document.getElementById('jshelper-screenshot-progress');
         if (progressContainer) {
-            progressContainer.querySelector('.fh-progress-text').textContent = text;
+            progressContainer.querySelector('.jh-progress-text').textContent = text;
             progressContainer.style.display = 'flex';
             return progressContainer;
         }
 
         // 创建进度UI容器
         progressContainer = document.createElement('div');
-        progressContainer.id = 'fehelper-screenshot-progress';
-        progressContainer.setAttribute('data-fh-ui', 'true');
-        progressContainer.className = 'fehelper-ui-element';
+        progressContainer.id = 'jshelper-screenshot-progress';
+        progressContainer.setAttribute('data-jh-ui', 'true');
+        progressContainer.className = 'jshelper-ui-element';
         progressContainer.style.cssText = `
             position: fixed;
             bottom: 20px;
@@ -260,7 +260,7 @@ window.screenshotContentScript = function () {
 
         // 创建文本元素
         const textElement = document.createElement('div');
-        textElement.className = 'fh-progress-text';
+        textElement.className = 'jh-progress-text';
         textElement.textContent = text;
         textElement.style.cssText = 'margin-bottom: 10px; width: 100%; text-align: center;';
         progressContainer.appendChild(textElement);
@@ -279,7 +279,7 @@ window.screenshotContentScript = function () {
 
         // 创建进度条
         const progressBar = document.createElement('div');
-        progressBar.className = 'fh-progress-bar';
+        progressBar.className = 'jh-progress-bar';
         progressBar.style.cssText = `
             height: 100%;
             width: 0%;
@@ -291,7 +291,7 @@ window.screenshotContentScript = function () {
 
         // 创建百分比文本
         const percentText = document.createElement('div');
-        percentText.className = 'fh-progress-percent';
+        percentText.className = 'jh-progress-percent';
         percentText.textContent = '0%';
         percentText.style.cssText = 'margin-bottom: 10px; font-size: 12px;';
         progressContainer.appendChild(percentText);
@@ -299,7 +299,7 @@ window.screenshotContentScript = function () {
         // 创建取消按钮
         const cancelButton = document.createElement('button');
         cancelButton.textContent = '取消';
-        cancelButton.className = 'fh-progress-cancel';
+        cancelButton.className = 'jh-progress-cancel';
         cancelButton.style.cssText = `
             background-color: #f44336;
             border: none;
@@ -327,11 +327,11 @@ window.screenshotContentScript = function () {
      * @param {string} [text] 可选的文本更新
      */
     function updateProgressUI(percent, text) {
-        const progressContainer = document.getElementById('fehelper-screenshot-progress');
+        const progressContainer = document.getElementById('jshelper-screenshot-progress');
         if (!progressContainer) return;
 
-        const progressBar = progressContainer.querySelector('.fh-progress-bar');
-        const percentText = progressContainer.querySelector('.fh-progress-percent');
+        const progressBar = progressContainer.querySelector('.jh-progress-bar');
+        const percentText = progressContainer.querySelector('.jh-progress-percent');
         
         if (progressBar) {
             const percentage = Math.min(Math.max(percent * 100, 0), 100);
@@ -343,7 +343,7 @@ window.screenshotContentScript = function () {
         }
 
         if (text) {
-            const textElement = progressContainer.querySelector('.fh-progress-text');
+            const textElement = progressContainer.querySelector('.jh-progress-text');
             if (textElement) {
                 textElement.textContent = text;
             }
@@ -359,7 +359,7 @@ window.screenshotContentScript = function () {
             isCapturing = false;
             
             // 移除进度UI
-            const progressContainer = document.getElementById('fehelper-screenshot-progress');
+            const progressContainer = document.getElementById('jshelper-screenshot-progress');
             if (progressContainer) {
                 progressContainer.style.display = 'none';
             }
@@ -373,19 +373,19 @@ window.screenshotContentScript = function () {
     }
 
     /**
-     * 隐藏所有XFeHelper UI元素
-     * 隐藏所有带有 fehelper-ui-element 类或 data-fh-ui 属性的元素
+     * 隐藏所有JsHelper UI元素
+     * 隐藏所有带有 jshelper-ui-element 类或 data-jh-ui 属性的元素
      * @returns {Object} 隐藏元素的原始显示状态
      */
-    function hideXFeHelperUI() {
-        const uiElements = document.querySelectorAll('.fehelper-ui-element, [data-fh-ui="true"]');
+    function hideJsHelperUI() {
+        const uiElements = document.querySelectorAll('.jshelper-ui-element, [data-jh-ui="true"]');
         const originalDisplays = {};
 
         uiElements.forEach((element, index) => {
             // Ensure unique ID for lookup later
             if (!element.id) {
                 // Assign a temporary, identifiable ID
-                element.id = `fh-temp-id-${Math.random().toString(36).substring(2, 9)}`;
+                element.id = `jh-temp-id-${Math.random().toString(36).substring(2, 9)}`;
             }
             const id = element.id;
             originalDisplays[id] = element.style.display;
@@ -397,13 +397,13 @@ window.screenshotContentScript = function () {
     }
     
     /**
-     * 显示所有XFeHelper UI元素
-     * 恢复所有带有 fehelper-ui-element 类或 data-fh-ui 属性的元素的显示状态
+     * 显示所有JsHelper UI元素
+     * 恢复所有带有 jshelper-ui-element 类或 data-jh-ui 属性的元素的显示状态
      * @param {Object} originalDisplays 原始显示状态对象
      */
-    function showXFeHelperUI(originalDisplays) { // Accept argument
+    function showJsHelperUI(originalDisplays) { // Accept argument
         originalDisplays = originalDisplays || window._fh_original_displays || {}; // Use passed or global
-        const uiElements = document.querySelectorAll('.fehelper-ui-element, [data-fh-ui="true"]');
+        const uiElements = document.querySelectorAll('.jshelper-ui-element, [data-jh-ui="true"]');
 
         uiElements.forEach((element) => {
             const id = element.id;
@@ -414,7 +414,7 @@ window.screenshotContentScript = function () {
                 element.style.display = '';
             }
             // Remove temporary ID if added and it wasn't originally present
-            if (id && id.startsWith('fh-temp-id-') && !(id in (window._fh_original_displays || {}))) {
+            if (id && id.startsWith('jh-temp-id-') && !(id in (window._fh_original_displays || {}))) {
                  element.removeAttribute('id');
             }
         });
@@ -432,11 +432,11 @@ window.screenshotContentScript = function () {
         elements.forEach(el => {
             const style = window.getComputedStyle(el);
             if (style && (style.position === 'fixed' || style.position === 'sticky')) {
-                // 排除XFeHelper自己的UI元素
-                if (el.classList.contains('fehelper-ui-element') || 
-                    el.hasAttribute('data-fh-ui') || 
-                    el.id === 'fehelper-screenshot-progress' ||
-                    el.closest('#fehelper_screenshot_container')) {
+                // 排除JsHelper自己的UI元素
+                if (el.classList.contains('jshelper-ui-element') || 
+                    el.hasAttribute('data-jh-ui') || 
+                    el.id === 'jshelper-screenshot-progress' ||
+                    el.closest('#jshelper_screenshot_container')) {
                     return;
                 }
                 
@@ -486,17 +486,17 @@ window.screenshotContentScript = function () {
         window.scrollTo(originalScrollLeft, originalScrollTop);
 
         // 恢复UI显示 - 传递存储的原始状态
-        showXFeHelperUI(window._fh_original_displays || {});
+        showJsHelperUI(window._fh_original_displays || {});
         showFixedElements();
 
         // 隐藏进度UI
-        const progressContainer = document.getElementById('fehelper-screenshot-progress');
+        const progressContainer = document.getElementById('jshelper-screenshot-progress');
         if (progressContainer) {
             progressContainer.style.display = 'none';
         }
 
         // 重新显示工具条
-        const screenshotContainer = document.getElementById('fehelper_screenshot_container');
+        const screenshotContainer = document.getElementById('jshelper_screenshot_container');
         if (screenshotContainer) {
             screenshotContainer.style.display = 'block';
         }
@@ -538,13 +538,13 @@ window.screenshotContentScript = function () {
                 
                 // 使用正确的消息类型和thing
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'page-screenshot-done',
                     params: screenshotData
                 }, function(response) {
                     // 恢复页面标题并移除进度条
                     document.title = pageOriginalTitle;
-                    const progressBar = document.getElementById('fehelper_screenshot_progress');
+                    const progressBar = document.getElementById('jshelper_screenshot_progress');
                     if (progressBar) {
                         progressBar.remove();
                     }
@@ -565,7 +565,7 @@ window.screenshotContentScript = function () {
             document.title = pageOriginalTitle;
             
             // 移除进度条
-            const progressBar = document.getElementById('fehelper_screenshot_progress');
+            const progressBar = document.getElementById('jshelper_screenshot_progress');
             if (progressBar) {
                 progressBar.remove();
             }
@@ -646,7 +646,7 @@ window.screenshotContentScript = function () {
         originalScrollLeft = window.scrollX || document.documentElement.scrollLeft;
         
         // 隐藏工具条
-        let screenshotContainer = document.getElementById('fehelper_screenshot_container');
+        let screenshotContainer = document.getElementById('jshelper_screenshot_container');
         if (screenshotContainer) {
             screenshotContainer.style.display = 'none';
         }
@@ -656,7 +656,7 @@ window.screenshotContentScript = function () {
         window._fh_screenshot_cancel_callback = cleanup;
         
         // 隐藏干扰UI
-        hideXFeHelperUI();
+        hideJsHelperUI();
         hideFixedElements();
         
         // 等待DOM更新
@@ -665,7 +665,7 @@ window.screenshotContentScript = function () {
             
             // 从background.js导入MSG_TYPE不现实，这里直接使用特定值
             chrome.runtime.sendMessage({
-                type: 'fh-screenshot-capture-visible'
+                type: 'jh-screenshot-capture-visible'
             }, response => {
                 if (response) {
                     // 加载截图并处理
@@ -694,7 +694,7 @@ window.screenshotContentScript = function () {
                         
                         // 使用统一的消息格式发送数据，确保只发送一次
                         chrome.runtime.sendMessage({
-                            type: 'fh-dynamic-any-thing',
+                            type: 'jh-dynamic-any-thing',
                             thing: 'page-screenshot-done',
                             params: screenshotData
                         }, function(resp) {
@@ -766,7 +766,7 @@ window.screenshotContentScript = function () {
         const totalSteps = Math.ceil(pageHeight / windowHeight) * Math.ceil(pageWidth / windowWidth);
 
         // 隐藏工具条
-        let screenshotContainer = document.getElementById('fehelper_screenshot_container');
+        let screenshotContainer = document.getElementById('jshelper_screenshot_container');
         if (screenshotContainer) {
             screenshotContainer.style.display = 'none';
         }
@@ -779,7 +779,7 @@ window.screenshotContentScript = function () {
         };
 
         // 隐藏其他干扰UI（但不隐藏固定元素）
-        hideXFeHelperUI(); // 保存原始UI状态
+        hideJsHelperUI(); // 保存原始UI状态
 
         // 创建存储截图数据的数组和已捕获位置的集合
         const screenshots = [];
@@ -837,7 +837,7 @@ window.screenshotContentScript = function () {
                         let response;
                         try {
                             response = await new Promise((resolve, reject) => {
-                                chrome.runtime.sendMessage({ type: 'fh-screenshot-capture-visible' }, res => {
+                                chrome.runtime.sendMessage({ type: 'jh-screenshot-capture-visible' }, res => {
                                     if (chrome.runtime.lastError) {
                                         reject(new Error(chrome.runtime.lastError.message || '截图通讯错误'));
                                     } else if (res) {
@@ -975,7 +975,7 @@ window.screenshotContentScript = function () {
 
             // 发送消息到后台处理
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'page-screenshot-done',
                 params: screenshotData
             }, function(resp) {
@@ -1030,7 +1030,7 @@ window.screenshotContentScript = function () {
                     isCapturing = false;
                     
                     // 确保进度UI被移除
-                    const progressUI = document.getElementById('fehelper_screenshot_progress');
+                    const progressUI = document.getElementById('jshelper_screenshot_progress');
                     if (progressUI) {
                         progressUI.remove();
                     }
@@ -1051,7 +1051,7 @@ window.screenshotContentScript = function () {
                     isCapturing = false;
                     
                     // 确保进度UI被移除
-                    const progressUI = document.getElementById('fehelper_screenshot_progress');
+                    const progressUI = document.getElementById('jshelper_screenshot_progress');
                     if (progressUI) {
                         progressUI.remove();
                     }
@@ -1063,7 +1063,7 @@ window.screenshotContentScript = function () {
      * 创建截图选择UI
      */
     window.screenshotNoPage = function() {
-        // console.log('XFeHelper: 截图工具触发');
+        // console.log('JsHelper: 截图工具触发');
         // 如果正在截图，不创建新UI
         if (isCapturing) {
             alert('正在截图中，请等待当前操作完成');
@@ -1072,21 +1072,21 @@ window.screenshotContentScript = function () {
         
         try {
             // 先检查是否已存在截图UI
-            const existingUI = document.getElementById('fehelper_screenshot');
+            const existingUI = document.getElementById('jshelper_screenshot');
             if (existingUI) {
                 existingUI.remove();
             }
             
             // 创建一个独立的div作为容器
             const container = document.createElement('div');
-            container.id = 'fehelper_screenshot_container';
-            container.className = 'fehelper-ui-element'; // 添加类名，便于统一隐藏
+            container.id = 'jshelper_screenshot_container';
+            container.className = 'jshelper-ui-element'; // 添加类名，便于统一隐藏
             container.style.cssText = 'position:fixed;left:0;top:0;right:0;z-index:10000000;';
             
             // 设置内部HTML
             container.innerHTML = `
-                <div id="fehelper_screenshot" style="position:fixed;left:0;top:0;right:0;z-index:1000000;padding:15px;background:rgba(0,0,0,0.8);color:#fff;text-align:center;">
-                    <h3 style="margin:0 0 10px 0;font-size:16px;">XFeHelper 网页截图工具</h3>
+                <div id="jshelper_screenshot" style="position:fixed;left:0;top:0;right:0;z-index:1000000;padding:15px;background:rgba(0,0,0,0.8);color:#fff;text-align:center;">
+                    <h3 style="margin:0 0 10px 0;font-size:16px;">JsHelper 网页截图工具</h3>
                     <button id="btnVisible" style="margin:0 10px;padding:8px 15px;border-radius:4px;border:none;background:#4CAF50;color:#fff;cursor:pointer;font-size:14px;">可视区域截图</button>
                     <button id="btnWhole" style="margin:0 10px;padding:8px 15px;border-radius:4px;border:none;background:#2196F3;color:#fff;cursor:pointer;font-size:14px;">全网页截图</button>
                     <button id="btnClose" style="margin:0 10px;padding:8px 15px;border-radius:4px;border:none;background:#f44336;color:#fff;cursor:pointer;font-size:14px;">关闭</button>
@@ -1095,7 +1095,7 @@ window.screenshotContentScript = function () {
             
             // 确保DOM已准备好
             if (!document.body) {
-                // console.error('XFeHelper截图：document.body不存在，无法添加截图UI');
+                // console.error('JsHelper截图：document.body不存在，无法添加截图UI');
                 // 尝试等待DOM加载完成
                 const checkBodyInterval = setInterval(() => {
                     if (document.body) {
@@ -1120,10 +1120,10 @@ window.screenshotContentScript = function () {
             // 绑定事件
             bindEvents(container);
             
-            // console.log('XFeHelper截图UI已添加到页面');
+            // console.log('JsHelper截图UI已添加到页面');
             
         } catch (error) {
-            // console.error('XFeHelper截图UI创建失败：', error);
+            // console.error('JsHelper截图UI创建失败：', error);
             alert('截图工具启动失败：' + error.message);
         }
     };
@@ -1174,8 +1174,8 @@ window.screenshotContentScript = function () {
     
     // 添加消息监听，支持通过消息触发截图功能
     chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
-        if (request.type === 'fh-screenshot-start') {
-            // console.log('XFeHelper: 收到截图请求');
+        if (request.type === 'jh-screenshot-start') {
+            // console.log('JsHelper: 收到截图请求');
             window.screenshotNoPage();
             sendResponse({success: true});
             return true;
@@ -1183,7 +1183,7 @@ window.screenshotContentScript = function () {
     });
     
     // 初始化
-    // console.log('XFeHelper: 截图功能已加载');
+    // console.log('JsHelper: 截图功能已加载');
 
     /**
      * 根据网页URL生成默认文件名
@@ -1202,7 +1202,7 @@ window.screenshotContentScript = function () {
         } else {
             name = '';
         }
-        return 'XFeHelper' + name + '-' + Date.now() + '.png';
+        return 'JsHelper' + name + '-' + Date.now() + '.png';
     }
 
     // 在截图失败的回调中，确保错误信息被正确记录，并释放资源

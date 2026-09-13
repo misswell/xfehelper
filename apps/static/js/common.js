@@ -1,34 +1,29 @@
 /**
- * XFeHelper 公共文件
- * @author zhaoxianlie
+ * JsHelper 公共常量
+ *
+ * 集中定义运行时消息类型与工具 slug，后台、弹窗、工具页共用，
+ * 避免散落的字符串字面量造成协议漂移。
  */
-
-// 常量定义
 export let MSG_TYPE = {
 
-    // 正式版chrome extension id
-    STABLE_EXTENSION_ID: 'pkgccpejnmalmdinmhkkfafefagiiiad',
-    // Chrome 商店中的正式扩展页面，作为右键菜单下载失败时的默认入口
-    CHROME_STORE_URL: 'https://chrome.google.com/webstore/detail/pkgccpejnmalmdinmhkkfafefagiiiad',
-    // github 上的下载地址
-    DOWNLOAD_FROM_GITHUB: 'https://github.com/zxlie/FeHelper/tree/master/apps/static/screenshot/crx',
-
-    // MENU SAVED
-    MENU_SAVED: 'menu_saved',
-
-    // JSON手动格式化
+    // JSON 格式化工具
     JSON_FORMAT: 'json-format',
+
+    // 本地动态工具加载器
     DYNAMIC_TOOL: 'dynamic',
 
-    TAB_CREATED_OR_UPDATED: 'TAB_CREATED_OR_UPDATED',
-
-    CAPTURE_VISIBLE_PAGE: 'capture-visible-page',
-
+    // 在新标签页打开工具页面
     OPEN_DYNAMIC_TOOL: 'open-dynamic-tool',
     OPEN_PAGE: 'open-page',
+
+    // 工具安装 / 卸载后同步弹窗与右键菜单
     DYNAMIC_TOOL_INSTALL_OR_OFFLOAD: 'dynamic-tool-install-or-offload',
 
-    DYNAMIC_ANY_THING: 'fh-dynamic-any-thing'
+    // 工具页与后台之间的通用请求通道
+    DYNAMIC_ANY_THING: 'jh-dynamic-any-thing',
 
+    // 捕获当前标签页可视区域
+    CAPTURE_VISIBLE_PAGE: 'capture-visible-page'
 };
+
 export default MSG_TYPE;

@@ -1,5 +1,5 @@
 /**
- * XFeHelper 密码随机生成工具
+ * JsHelper 密码随机生成工具
  */
 const DEFAULT_SPECIAL_CHARS = '~!@#$%^&*()[{]}-_=+\|;:\'\",<.>/?`';
 const PASSWORD_SPECIAL_CHARS_KEY = 'password:special-chars';
@@ -169,8 +169,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'password'
             }, patch => {
                 if (patch) {

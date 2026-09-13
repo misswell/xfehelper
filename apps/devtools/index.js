@@ -18,7 +18,7 @@ new Vue({
         model: {},
         demo: {
             name: 'hello-world',
-            files: ['fh-config.js', 'index.html', 'index.js', 'index.css', 'content-script.js','content-script.css']
+            files: ['jh-config.js', 'index.html', 'index.js', 'index.css', 'content-script.js','content-script.css']
         }
     },
     mounted: function () {
@@ -56,7 +56,7 @@ new Vue({
                         });
                         editor.on('change', (editor, changes) => {
                             let result = this.saveContentToLocal(this.model.tool, this.model.editingFile, editor.getValue());
-                            if (this.model.editingFile === 'fh-config.js' && result) {
+                            if (this.model.editingFile === 'jh-config.js' && result) {
                                 result.contentScriptJs && !this.model.files.includes('content-script.js') && this.model.files.push('content-script.js');
                                 result.contentScriptCss && !this.model.files.includes('content-script.css') && this.model.files.push('content-script.css');
                                 this.$forceUpdate();
@@ -139,7 +139,7 @@ new Vue({
             event.preventDefault();
             event.stopPropagation();
 
-            if (['fh-config.js', 'index.html'].includes(fileName)) {
+            if (['jh-config.js', 'index.html'].includes(fileName)) {
                 return alert(`文件 ${fileName} 不允许被删除！`);
             }
 
@@ -183,8 +183,8 @@ new Vue({
             let updateUrl = '';
             if (this.updateUrlMode) {
                 updateUrl = this.$refs.updateUrl.value;
-                if (updateUrl.indexOf('baidufe.com') > -1 || updateUrl.indexOf('fehelper.com') > -1) {
-                    return this.toast('如果你是要安装XFeHelper官网的工具，请到插件配置页直接安装！');
+                if (updateUrl.indexOf('baidufe.com') > -1) {
+                    return this.toast('如果你是要安装JsHelper官网的工具，请到插件配置页直接安装！');
                 }
             }
 
@@ -198,7 +198,7 @@ new Vue({
             this.showNewToolForm = false;
 
             // 创建文件列表
-            let files = ['fh-config.js'];
+            let files = ['jh-config.js'];
             (contentScript || noPage) && files.push('content-script.js');
 
             // 本地创建的模式，需要用模板来初始化
@@ -265,7 +265,7 @@ new Vue({
                                 let fs = files[t][f];
 
                                 // script-block内识别出来的代码，直接保存
-                                if (t === 'js' && fs[0].indexOf('fh-script-block.js') > -1) {
+                                if (t === 'js' && fs[0].indexOf('jh-script-block.js') > -1) {
                                     this.saveContentToLocal(toolName, fs[0], fs[2]);
                                     continue;
                                 }
@@ -312,7 +312,7 @@ new Vue({
             }
             let arrPromise = files.map(file => fetch(`${site}/${demoName}/${file}`).then(resp => resp.text()));
             return Promise.all(arrPromise).then(contents => {
-                // fh-config.js
+                // jh-config.js
                 let json = new Function('return ' + contents[0])();
                 this.addToolConfigs(json);
 
@@ -427,11 +427,11 @@ new Vue({
                     const entries = Object.entries(archive)
                         .filter(([filename]) => !filename.endsWith('/') && /\.(html|js|css)$/i.test(filename))
                         .map(([filename, bytes]) => ({filename, content: decoder.decode(bytes)}));
-                    const reg = /(fh-config\.js|index\.html|content-script\.(js|css))$/;
+                    const reg = /(jh-config\.js|index\.html|content-script\.(js|css))$/;
                     const entPart1 = entries.filter(entry => reg.test(entry.filename));
                     const entPart2 = entries.filter(entry => !reg.test(entry.filename));
-                    const configEntry = entPart1.find(entry => /fh-config\.js$/.test(entry.filename));
-                    const mainEntries = entPart1.filter(entry => !/fh-config\.js$/.test(entry.filename));
+                    const configEntry = entPart1.find(entry => /jh-config\.js$/.test(entry.filename));
+                    const mainEntries = entPart1.filter(entry => !/jh-config\.js$/.test(entry.filename));
                     let activeToolName = toolName;
 
                     const processMainEntries = () => {
@@ -474,7 +474,7 @@ new Vue({
                                 activeToolName = configToolNames[0];
                             }
                         } catch (err) {
-                            this.toast(`fh-config.js 文件发生错误：${err.message}`);
+                            this.toast(`jh-config.js 文件发生错误：${err.message}`);
                             return;
                         }
                     }
@@ -568,7 +568,7 @@ new Vue({
 
         getToolFilesFromLocal(toolName) {
             return new Promise(resolve => {
-                let files = ['fh-config.js', 'index.html'];
+                let files = ['jh-config.js', 'index.html'];
                 let toolObj = this.myTools[toolName];
                 toolObj.contentScriptJs && files.push('content-script.js');
                 toolObj.contentScriptCss && files.push('content-script.css');
@@ -583,7 +583,7 @@ new Vue({
 
         saveContentToLocal(toolName, fileName, content, htmlDone) {
 
-            if (fileName === 'fh-config.js') {
+            if (fileName === 'jh-config.js') {
                 try {
                     let json = JSON.parse(content);
                     this.addToolConfigs(json);
@@ -619,7 +619,7 @@ new Vue({
         getContentFromLocal(toolName, fileName) {
 
             return new Promise((resolve, reject) => {
-                if (fileName === 'fh-config.js') {
+                if (fileName === 'jh-config.js') {
                     let counter = 0;
                     let config = {};
                     config[toolName] = this.myTools[toolName];
@@ -723,7 +723,7 @@ new Vue({
                 return '';
             });
             if (blockCodes.length) {
-                let blockName = `../${toolName}/fh-script-block.js`;
+                let blockName = `../${toolName}/jh-script-block.js`;
                 files.js = files.js || [];
                 files.js.push([blockName, blockName, blockCodes.join(';\n\n')]);
             }
@@ -747,7 +747,7 @@ new Vue({
                 });
             }
 
-            html = html.replace('static/img/favicon.ico', 'static/img/fe-16.png')  // 替换favicon
+            html = html.replace('static/img/favicon.ico', 'static/img/icon-16.png')  // 替换favicon
                 .replace(/<\/body>/, () => { // 将静态文件添加到页面最底部
                     return Object.keys(files).map(t => {
                         return `<dynamic data-type="${t}" data-source="${files[t].map(f => f[1]).join(',')}"></dynamic>`;
@@ -795,10 +795,10 @@ new Vue({
 
         toast(content) {
             window.clearTimeout(window.feHelperAlertMsgTid);
-            let elAlertMsg = document.querySelector("#fehelper_alertmsg");
+            let elAlertMsg = document.querySelector("#jshelper_alertmsg");
             if (!elAlertMsg) {
                 let elWrapper = document.createElement('div');
-                elWrapper.innerHTML = '<div id="fehelper_alertmsg">' + content + '</div>';
+                elWrapper.innerHTML = '<div id="jshelper_alertmsg">' + content + '</div>';
                 elAlertMsg = elWrapper.childNodes[0];
                 document.body.appendChild(elAlertMsg);
             } else {
@@ -819,9 +819,6 @@ new Vue({
             input.select();
             document.execCommand('Copy');
             document.body.removeChild(input);
-        },
-        fhDeveloperDoc() {
-            window.open('https://fehelper.com/docs.html?tool=devtools');
         }
     }
 });

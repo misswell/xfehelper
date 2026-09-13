@@ -1,5 +1,5 @@
 /**
- * XFeHelper QR Code Tools
+ * JsHelper QR Code Tools
  */
 
 function syncQrPageDarkMode(enabled) {
@@ -39,7 +39,7 @@ new Vue({
             chrome.tabs.query({currentWindow: true,active: true, }, (tabs) => {
                 let activeTab = tabs.filter(tab => tab.active)[0];
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'request-page-content',
                     tabId: activeTab.id
                 }).then(resp => {
@@ -105,8 +105,8 @@ new Vue({
             }
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'qr-code'
             }, patch => {
                 if (patch) {
@@ -211,7 +211,7 @@ new Vue({
                 mSize: 0.15,
                 mPosX: 0.5,
                 mPosY: 0.5,
-                label: 'FH',
+                label: 'JH',
                 fontname: 'sans',
                 fontcolor: '#f00',
                 image: false

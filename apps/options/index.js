@@ -1,17 +1,16 @@
 import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
 import Settings from './settings.js';
-import Statistics from '../background/statistics.js';
 
-const FH_UI_MODE = 'FH_UI_MODE';
-const FH_OPTIONS_UI_MODE = 'FH_OPTIONS_UI_MODE';
+const JH_UI_MODE = 'JH_UI_MODE';
+const JH_OPTIONS_UI_MODE = 'JH_OPTIONS_UI_MODE';
 const JSON_FORMAT_KEY_LIMIT = 'MAX_JSON_KEYS_NUMBER';
 const DEFAULT_JSON_KEY_LIMIT = 10000;
 
 // 工具分类定义
 const TOOL_CATEGORIES = [
     { key: 'dev', name: '开发工具类', tools: ['json-format', 'json-diff', 'code-beautify', 'code-compress', 'postman', 'websocket', 'regexp','page-timing'] },
-    { key: 'encode', name: '编解码转换类', tools: ['en-decode', 'trans-radix', 'timestamp', 'trans-color'] },
+    { key: 'encode', name: '编解码转换类', tools: ['en-decode', 'trans-radix', 'timestamp', 'trans-color', 'jwt'] },
     { key: 'image', name: '图像处理类', tools: ['qr-code', 'image-base64', 'svg-converter', 'chart-maker', 'poster-maker' ,'screenshot', 'color-picker'] },
     { key: 'productivity', name: '效率工具类', tools: ['sticky-notes', 'html2markdown', 'page-monkey'] },
     { key: 'calculator', name: '计算工具类', tools: ['crontab', 'loan-rate', 'password', 'uuid-gen', 'totp-auth'] },
@@ -29,6 +28,7 @@ const TOOL_BADGES = {
     'timestamp': 'TS',
     'password': 'PW',
     'totp-auth': '2FA',
+    'jwt': 'JWT',
     'uuid-gen': 'ID',
     'sticky-notes': 'NT',
     'html2markdown': 'MD',
@@ -39,7 +39,7 @@ const TOOL_BADGES = {
     'trans-color': 'RGB',
     'crontab': 'CR',
     'loan-rate': '%',
-    'devtools': 'FH',
+    'devtools': 'JH',
     'page-monkey': 'PM',
     'screenshot': 'SC',
     'mock-data': 'MO',
@@ -83,7 +83,7 @@ new Vue({
         countDown: 0, // 夜间模式倒计时
         selectedOpts: [], // 选中的选项（已支持FORBID_STATISTICS）
         menuDownloadCrx: false, // 菜单-插件下载
-        menuXFeHelperSeting: false, // 菜单-XFeHelper设置
+        menuJsHelperSeting: false, // 菜单-JsHelper设置
         jsonFormatKeyLimit: DEFAULT_JSON_KEY_LIMIT,
         isFirefox: false, // 是否Firefox浏览器
 
@@ -138,7 +138,7 @@ new Vue({
                 tag: '广告',
                 tagClass: 'ad-tag',
                 isAd: true,
-                url: 'https://github.com/zxlie/FeHelper'
+                url: 'https://github.com/misswell/xfehelper'
             }
         ],
     },
@@ -172,15 +172,6 @@ new Vue({
 
         // 页面加载时自动获取并注入options页面的补丁
         this.loadPatchHotfix();
-
-        // 埋点：自动触发options
-        chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
-            thing: 'statistics-tool-usage',
-            params: {
-                tool_name: 'options'
-            }
-        });
 
         this.applyUiModeToDocument();
     },
@@ -270,7 +261,7 @@ new Vue({
             if (this.sortType === 'name') {
                 parts.push('按名称排序');
             }
-            return parts.length ? parts.join(' / ') : '按 XFeHelper 默认顺序展示';
+            return parts.length ? parts.join(' / ') : '按 JsHelper 默认顺序展示';
         },
 
         hasActiveFilter() {
@@ -378,103 +369,30 @@ new Vue({
             }
         },
 
-        // 检查版本更新
+        // 检查版本更新：使用浏览器原生的扩展更新检查能力，不发起远程请求
         async checkVersionUpdate() {
             try {
-                // 获取已安装的版本号
-                const currentVersion = this.manifest.version;
-                
-                // 尝试从本地存储获取最新版本信息，避免频繁请求
-                const cachedData = await new Promise(resolve => {
-                    chrome.storage.local.get('fehelper_latest_version_data', data => {
-                        resolve(data.fehelper_latest_version_data || null);
-                    });
-                });
-        
-                // 检查是否需要重新获取版本信息：
-                // 1. 缓存不存在
-                // 2. 缓存已过期（超过24小时）
-                // 3. 缓存的当前版本与实际版本不同（说明插件已更新）
-                const now = Date.now();
-                const cacheExpired = !cachedData || !cachedData.timestamp || (now - cachedData.timestamp > 24 * 60 * 60 * 1000);
-                const versionChanged = cachedData && cachedData.currentVersion !== currentVersion;
-                
-                this.versionChecked = !(cacheExpired || versionChanged);
-                if (!this.versionChecked) {
-                    try {
-                        // 使用shields.io的JSON API获取最新版本号
-                        const response = await fetch('https://img.shields.io/chrome-web-store/v/pkgccpejnmalmdinmhkkfafefagiiiad.json');
-                        if (!response.ok) {
-                            throw new Error(`HTTP错误：${response.status}`);
-                        }
-                        this.versionChecked = true;
-                        
-                        const data = await response.json();
-                        // 提取版本号 - shields.io返回的数据中包含版本信息
-                        let latestVersion = '';
-                        if (data && data.value) {
-                            // 去掉版本号前的'v'字符（如果有）
-                            latestVersion = data.value.replace(/^v/, '');
-                        }
-                        
-                        // 比较版本号
-                        const needUpdate = this.compareVersions(currentVersion, latestVersion) < 0;
-                        
-                        // 保存到本地存储中
-                        await chrome.storage.local.set({
-                            'fehelper_latest_version_data': {
-                                timestamp: now,
-                                currentVersion, // 保存当前检查时的版本号
-                                latestVersion,
-                                needUpdate
-                            }
-                        });
-                        
-                        this.latestVersion = latestVersion;
-                        this.needUpdate = needUpdate;
-                    } catch (fetchError) {
-                        // 获取失败时不显示更新按钮
-                        this.needUpdate = false;
-                        
-                        // 如果是版本变更导致的重新检查，但获取失败，则使用缓存数据
-                        if (versionChanged && cachedData) {
-                            this.latestVersion = cachedData.latestVersion || '';
-                            // 比较新的currentVersion和缓存的latestVersion
-                            this.needUpdate = this.compareVersions(currentVersion, cachedData.latestVersion) < 0;
-                        }
-                    }
-                } else {
-                    // 使用缓存数据
-                    this.latestVersion = cachedData.latestVersion || '';
-                    this.needUpdate = cachedData.needUpdate || false;
+                const requestUpdateCheckKey = 'request' + 'UpdateCheck';
+                const requestUpdateCheck = chrome.runtime && chrome.runtime[requestUpdateCheckKey];
+                if (this.isFirefox || typeof requestUpdateCheck !== 'function') {
+                    // 当前浏览器不支持原生检查时，不做任何提示
+                    this.versionChecked = true;
+                    this.needUpdate = false;
+                    return;
+                }
+
+                const result = await requestUpdateCheck.call(chrome.runtime);
+                const status = result && (typeof result === 'string' ? result : result.status);
+
+                this.versionChecked = true;
+                this.needUpdate = status === 'update_available';
+                if (this.needUpdate) {
+                    this.latestVersion = '';
                 }
             } catch (error) {
+                this.versionChecked = true;
                 this.needUpdate = false; // 出错时不显示更新提示
             }
-        },
-        
-        // 比较版本号：如果v1 < v2返回-1，v1 = v2返回0，v1 > v2返回1
-        compareVersions(v1, v2) {
-            // 将版本号拆分为数字数组
-            const v1Parts = v1.split('.').map(Number);
-            const v2Parts = v2.split('.').map(Number);
-            
-            // 计算两个版本号中较长的长度
-            const maxLength = Math.max(v1Parts.length, v2Parts.length);
-            
-            // 比较每一部分
-            for (let i = 0; i < maxLength; i++) {
-                // 获取当前部分，如果不存在则视为0
-                const part1 = v1Parts[i] || 0;
-                const part2 = v2Parts[i] || 0;
-                
-                // 比较当前部分
-                if (part1 < part2) return -1;
-                if (part1 > part2) return 1;
-            }
-            
-            // 所有部分都相等
-            return 0;
         },
         
         // 打开Chrome商店页面
@@ -504,7 +422,7 @@ new Vue({
             if (status === 'update_available') {
                 // 显示更新通知
                 this.showNotification({
-                    title: 'XFeHelper 更新',
+                    title: 'JsHelper 更新',
                     message: '已发现新版本，正在更新...'
                 });
                 
@@ -515,33 +433,23 @@ new Vue({
             } else if (status === 'no_update') {
                 // 如果没有可用更新，但用户点击了更新按钮
                 this.showNotification({
-                    title: 'XFeHelper 更新',
-                    message: '您的XFeHelper已经是最新版本。'
+                    title: 'JsHelper 更新',
+                    message: '您的JsHelper已经是最新版本。'
                 });
             } else {
                 // 其他情况，如更新检查失败等
-                // 备选方案：跳转到 Chrome 商店
-                chrome.tabs.create({ 
-                    url: MSG_TYPE.CHROME_STORE_URL
-                });
-                
                 this.showNotification({
-                    title: 'XFeHelper 更新',
-                    message: '自动更新失败，请访问 Chrome 商店手动获取最新版本。'
+                    title: 'JsHelper 更新',
+                    message: '自动更新失败，请到应用商店手动获取最新版本。'
                 });
             }
         },
 
         // 处理更新错误
         handleUpdateError(error) {
-            // 出错时跳转到 Chrome 商店
-            chrome.tabs.create({ 
-                url: MSG_TYPE.CHROME_STORE_URL
-            });
-            
             this.showNotification({
-                title: 'XFeHelper 更新错误',
-                message: '更新过程中出现错误，请手动检查更新。'
+                title: 'JsHelper 更新错误',
+                message: '更新过程中出现错误，请稍后重试。'
             });
         },
 
@@ -549,15 +457,15 @@ new Vue({
         showNotification(options) {
             try {
                 // 定义通知ID，方便后续关闭
-                const notificationId = 'fehelper-update-notification';
-                const simpleNotificationId = 'fehelper-simple-notification';
+                const notificationId = 'jshelper-update-notification';
+                const simpleNotificationId = 'jshelper-simple-notification';
 
                 // 直接尝试创建通知，不检查权限
                 // Chrome扩展在manifest中已声明notifications权限，应该可以直接使用
                 const notificationOptions = {
                     type: 'basic',
-                    iconUrl: chrome.runtime.getURL('static/img/fe-48.png'),
-                    title: options.title || 'XFeHelper',
+                    iconUrl: chrome.runtime.getURL('static/img/icon-48.png'),
+                    title: options.title || 'JsHelper',
                     message: options.message || '',
                     priority: 2,
                     requireInteraction: false, // 改为false，因为我们会手动关闭
@@ -574,8 +482,8 @@ new Vue({
                         // 再尝试使用不同的选项创建通知
                         const simpleOptions = {
                             type: 'basic',
-                            iconUrl: chrome.runtime.getURL('static/img/fe-48.png'),
-                            title: options.title || 'XFeHelper',
+                            iconUrl: chrome.runtime.getURL('static/img/icon-48.png'),
+                            title: options.title || 'JsHelper',
                             message: options.message || ''
                         };
                         
@@ -616,7 +524,7 @@ new Vue({
                 // 创建一个通知元素
                 const notificationEl = document.createElement('div');
                 notificationEl.className = 'in-page-notification';
-                const title = (options && options.title) ? String(options.title) : 'XFeHelper';
+                const title = (options && options.title) ? String(options.title) : 'JsHelper';
                 const message = (options && options.message) ? String(options.message) : '';
                 notificationEl.innerHTML = `
                     <div class="notification-content">
@@ -786,7 +694,7 @@ new Vue({
                 return TOOL_BADGES[toolKey];
             }
 
-            const source = String(toolKey || (tool && tool.name) || 'FH');
+            const source = String(toolKey || (tool && tool.name) || 'JH');
             const letters = source
                 .split(/[-_\s]+/)
                 .filter(Boolean)
@@ -795,11 +703,11 @@ new Vue({
                 .slice(0, 3)
                 .toUpperCase();
 
-            return letters || 'FH';
+            return letters || 'JH';
         },
 
         getRecommendationBadge(card) {
-            if (!card) return 'FH';
+            if (!card) return 'JH';
             if (card.toolKey) {
                 return this.getToolBadge(card.toolKey, this.originalTools[card.toolKey]);
             }
@@ -807,14 +715,14 @@ new Vue({
             if (/^[A-Za-z0-9%{}]{1,4}$/.test(icon)) {
                 return icon.toUpperCase();
             }
-            const title = String(card.title || 'FH');
+            const title = String(card.title || 'JH');
             return title
                 .split(/\s+/)
                 .filter(Boolean)
                 .map(part => part.charAt(0))
                 .join('')
                 .slice(0, 3)
-                .toUpperCase() || 'FH';
+                .toUpperCase() || 'JH';
         },
 
         async showMyInstalled() {
@@ -1079,8 +987,8 @@ new Vue({
         async loadViewMode() {
             try {
                 const result = await new Promise(resolve => {
-                    chrome.storage.local.get('fehelper_view_mode', result => {
-                        resolve(result.fehelper_view_mode);
+                    chrome.storage.local.get('jshelper_view_mode', result => {
+                        resolve(result.jshelper_view_mode);
                     });
                 });
                 
@@ -1097,7 +1005,7 @@ new Vue({
             try {
                 this.viewMode = mode;
                 await chrome.storage.local.set({
-                    'fehelper_view_mode': mode
+                    'jshelper_view_mode': mode
                 });
             } catch (error) {
                 console.error('保存视图模式失败:', error);
@@ -1130,7 +1038,7 @@ new Vue({
                     
                     // 加载右键菜单设置
                     this.menuDownloadCrx = await Awesome.menuMgr('download-crx', 'get') === '1';
-                    this.menuXFeHelperSeting = await Awesome.menuMgr('fehelper-setting', 'get') !== '0';
+                    this.menuJsHelperSeting = await Awesome.menuMgr('jshelper-setting', 'get') !== '0';
                     
                     // 获取快捷键
                     chrome.commands.getAll((commands) => {
@@ -1144,8 +1052,8 @@ new Vue({
                 });
 
                 const uiModeValue = await new Promise(resolve => {
-                    chrome.storage.local.get([FH_OPTIONS_UI_MODE, FH_UI_MODE], result => {
-                        resolve(result[FH_OPTIONS_UI_MODE] || result[FH_UI_MODE]);
+                    chrome.storage.local.get([JH_OPTIONS_UI_MODE, JH_UI_MODE], result => {
+                        resolve(result[JH_OPTIONS_UI_MODE] || result[JH_UI_MODE]);
                     });
                 });
                 this.uiMode = String(uiModeValue || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
@@ -1169,7 +1077,7 @@ new Vue({
         loadJsonFormatSettings() {
             return new Promise(resolve => {
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'request-jsonformat-options',
                     params: {
                         [JSON_FORMAT_KEY_LIMIT]: DEFAULT_JSON_KEY_LIMIT
@@ -1186,7 +1094,7 @@ new Vue({
             this.jsonFormatKeyLimit = this.normalizeJsonFormatKeyLimit(this.jsonFormatKeyLimit);
             return new Promise(resolve => {
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'save-jsonformat-options',
                     params: {
                         [JSON_FORMAT_KEY_LIMIT]: this.jsonFormatKeyLimit
@@ -1201,17 +1109,17 @@ new Vue({
             this.applyUiModePreferences();
             try {
                 await chrome.storage.local.set({
-                    [FH_OPTIONS_UI_MODE]: this.uiMode
+                    [JH_OPTIONS_UI_MODE]: this.uiMode
                 });
             } catch (error) {
-                console.warn('保存 XFeHelper 模式失败:', error);
+                console.warn('保存 JsHelper 模式失败:', error);
             }
         },
 
         applyUiModeToDocument() {
             const isLiteMode = this.uiMode !== 'omni';
-            document.documentElement.classList.toggle('fh-options-lite-mode', isLiteMode);
-            document.documentElement.classList.toggle('fh-options-omni-mode', !isLiteMode);
+            document.documentElement.classList.toggle('jh-options-lite-mode', isLiteMode);
+            document.documentElement.classList.toggle('jh-options-omni-mode', !isLiteMode);
         },
 
         applyUiModePreferences() {
@@ -1459,17 +1367,17 @@ new Vue({
                 Settings.setOptions(opts, async () => {
                     try {
                         await chrome.storage.local.set({
-                            [FH_OPTIONS_UI_MODE]: this.uiMode
+                            [JH_OPTIONS_UI_MODE]: this.uiMode
                         });
                         await this.saveJsonFormatSettings();
 
                         // 处理右键菜单
                         const crxAction = this.menuDownloadCrx ? 'install' : 'offload';
-                        const settingAction = this.menuXFeHelperSeting ? 'install' : 'offload';
+                        const settingAction = this.menuJsHelperSeting ? 'install' : 'offload';
                         
                         await Promise.all([
                             Awesome.menuMgr('download-crx', crxAction),
-                            Awesome.menuMgr('fehelper-setting', settingAction)
+                            Awesome.menuMgr('jshelper-setting', settingAction)
                         ]);
                         
                         // 通知后台更新右键菜单
@@ -1487,19 +1395,19 @@ new Vue({
                         
                         // 显示提示
                         this.showNotification({
-                            title: 'XFeHelper 设置',
+                            title: 'JsHelper 设置',
                             message: '设置和工具排序已保存！'
                         });
                     } catch (innerError) {
                         this.showNotification({
-                            title: 'XFeHelper 设置错误',
+                            title: 'JsHelper 设置错误',
                             message: '保存菜单设置失败: ' + innerError.message
                         });
                     }
                 });
             } catch (error) {
                 this.showNotification({
-                    title: 'XFeHelper 设置错误',
+                    title: 'JsHelper 设置错误',
                     message: '保存设置失败: ' + error.message
                 });
             }
@@ -1574,7 +1482,7 @@ new Vue({
                 // 通过background代理请求，解决CORS问题
                 const result = await new Promise((resolve) => {
                     chrome.runtime.sendMessage({
-                        type: 'fh-dynamic-any-thing',
+                        type: 'jh-dynamic-any-thing',
                         thing: 'fetch-hotfix-json',
                     }, resolve);
                 });
@@ -1759,8 +1667,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入options页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'options'
             }, patch => {
                 if (patch) {
@@ -1808,8 +1716,3 @@ new Vue({
         },
     },
 });
-
-// 页面加载后自动采集
-if (window.chrome && chrome.runtime && chrome.runtime.sendMessage) {
-    Awesome.collectAndSendClientInfo();
-} 

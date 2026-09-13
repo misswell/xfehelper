@@ -2,25 +2,23 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8"/>
-    <title>数据Mock工具 - XFeHelper</title>
+    <title>数据Mock工具 - JsHelper</title>
     <link rel="stylesheet" href="index.css"/>
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-    <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
     <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
 </head>
 
-<body class="fh-modern">
+<body class="jh-modern">
     <div class="wrapper" id="pageContainer">
         <!-- 现代化顶部导航栏 -->
         <div class="main-navbar">
             <div class="navbar-brand">
-                <a href="https://fehelper.com" target="_blank" class="brand-link">
-                    <img src="../static/img/fe-16.png" alt="XFeHelper"/>
-                    <span class="brand-text">XFeHelper</span>
+                <a class="brand-link">
+                    <span class="brand-text">JsHelper</span>
                     <span class="brand-subtitle">数据Mock工具</span>
                 </a>
             </div>
-            <div class="navbar-actions fh-tool-actions">
+            <div class="navbar-actions jh-tool-actions">
                 <a href="#" @click="openOptionsPage($event)" class="nav-item other-tools-link x-other-tools">
                     <i class="icon-plus-circle"></i>
                     <span>工具市场</span>
@@ -227,7 +225,7 @@
     </div>
 
     <script type="text/javascript" src="fake-data-lib.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
     <script type="text/javascript" src="index.js"></script>
 </body>
 </html>

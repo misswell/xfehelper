@@ -169,7 +169,7 @@
     appearance: none;
     width: 16px;
     height: 16px;
-    background: #007bff;
+    background: #0d9668;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid #fff;
@@ -179,7 +179,7 @@
 .alpha-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
-    background: #007bff;
+    background: #0d9668;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid #fff;
@@ -253,7 +253,7 @@ input[readonly] {
     appearance: none;
     width: 16px;
     height: 16px;
-    background: #007bff;
+    background: #0d9668;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid #fff;
@@ -263,7 +263,7 @@ input[readonly] {
 .global-alpha-slider input::-moz-range-thumb {
     width: 14px;
     height: 14px;
-    background: #007bff;
+    background: #0d9668;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid #fff;

@@ -69,7 +69,7 @@
     padding-top: 6px
 }
 
-html.fh-jf  pre {
+html.jh-jf  pre {
     /* padding: 36px 5px 5px 5px */
 }
 
@@ -79,7 +79,7 @@ html.fh-jf  pre {
 
 
 /*================json format style start===================*/
-html.fh-jf .item {
+html.jh-jf .item {
     display: block;
     padding-left: 20px;
     margin-left: -20px;
@@ -89,67 +89,67 @@ html.fh-jf .item {
 }
 
 /* 行悬停效果 - 使用JavaScript控制的类 */
-html.fh-jf .item.fh-hover {
+html.jh-jf .item.jh-hover {
     background-color: rgba(0, 0, 0, 0.02);
     border-radius: 2px;
 }
 
-html.fh-jf .item.fh-json-search-match > .key,
-html.fh-jf .item.fh-json-search-match > .string,
-html.fh-jf .item.fh-json-search-match > .number,
-html.fh-jf .item.fh-json-search-match > .bool,
-html.fh-jf .item.fh-json-search-match > .null {
+html.jh-jf .item.jh-json-search-match > .key,
+html.jh-jf .item.jh-json-search-match > .string,
+html.jh-jf .item.jh-json-search-match > .number,
+html.jh-jf .item.jh-json-search-match > .bool,
+html.jh-jf .item.jh-json-search-match > .null {
     border-radius: 2px;
     background: rgba(250, 204, 21, 0.35);
 }
 
-html.fh-jf .item.fh-json-search-active > .key,
-html.fh-jf .item.fh-json-search-active > .string,
-html.fh-jf .item.fh-json-search-active > .number,
-html.fh-jf .item.fh-json-search-active > .bool,
-html.fh-jf .item.fh-json-search-active > .null {
+html.jh-jf .item.jh-json-search-active > .key,
+html.jh-jf .item.jh-json-search-active > .string,
+html.jh-jf .item.jh-json-search-active > .number,
+html.jh-jf .item.jh-json-search-active > .bool,
+html.jh-jf .item.jh-json-search-active > .null {
     background: #fde68a;
     color: #713f12;
 }
 
 /* 深色主题悬停效果 */
-html.fh-jf .theme-dark .item.fh-hover {
+html.jh-jf .theme-dark .item.jh-hover {
     background-color: rgba(255, 255, 255, 0.02);
 }
 
-html.fh-jf .theme-dark .item.fh-json-search-match > .key,
-html.fh-jf .theme-dark .item.fh-json-search-match > .string,
-html.fh-jf .theme-dark .item.fh-json-search-match > .number,
-html.fh-jf .theme-dark .item.fh-json-search-match > .bool,
-html.fh-jf .theme-dark .item.fh-json-search-match > .null {
+html.jh-jf .theme-dark .item.jh-json-search-match > .key,
+html.jh-jf .theme-dark .item.jh-json-search-match > .string,
+html.jh-jf .theme-dark .item.jh-json-search-match > .number,
+html.jh-jf .theme-dark .item.jh-json-search-match > .bool,
+html.jh-jf .theme-dark .item.jh-json-search-match > .null {
     background: rgba(234, 179, 8, 0.28);
 }
 
-html.fh-jf .theme-dark .item.fh-json-search-active > .key,
-html.fh-jf .theme-dark .item.fh-json-search-active > .string,
-html.fh-jf .theme-dark .item.fh-json-search-active > .number,
-html.fh-jf .theme-dark .item.fh-json-search-active > .bool,
-html.fh-jf .theme-dark .item.fh-json-search-active > .null {
+html.jh-jf .theme-dark .item.jh-json-search-active > .key,
+html.jh-jf .theme-dark .item.jh-json-search-active > .string,
+html.jh-jf .theme-dark .item.jh-json-search-active > .number,
+html.jh-jf .theme-dark .item.jh-json-search-active > .bool,
+html.jh-jf .theme-dark .item.jh-json-search-active > .null {
     background: #a16207;
     color: #fff7ed;
 }
 
 /* VS Code主题悬停效果 */
-html.fh-jf .theme-vscode .item.fh-hover {
+html.jh-jf .theme-vscode .item.jh-hover {
     background-color: rgba(255, 255, 255, 0.02);
 }
 
 /* GitHub主题悬停效果 */
-html.fh-jf .theme-github .item.fh-hover {
+html.jh-jf .theme-github .item.jh-hover {
     background-color: rgba(0, 0, 0, 0.02);
 }
 
 /* Light主题悬停效果 */
-html.fh-jf .theme-light .item.fh-hover {
+html.jh-jf .theme-light .item.jh-hover {
     background-color: rgba(0, 0, 0, 0.02);
 }
 
-html.fh-jf .item .kv-list {
+html.jh-jf .item .kv-list {
     display: block;
     padding-left: 24px;
     border-left: 1px dashed #bbb;
@@ -157,69 +157,69 @@ html.fh-jf .item .kv-list {
 }
 
 /* 紧凑格式样式 */
-html.fh-jf .item-line {
+html.jh-jf .item-line {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
     white-space: nowrap;
 }
 
-html.fh-jf .item-line.item-line-wrap {
+html.jh-jf .item-line.item-line-wrap {
     display: block;
     white-space: normal;
 }
 
-html.fh-jf .item-line .key {
+html.jh-jf .item-line .key {
     margin-right: 2px;
     flex-shrink: 0;
 }
 
-html.fh-jf .item-line .colon {
+html.jh-jf .item-line .colon {
     margin-right: 2px;
     flex-shrink: 0;
 }
 
-html.fh-jf .item-line .comma {
+html.jh-jf .item-line .comma {
     margin-left: 2px;
     flex-shrink: 0;
 }
 
-html.fh-jf .item-line .string,
-html.fh-jf .item-line .number,
-html.fh-jf .item-line .bool,
-html.fh-jf .item-line .null {
+html.jh-jf .item-line .string,
+html.jh-jf .item-line .number,
+html.jh-jf .item-line .bool,
+html.jh-jf .item-line .null {
     flex-shrink: 1;
     min-width: 0;
 }
 
 /* 数组样式 - 完全展开显示 */
-html.fh-jf .item-array .kv-list {
+html.jh-jf .item-array .kv-list {
     display: block;
     padding-left: 24px;
     border-left: 1px dashed #bbb;
     margin-left: 2px;
 }
 
-html.fh-jf .item-array .item-array-element {
+html.jh-jf .item-array .item-array-element {
     display: block;
     padding-left: 0;
     margin-left: 0;
 }
-html.fh-jf .item .string {
+html.jh-jf .item .string {
     word-wrap: break-word;
     white-space: pre-wrap;
 }
 
 /* 紧凑格式下的字符串样式 */
-html.fh-jf .item-line .string {
+html.jh-jf .item-line .string {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 200px;
 }
 
-html.fh-jf .item-line.item-line-wrap .string,
-html.fh-jf .item-line .string.string-long {
+html.jh-jf .item-line.item-line-wrap .string,
+html.jh-jf .item-line .string.string-long {
     display: inline;
     white-space: pre-wrap;
     overflow: visible;
@@ -229,19 +229,19 @@ html.fh-jf .item-line .string.string-long {
     max-width: none;
 }
 
-html.fh-jf .item .string a {
+html.jh-jf .item .string a {
     text-decoration: underline;
 }
 
-html.fh-jf .item .string a:hover {
+html.jh-jf .item .string a:hover {
     color: #b00;
 }
 
-html.fh-jf .item .brace {
+html.jh-jf .item .brace {
     font-weight: bold;
 }
 
-html.fh-jf .item .expand {
+html.jh-jf .item .expand {
     width: 20px;
     height: 18px;
     display: inline-block;
@@ -255,81 +255,81 @@ html.fh-jf .item .expand {
 }
 
 /* 当展开按钮在key前面时 */
-html.fh-jf .item > .expand:first-child {
+html.jh-jf .item > .expand:first-child {
     position: absolute;
     left: 4px;
     top: 2px;
 }
 
 /* 根级对象和数组的展开按钮 */
-html.fh-jf .item-object > .expand:first-child,
-html.fh-jf .item-array > .expand:first-child {
+html.jh-jf .item-object > .expand:first-child,
+html.jh-jf .item-array > .expand:first-child {
     position: absolute;
     left: 4px;
     top: 2px;
 }
 
 /* 数组块元素的展开按钮 */
-html.fh-jf .item.item-array .item-array-element > .expand:first-child {
+html.jh-jf .item.item-array .item-array-element > .expand:first-child {
     position: absolute;
     left: -16px;
     top: 2px;
 }
-html.fh-jf .item.item-array .item-array-element.collapsed > .expand:first-child {
+html.jh-jf .item.item-array .item-array-element.collapsed > .expand:first-child {
     top: -4px;
     left: -20px;
 }
 
 
-html.fh-jf .item .expand:after {
+html.jh-jf .item .expand:after {
     content: "\25bc";
 }
 
-html.fh-jf .item .expand:hover {
+html.jh-jf .item .expand:hover {
     opacity: 0.35
 }
 
-html.fh-jf .item .expand:active {
+html.jh-jf .item .expand:active {
     opacity: 0.5
 }
 
-html.fh-jf .item.collapsed {
+html.jh-jf .item.collapsed {
     white-space: nowrap
 }
 
-html.fh-jf .item.collapsed > .kv-list {
+html.jh-jf .item.collapsed > .kv-list {
     display: none
 }
 
-html.fh-jf .item.collapsed .item .expand {
+html.jh-jf .item.collapsed .item .expand {
     display: none
 }
 
-html.fh-jf .item.collapsed > .ellipsis:after {
+html.jh-jf .item.collapsed > .ellipsis:after {
     content: "\2026";
     font-weight: bold
 }
 
-html.fh-jf .item.collapsed > .ellipsis {
+html.jh-jf .item.collapsed > .ellipsis {
     margin: 0 4px;
     color: #888
 }
 
-html.fh-jf .item.collapsed .item {
+html.jh-jf .item.collapsed .item {
     display: inline
 }
 
-html.fh-jf .item.collapsed > .expand {
+html.jh-jf .item.collapsed > .expand {
     -webkit-transform: rotate(-90deg);
     top: -4px;
     left: -2px;
 }
-html.fh-jf .remove-quote .quote {
+html.jh-jf .remove-quote .quote {
     display: none;
 }
 
 /* 展开按钮在key前面时不影响后续元素 */
-html.fh-jf .item > .expand:first-child + .quote {
+html.jh-jf .item > .expand:first-child + .quote {
     margin-left: 0;
 }
 /*================json format style end===================*/
@@ -416,7 +416,7 @@ html.fh-jf .item > .expand:first-child + .quote {
     -webkit-animation: spin 1s 0 infinite
 }
 
-html.fh-jf  * {
+html.jh-jf  * {
     -webkit-font-smoothing: antialiased
 }
 
@@ -430,31 +430,31 @@ html.fh-jf  * {
     word-break: break-all;
 }
 
-html.fh-jf  {
+html.jh-jf  {
     font-size: 14px;
     color: #333;
     direction: ltr;
 }
 
-html.fh-jf  body {
+html.jh-jf  body {
     direction: inherit;
     margin: 0;
 }
 
-html.fh-jf,
-html.fh-jf body {
+html.jh-jf,
+html.jh-jf body {
     min-height: 100%;
     height: auto !important;
     overflow-y: auto !important;
 }
 
-html.fh-jf body {
+html.jh-jf body {
     padding: 0 8px;
     overflow-x: auto;
 }
 
 /* 工具栏 */
-html.fh-jf .x-toolbar {
+html.jh-jf .x-toolbar {
     background-color: #f5f5f5;
     background: -webkit-linear-gradient(#fafafa, #f4f4f4 40%, #e5e5e5);
     margin: 0 0 10px ;
@@ -471,52 +471,52 @@ html.fh-jf .x-toolbar {
     user-select: none;
 }
 
-html.fh-jf .x-toolbar .x-stitle {
+html.jh-jf .x-toolbar .x-stitle {
     font-weight: 700;
 }
-html.fh-jf .x-toolbar .x-sort input {
+html.jh-jf .x-toolbar .x-sort input {
     margin-right: 10px;
     position: relative;
     top: 2px;
 }
-html.fh-jf .x-toolbar span {
+html.jh-jf .x-toolbar span {
     white-space: normal !important;
 }
 
 
-html.fh-jf  .x-toolbar .x-sort {
+html.jh-jf  .x-toolbar .x-sort {
     display: inline;
     margin: 0;
 }
 
-html.fh-jf  .x-toolbar .x-split {
+html.jh-jf  .x-toolbar .x-split {
     margin: 0 5px;
     color: #ccc;
     display: inline;
 }
 
-html.fh-jf  .x-toolbar label {
+html.jh-jf  .x-toolbar label {
     font-weight: normal;
     margin-bottom: 0;
 }
 
-html.fh-jf  .x-toolbar img {
+html.jh-jf  .x-toolbar img {
     vertical-align: middle;
 }
 
-html.fh-jf  .x-toolbar .x-a-title {
+html.jh-jf  .x-toolbar .x-a-title {
     font-size: 14px;
     color: blue;
     text-decoration: none;
     font-weight: bold;
 }
 
-html.fh-jf  .x-toolbar .x-b-title {
+html.jh-jf  .x-toolbar .x-b-title {
     font-size: 14px;
     font-weight: bold;
 }
 
-html.fh-jf  .x-toolbar.t-collapse {
+html.jh-jf  .x-toolbar.t-collapse {
     position: fixed;
     left: 100%;
     margin-left: -24px;
@@ -524,22 +524,22 @@ html.fh-jf  .x-toolbar.t-collapse {
     top: -10px;
 }
 
-html.fh-jf .x-toolbar.t-collapse .fe-feedback {
+html.jh-jf .x-toolbar.t-collapse .fe-feedback {
     float: left;
     margin-left: -10px;
     margin-right: 20px;
 }
-html.fh-jf .x-toolbar.t-collapse .fe-feedback .x-settings{
+html.jh-jf .x-toolbar.t-collapse .fe-feedback .x-settings{
     display: none;
 }
 
-html.fh-jf .mod-json .format-item button {
+html.jh-jf .mod-json .format-item button {
     width: 80px;
     height: 30px;
     float: right;
 }
 
-html.fh-jf .mod-contentscript {
+html.jh-jf .mod-contentscript {
     width: auto;
     min-height: calc(100vh - 72px);
     overflow: visible;
@@ -550,8 +550,8 @@ html.fh-jf .mod-contentscript {
     position: static !important;
 }
 
-html.fh-jf body>#optionBar ,
-html.fh-jf body>#jfContent {
+html.jh-jf body>#optionBar ,
+html.jh-jf body>#jfContent {
     display: none !important;
 }
 
@@ -568,7 +568,7 @@ html.fh-jf body>#jfContent {
     height: 120px;
 }
 
-html.fh-jf .mod-json .callback-name {
+html.jh-jf .mod-json .callback-name {
     font-weight: bolder;
     color: #a00;
 }
@@ -591,7 +591,7 @@ html.fh-jf .mod-json .callback-name {
     padding: 2px 10px 2px 2px;
     z-index: 10
 }
-html.fh-jf .hide-status-bar #statusBar {
+html.jh-jf .hide-status-bar #statusBar {
     width:0;
     height:0;
     opacity: 0;
@@ -652,7 +652,7 @@ html.fh-jf .hide-status-bar #statusBar {
     white-space: nowrap;
 }
 
-html.fh-jf .boxOpt {
+html.jh-jf .boxOpt {
     position: absolute;
     right: 0;
     top:-1px;
@@ -664,19 +664,19 @@ html.fh-jf .boxOpt {
     z-index: 1000;
 }
 
-html.fh-jf .boxOpt a {
+html.jh-jf .boxOpt a {
     cursor: pointer;
     margin: 0 5px;
     font-size: 12px;
     color: #666;
     text-decoration: none;
 }
-html.fh-jf .boxOpt a:hover {
+html.jh-jf .boxOpt a:hover {
     color:#000;
     text-decoration: none;
 }
 
-html.fh-jf .fe-feedback {
+html.jh-jf .fe-feedback {
     font-size: 12px;
     padding-top: 3px;
     color: #888;
@@ -698,7 +698,7 @@ html.fh-jf .fe-feedback {
     color: #c00;
 }
 
-html.fh-jf svg:not(:root) {
+html.jh-jf svg:not(:root) {
     overflow: hidden;
 }
 
@@ -730,7 +730,7 @@ html.fh-jf svg:not(:root) {
 .fe-feedback .x-settings:hover {
     color: #c00;
 }
-#fehelper_alertmsg {
+#jshelper_alertmsg {
     font-family: "monospace", "微软雅黑";
 }
 
@@ -813,10 +813,10 @@ html.fh-jf svg:not(:root) {
     user-select: none;
     color: #333;
     float: right;
-    background-color: #f5f8ff;
+    background-color: #f3f8f5;
     padding: 3px 10px;
     border-radius: 15px;
-    border: 1px solid #d0d9ff;
+    border: 1px solid #cdeadd;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -836,7 +836,7 @@ html.fh-jf svg:not(:root) {
 
 .fe-feedback>a.x-other-tools .tool-market-badge {
     display: inline-block;
-    background-color: #4d89fe;
+    background-color: #3bbd8b;
     color: white;
     padding: 2px 6px;
     border-radius: 10px;
@@ -846,13 +846,13 @@ html.fh-jf svg:not(:root) {
 }
 .fe-feedback>a.x-other-tools:hover {
     color: #333;
-    background-color: #e6edff;
+    background-color: #e6f7f0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     transform: translateY(-1px);
 }
 
 /* 自动格式化页顶部工作条 */
-html.fh-jf .x-toolbar.fh-json-viewbar {
+html.jh-jf .x-toolbar.jh-json-viewbar {
     box-sizing: border-box;
     display: flex;
     width: auto;
@@ -873,51 +873,51 @@ html.fh-jf .x-toolbar.fh-json-viewbar {
     overflow: visible;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar[style*="display: block"],
-html.fh-jf .x-toolbar.fh-json-viewbar[style*="display:block"] {
+html.jh-jf .x-toolbar.jh-json-viewbar[style*="display: block"],
+html.jh-jf .x-toolbar.jh-json-viewbar[style*="display:block"] {
     display: flex !important;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar * {
+html.jh-jf .x-toolbar.jh-json-viewbar * {
     box-sizing: border-box;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .x-split {
+html.jh-jf .x-toolbar.jh-json-viewbar .x-split {
     display: none;
 }
 
-html.fh-jf .fh-viewbar-brand,
-html.fh-jf .fh-viewbar-main,
-html.fh-jf .fh-viewbar-actions,
-html.fh-jf .fh-viewbar-group {
+html.jh-jf .jh-viewbar-brand,
+html.jh-jf .jh-viewbar-main,
+html.jh-jf .jh-viewbar-actions,
+html.jh-jf .jh-viewbar-group {
     display: flex;
     align-items: center;
 }
 
-html.fh-jf .fh-viewbar-brand {
+html.jh-jf .jh-viewbar-brand {
     flex: 0 0 auto;
     gap: 7px;
     min-width: 166px;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-logo {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-logo {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: #2563eb;
+    color: #0d9668;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0;
     text-decoration: none;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-logo img {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-logo img {
     width: 16px;
     height: 16px;
     border-radius: 4px;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-title-divider {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-title-divider {
     flex: 0 0 auto;
     color: #94a3b8;
     font-size: 13px;
@@ -925,7 +925,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-title-divider {
     white-space: nowrap !important;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-title {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-title {
     display: inline-flex;
     align-items: center;
     height: auto;
@@ -940,7 +940,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-title {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-viewbar-main {
+html.jh-jf .jh-viewbar-main {
     flex: 1 1 auto;
     min-width: 0;
     gap: 8px;
@@ -949,102 +949,102 @@ html.fh-jf .fh-viewbar-main {
     scrollbar-width: none;
 }
 
-html.fh-jf .fh-viewbar-main::-webkit-scrollbar {
+html.jh-jf .jh-viewbar-main::-webkit-scrollbar {
     display: none;
 }
 
-html.fh-jf body.fh-json-compact .fh-viewbar-brand {
+html.jh-jf body.jh-json-compact .jh-viewbar-brand {
     min-width: auto;
     gap: 0;
 }
 
-html.fh-jf body.fh-json-compact .fh-viewbar-logo span,
-html.fh-jf body.fh-json-compact .fh-viewbar-title-divider,
-html.fh-jf body.fh-json-compact .fh-viewbar-title,
-html.fh-jf body.fh-json-compact .fh-viewbar-actions > .x-other-tools {
+html.jh-jf body.jh-json-compact .jh-viewbar-logo span,
+html.jh-jf body.jh-json-compact .jh-viewbar-title-divider,
+html.jh-jf body.jh-json-compact .jh-viewbar-title,
+html.jh-jf body.jh-json-compact .jh-viewbar-actions > .x-other-tools {
     display: none;
 }
 
-html.fh-jf body.fh-json-compact .x-toolbar.fh-json-viewbar {
+html.jh-jf body.jh-json-compact .x-toolbar.jh-json-viewbar {
     min-height: 38px;
     gap: 6px;
     padding: 5px 8px;
 }
 
-html.fh-jf body.fh-json-compact .x-toolbar.fh-json-viewbar .fh-viewbar-group {
+html.jh-jf body.jh-json-compact .x-toolbar.jh-json-viewbar .jh-viewbar-group {
     min-height: 30px;
     padding: 2px 3px;
 }
 
-html.fh-jf body.fh-json-compact .fh-radio-pill span,
-html.fh-jf body.fh-json-compact .fh-toggle-pill span,
-html.fh-jf body.fh-json-compact .fh-sort-trigger,
-html.fh-jf body.fh-json-compact .fh-search-trigger,
-html.fh-jf body.fh-json-compact .x-toolbar.fh-json-viewbar .xjf-btn {
+html.jh-jf body.jh-json-compact .jh-radio-pill span,
+html.jh-jf body.jh-json-compact .jh-toggle-pill span,
+html.jh-jf body.jh-json-compact .jh-sort-trigger,
+html.jh-jf body.jh-json-compact .jh-search-trigger,
+html.jh-jf body.jh-json-compact .x-toolbar.jh-json-viewbar .xjf-btn {
     height: 24px;
     line-height: 24px;
     padding: 0 9px;
     font-size: 12px;
 }
 
-html.fh-jf body.fh-json-compact .fh-viewbar-actions > .x-settings,
-html.fh-jf body.fh-json-compact .fh-viewbar-actions > #toggleBtn,
-html.fh-jf body.fh-json-compact .fh-viewbar-actions > .xjf-btn {
+html.jh-jf body.jh-json-compact .jh-viewbar-actions > .x-settings,
+html.jh-jf body.jh-json-compact .jh-viewbar-actions > #toggleBtn,
+html.jh-jf body.jh-json-compact .jh-viewbar-actions > .xjf-btn {
     min-height: 28px;
     padding: 0 10px;
 }
 
-html.fh-jf body.fh-json-compact .fh-auto-mode-switch {
+html.jh-jf body.jh-json-compact .jh-auto-mode-switch {
     min-height: 28px;
     padding: 2px;
 }
 
-html.fh-jf body.fh-json-compact .fh-auto-mode-switch button {
+html.jh-jf body.jh-json-compact .jh-auto-mode-switch button {
     height: 24px;
     padding: 0 9px;
     line-height: 24px;
 }
 
-html.fh-jf body.fh-json-compact .fh-json-search-box input {
+html.jh-jf body.jh-json-compact .jh-json-search-box input {
     width: 148px;
     height: 24px;
     line-height: 24px;
 }
 
-html.fh-jf body.fh-json-compact .fh-json-search-count {
+html.jh-jf body.jh-json-compact .jh-json-search-count {
     height: 24px;
     line-height: 22px;
 }
 
-html.fh-jf body.fh-ui-mode-lite .fh-omni-tools,
-html.fh-jf body.fh-ui-mode-lite .fh-viewbar-actions > .x-other-tools {
+html.jh-jf body.jh-ui-mode-lite .jh-omni-tools,
+html.jh-jf body.jh-ui-mode-lite .jh-viewbar-actions > .x-other-tools {
     display: none !important;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-omni-tools {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-omni-tools {
     display: inline-flex;
     position: relative;
     gap: 5px;
     overflow: visible;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar #fhJsonExcludeSite.is-excluded {
+html.jh-jf .x-toolbar.jh-json-viewbar #jhJsonExcludeSite.is-excluded {
     background: #dcfce7;
     color: #166534;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar #fhJsonExcludeSite.is-excluded:hover {
+html.jh-jf .x-toolbar.jh-json-viewbar #jhJsonExcludeSite.is-excluded:hover {
     background: #bbf7d0;
     color: #14532d;
 }
 
-html.fh-jf .fh-search-menu {
+html.jh-jf .jh-search-menu {
     position: relative;
     display: inline-flex;
     align-items: center;
 }
 
-html.fh-jf .fh-search-trigger {
+html.jh-jf .jh-search-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1062,22 +1062,22 @@ html.fh-jf .fh-search-trigger {
     transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-html.fh-jf .fh-search-trigger:hover,
-html.fh-jf .fh-search-menu:focus-within .fh-search-trigger {
+html.jh-jf .jh-search-trigger:hover,
+html.jh-jf .jh-search-menu:focus-within .jh-search-trigger {
     background: #e2e8f0;
     color: #0f172a;
 }
 
-html.fh-jf .fh-search-trigger strong {
+html.jh-jf .jh-search-trigger strong {
     color: #94a3b8;
     font: inherit;
 }
 
-html.fh-jf .fh-search-trigger.has-result strong {
-    color: #2563eb;
+html.jh-jf .jh-search-trigger.has-result strong {
+    color: #0d9668;
 }
 
-html.fh-jf .fh-search-trigger i {
+html.jh-jf .jh-search-trigger i {
     width: 6px;
     height: 6px;
     border-right: 1.5px solid currentColor;
@@ -1085,7 +1085,7 @@ html.fh-jf .fh-search-trigger i {
     transform: translateY(-1px) rotate(45deg);
 }
 
-html.fh-jf .fh-search-popover {
+html.jh-jf .jh-search-popover {
     position: absolute;
     top: calc(100% + 7px);
     left: 0;
@@ -1107,15 +1107,15 @@ html.fh-jf .fh-search-popover {
     visibility: hidden;
 }
 
-html.fh-jf .fh-search-menu:hover .fh-search-popover,
-html.fh-jf .fh-search-menu:focus-within .fh-search-popover {
+html.jh-jf .jh-search-menu:hover .jh-search-popover,
+html.jh-jf .jh-search-menu:focus-within .jh-search-popover {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
     visibility: visible;
 }
 
-html.fh-jf .fh-search-popover::before {
+html.jh-jf .jh-search-popover::before {
     content: "";
     position: absolute;
     right: 0;
@@ -1124,19 +1124,19 @@ html.fh-jf .fh-search-popover::before {
     height: 8px;
 }
 
-html.fh-jf .fh-json-search-box,
-html.fh-jf .fh-node-actions {
+html.jh-jf .jh-json-search-box,
+html.jh-jf .jh-node-actions {
     display: inline-flex;
     align-items: center;
     gap: 4px;
 }
 
-html.fh-jf .fh-node-actions {
+html.jh-jf .jh-node-actions {
     padding-left: 5px;
     border-left: 1px solid #d8dee9;
 }
 
-html.fh-jf .fh-json-search-box input {
+html.jh-jf .jh-json-search-box input {
     width: 168px;
     height: 26px;
     min-width: 118px;
@@ -1152,18 +1152,18 @@ html.fh-jf .fh-json-search-box input {
     outline: none;
 }
 
-html.fh-jf .fh-json-search-box input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+html.jh-jf .jh-json-search-box input:focus {
+    border-color: #0d9668;
+    box-shadow: 0 0 0 2px rgba(13, 150, 104, 0.12);
 }
 
-html.fh-jf .fh-json-search-box input:disabled,
-html.fh-jf .x-toolbar.fh-json-viewbar .xjf-btn:disabled {
+html.jh-jf .jh-json-search-box input:disabled,
+html.jh-jf .x-toolbar.jh-json-viewbar .xjf-btn:disabled {
     cursor: default;
     opacity: 0.48;
 }
 
-html.fh-jf .fh-json-search-count {
+html.jh-jf .jh-json-search-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1176,11 +1176,11 @@ html.fh-jf .fh-json-search-count {
     line-height: inherit;
 }
 
-html.fh-jf .fh-json-search-count.is-empty {
+html.jh-jf .jh-json-search-count.is-empty {
     color: #94a3b8;
 }
 
-html.fh-jf .fh-auto-mode-switch {
+html.jh-jf .jh-auto-mode-switch {
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -1191,7 +1191,7 @@ html.fh-jf .fh-auto-mode-switch {
     background: #f8fafc;
 }
 
-html.fh-jf .fh-auto-mode-switch button {
+html.jh-jf .jh-auto-mode-switch button {
     height: 24px;
     margin: 0;
     padding: 0 10px;
@@ -1205,21 +1205,21 @@ html.fh-jf .fh-auto-mode-switch button {
     line-height: 24px;
 }
 
-html.fh-jf .fh-auto-mode-switch button:hover {
+html.jh-jf .jh-auto-mode-switch button:hover {
     background: #e2e8f0;
     color: #0f172a;
 }
 
-html.fh-jf .fh-auto-mode-switch button.selected {
-    background: #2563eb;
+html.jh-jf .jh-auto-mode-switch button.selected {
+    background: #0d9668;
     color: #fff;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-actions > .x-other-tools {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-actions > .x-other-tools {
     display: none !important;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-group {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-viewbar-group {
     flex: 0 0 auto;
     min-height: 32px;
     gap: 4px;
@@ -1230,27 +1230,27 @@ html.fh-jf .x-toolbar.fh-json-viewbar .fh-viewbar-group {
     white-space: nowrap !important;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .fh-sort-group {
+html.jh-jf .x-toolbar.jh-json-viewbar .jh-sort-group {
     display: inline-flex;
     position: relative;
     gap: 0;
     overflow: visible;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .x-stitle {
+html.jh-jf .x-toolbar.jh-json-viewbar .x-stitle {
     padding: 0 7px;
     color: #64748b;
     font-size: 11px;
     font-weight: 700;
 }
 
-html.fh-jf .fh-sort-menu {
+html.jh-jf .jh-sort-menu {
     position: relative;
     display: inline-flex;
     align-items: center;
 }
 
-html.fh-jf .fh-sort-trigger {
+html.jh-jf .jh-sort-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1268,18 +1268,18 @@ html.fh-jf .fh-sort-trigger {
     transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-html.fh-jf .fh-sort-trigger:hover,
-html.fh-jf .fh-sort-menu:focus-within .fh-sort-trigger {
+html.jh-jf .jh-sort-trigger:hover,
+html.jh-jf .jh-sort-menu:focus-within .jh-sort-trigger {
     background: #e2e8f0;
     color: #0f172a;
 }
 
-html.fh-jf .fh-sort-trigger strong {
-    color: #2563eb;
+html.jh-jf .jh-sort-trigger strong {
+    color: #0d9668;
     font: inherit;
 }
 
-html.fh-jf .fh-sort-trigger i {
+html.jh-jf .jh-sort-trigger i {
     width: 6px;
     height: 6px;
     border-right: 1.5px solid currentColor;
@@ -1287,7 +1287,7 @@ html.fh-jf .fh-sort-trigger i {
     transform: translateY(-1px) rotate(45deg);
 }
 
-html.fh-jf .fh-sort-options {
+html.jh-jf .jh-sort-options {
     position: absolute;
     top: calc(100% + 7px);
     left: 0;
@@ -1311,15 +1311,15 @@ html.fh-jf .fh-sort-options {
     visibility: hidden;
 }
 
-html.fh-jf .fh-sort-menu:hover .fh-sort-options,
-html.fh-jf .fh-sort-menu:focus-within .fh-sort-options {
+html.jh-jf .jh-sort-menu:hover .jh-sort-options,
+html.jh-jf .jh-sort-menu:focus-within .jh-sort-options {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
     visibility: visible;
 }
 
-html.fh-jf .fh-sort-options::before {
+html.jh-jf .jh-sort-options::before {
     content: "";
     position: absolute;
     right: 0;
@@ -1328,18 +1328,18 @@ html.fh-jf .fh-sort-options::before {
     height: 8px;
 }
 
-html.fh-jf .fh-sort-options .fh-sort-option {
+html.jh-jf .jh-sort-options .jh-sort-option {
     display: flex;
     width: 100%;
 }
 
-html.fh-jf .fh-sort-options .fh-sort-option span {
+html.jh-jf .jh-sort-options .jh-sort-option span {
     width: 100%;
     justify-content: flex-start;
 }
 
-html.fh-jf .fh-radio-pill,
-html.fh-jf .fh-toggle-pill {
+html.jh-jf .jh-radio-pill,
+html.jh-jf .jh-toggle-pill {
     position: relative;
     flex: 0 0 auto;
     display: inline-flex;
@@ -1351,8 +1351,8 @@ html.fh-jf .fh-toggle-pill {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-radio-pill input,
-html.fh-jf .fh-toggle-pill input {
+html.jh-jf .jh-radio-pill input,
+html.jh-jf .jh-toggle-pill input {
     position: absolute !important;
     inset: 0 !important;
     top: 0 !important;
@@ -1363,8 +1363,8 @@ html.fh-jf .fh-toggle-pill input {
     cursor: pointer;
 }
 
-html.fh-jf .fh-radio-pill span,
-html.fh-jf .fh-toggle-pill span {
+html.jh-jf .jh-radio-pill span,
+html.jh-jf .jh-toggle-pill span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1375,24 +1375,24 @@ html.fh-jf .fh-toggle-pill span {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-radio-pill:hover span,
-html.fh-jf .fh-toggle-pill:hover span {
+html.jh-jf .jh-radio-pill:hover span,
+html.jh-jf .jh-toggle-pill:hover span {
     background: #e2e8f0;
     color: #0f172a;
 }
 
-html.fh-jf .fh-radio-pill input:checked + span,
-html.fh-jf .fh-toggle-pill input:checked + span {
-    background: #2563eb;
+html.jh-jf .jh-radio-pill input:checked + span,
+html.jh-jf .jh-toggle-pill input:checked + span {
+    background: #0d9668;
     color: #fff;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
-html.fh-jf .fh-toggle-pill input:checked + span {
+html.jh-jf .jh-toggle-pill input:checked + span {
     background: #0f8a5f;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .xjf-btn {
+html.jh-jf .x-toolbar.jh-json-viewbar .xjf-btn {
     width: auto;
     height: 26px;
     min-width: 0;
@@ -1409,31 +1409,31 @@ html.fh-jf .x-toolbar.fh-json-viewbar .xjf-btn {
     transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .xjf-btn:hover {
+html.jh-jf .x-toolbar.jh-json-viewbar .xjf-btn:hover {
     background: #e2e8f0;
     color: #0f172a;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .xjf-btn:active,
-html.fh-jf .fh-viewbar-actions > *:active {
+html.jh-jf .x-toolbar.jh-json-viewbar .xjf-btn:active,
+html.jh-jf .jh-viewbar-actions > *:active {
     transform: translateY(1px);
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar #jsonGetCorrectCnt {
+html.jh-jf .x-toolbar.jh-json-viewbar #jsonGetCorrectCnt {
     color: #b45309;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar #optionBar.fh-option-bar {
+html.jh-jf .x-toolbar.jh-json-viewbar #optionBar.jh-option-bar {
     display: inline-flex !important;
     position: static !important;
     align-items: center;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar #optionBar.fh-option-bar:empty {
+html.jh-jf .x-toolbar.jh-json-viewbar #optionBar.jh-option-bar:empty {
     display: none !important;
 }
 
-html.fh-jf .fh-viewbar-actions {
+html.jh-jf .jh-viewbar-actions {
     position: static;
     top: auto;
     flex: 0 0 auto;
@@ -1447,10 +1447,10 @@ html.fh-jf .fh-viewbar-actions {
     font-weight: 700;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-settings,
-html.fh-jf .fh-viewbar-actions > #toggleBtn,
-html.fh-jf .fh-viewbar-actions > .x-other-tools,
-html.fh-jf .fh-viewbar-actions > .xjf-btn {
+html.jh-jf .jh-viewbar-actions > .x-settings,
+html.jh-jf .jh-viewbar-actions > #toggleBtn,
+html.jh-jf .jh-viewbar-actions > .x-other-tools,
+html.jh-jf .jh-viewbar-actions > .xjf-btn {
     position: static;
     top: auto;
     display: inline-flex;
@@ -1472,23 +1472,23 @@ html.fh-jf .fh-viewbar-actions > .xjf-btn {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-settings:hover,
-html.fh-jf .fh-viewbar-actions > #toggleBtn:hover,
-html.fh-jf .fh-viewbar-actions > .x-other-tools:hover,
-html.fh-jf .fh-viewbar-actions > .xjf-btn:hover {
+html.jh-jf .jh-viewbar-actions > .x-settings:hover,
+html.jh-jf .jh-viewbar-actions > #toggleBtn:hover,
+html.jh-jf .jh-viewbar-actions > .x-other-tools:hover,
+html.jh-jf .jh-viewbar-actions > .xjf-btn:hover {
     border-color: #cbd5e1;
     background: #f8fafc;
     color: #0f172a;
     box-shadow: none;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-settings svg {
+html.jh-jf .jh-viewbar-actions > .x-settings svg {
     width: 13px;
     height: 13px;
     fill: currentColor;
 }
 
-html.fh-jf .fh-viewbar-actions > .fh-collapse-icon {
+html.jh-jf .jh-viewbar-actions > .jh-collapse-icon {
     display: none;
     width: 22px;
     height: 22px;
@@ -1499,35 +1499,35 @@ html.fh-jf .fh-viewbar-actions > .fh-collapse-icon {
     padding: 0;
 }
 
-html.fh-jf .fh-viewbar-actions > #toggleBtn .fh-toggle-label {
+html.jh-jf .jh-viewbar-actions > #toggleBtn .jh-toggle-label {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-other-tools,
-html.fh-jf .fh-viewbar-actions > #toggleBtn {
+html.jh-jf .jh-viewbar-actions > .x-other-tools,
+html.jh-jf .jh-viewbar-actions > #toggleBtn {
     color: inherit;
     text-decoration: none;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-settings span,
-html.fh-jf .fh-viewbar-actions > .x-other-tools span {
+html.jh-jf .jh-viewbar-actions > .x-settings span,
+html.jh-jf .jh-viewbar-actions > .x-other-tools span {
     white-space: nowrap !important;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-other-tools {
-    border-color: #dbeafe;
-    background: #eff6ff;
-    color: #1d4ed8;
+html.jh-jf .jh-viewbar-actions > .x-other-tools {
+    border-color: #d5f2e6;
+    background: #e6f7f0;
+    color: #0a7a55;
     padding: 0 9px;
 }
 
-html.fh-jf .fh-viewbar-actions > .x-other-tools:hover {
-    border-color: #bfdbfe;
-    background: #dbeafe;
-    color: #1e40af;
+html.jh-jf .jh-viewbar-actions > .x-other-tools:hover {
+    border-color: #b9e8d4;
+    background: #d5f2e6;
+    color: #0c6b4b;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar .mod-setting-panel {
+html.jh-jf .x-toolbar.jh-json-viewbar .mod-setting-panel {
     top: calc(100% + 8px);
     right: 10px;
     overflow: hidden;
@@ -1537,7 +1537,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar .mod-setting-panel {
     box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse {
     position: fixed;
     top: 10px;
     right: 0;
@@ -1558,33 +1558,33 @@ html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse {
     will-change: transform;
 }
 
-html.fh-jf body.fh-json-compact .x-toolbar.fh-json-viewbar.t-collapse {
+html.jh-jf body.jh-json-compact .x-toolbar.jh-json-viewbar.t-collapse {
     min-height: 30px;
     padding: 4px 8px 4px 6px;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-brand,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-main,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-auto-mode-switch,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #fhJsonExcludeSite,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .x-settings,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .x-other-tools {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-brand,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-main,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .jh-auto-mode-switch,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > #jhJsonExcludeSite,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .x-settings,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .x-other-tools {
     display: none;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #toggleBtn {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > #toggleBtn {
     display: inline-flex;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions {
     align-items: center;
     gap: 6px;
     min-height: 0;
     padding: 0;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-collapse-icon {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .jh-collapse-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1603,7 +1603,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-colla
     cursor: pointer;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-collapse-icon img {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .jh-collapse-icon img {
     display: block;
     width: 16px;
     height: 16px;
@@ -1613,7 +1613,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-colla
     top: auto;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #toggleBtn {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > #toggleBtn {
     height: 22px;
     min-height: 22px;
     padding: 0;
@@ -1621,57 +1621,57 @@ html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #toggleBt
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    color: #2563eb;
+    color: #0d9668;
     font-size: 12px;
     font-weight: 800;
     line-height: 22px;
     transition: color .16s ease, opacity .16s ease;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #toggleBtn:hover {
-    color: #1e40af;
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > #toggleBtn:hover {
+    color: #0c6b4b;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"] {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"] {
     box-shadow: -1px 3px 10px rgba(15, 23, 42, 0.08);
     transform: translateX(calc(100% - 36px));
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"]:hover,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"]:focus-within {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"]:hover,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"]:focus-within {
     box-shadow: -2px 5px 14px rgba(15, 23, 42, 0.1);
     transform: translateX(0);
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"] .fh-toggle-label {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"] .jh-toggle-label {
     opacity: 0;
 }
 
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"]:hover .fh-toggle-label,
-html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"]:focus-within .fh-toggle-label {
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"]:hover .jh-toggle-label,
+html.jh-jf .x-toolbar.jh-json-viewbar.t-collapse[data-jh-json-toolbar-tucked="1"]:focus-within .jh-toggle-label {
     opacity: 1;
 }
 
 @media (max-width: 960px) {
-    html.fh-jf .x-toolbar.fh-json-viewbar {
+    html.jh-jf .x-toolbar.jh-json-viewbar {
         flex-wrap: wrap;
         align-items: flex-start;
     }
 
-    html.fh-jf .fh-viewbar-brand {
+    html.jh-jf .jh-viewbar-brand {
         min-width: 0;
     }
 
-    html.fh-jf .fh-viewbar-main {
+    html.jh-jf .jh-viewbar-main {
         order: 3;
         width: 100%;
     }
 
-    html.fh-jf .fh-viewbar-actions {
+    html.jh-jf .jh-viewbar-actions {
         margin-left: auto;
     }
 
-    html.fh-jf .fh-search-popover {
+    html.jh-jf .jh-search-popover {
         right: 0;
         left: auto;
         flex-wrap: wrap;
@@ -1679,7 +1679,7 @@ html.fh-jf .x-toolbar.fh-json-viewbar.t-collapse[data-fh-json-toolbar-tucked="1"
 }
 
 /*================ 皮肤：theme-default ===================*/
-html.fh-jf body.theme-default {
+html.jh-jf body.theme-default {
     background-color: #fff;
 }
 .theme-default .item .key {
@@ -1796,340 +1796,340 @@ html.fh-jf body.theme-default {
 .theme-dark {
     background:#000;
 }
-html.fh-jf .theme-dark .x-toolbar {
+html.jh-jf .theme-dark .x-toolbar {
     background: -webkit-linear-gradient(#222,#222,#111);
     border: 1px solid #333;
     border-bottom-color: #363636;
     color:#ddd;
 }
-html.fh-jf .theme-dark .x-toolbar .x-a-title {
+html.jh-jf .theme-dark .x-toolbar .x-a-title {
     color:#48b;
 }
-html.fh-jf .theme-dark .xjf-btn {
+html.jh-jf .theme-dark .xjf-btn {
     background:-webkit-linear-gradient(#222,#222,#111);
     border:1px solid #444;
     color:#ddd;
 }
-html.fh-jf .theme-dark .xjf-btn:hover {
+html.jh-jf .theme-dark .xjf-btn:hover {
     background:-webkit-linear-gradient(#333,#333,#222);
 }
-html.fh-jf .theme-dark #statusBar {
+html.jh-jf .theme-dark #statusBar {
     background: #333;
     color: #ddd;
     border-top: 1px solid #555;
 }
 
 /* 深色主题的JSON路径组件适配 */
-html.fh-jf .theme-dark #jsonPathLangSelector {
+html.jh-jf .theme-dark #jsonPathLangSelector {
     background: #333;
     border-color: #555;
     color: #ccc;
 }
 
-html.fh-jf .theme-dark #jsonPathLangSelector:hover {
+html.jh-jf .theme-dark #jsonPathLangSelector:hover {
     border-color: #777;
 }
 
-html.fh-jf .theme-dark #jsonPathLangSelector:focus {
+html.jh-jf .theme-dark #jsonPathLangSelector:focus {
     border-color: #0066cc;
 }
 
-html.fh-jf .theme-dark #jsonPath {
+html.jh-jf .theme-dark #jsonPath {
     background: #2a2a2a;
     border-color: #444;
     color: #ccc;
 }
-html.fh-jf .theme-dark #jsonSelectionMeta {
+html.jh-jf .theme-dark #jsonSelectionMeta {
     color: #a7b0c0;
 }
-html.fh-jf .theme-dark .boxOpt {
+html.jh-jf .theme-dark .boxOpt {
     background: -webkit-linear-gradient(#222,#222,#111);
     border: 1px solid #333;
 }
-html.fh-jf .theme-dark .boxOpt a:hover {
+html.jh-jf .theme-dark .boxOpt a:hover {
     color:#eee;
 }
-html.fh-jf .theme-dark .mod-setting-panel {
+html.jh-jf .theme-dark .mod-setting-panel {
     background: #222;
     color: #fff;
     border-color: #444;
     box-shadow: 1px 1px #111;
 }
-html.fh-jf .theme-dark .mod-setting-panel li:hover {
+html.jh-jf .theme-dark .mod-setting-panel li:hover {
     color:#ff0;
 }
-html.fh-jf .theme-dark .mod-setting-panel input[name="maxlength"] {
+html.jh-jf .theme-dark .mod-setting-panel input[name="maxlength"] {
     background: #000;
     border: 1px solid #555;
     color: #fff;
 }
 
-html.fh-jf .theme-dark .item .key {
+html.jh-jf .theme-dark .item .key {
     color: #fff;
 }
 
-html.fh-jf .theme-dark .item .kv-list {
+html.jh-jf .theme-dark .item .kv-list {
     border-left: 1px dashed #222;
 }
-html.fh-jf .theme-dark .item .string {
+html.jh-jf .theme-dark .item .string {
     color: #0f0;
 }
 
-html.fh-jf .theme-dark .item .string a {
+html.jh-jf .theme-dark .item .string a {
     color: #369ad6;
     text-decoration: underline;
 }
 
-html.fh-jf .theme-dark .item .string a:hover {
+html.jh-jf .theme-dark .item .string a:hover {
     color: #b00;
 }
-html.fh-jf .theme-dark .item .brace,
-html.fh-jf .theme-dark .item .colon,
-html.fh-jf .theme-dark .item .comma{
+html.jh-jf .theme-dark .item .brace,
+html.jh-jf .theme-dark .item .colon,
+html.jh-jf .theme-dark .item .comma{
     color:#eaeaea;
 }
 
-html.fh-jf .theme-dark .item .bool,
-html.fh-jf .theme-dark .item .null,
-html.fh-jf .theme-dark .item .number {
+html.jh-jf .theme-dark .item .bool,
+html.jh-jf .theme-dark .item .null,
+html.jh-jf .theme-dark .item .number {
     font-weight: bold;
     color: #f00
 }
-html.fh-jf .theme-dark .item .item-object:hover > span,
-html.fh-jf .theme-dark .item .item-array:hover > span,
-html.fh-jf .theme-dark .item .item-block:hover > span{
+html.jh-jf .theme-dark .item .item-object:hover > span,
+html.jh-jf .theme-dark .item .item-array:hover > span,
+html.jh-jf .theme-dark .item .item-block:hover > span{
     font-weight: bold;
     color: orange;
 }
 
-html.fh-jf .theme-dark .item .item-line:hover,
-html.fh-jf .theme-dark .item-line.x-selected {
+html.jh-jf .theme-dark .item .item-line:hover,
+html.jh-jf .theme-dark .item-line.x-selected {
     background: #111;
 }
 
-html.fh-jf .theme-dark .item .item-line:hover span ,
-html.fh-jf .theme-dark .item.x-selected>span {
+html.jh-jf .theme-dark .item .item-line:hover span ,
+html.jh-jf .theme-dark .item.x-selected>span {
     font-weight: bolder;
     background: #444;
 }
-html.fh-jf .theme-dark .item .quote {
+html.jh-jf .theme-dark .item .quote {
     color:#eaeaea;
 }
-html.fh-jf .theme-dark .item .expand {
+html.jh-jf .theme-dark .item .expand {
     color:#fff;
 }
-html.fh-jf .theme-dark .x-other-tools {
+html.jh-jf .theme-dark .x-other-tools {
     background-color: #222;
     border: 1px solid #444;
     color: #ddd;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar {
     border-bottom-color: #30363d;
     background: rgba(22, 27, 34, 0.98);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px rgba(0, 0, 0, 0.32);
     color: #d6dee7;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .fh-viewbar-title,
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .fh-viewbar-group,
-html.fh-jf body.theme-dark .fh-viewbar-actions > .x-settings,
-html.fh-jf body.theme-dark .fh-viewbar-actions > #toggleBtn,
-html.fh-jf body.theme-dark .fh-viewbar-actions > .xjf-btn {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .jh-viewbar-title,
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .jh-viewbar-group,
+html.jh-jf body.theme-dark .jh-viewbar-actions > .x-settings,
+html.jh-jf body.theme-dark .jh-viewbar-actions > #toggleBtn,
+html.jh-jf body.theme-dark .jh-viewbar-actions > .xjf-btn {
     border-color: #30363d;
     background: #1f2630;
     color: #c9d1d9;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .fh-viewbar-title {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .jh-viewbar-title {
     border: 0;
     background: transparent;
     color: #d6dee7;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .fh-viewbar-title-divider {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .jh-viewbar-title-divider {
     color: #6b7280;
 }
-html.fh-jf body.theme-dark .fh-auto-mode-switch,
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .fh-omni-tools,
-html.fh-jf body.theme-dark .fh-json-search-box input {
+html.jh-jf body.theme-dark .jh-auto-mode-switch,
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .jh-omni-tools,
+html.jh-jf body.theme-dark .jh-json-search-box input {
     border-color: #30363d;
     background: #1f2630;
     color: #c9d1d9;
 }
-html.fh-jf body.theme-dark .fh-json-search-box input:focus {
-    border-color: #5d8df5;
-    box-shadow: 0 0 0 2px rgba(93, 141, 245, 0.2);
+html.jh-jf body.theme-dark .jh-json-search-box input:focus {
+    border-color: #38c98f;
+    box-shadow: 0 0 0 2px rgba(56, 201, 143, 0.2);
 }
-html.fh-jf body.theme-dark .fh-json-search-count {
+html.jh-jf body.theme-dark .jh-json-search-count {
     color: #a7b0c0;
 }
-html.fh-jf body.theme-dark .fh-search-trigger {
+html.jh-jf body.theme-dark .jh-search-trigger {
     color: #9da7b3;
 }
-html.fh-jf body.theme-dark .fh-search-trigger.has-result strong {
+html.jh-jf body.theme-dark .jh-search-trigger.has-result strong {
     color: #8fb1ff;
 }
-html.fh-jf body.theme-dark .fh-search-popover {
+html.jh-jf body.theme-dark .jh-search-popover {
     border-color: #30363d;
     background: rgba(22, 27, 34, 0.98);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
-html.fh-jf body.theme-dark .fh-node-actions {
+html.jh-jf body.theme-dark .jh-node-actions {
     border-left-color: #30363d;
 }
-html.fh-jf body.theme-dark .fh-search-trigger:hover,
-html.fh-jf body.theme-dark .fh-search-menu:focus-within .fh-search-trigger {
+html.jh-jf body.theme-dark .jh-search-trigger:hover,
+html.jh-jf body.theme-dark .jh-search-menu:focus-within .jh-search-trigger {
     background: #30363d;
     color: #f0f6fc;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar #fhJsonExcludeSite.is-excluded {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar #jhJsonExcludeSite.is-excluded {
     background: #14532d;
     color: #dcfce7;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar #fhJsonExcludeSite.is-excluded:hover {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar #jhJsonExcludeSite.is-excluded:hover {
     background: #166534;
     color: #f0fdf4;
 }
-html.fh-jf body.theme-dark .fh-auto-mode-switch button {
+html.jh-jf body.theme-dark .jh-auto-mode-switch button {
     color: #c9d1d9;
 }
-html.fh-jf body.theme-dark .fh-auto-mode-switch button:hover {
+html.jh-jf body.theme-dark .jh-auto-mode-switch button:hover {
     background: #30363d;
     color: #f0f6fc;
 }
-html.fh-jf body.theme-dark .fh-auto-mode-switch button.selected {
-    background: #5d8df5;
+html.jh-jf body.theme-dark .jh-auto-mode-switch button.selected {
+    background: #38c98f;
     color: #fff;
 }
-html.fh-jf body.theme-dark .fh-sort-trigger {
+html.jh-jf body.theme-dark .jh-sort-trigger {
     color: #9da7b3;
 }
-html.fh-jf body.theme-dark .fh-sort-trigger strong {
+html.jh-jf body.theme-dark .jh-sort-trigger strong {
     color: #8fb1ff;
 }
-html.fh-jf body.theme-dark .fh-sort-options {
+html.jh-jf body.theme-dark .jh-sort-options {
     border-color: #30363d;
     background: rgba(22, 27, 34, 0.98);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
-html.fh-jf body.theme-dark .fh-sort-trigger:hover,
-html.fh-jf body.theme-dark .fh-sort-menu:focus-within .fh-sort-trigger,
-html.fh-jf body.theme-dark .fh-radio-pill:hover span,
-html.fh-jf body.theme-dark .fh-toggle-pill:hover span,
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .xjf-btn:hover {
+html.jh-jf body.theme-dark .jh-sort-trigger:hover,
+html.jh-jf body.theme-dark .jh-sort-menu:focus-within .jh-sort-trigger,
+html.jh-jf body.theme-dark .jh-radio-pill:hover span,
+html.jh-jf body.theme-dark .jh-toggle-pill:hover span,
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .xjf-btn:hover {
     background: #30363d;
     color: #f0f6fc;
 }
-html.fh-jf body.theme-dark .fh-viewbar-actions > .x-other-tools {
+html.jh-jf body.theme-dark .jh-viewbar-actions > .x-other-tools {
     border-color: #25456f;
     background: #14253f;
     color: #9cc8ff;
 }
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar.t-collapse {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar.t-collapse {
     border-color: #30363d;
     background: rgba(22, 27, 34, 0.98);
 }
 
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > #toggleBtn {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > #toggleBtn {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
     color: #9cc8ff;
 }
 
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar.t-collapse .fh-viewbar-actions > .fh-collapse-icon {
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar.t-collapse .jh-viewbar-actions > .jh-collapse-icon {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
 }
 
-html.fh-jf body.theme-dark {
-    --fh-bg: #151922;
-    --fh-surface: #1d2430;
-    --fh-surface-soft: #222b38;
-    --fh-line: #354052;
-    --fh-line-soft: #2d3747;
-    --fh-text: #e7ebf2;
-    --fh-muted: #a7b0c0;
-    --fh-faint: #7d8797;
-    --fh-accent: #5d8df5;
-    --fh-accent-strong: #8ab0ff;
-    --fh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
-    background: var(--fh-bg);
-    color: var(--fh-text);
+html.jh-jf body.theme-dark {
+    --jh-bg: #151922;
+    --jh-surface: #1d2430;
+    --jh-surface-soft: #232a35;
+    --jh-line: #354052;
+    --jh-line-soft: #2e3642;
+    --jh-text: #e7ebf2;
+    --jh-muted: #a7b0c0;
+    --jh-faint: #7d8797;
+    --jh-accent: #38c98f;
+    --jh-accent-strong: #6fdfae;
+    --jh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+    background: var(--jh-bg);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar {
-    border-bottom-color: var(--fh-line-soft);
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar {
+    border-bottom-color: var(--jh-line-soft);
     background: rgba(29, 36, 48, 0.96);
-    color: var(--fh-text);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .x-toolbar.fh-json-viewbar .mod-setting-panel {
-    border-color: var(--fh-line);
-    background: var(--fh-surface);
-    box-shadow: var(--fh-shadow);
-    color: var(--fh-text);
+html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .mod-setting-panel {
+    border-color: var(--jh-line);
+    background: var(--jh-surface);
+    box-shadow: var(--jh-shadow);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel h4 {
-    border-bottom-color: var(--fh-line);
-    color: var(--fh-text);
+html.jh-jf body.theme-dark .mod-setting-panel h4 {
+    border-bottom-color: var(--jh-line);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel .setting-section-title {
-    color: var(--fh-muted);
+html.jh-jf body.theme-dark .mod-setting-panel .setting-section-title {
+    color: var(--jh-muted);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel label,
-html.fh-jf body.theme-dark .mod-setting-panel li {
-    color: var(--fh-text);
+html.jh-jf body.theme-dark .mod-setting-panel label,
+html.jh-jf body.theme-dark .mod-setting-panel li {
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel li:hover {
-    color: var(--fh-accent-strong);
+html.jh-jf body.theme-dark .mod-setting-panel li:hover {
+    color: var(--jh-accent-strong);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel input[type="checkbox"],
-html.fh-jf body.theme-dark .mod-setting-panel input[type="radio"] {
-    accent-color: var(--fh-accent);
+html.jh-jf body.theme-dark .mod-setting-panel input[type="checkbox"],
+html.jh-jf body.theme-dark .mod-setting-panel input[type="radio"] {
+    accent-color: var(--jh-accent);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel input[name="maxlength"] {
-    border-color: var(--fh-line);
+html.jh-jf body.theme-dark .mod-setting-panel input[name="maxlength"] {
+    border-color: var(--jh-line);
     background: #171d27;
-    color: var(--fh-text);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel .xjf-btn {
-    border: 1px solid var(--fh-line);
-    background: var(--fh-surface-soft);
+html.jh-jf body.theme-dark .mod-setting-panel .xjf-btn {
+    border: 1px solid var(--jh-line);
+    background: var(--jh-surface-soft);
     box-shadow: none;
-    color: var(--fh-text);
+    color: var(--jh-text);
     text-shadow: none;
 }
 
-html.fh-jf body.theme-dark .mod-setting-panel .xjf-btn:hover {
-    border-color: var(--fh-accent);
+html.jh-jf body.theme-dark .mod-setting-panel .xjf-btn:hover {
+    border-color: var(--jh-accent);
     background: #273244;
     color: #f0f6fc;
 }
 
-html.fh-jf body.theme-dark #statusBar {
-    border-top-color: var(--fh-line);
-    background: var(--fh-surface);
-    color: var(--fh-text);
+html.jh-jf body.theme-dark #statusBar {
+    border-top-color: var(--jh-line);
+    background: var(--jh-surface);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .boxOpt {
-    border-color: var(--fh-line);
-    background: var(--fh-surface-soft);
-    color: var(--fh-text);
+html.jh-jf body.theme-dark .boxOpt {
+    border-color: var(--jh-line);
+    background: var(--jh-surface-soft);
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .boxOpt a {
-    color: var(--fh-text);
+html.jh-jf body.theme-dark .boxOpt a {
+    color: var(--jh-text);
 }
 
-html.fh-jf body.theme-dark .boxOpt a:hover {
-    color: var(--fh-accent-strong);
+html.jh-jf body.theme-dark .boxOpt a:hover {
+    color: var(--jh-accent-strong);
 }
 
 /*================ 皮肤：theme-vscode ===================*/
@@ -2251,8 +2251,8 @@ html.fh-jf body.theme-dark .boxOpt a:hover {
 .theme-vegetarian .item-line.x-selected {
     background: #f9f9f9;
 }
-.fh-jf .json-formatter-container {display: none;}
-.fh-raw-source-fallback {
+.jh-jf .json-formatter-container {display: none;}
+.jh-raw-source-fallback {
     margin: 12px;
     border: 1px solid rgba(214, 222, 236, 0.96);
     border-radius: 8px;
@@ -2261,7 +2261,7 @@ html.fh-jf body.theme-dark .boxOpt a:hover {
     overflow: hidden;
     box-shadow: none;
 }
-.fh-raw-source-fallback-head {
+.jh-raw-source-fallback-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -2270,21 +2270,21 @@ html.fh-jf body.theme-dark .boxOpt a:hover {
     border-bottom: 1px solid #e7ebf2;
     background: #fbfcff;
 }
-.fh-raw-source-fallback-copy {
+.jh-raw-source-fallback-copy {
     min-width: 0;
 }
-.fh-raw-source-fallback-head span {
+.jh-raw-source-fallback-head span {
     color: #68748a;
     font-size: 12px;
     line-height: 1.6;
 }
-.fh-raw-source-fallback-meta {
+.jh-raw-source-fallback-meta {
     flex: 0 0 auto;
     padding-top: 1px;
     color: #8b96a8 !important;
     white-space: nowrap;
 }
-.fh-raw-source-fallback-pre {
+.jh-raw-source-fallback-pre {
     max-height: 70vh;
     margin: 0;
     padding: 13px 14px;
@@ -2297,10 +2297,10 @@ html.fh-jf body.theme-dark .boxOpt a:hover {
     font-size: 12px;
     line-height: 1.7;
 }
-.x-toolbar:not(.fh-json-viewbar).t-collapse .fe-feedback {
+.x-toolbar:not(.jh-json-viewbar).t-collapse .fe-feedback {
     height: 20px;
 }
-.x-toolbar:not(.fh-json-viewbar).t-collapse .fe-feedback #toggleBtn{
+.x-toolbar:not(.jh-json-viewbar).t-collapse .fe-feedback #toggleBtn{
     padding-bottom: 20px;
 }
 

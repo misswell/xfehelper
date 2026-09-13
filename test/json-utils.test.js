@@ -156,15 +156,15 @@ describe('parseWithBigInt', () => {
     });
 
     it('Issue #613: 数字字符串 key 按输入顺序展示', () => {
-        const json = '{"2":"b","1":"a","name":"XFeHelper"}';
+        const json = '{"2":"b","1":"a","name":"JsHelper"}';
         const result = parseWithBigInt(json);
 
         expect(Object.keys(result).map(normalizePreservedKey)).toEqual(['2', '1', 'name']);
-        expect(safeStringify(result)).toBe('{"2":"b","1":"a","name":"XFeHelper"}');
+        expect(safeStringify(result)).toBe('{"2":"b","1":"a","name":"JsHelper"}');
     });
 
     it('Issue #623/#624: JSON Pointer 中的数字字符串 key 前缀会被归一化', () => {
-        expect(normalizePreservedJsonPointer('/__FH_PRESERVE_INTEGER_KEY__2/name')).toBe('/2/name');
+        expect(normalizePreservedJsonPointer('/__JH_PRESERVE_INTEGER_KEY__2/name')).toBe('/2/name');
         expect(normalizePreservedJsonPointer('/items/0/name')).toBe('/items/0/name');
     });
 
@@ -404,7 +404,7 @@ describe('createSafeToastHTML', () => {
     it('正常内容安全输出', () => {
         const html = createSafeToastHTML('操作成功');
         expect(html).toContain('操作成功');
-        expect(html).toContain('fehelper_alertmsg');
+        expect(html).toContain('jshelper_alertmsg');
     });
 });
 

@@ -46,7 +46,7 @@ describe('totp-auth tool', () => {
         expect(html).toContain('账号密钥使用本地口令加密保存');
         expect(html).toContain('<script src="totp-core.js"></script>');
         expect(html).not.toContain('密钥仅保存在当前浏览器扩展本地存储中');
-        expect(js).toContain("const TOTP_VAULT_STORAGE_KEY = 'FH_TOTP_ENCRYPTED_VAULT';");
+        expect(js).toContain("const TOTP_VAULT_STORAGE_KEY = 'JH_TOTP_ENCRYPTED_VAULT';");
         expect(js).toContain("const TOTP_CORE = window.FHTotpCore;");
         expect(js).toContain('TOTP_CORE.encryptAccounts');
         expect(js).toContain('TOTP_CORE.decryptVault');

@@ -8,7 +8,7 @@ function installChromeStorageMock() {
 
     globalThis.chrome = {
         runtime: {
-            getManifest: () => ({ homepage_url: 'https://fehelper.com/' })
+            getManifest: () => ({ homepage_url: 'https://jshelper.com/' })
         },
         storage: {
             local: {

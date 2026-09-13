@@ -1,0 +1,3984 @@
+/* JsHelper tool surface baseline. Scoped by body.jh-modern. */
+body.jh-modern {
+    --jh-page-pad: 8px;
+    --jh-page-gap: 6px;
+    --jh-header-height: 42px;
+    --jh-bg: #f4f6f8;
+    --jh-panel: rgba(255, 255, 255, 0.94);
+    --jh-panel-solid: #ffffff;
+    --jh-surface-soft: #f7f9fa;
+    --jh-line: #e0e5ea;
+    --jh-line-strong: #c8cfd8;
+    --jh-text: #22272e;
+    --jh-muted: #626b76;
+    --jh-faint: #868f9a;
+    --jh-subtle: #f7f9fa;
+    --jh-primary: #0d9668;
+    --jh-primary-soft: #e6f7f0;
+    --jh-success: #0f8a5f;
+    --jh-success-soft: #ecfaf3;
+    --jh-warning: #b45309;
+    --jh-warning-soft: #fff7ed;
+    --jh-danger: #b42318;
+    --jh-danger-soft: #fff1f2;
+    --primary: #0d9668;
+    --primary-deep: #0a7a55;
+    --tag-bg: #e6f7f0;
+    --tag-color: #0a7a55;
+    --bg-grad-1: #ecf7f2;
+    --bg-grad-2: #f2f6f4;
+    --jh-radius: 10px;
+    --jh-radius-sm: 8px;
+    --jh-shadow: 0 1px 2px rgba(23, 30, 39, 0.05), 0 10px 32px rgba(23, 30, 39, 0.07);
+    --jh-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+    margin: 0;
+    min-height: 100dvh;
+    background:
+        radial-gradient(1200px 300px at 18% -80px, rgba(13, 150, 104, 0.07), rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, #f7f9fa 0%, #f1f4f6 100%);
+    color: var(--jh-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+body.jh-modern.theme-dark {
+    --jh-bg: #11151c;
+    --jh-panel: rgba(23, 28, 37, 0.94);
+    --jh-panel-solid: #171c25;
+    --jh-surface-soft: #1d232e;
+    --jh-line: #2b3341;
+    --jh-line-strong: #3d4759;
+    --jh-text: #e6eaf0;
+    --jh-muted: #99a2b0;
+    --jh-faint: #78828f;
+    --jh-subtle: #171d26;
+    --jh-primary: #38c98f;
+    --jh-primary-soft: rgba(56, 201, 143, 0.15);
+    --jh-success: #4ed39c;
+    --jh-success-soft: rgba(78, 211, 156, 0.13);
+    --jh-warning: #f6b35f;
+    --jh-warning-soft: rgba(246, 179, 95, 0.14);
+    --jh-danger: #ff7884;
+    --jh-danger-soft: rgba(255, 120, 132, 0.14);
+    --primary: #38c98f;
+    --primary-deep: #6fdfae;
+    --tag-bg: rgba(56, 201, 143, 0.15);
+    --tag-color: #6fdfae;
+    --bg-grad-1: rgba(56, 201, 143, 0.08);
+    --bg-grad-2: rgba(56, 201, 143, 0.04);
+    --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 36px rgba(0, 0, 0, 0.26);
+    color-scheme: dark;
+    background:
+        radial-gradient(1200px 300px at 18% -80px, rgba(56, 201, 143, 0.06), rgba(17, 21, 28, 0) 70%),
+        var(--jh-bg) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .wrapper,
+body.jh-modern.theme-dark > .container,
+body.jh-modern.theme-dark main.container,
+body.jh-modern.theme-dark > .main-container {
+    background: transparent;
+}
+
+body.jh-modern.theme-dark .panel-heading,
+body.jh-modern.theme-dark .page-header,
+body.jh-modern.theme-dark .main-navbar,
+body.jh-modern.theme-dark .panel-body,
+body.jh-modern.theme-dark .tool-panel,
+body.jh-modern.theme-dark .app-container,
+body.jh-modern.theme-dark .main-container,
+body.jh-modern.theme-dark .tab-container,
+body.jh-modern.theme-dark .preview-panel,
+body.jh-modern.theme-dark .regex-visual-debugger,
+body.jh-modern.theme-dark .search-container,
+body.jh-modern.theme-dark .x-wrapper,
+body.jh-modern.theme-dark .main-content,
+body.jh-modern.theme-dark .chart-container,
+body.jh-modern.theme-dark .tips-panel,
+body.jh-modern.theme-dark .input-panel,
+body.jh-modern.theme-dark .output-panel,
+body.jh-modern.theme-dark .control-panel,
+body.jh-modern.theme-dark .result-panel,
+body.jh-modern.theme-dark .settings-panel,
+body.jh-modern.theme-dark .result-section,
+body.jh-modern.theme-dark .input-section,
+body.jh-modern.theme-dark .option-group,
+body.jh-modern.theme-dark .template-selection,
+body.jh-modern.theme-dark .editor-panel,
+body.jh-modern.theme-dark .advanced-options,
+body.jh-modern.theme-dark .x-panel,
+body.jh-modern.theme-dark .x-section,
+body.jh-modern.theme-dark .mod-timestamp,
+body.jh-modern.theme-dark .mod-radios,
+body.jh-modern.theme-dark .row.x-tips,
+body.jh-modern.theme-dark .encode-card,
+body.jh-modern.theme-dark .encode-actions,
+body.jh-modern.theme-dark .tab-content,
+body.jh-modern.theme-dark .category-section,
+body.jh-modern.theme-dark .visual-result,
+body.jh-modern.theme-dark .color-module,
+body.jh-modern.theme-dark .global-alpha-slider,
+body.jh-modern.theme-dark .mod-inputs,
+body.jh-modern.theme-dark .box-result,
+body.jh-modern.theme-dark .quick-actions-module,
+body.jh-modern.theme-dark .input-time-module,
+body.jh-modern.theme-dark #chart-wrapper,
+body.jh-modern.theme-dark .current-time-module,
+body.jh-modern.theme-dark .parse-results-module,
+body.jh-modern.theme-dark .input-zone,
+body.jh-modern.theme-dark .output-zone,
+body.jh-modern.theme-dark .result-content,
+body.jh-modern.theme-dark .info-card,
+body.jh-modern.theme-dark .performance-section,
+body.jh-modern.theme-dark .performance-card,
+body.jh-modern.theme-dark .main-inner,
+body.jh-modern.theme-dark .tab-header,
+body.jh-modern.theme-dark .nav-tabs,
+body.jh-modern.theme-dark .mod-toolbar,
+body.jh-modern.theme-dark .tbl-editor,
+body.jh-modern.theme-dark .x-sidebar,
+body.jh-modern.theme-dark .x-sidebar .x-tools,
+body.jh-modern.theme-dark .special-layout,
+body.jh-modern.theme-dark .preview-container {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text);
+    box-shadow: var(--jh-shadow);
+}
+
+body.jh-modern.theme-dark .panel-heading,
+body.jh-modern.theme-dark .page-header,
+body.jh-modern.theme-dark .main-navbar,
+body.jh-modern.theme-dark .encode-card-head,
+body.jh-modern.theme-dark .section-title,
+body.jh-modern.theme-dark .tab-btn.active,
+body.jh-modern.theme-dark thead th,
+body.jh-modern.theme-dark .table thead th,
+body.jh-modern.theme-dark table thead th {
+    border-color: var(--jh-line) !important;
+    background: linear-gradient(180deg, #232a34, #1d242e) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark h1,
+body.jh-modern.theme-dark h2,
+body.jh-modern.theme-dark h3,
+body.jh-modern.theme-dark h4,
+body.jh-modern.theme-dark h5,
+body.jh-modern.theme-dark label,
+body.jh-modern.theme-dark .radio label,
+body.jh-modern.theme-dark .panel-subtitle,
+body.jh-modern.theme-dark .x-panel-title,
+body.jh-modern.theme-dark .x-wd,
+body.jh-modern.theme-dark .x-section h4,
+body.jh-modern.theme-dark .mod-value label,
+body.jh-modern.theme-dark .category-title,
+body.jh-modern.theme-dark .color-module h4,
+body.jh-modern.theme-dark .color-module h5,
+body.jh-modern.theme-dark .input-group label,
+body.jh-modern.theme-dark .alpha-value,
+body.jh-modern.theme-dark .module-label,
+body.jh-modern.theme-dark .time-item label,
+body.jh-modern.theme-dark .performance-section h3,
+body.jh-modern.theme-dark .x-sidebar ul li,
+body.jh-modern.theme-dark .special-layout label,
+body.jh-modern.theme-dark .x-title,
+body.jh-modern.theme-dark .tips i,
+body.jh-modern.theme-dark .decoder-tips i {
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .tips,
+body.jh-modern.theme-dark .x-tips,
+body.jh-modern.theme-dark .hint-text,
+body.jh-modern.theme-dark .help-block,
+body.jh-modern.theme-dark .text-muted,
+body.jh-modern.theme-dark .encode-kicker,
+body.jh-modern.theme-dark .encode-method-title em,
+body.jh-modern.theme-dark .encode-hotkey,
+body.jh-modern.theme-dark .metric-label,
+body.jh-modern.theme-dark .metric-description,
+body.jh-modern.theme-dark .format-hints {
+    color: var(--jh-muted) !important;
+}
+
+body.jh-modern.theme-dark textarea,
+body.jh-modern.theme-dark input[type="text"],
+body.jh-modern.theme-dark input[type="number"],
+body.jh-modern.theme-dark input[type="password"],
+body.jh-modern.theme-dark input[type="search"],
+body.jh-modern.theme-dark input[type="url"],
+body.jh-modern.theme-dark input[type="email"],
+body.jh-modern.theme-dark select,
+body.jh-modern.theme-dark .form-control,
+body.jh-modern.theme-dark .x-input,
+body.jh-modern.theme-dark .jh-input,
+body.jh-modern.theme-dark .jh-textarea,
+body.jh-modern.theme-dark .jh-select,
+body.jh-modern.theme-dark .input-textarea,
+body.jh-modern.theme-dark .output-textarea,
+body.jh-modern.theme-dark .mod-textarea,
+body.jh-modern.theme-dark .time-item .time-display,
+body.jh-modern.theme-dark .CodeMirror {
+    border-color: var(--jh-line) !important;
+    background: #191f27 !important;
+    color: var(--jh-text) !important;
+    box-shadow: none;
+}
+
+body.jh-modern.theme-dark textarea::placeholder,
+body.jh-modern.theme-dark input::placeholder,
+body.jh-modern.theme-dark .form-control::placeholder {
+    color: #7e899a;
+}
+
+body.jh-modern.theme-dark textarea:focus,
+body.jh-modern.theme-dark input[type="text"]:focus,
+body.jh-modern.theme-dark input[type="number"]:focus,
+body.jh-modern.theme-dark input[type="password"]:focus,
+body.jh-modern.theme-dark input[type="search"]:focus,
+body.jh-modern.theme-dark input[type="url"]:focus,
+body.jh-modern.theme-dark input[type="email"]:focus,
+body.jh-modern.theme-dark select:focus,
+body.jh-modern.theme-dark .form-control:focus,
+body.jh-modern.theme-dark .x-input:focus,
+body.jh-modern.theme-dark .jh-input:focus,
+body.jh-modern.theme-dark .jh-textarea:focus,
+body.jh-modern.theme-dark .jh-select:focus,
+body.jh-modern.theme-dark .input-textarea:focus,
+body.jh-modern.theme-dark .output-textarea:focus {
+    border-color: rgba(56, 201, 143, 0.62) !important;
+    background: #1a212b !important;
+    box-shadow: 0 0 0 3px rgba(56, 201, 143, 0.18) !important;
+}
+
+body.jh-modern.theme-dark input[readonly],
+body.jh-modern.theme-dark textarea[readonly],
+body.jh-modern.theme-dark input[disabled],
+body.jh-modern.theme-dark textarea[disabled],
+body.jh-modern.theme-dark select[disabled] {
+    background: #1b222b !important;
+    color: var(--jh-muted) !important;
+}
+
+body.jh-modern.theme-dark .btn-default,
+body.jh-modern.theme-dark .btn-secondary,
+body.jh-modern.theme-dark .btn-outline,
+body.jh-modern.theme-dark .btn-action,
+body.jh-modern.theme-dark .radix-tips,
+body.jh-modern.theme-dark .encode-pill span,
+body.jh-modern.theme-dark .x-xdemo,
+body.jh-modern.theme-dark .tab-btn,
+body.jh-modern.theme-dark .regex-item,
+body.jh-modern.theme-dark .btn-copy,
+body.jh-modern.theme-dark .quick-btn,
+body.jh-modern.theme-dark ul.box-tools li.x-addtool,
+body.jh-modern.theme-dark .x-sidebar ul li,
+body.jh-modern.theme-dark .nav-tabs > li > a,
+body.jh-modern.theme-dark .example-links a,
+body.jh-modern.theme-dark .x-toolbox a {
+    border-color: var(--jh-line) !important;
+    background: #222934 !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .btn-primary,
+body.jh-modern.theme-dark .btn-success,
+body.jh-modern.theme-dark .btn-info,
+body.jh-modern.theme-dark #upload,
+body.jh-modern.theme-dark #generate-btn,
+body.jh-modern.theme-dark .regex-item:hover,
+body.jh-modern.theme-dark .regex-item:focus,
+body.jh-modern.theme-dark .btn-copy:hover,
+body.jh-modern.theme-dark .radix-tips:hover,
+body.jh-modern.theme-dark .quick-btn:hover,
+body.jh-modern.theme-dark ul.box-tools li.x-addtool:hover,
+body.jh-modern.theme-dark .x-sidebar ul li:hover,
+body.jh-modern.theme-dark .x-sidebar ul li.x-selected,
+body.jh-modern.theme-dark .nav-tabs > li.active > a,
+body.jh-modern.theme-dark .nav-tabs > li.active > a:hover,
+body.jh-modern.theme-dark .nav-tabs > li.active > a:focus,
+body.jh-modern.theme-dark .nav-tabs > li > a:hover,
+body.jh-modern.theme-dark .mod-radios input[type="radio"]:checked + label {
+    border-color: #38c98f !important;
+    background: #38c98f !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px rgba(32, 80, 170, 0.32);
+}
+
+body.jh-modern.theme-dark .btn-warning {
+    border-color: rgba(246, 179, 95, 0.42) !important;
+    background: var(--jh-warning-soft) !important;
+    color: #ffd39a !important;
+}
+
+body.jh-modern.theme-dark .btn-danger,
+body.jh-modern.theme-dark .alert-danger {
+    border-color: rgba(255, 120, 132, 0.42) !important;
+    background: var(--jh-danger-soft) !important;
+    color: #ffb6bd !important;
+}
+
+body.jh-modern.theme-dark .x-other-tools,
+body.jh-modern.theme-dark .panel-title > .x-switch,
+body.jh-modern.theme-dark .page-header > .x-switch,
+body.jh-modern.theme-dark .jh-tool-actions > .x-switch,
+body.jh-modern.theme-dark .jh-nav-btn {
+    border-color: rgba(56, 201, 143, 0.42) !important;
+    background: rgba(56, 201, 143, 0.16) !important;
+    color: #6fdfae !important;
+}
+
+body.jh-modern.theme-dark .x-other-tools:hover,
+body.jh-modern.theme-dark .panel-title > .x-switch:hover,
+body.jh-modern.theme-dark .page-header > .x-switch:hover,
+body.jh-modern.theme-dark .jh-tool-actions > .x-switch:hover,
+body.jh-modern.theme-dark .jh-nav-btn:hover {
+    border-color: rgba(138, 176, 255, 0.64) !important;
+    background: rgba(56, 201, 143, 0.24) !important;
+    color: #c9e9da !important;
+}
+
+body.jh-modern.theme-dark .table,
+body.jh-modern.theme-dark table.table,
+body.jh-modern.theme-dark table {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text);
+}
+
+body.jh-modern.theme-dark .table th,
+body.jh-modern.theme-dark .table td,
+body.jh-modern.theme-dark table th,
+body.jh-modern.theme-dark table td {
+    border-color: var(--jh-line) !important;
+}
+
+body.jh-modern.theme-dark tbody tr:nth-child(odd) {
+    border-color: var(--jh-line) !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .list-group-item,
+body.jh-modern.theme-dark .dropdown-menu,
+body.jh-modern.theme-dark .modal-content {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark tbody tr:nth-child(even) {
+    background: transparent;
+}
+
+body.jh-modern.theme-dark .alert,
+body.jh-modern.theme-dark .well,
+body.jh-modern.theme-dark .tips-panel,
+body.jh-modern.theme-dark .jh-page-tip {
+    border-color: var(--jh-line) !important;
+    background: #1b222b !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .alert-info {
+    border-color: rgba(56, 201, 143, 0.42) !important;
+    background: rgba(56, 201, 143, 0.16) !important;
+    color: #c9e9da !important;
+}
+
+body.jh-modern.theme-dark .CodeMirror-scroll,
+body.jh-modern.theme-dark .CodeMirror-gutters {
+    background: #191f27 !important;
+    border-color: var(--jh-line) !important;
+}
+
+body.jh-modern.theme-dark .CodeMirror-linenumber {
+    color: var(--jh-faint) !important;
+}
+
+body.jh-modern.theme-dark .CodeMirror-cursor {
+    border-left-color: var(--jh-primary) !important;
+}
+
+body.jh-modern.theme-dark .CodeMirror-activeline-background {
+    background: rgba(56, 201, 143, 0.12) !important;
+}
+
+body.jh-modern.theme-dark .CodeMirror-selected {
+    background: rgba(56, 201, 143, 0.22) !important;
+}
+
+body.jh-modern.theme-dark .cm-keyword { color: #c084fc !important; }
+body.jh-modern.theme-dark .cm-string { color: #86efac !important; }
+body.jh-modern.theme-dark .cm-number { color: #fbbf24 !important; }
+body.jh-modern.theme-dark .cm-comment { color: #7e899a !important; }
+body.jh-modern.theme-dark .cm-variable,
+body.jh-modern.theme-dark .cm-variable-2 { color: var(--jh-text) !important; }
+body.jh-modern.theme-dark .cm-property { color: #7ddcb4 !important; }
+body.jh-modern.theme-dark .cm-def { color: #fcd34d !important; }
+body.jh-modern.theme-dark .cm-operator { color: #f87171 !important; }
+body.jh-modern.theme-dark .cm-atom { color: #f472b6 !important; }
+
+body.jh-modern.theme-dark pre,
+body.jh-modern.theme-dark code,
+body.jh-modern.theme-dark kbd,
+body.jh-modern.theme-dark .x-code,
+body.jh-modern.theme-dark .rst-code,
+body.jh-modern.theme-dark .result-code,
+body.jh-modern.theme-dark .output-code {
+    border-color: var(--jh-line) !important;
+    background: #191f27 !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .preview,
+body.jh-modern.theme-dark .preview-box,
+body.jh-modern.theme-dark .result-box,
+body.jh-modern.theme-dark .output-box,
+body.jh-modern.theme-dark .upload-area,
+body.jh-modern.theme-dark .drop-zone,
+body.jh-modern.theme-dark .canvas-container,
+body.jh-modern.theme-dark .panel-content,
+body.jh-modern.theme-dark .result-container,
+body.jh-modern.theme-dark .chart-placeholder {
+    border-color: var(--jh-line) !important;
+    background: #191f27 !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .markdown-body,
+body.jh-modern.theme-dark .the-tabs,
+body.jh-modern.theme-dark .ui-widget-header,
+body.jh-modern.theme-dark .ui-widget-content {
+    border-color: var(--jh-line) !important;
+    background: #191f27 !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern.theme-dark #chart-wrapper:empty {
+    background-image:
+        linear-gradient(135deg, rgba(56, 201, 143, 0.12), rgba(91, 214, 159, 0.07)),
+        linear-gradient(180deg, #1d242e, #191f27) !important;
+}
+
+body.jh-modern.theme-dark ::selection {
+    background: rgba(56, 201, 143, 0.35);
+    color: #ffffff;
+}
+
+body.jh-modern *,
+body.jh-modern *::before,
+body.jh-modern *::after {
+    box-sizing: border-box;
+}
+
+body.jh-modern .wrapper,
+body.jh-modern > .container,
+body.jh-modern main.container,
+body.jh-modern > .main-container {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    padding: var(--jh-page-pad);
+}
+
+body.jh-modern > .app-container {
+    width: calc(100% - (var(--jh-page-pad) * 2));
+    max-width: none;
+    margin: 0 var(--jh-page-pad) var(--jh-page-pad);
+    padding: 0;
+}
+
+body.jh-modern .wrapper,
+body.jh-modern > .container,
+body.jh-modern main.container {
+    min-height: 100dvh;
+}
+
+body.jh-modern .wrapper.jh-header-only-wrapper {
+    min-height: 0 !important;
+    padding-bottom: 0;
+}
+
+body.jh-modern .wrapper > .qr-topbar {
+    width: 100% !important;
+    margin: 0 0 var(--jh-page-gap) !important;
+}
+
+body.jh-modern .qr-topbar > .panel-heading {
+    margin: 0 !important;
+}
+
+body.jh-modern .panel {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.jh-modern .panel-heading,
+body.jh-modern .page-header,
+body.jh-modern .main-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    min-height: var(--jh-header-height) !important;
+    margin: 0 0 var(--jh-page-gap) !important;
+    border: 1px solid var(--jh-line);
+    border-radius: var(--jh-radius);
+    background: var(--jh-panel);
+    box-shadow: var(--jh-shadow);
+    backdrop-filter: blur(12px);
+}
+
+body.jh-modern .panel-heading,
+body.jh-modern .page-header {
+    padding: 5px 9px !important;
+}
+
+body.jh-modern .main-navbar {
+    width: 100%;
+    margin: 0 0 var(--jh-page-gap) !important;
+    padding: 5px 9px !important;
+}
+
+body.jh-modern > .main-navbar {
+    width: calc(100% - (var(--jh-page-pad) * 2));
+    max-width: calc(100% - (var(--jh-page-pad) * 2));
+    box-sizing: border-box;
+    margin: var(--jh-page-pad) var(--jh-page-pad) var(--jh-page-gap) !important;
+}
+
+body.jh-modern .main-navbar + .panel,
+body.jh-modern .main-navbar + .main-container {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+body.jh-modern > .panel,
+body.jh-modern main.container {
+    width: calc(100% - (var(--jh-page-pad) * 2));
+    max-width: none;
+    margin-right: var(--jh-page-pad);
+    margin-left: var(--jh-page-pad);
+}
+
+body.jh-modern > .panel {
+    margin-top: var(--jh-page-pad);
+    margin-bottom: var(--jh-page-gap);
+}
+
+body.jh-modern .panel-title,
+body.jh-modern .page-header,
+body.jh-modern .navbar-brand,
+body.jh-modern .mod-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px !important;
+    color: var(--jh-text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    flex-wrap: nowrap;
+}
+
+body.jh-modern .panel-title,
+body.jh-modern .page-header,
+body.jh-modern .navbar-brand {
+    width: 100%;
+    justify-content: space-between;
+}
+
+body.jh-modern .main-navbar .navbar-brand {
+    position: static;
+}
+
+body.jh-modern .mod-head-actions {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    margin-left: auto;
+    justify-content: flex-end;
+}
+
+body.jh-modern .jh-tool-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 8px;
+    min-width: 0;
+    margin-left: auto;
+}
+
+body.jh-modern .jh-unified-header {
+    display: flex !important;
+    align-items: center !important;
+}
+
+body.jh-modern .jh-tool-layout-ready {
+    width: 100%;
+    min-height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+body.jh-modern .jh-tool-brand-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+body.jh-modern .jh-tool-brand-link,
+body.jh-modern .jh-brand {
+    flex: 0 0 auto;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+body.jh-modern .jh-brand:hover .jh-brand-name {
+    color: var(--jh-primary);
+}
+
+body.jh-modern .jh-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(150deg, #17a673, #0c7a54);
+    color: #ffffff;
+    font-family: var(--jh-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(13, 150, 104, 0.35);
+}
+
+body.jh-modern.theme-dark .jh-brand-mark {
+    background: linear-gradient(150deg, #2fbf87, #15855d);
+}
+
+body.jh-modern .jh-brand-name {
+    color: var(--jh-text);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    transition: color 0.15s ease;
+}
+
+body.jh-modern .jh-tool-title-divider {
+    flex: 0 0 auto;
+    width: 4px;
+    height: 4px;
+    margin: 0 3px;
+    border-radius: 50%;
+    background: var(--jh-line-strong);
+}
+
+body.jh-modern .jh-tool-title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--jh-text);
+    font-size: 16px;
+    font-weight: 760;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.jh-modern .jh-tool-title .page-title-suffix,
+body.jh-modern .jh-tool-title .brand-subtitle,
+body.jh-modern .jh-tool-title .title-text-wrapper-text {
+    display: inline;
+    color: inherit !important;
+    font: inherit !important;
+    line-height: inherit !important;
+    white-space: inherit !important;
+}
+
+body.jh-modern .jh-tool-title .page-title-suffix::before,
+body.jh-modern .jh-tool-title .brand-subtitle::before,
+body.jh-modern .jh-tool-title .title-text-wrapper-text::before {
+    display: none !important;
+    content: none !important;
+}
+
+body.jh-modern .jh-tool-header-actions {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: min(720px, 54vw);
+    height: 30px;
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.jh-modern .jh-tool-header-actions::-webkit-scrollbar {
+    display: none;
+}
+
+body.jh-modern .jh-tool-header-actions > .navbar-actions,
+body.jh-modern .jh-tool-header-actions > .mod-head-actions,
+body.jh-modern .jh-tool-header-actions > .jh-tool-actions,
+body.jh-modern .jh-tool-header-actions > .qr-header-actions {
+    min-height: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+    margin-left: 0 !important;
+}
+
+body.jh-modern .jh-tool-header-actions .example-links,
+body.jh-modern .jh-tool-header-actions .x-toolbox {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    overflow: visible;
+}
+
+body.jh-modern .jh-tool-header-actions .x-line {
+    display: none;
+}
+
+body.jh-modern .jh-tool-header-actions .example-links a,
+body.jh-modern .jh-tool-header-actions .x-toolbox a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 9px;
+    border: 1px solid var(--jh-line);
+    border-radius: 999px;
+    background: var(--jh-panel-solid);
+    color: var(--jh-muted);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.jh-modern .jh-tool-header-actions .jh-nav-btn,
+body.jh-modern .jh-tool-header-actions .x-xdemo {
+    flex: 0 0 auto;
+}
+
+body.jh-modern .jh-tool-header-actions .x-other-tools,
+body.jh-modern .jh-tool-header-actions .x-switch,
+body.jh-modern .jh-tool-header-actions .jh-nav-btn,
+body.jh-modern .jh-tool-header-actions .x-xdemo,
+body.jh-modern .jh-tool-header-actions .example-links,
+body.jh-modern .jh-tool-header-actions .x-toolbox,
+body.jh-modern .jh-tool-header-actions .x-gmt-setting {
+    margin: 0 !important;
+    float: none !important;
+}
+
+body.jh-modern .x-a-high,
+body.jh-modern .header-link,
+body.jh-modern .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--jh-text);
+    font-size: 15px;
+    font-weight: 760;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.jh-modern .x-a-high img,
+body.jh-modern .header-link img,
+body.jh-modern .brand-link img {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+body.jh-modern .brand-link img {
+    width: 16px;
+    height: 16px;
+}
+
+body.jh-modern .page-title-suffix,
+body.jh-modern .brand-subtitle,
+body.jh-modern .title-text-wrapper-text {
+    color: var(--jh-text);
+    font-size: 16px;
+    font-weight: 760;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body.jh-modern .page-title-suffix::before,
+body.jh-modern .brand-subtitle::before,
+body.jh-modern .title-text-wrapper-text::before {
+    color: var(--jh-muted);
+}
+
+body.jh-modern .panel-title > span:first-child,
+body.jh-modern .panel-title > .title-text-wrapper,
+body.jh-modern .navbar-brand > .brand-link,
+body.jh-modern .page-header > h1,
+body.jh-modern .page-header > .header-main {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.jh-modern .panel-title > span:first-child,
+body.jh-modern .panel-title > .title-text-wrapper,
+body.jh-modern .page-header > h1 {
+    flex: 1 1 auto;
+}
+
+body.jh-modern .panel-title > span:first-child,
+body.jh-modern .page-header > h1 {
+    margin: 0;
+    color: var(--jh-text);
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 760;
+}
+
+body.jh-modern .x-other-tools,
+body.jh-modern .panel-title > .x-switch,
+body.jh-modern .page-header > .x-switch,
+body.jh-modern .jh-tool-actions > .x-switch {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    float: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--jh-line);
+    background: var(--jh-panel-solid);
+    color: var(--jh-muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+body.jh-modern .mod-head-actions > .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-switch {
+    flex: 0 0 auto;
+}
+
+body.jh-modern .panel-title > .x-other-tools,
+body.jh-modern .panel-title > .x-switch,
+body.jh-modern .page-header > .x-other-tools,
+body.jh-modern .page-header > .x-switch,
+body.jh-modern .mod-head-actions > .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-switch {
+    margin-left: auto;
+}
+
+body.jh-modern .panel-title > .x-switch ~ .x-other-tools,
+body.jh-modern .page-header > .x-switch ~ .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-other-tools,
+body.jh-modern .jh-tool-actions > .x-switch {
+    margin-left: 0;
+}
+
+body.jh-modern .jh-page-tip {
+    margin: 0 0 12px;
+    padding: 11px 14px;
+    border: 1px solid #b9e8d4;
+    border-radius: var(--jh-radius);
+    background: var(--jh-primary-soft);
+    color: #0c6b4b;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.55;
+}
+
+body.jh-modern .x-other-tools,
+body.jh-modern .panel-title > .x-switch,
+body.jh-modern .page-header > .x-switch,
+body.jh-modern .jh-tool-actions > .x-switch {
+    border-color: #b9e8d4;
+    background: var(--jh-primary-soft);
+    color: #0a7a55;
+}
+
+body.jh-modern .x-other-tools:hover {
+    border-color: #7ddcb4;
+    background: #d5f2e6;
+    color: #0c6b4b;
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+body.jh-modern .panel-title > .x-switch:hover,
+body.jh-modern .page-header > .x-switch:hover,
+body.jh-modern .jh-tool-actions > .x-switch:hover {
+    border-color: #7ddcb4;
+    background: #d5f2e6;
+    color: #0c6b4b;
+    box-shadow: none;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+body.jh-modern .icon-plus-circle,
+body.jh-modern .tool-market-badge {
+    display: none;
+}
+
+body.jh-modern .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    margin-right: 4px;
+    border-radius: 999px;
+    background: #d1fae5;
+    color: #047857;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1;
+}
+
+body.jh-modern .label-icon:empty,
+body.jh-modern .search-icon:empty,
+body.jh-modern .jh-search-icon:empty {
+    display: none;
+}
+
+body.jh-modern .panel-body,
+body.jh-modern .tool-panel,
+body.jh-modern .app-container,
+body.jh-modern .regex-visual-debugger,
+body.jh-modern .search-container {
+    border-color: var(--jh-line);
+}
+
+body.jh-modern .panel-body {
+    border: 1px solid var(--jh-line);
+    border-radius: var(--jh-radius);
+    background: var(--jh-panel-solid);
+    box-shadow: var(--jh-shadow);
+}
+
+body.jh-modern #pageContainer > .panel-body {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+body.jh-modern #pageContainer > .panel-body.password-card {
+    max-width: none;
+    margin-top: 0 !important;
+}
+
+body.jh-modern .panel > .panel-body,
+body.jh-modern .panel-body,
+body.jh-modern .app-container,
+body.jh-modern .main-container,
+body.jh-modern .tab-container,
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .regex-visual-debugger,
+body.jh-modern .search-container,
+body.jh-modern .x-wrapper,
+body.jh-modern .main-content,
+body.jh-modern .chart-container,
+body.jh-modern .tips-panel {
+    border: 1px solid var(--jh-line);
+    border-radius: var(--jh-radius);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--jh-shadow);
+}
+
+body.jh-modern .panel > .panel-body,
+body.jh-modern .panel-body,
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .regex-visual-debugger,
+body.jh-modern .search-container,
+body.jh-modern .chart-container,
+body.jh-modern .tips-panel {
+    padding: 14px;
+}
+
+body.jh-modern .app-container,
+body.jh-modern .main-container,
+body.jh-modern .tab-container,
+body.jh-modern .x-wrapper,
+body.jh-modern .main-content {
+    padding: 16px;
+}
+
+body.jh-modern > .app-container {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .chart-container,
+body.jh-modern .tips-panel,
+body.jh-modern .input-panel,
+body.jh-modern .output-panel,
+body.jh-modern .control-panel,
+body.jh-modern .result-panel,
+body.jh-modern .settings-panel,
+body.jh-modern .result-section,
+body.jh-modern .input-section,
+body.jh-modern .option-group,
+body.jh-modern .template-selection,
+body.jh-modern .editor-panel,
+body.jh-modern .advanced-options {
+    border-radius: var(--jh-radius);
+}
+
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .input-panel,
+body.jh-modern .output-panel,
+body.jh-modern .control-panel,
+body.jh-modern .result-panel,
+body.jh-modern .settings-panel,
+body.jh-modern .option-group {
+    border: 1px solid var(--jh-line);
+    background: #fff;
+}
+
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .input-panel,
+body.jh-modern .output-panel,
+body.jh-modern .control-panel,
+body.jh-modern .result-panel,
+body.jh-modern .settings-panel,
+body.jh-modern .option-group {
+    padding: 14px;
+}
+
+body.jh-modern .row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+body.jh-modern [class*="col-"] {
+    min-width: 0;
+}
+
+body.jh-modern h1,
+body.jh-modern h2,
+body.jh-modern h3,
+body.jh-modern h4,
+body.jh-modern h5,
+body.jh-modern .panel-subtitle,
+body.jh-modern .x-panel-title {
+    color: var(--jh-text);
+    letter-spacing: 0;
+}
+
+body.jh-modern h4.x-wd,
+body.jh-modern .panel-subtitle,
+body.jh-modern .x-panel-title,
+body.jh-modern .input-panel h2,
+body.jh-modern .output-panel h2,
+body.jh-modern .control-panel h2,
+body.jh-modern .result-panel h2,
+body.jh-modern .tool-panel h2,
+body.jh-modern .preview-panel h2,
+body.jh-modern .option-group h3,
+body.jh-modern .settings-section h4 {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    margin: 16px 0 10px;
+    color: var(--jh-text);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+body.jh-modern h4.x-wd::after,
+body.jh-modern .panel-subtitle::after,
+body.jh-modern .x-panel-title::after,
+body.jh-modern .input-panel h2::after,
+body.jh-modern .output-panel h2::after,
+body.jh-modern .control-panel h2::after,
+body.jh-modern .result-panel h2::after,
+body.jh-modern .tool-panel h2::after,
+body.jh-modern .preview-panel h2::after,
+body.jh-modern .option-group h3::after {
+    content: "";
+    height: 1px;
+    flex: 1 1 auto;
+    margin-left: 10px;
+    background: var(--jh-line);
+}
+
+body.jh-modern h4.x-wd {
+    border-bottom: 1px solid var(--jh-line);
+    padding-bottom: 8px;
+}
+
+body.jh-modern textarea,
+body.jh-modern input[type="text"],
+body.jh-modern input[type="number"],
+body.jh-modern input[type="password"],
+body.jh-modern input[type="search"],
+body.jh-modern select,
+body.jh-modern .form-control {
+    min-height: 34px;
+    border: 1px solid var(--jh-line-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--jh-text);
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+body.jh-modern textarea,
+body.jh-modern .mod-textarea {
+    line-height: 1.55;
+    resize: vertical;
+}
+
+body.jh-modern textarea:focus,
+body.jh-modern input[type="text"]:focus,
+body.jh-modern input[type="number"]:focus,
+body.jh-modern input[type="password"]:focus,
+body.jh-modern input[type="search"]:focus,
+body.jh-modern select:focus,
+body.jh-modern .form-control:focus {
+    border-color: var(--jh-primary);
+    box-shadow: 0 0 0 3px rgba(13, 150, 104, 0.12);
+}
+
+body.jh-modern input[readonly],
+body.jh-modern textarea[readonly],
+body.jh-modern input[disabled],
+body.jh-modern textarea[disabled] {
+    background: var(--jh-subtle);
+    color: #334155;
+}
+
+body.jh-modern .btn,
+body.jh-modern button {
+    border-radius: 8px;
+    border-width: 1px;
+    font-weight: 800;
+    letter-spacing: 0;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.jh-modern .btn:hover,
+body.jh-modern button:hover {
+    transform: translateY(-1px);
+}
+
+body.jh-modern .btn:active,
+body.jh-modern button:active {
+    transform: translateY(1px);
+}
+
+body.jh-modern a:focus,
+body.jh-modern button:focus,
+body.jh-modern .btn:focus,
+body.jh-modern [role="button"]:focus,
+body.jh-modern input[type="button"]:focus,
+body.jh-modern input[type="submit"]:focus,
+body.jh-modern input[type="reset"]:focus {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+@supports selector(:focus-visible) {
+    body.jh-modern a:focus:not(:focus-visible),
+    body.jh-modern button:focus:not(:focus-visible),
+    body.jh-modern .btn:focus:not(:focus-visible),
+    body.jh-modern [role="button"]:focus:not(:focus-visible),
+    body.jh-modern input[type="button"]:focus:not(:focus-visible),
+    body.jh-modern input[type="submit"]:focus:not(:focus-visible),
+    body.jh-modern input[type="reset"]:focus:not(:focus-visible) {
+        box-shadow: none !important;
+    }
+
+    body.jh-modern a:focus-visible,
+    body.jh-modern button:focus-visible,
+    body.jh-modern .btn:focus-visible,
+    body.jh-modern [role="button"]:focus-visible,
+    body.jh-modern input[type="button"]:focus-visible,
+    body.jh-modern input[type="submit"]:focus-visible,
+    body.jh-modern input[type="reset"]:focus-visible {
+        outline: none !important;
+    }
+
+    body.jh-modern a:focus-visible {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
+    body.jh-modern button:focus-visible,
+    body.jh-modern .btn:focus-visible,
+    body.jh-modern [role="button"]:focus-visible,
+    body.jh-modern input[type="button"]:focus-visible,
+    body.jh-modern input[type="submit"]:focus-visible,
+    body.jh-modern input[type="reset"]:focus-visible,
+    body.jh-modern .example-links a:focus-visible,
+    body.jh-modern .x-toolbox a:focus-visible,
+    body.jh-modern .x-other-tools:focus-visible,
+    body.jh-modern .x-switch:focus-visible,
+    body.jh-modern .jh-nav-btn:focus-visible,
+    body.jh-modern .x-xdemo:focus-visible {
+        box-shadow: inset 0 0 0 2px rgba(13, 150, 104, 0.32) !important;
+        text-decoration: none;
+    }
+}
+
+body.jh-modern .btn-primary,
+body.jh-modern .btn-success,
+body.jh-modern .btn-info {
+    border-color: var(--jh-primary);
+    background: var(--jh-primary);
+    color: #fff;
+}
+
+body.jh-modern .btn-warning {
+    border-color: var(--jh-warning);
+    background: var(--jh-warning-soft);
+    color: var(--jh-warning);
+}
+
+body.jh-modern .btn-danger {
+    border-color: var(--jh-danger);
+    background: var(--jh-danger-soft);
+    color: var(--jh-danger);
+}
+
+body.jh-modern .btn-default,
+body.jh-modern .btn-secondary,
+body.jh-modern .btn-outline {
+    border-color: var(--jh-line-strong);
+    background: #fff;
+    color: #334155;
+}
+
+body.jh-modern table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+body.jh-modern .panel::after,
+body.jh-modern .panel h2::after,
+body.jh-modern .chart-container::after,
+body.jh-modern .tips-panel::after,
+body.jh-modern .tips-panel h3::after,
+body.jh-modern .chart-type-gallery h3::after,
+body.jh-modern .tips-panel li::before {
+    background: var(--jh-primary);
+}
+
+body.jh-modern .chart-type-scroller::-webkit-scrollbar-thumb {
+    background: var(--jh-primary);
+}
+
+body.jh-modern .btn-primary:hover,
+body.jh-modern .jh-btn.jh-btn-primary:hover {
+    background: var(--jh-primary);
+    box-shadow: 0 8px 18px rgba(13, 150, 104, 0.18);
+}
+
+body.jh-modern #generate-btn {
+    animation: none;
+}
+
+body.jh-modern .jh-pm-version {
+    border: 1px solid #b9e8d4;
+    background: #e6f7f0;
+    color: #0a7a55;
+}
+
+body.jh-modern .jh-stat-icon {
+    background: #e6f7f0;
+    color: #0a7a55;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+body.jh-modern .jh-tag.tag-frame {
+    background: #f0fdf4;
+    color: #047857;
+}
+
+body.jh-modern .jh-card.jh-selected {
+    box-shadow: 0 0 0 3px rgba(13, 150, 104, 0.14), var(--shadow);
+}
+
+body.jh-modern .jh-confirm::before {
+    background: var(--jh-primary);
+}
+
+body.jh-modern .jh-confirm-icon {
+    background: #e6f7f0;
+    color: #0a7a55;
+}
+
+/* Tool-specific containment for older standalone pages. */
+body.jh-modern main.container {
+    width: calc(100% - (var(--jh-page-pad) * 2));
+    max-width: none;
+    margin-right: var(--jh-page-pad);
+    margin-left: var(--jh-page-pad);
+    padding: 0;
+}
+
+body.jh-modern main.container .app-container {
+    width: 100%;
+    min-width: 0;
+}
+
+body.jh-modern .sidebar,
+body.jh-modern .main-content,
+body.jh-modern .chart-container,
+body.jh-modern #chart-wrapper,
+body.jh-modern .tips-panel {
+    min-width: 0;
+}
+
+body.jh-modern .main-content {
+    max-width: none;
+}
+
+body.jh-modern canvas#chart-canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+body.jh-modern .chart-type-scroller {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    overflow: visible;
+    white-space: normal;
+    padding-bottom: 0;
+}
+
+body.jh-modern .chart-type-group {
+    display: block;
+    min-width: 0;
+    margin-right: 0;
+}
+
+body.jh-modern .chart-type-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 10px;
+}
+
+body.jh-modern .chart-type-item {
+    width: 100%;
+    min-width: 0;
+}
+
+body.jh-modern .wp-json .mod-json {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    min-height: calc(100vh - 86px);
+    padding: 10px;
+}
+
+body.jh-modern .wp-json .json-examples {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 10px;
+}
+
+body.jh-modern .wp-json .box-wrapper-left,
+body.jh-modern .wp-json .box-wrapper-right {
+    float: none;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: 0;
+}
+
+body.jh-modern .wp-json .CodeMirror,
+body.jh-modern .wp-json .CodeMirror-scroll,
+body.jh-modern .wp-json .mod-textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+body.jh-modern .wp-json .CodeMirror {
+    min-height: calc(100vh - 156px);
+}
+
+@media (max-width: 900px) {
+    body.jh-modern main.container .app-container,
+    body.jh-modern .wp-json .mod-json {
+        grid-template-columns: 1fr;
+    }
+
+    body.jh-modern .app-container {
+        flex-direction: column;
+    }
+}
+
+body.jh-modern .table,
+body.jh-modern table.table {
+    border: 1px solid var(--jh-line);
+    background: #fff;
+}
+
+body.jh-modern .table th,
+body.jh-modern .table td {
+    border-color: var(--jh-line);
+}
+
+body.jh-modern .table thead th,
+body.jh-modern table thead th {
+    background: var(--jh-subtle);
+    color: #475569;
+    font-weight: 900;
+}
+
+body.jh-modern .alert {
+    border-radius: 8px;
+    border-color: var(--jh-line);
+    background: var(--jh-subtle);
+    color: #334155;
+}
+
+body.jh-modern .alert-info {
+    border-color: #b9e8d4;
+    background: var(--jh-primary-soft);
+    color: #0c6b4b;
+}
+
+body.jh-modern .alert-danger {
+    border-color: #fecdd3;
+    background: var(--jh-danger-soft);
+    color: var(--jh-danger);
+}
+
+body.jh-modern .radio label,
+body.jh-modern label {
+    color: #334155;
+}
+
+body.jh-modern .x-xdemo,
+body.jh-modern .reg_link,
+body.jh-modern a {
+    color: var(--jh-primary);
+}
+
+body.jh-modern .x-xdemo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin: 4px 4px 0 0;
+    padding: 0 9px;
+    border: 1px solid #b9e8d4;
+    border-radius: 999px;
+    background: var(--jh-primary-soft);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+body.jh-modern .x-loading,
+body.jh-modern img[alt="loading"] {
+    opacity: 0.72;
+}
+
+@media (max-width: 760px) {
+    body.jh-modern .wrapper,
+    body.jh-modern > .container,
+    body.jh-modern main.container,
+    body.jh-modern .main-navbar {
+        width: 100%;
+        max-width: none;
+        margin-right: 0;
+        margin-left: 0;
+        padding-right: var(--jh-page-gap);
+        padding-left: var(--jh-page-gap);
+    }
+
+    body.jh-modern .main-navbar {
+        width: 100%;
+        margin: 0 0 8px;
+        padding: 8px !important;
+    }
+
+    body.jh-modern > .main-navbar {
+        width: calc(100% - (var(--jh-page-gap) * 2));
+        margin: var(--jh-page-gap) var(--jh-page-gap) var(--jh-page-gap) !important;
+    }
+
+    body.jh-modern > .app-container {
+        width: calc(100% - (var(--jh-page-gap) * 2));
+        margin: 0 var(--jh-page-gap) var(--jh-page-gap);
+        padding: 0;
+    }
+
+    body.jh-modern .main-navbar + .panel,
+    body.jh-modern .main-navbar + .main-container {
+        width: calc(100% - 16px);
+        margin-right: 8px;
+        margin-left: 8px;
+    }
+
+    body.jh-modern .panel-title,
+    body.jh-modern .page-header,
+    body.jh-modern .navbar-brand {
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    body.jh-modern .jh-tool-layout-ready {
+        gap: 8px !important;
+    }
+
+    body.jh-modern .jh-tool-header-actions {
+        max-width: 50vw;
+    }
+
+    body.jh-modern .panel-title > .x-other-tools,
+    body.jh-modern .page-header > .x-other-tools,
+    body.jh-modern .mod-head-actions > .x-other-tools,
+    body.jh-modern .mod-head-actions > .x-other-tools {
+        margin-left: 0;
+    }
+}
+
+/*
+ * JsHelper visual system v2
+ * Shared by every jh-modern tool page. The UUID workbench established the
+ * language; this layer brings the same ink-and-volt system to legacy tools
+ * without changing their DOM contracts or behaviour.
+ */
+body.jh-modern {
+    --jh-page-pad: clamp(14px, 2.4vw, 30px);
+    --jh-page-gap: 16px;
+    --jh-header-height: 64px;
+    --jh-bg: #edf2ec;
+    --jh-panel: #f7faf5;
+    --jh-panel-solid: #f7faf5;
+    --jh-surface-soft: #e3ebe1;
+    --jh-line: #c9d5c5;
+    --jh-line-strong: #9dad98;
+    --jh-text: #162218;
+    --jh-muted: #5d6d61;
+    --jh-faint: #7f8e80;
+    --jh-subtle: #e8eee5;
+    --jh-primary: #4edd9d;
+    --jh-primary-deep: #9cc94f;
+    --jh-primary-soft: rgba(78, 211, 156, 0.22);
+    --jh-success: #79b848;
+    --jh-success-soft: rgba(121, 184, 72, 0.16);
+    --jh-warning: #bd7d36;
+    --jh-warning-soft: rgba(189, 125, 54, 0.15);
+    --jh-danger: #c65d61;
+    --jh-danger-soft: rgba(198, 93, 97, 0.14);
+    --jh-primary-ink: #172315;
+    --primary: #4edd9d;
+    --primary-deep: #9cc94f;
+    --tag-bg: rgba(78, 211, 156, 0.22);
+    --tag-color: #36541d;
+    --bg-grad-1: rgba(78, 211, 156, 0.24);
+    --bg-grad-2: rgba(132, 183, 128, 0.08);
+    --jh-radius: 18px;
+    --jh-shadow: 0 18px 42px rgba(39, 58, 39, 0.07);
+    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    color-scheme: light;
+    background:
+        radial-gradient(circle at 88% -6%, rgba(78, 211, 156, 0.28), transparent 31%),
+        var(--jh-bg);
+    color: var(--jh-text);
+    font-family: "Avenir Next", "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+}
+
+body.jh-modern.theme-dark {
+    --jh-bg: #101611;
+    --jh-panel: #182019;
+    --jh-panel-solid: #182019;
+    --jh-surface-soft: #202b20;
+    --jh-line: #334234;
+    --jh-line-strong: #536552;
+    --jh-text: #eff4e9;
+    --jh-muted: #a2afa0;
+    --jh-faint: #758374;
+    --jh-subtle: #1d281e;
+    --jh-primary: #6fdfae;
+    --jh-primary-deep: #3ecf95;
+    --jh-primary-soft: rgba(56, 201, 143, 0.15);
+    --jh-success: #38c98f;
+    --jh-success-soft: rgba(164, 217, 101, 0.15);
+    --jh-warning: #e0a662;
+    --jh-warning-soft: rgba(224, 166, 98, 0.14);
+    --jh-danger: #ef8586;
+    --jh-danger-soft: rgba(239, 133, 134, 0.14);
+    --jh-primary-ink: #172315;
+    --primary: #6fdfae;
+    --primary-deep: #3ecf95;
+    --tag-bg: rgba(56, 201, 143, 0.15);
+    --tag-color: #6fdfae;
+    --bg-grad-1: rgba(56, 201, 143, 0.12);
+    --bg-grad-2: rgba(100, 150, 100, 0.08);
+    --jh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+    color-scheme: dark;
+    background:
+        radial-gradient(circle at 88% -6%, rgba(56, 201, 143, 0.13), transparent 30%),
+        var(--jh-bg) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .wrapper,
+body.jh-modern > .container,
+body.jh-modern main.container,
+body.jh-modern > .main-container {
+    width: min(100% - (var(--jh-page-pad) * 2), 1440px);
+    max-width: 1440px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+body.jh-modern .wrapper {
+    padding-top: var(--jh-page-pad);
+    padding-bottom: 36px;
+}
+
+body.jh-modern .panel-heading,
+body.jh-modern .page-header,
+body.jh-modern .main-navbar,
+body.jh-modern .jh-unified-header {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    min-height: var(--jh-header-height) !important;
+    margin: 0 0 var(--jh-page-gap) !important;
+    padding: 12px 16px !important;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: var(--jh-radius) !important;
+    background: color-mix(in srgb, var(--jh-panel) 94%, transparent) !important;
+    box-shadow: var(--jh-shadow) !important;
+    backdrop-filter: blur(14px);
+}
+
+body.jh-modern .panel-title,
+body.jh-modern .page-header,
+body.jh-modern .navbar-brand,
+body.jh-modern .mod-head-actions,
+body.jh-modern .jh-tool-layout-ready {
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .jh-tool-brand-link,
+body.jh-modern .x-a-high,
+body.jh-modern .header-link,
+body.jh-modern .brand-link {
+    min-height: 34px;
+    color: var(--jh-text) !important;
+    font-weight: 850;
+}
+
+body.jh-modern .jh-tool-brand-link img,
+body.jh-modern .x-a-high img,
+body.jh-modern .header-link img,
+body.jh-modern .brand-link img,
+body.jh-modern .navbar-brand img {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid var(--jh-line-strong);
+    border-radius: 10px;
+    background: var(--jh-panel-solid);
+}
+
+body.jh-modern .jh-tool-title,
+body.jh-modern .page-title-suffix,
+body.jh-modern .brand-subtitle,
+body.jh-modern .title-text-wrapper-text {
+    color: var(--jh-text) !important;
+    font-size: 17px;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+}
+
+body.jh-modern .panel-body,
+body.jh-modern .tool-panel,
+body.jh-modern .app-container,
+body.jh-modern .main-container,
+body.jh-modern .tab-container,
+body.jh-modern .preview-panel,
+body.jh-modern .regex-visual-debugger,
+body.jh-modern .search-container,
+body.jh-modern .x-wrapper,
+body.jh-modern .main-content,
+body.jh-modern .chart-container,
+body.jh-modern .tips-panel,
+body.jh-modern .input-panel,
+body.jh-modern .output-panel,
+body.jh-modern .control-panel,
+body.jh-modern .result-panel,
+body.jh-modern .settings-panel,
+body.jh-modern .result-section,
+body.jh-modern .input-section,
+body.jh-modern .option-group,
+body.jh-modern .template-selection,
+body.jh-modern .editor-panel,
+body.jh-modern .advanced-options,
+body.jh-modern .x-panel,
+body.jh-modern .x-section,
+body.jh-modern .encode-card,
+body.jh-modern .encode-actions,
+body.jh-modern .tab-content,
+body.jh-modern .category-section,
+body.jh-modern .visual-result,
+body.jh-modern .color-module,
+body.jh-modern .mod-inputs,
+body.jh-modern .box-result,
+body.jh-modern .quick-actions-module,
+body.jh-modern .input-time-module,
+body.jh-modern .current-time-module,
+body.jh-modern .parse-results-module,
+body.jh-modern .input-zone,
+body.jh-modern .output-zone,
+body.jh-modern .result-content,
+body.jh-modern .info-card,
+body.jh-modern .performance-section,
+body.jh-modern .performance-card,
+body.jh-modern .main-inner,
+body.jh-modern .tab-header,
+body.jh-modern .mod-toolbar,
+body.jh-modern .tbl-editor,
+body.jh-modern .special-layout,
+body.jh-modern .preview-container {
+    border-color: var(--jh-line) !important;
+    border-radius: var(--jh-radius) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+body.jh-modern .panel-body,
+body.jh-modern .tool-panel,
+body.jh-modern .preview-panel,
+body.jh-modern .input-panel,
+body.jh-modern .output-panel,
+body.jh-modern .control-panel,
+body.jh-modern .result-panel,
+body.jh-modern .settings-panel,
+body.jh-modern .option-group,
+body.jh-modern .x-section,
+body.jh-modern .info-card {
+    padding: 22px !important;
+}
+
+body.jh-modern h1,
+body.jh-modern h2,
+body.jh-modern h3,
+body.jh-modern h4,
+body.jh-modern h5,
+body.jh-modern label,
+body.jh-modern .panel-subtitle,
+body.jh-modern .x-panel-title,
+body.jh-modern .category-title,
+body.jh-modern .module-label,
+body.jh-modern .x-title {
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern h1,
+body.jh-modern h2,
+body.jh-modern h3,
+body.jh-modern h4 {
+    letter-spacing: -0.035em;
+}
+
+body.jh-modern .panel-subtitle,
+body.jh-modern .x-panel-title,
+body.jh-modern h4.x-wd,
+body.jh-modern .input-panel h2,
+body.jh-modern .output-panel h2,
+body.jh-modern .control-panel h2,
+body.jh-modern .result-panel h2,
+body.jh-modern .tool-panel h2,
+body.jh-modern .preview-panel h2,
+body.jh-modern .option-group h3,
+body.jh-modern .settings-section h4 {
+    min-height: 0;
+    margin: 0 0 16px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--jh-line);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body.jh-modern h4.x-wd::after,
+body.jh-modern .panel-subtitle::after,
+body.jh-modern .x-panel-title::after,
+body.jh-modern .input-panel h2::after,
+body.jh-modern .output-panel h2::after,
+body.jh-modern .control-panel h2::after,
+body.jh-modern .result-panel h2::after,
+body.jh-modern .tool-panel h2::after,
+body.jh-modern .preview-panel h2::after,
+body.jh-modern .option-group h3::after {
+    display: none;
+}
+
+body.jh-modern textarea,
+body.jh-modern input[type="text"],
+body.jh-modern input[type="number"],
+body.jh-modern input[type="password"],
+body.jh-modern input[type="search"],
+body.jh-modern input[type="url"],
+body.jh-modern input[type="email"],
+body.jh-modern select,
+body.jh-modern .form-control,
+body.jh-modern .x-input,
+body.jh-modern .jh-input,
+body.jh-modern .jh-textarea,
+body.jh-modern .jh-select {
+    min-height: 42px;
+    border: 1px solid var(--jh-line-strong) !important;
+    border-radius: 11px !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+    outline: 0;
+}
+
+body.jh-modern textarea {
+    padding: 12px 14px;
+}
+
+body.jh-modern textarea::placeholder,
+body.jh-modern input::placeholder,
+body.jh-modern .form-control::placeholder {
+    color: var(--jh-faint) !important;
+}
+
+body.jh-modern textarea:focus,
+body.jh-modern input:focus,
+body.jh-modern select:focus,
+body.jh-modern .form-control:focus,
+body.jh-modern .x-input:focus,
+body.jh-modern .jh-input:focus,
+body.jh-modern .jh-textarea:focus,
+body.jh-modern .jh-select:focus {
+    border-color: var(--jh-primary) !important;
+    box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
+}
+
+body.jh-modern input[readonly],
+body.jh-modern textarea[readonly],
+body.jh-modern input[disabled],
+body.jh-modern textarea[disabled],
+body.jh-modern select[disabled] {
+    background: var(--jh-subtle) !important;
+    color: var(--jh-muted) !important;
+}
+
+body.jh-modern .btn,
+body.jh-modern .jh-btn,
+body.jh-modern button {
+    min-height: 40px;
+    border-radius: 11px;
+    font-weight: 800;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+body.jh-modern .btn-primary,
+body.jh-modern .btn-success,
+body.jh-modern .btn-info,
+body.jh-modern .jh-btn.jh-btn-primary,
+body.jh-modern #upload,
+body.jh-modern #generate-btn {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern .btn-default,
+body.jh-modern .btn-secondary,
+body.jh-modern .btn-outline,
+body.jh-modern .btn-action,
+body.jh-modern .btn-copy,
+body.jh-modern .quick-btn,
+body.jh-modern .jh-btn:not(.jh-btn-primary) {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern .btn-warning {
+    border-color: var(--jh-warning) !important;
+    background: var(--jh-warning-soft) !important;
+    color: var(--jh-warning) !important;
+}
+
+body.jh-modern .btn-danger,
+body.jh-modern .alert-danger {
+    border-color: var(--jh-danger) !important;
+    background: var(--jh-danger-soft) !important;
+    color: var(--jh-danger) !important;
+}
+
+body.jh-modern .btn:hover,
+body.jh-modern .jh-btn:hover,
+body.jh-modern button:hover {
+    transform: translateY(-1px);
+}
+
+body.jh-modern .btn-primary:hover,
+body.jh-modern .btn-success:hover,
+body.jh-modern .btn-info:hover,
+body.jh-modern .jh-btn.jh-btn-primary:hover,
+body.jh-modern #upload:hover,
+body.jh-modern #generate-btn:hover {
+    border-color: var(--jh-primary-deep) !important;
+    background: var(--jh-primary-deep) !important;
+}
+
+body.jh-modern .x-other-tools,
+body.jh-modern .panel-title > .x-switch,
+body.jh-modern .page-header > .x-switch,
+body.jh-modern .jh-tool-actions > .x-switch,
+body.jh-modern .jh-nav-btn,
+body.jh-modern .jh-tool-header-actions .example-links a,
+body.jh-modern .jh-tool-header-actions .x-toolbox a,
+body.jh-modern .x-xdemo {
+    border-color: var(--jh-line-strong) !important;
+    border-radius: 999px !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .x-other-tools:hover,
+body.jh-modern .panel-title > .x-switch:hover,
+body.jh-modern .page-header > .x-switch:hover,
+body.jh-modern .jh-tool-actions > .x-switch:hover,
+body.jh-modern .jh-nav-btn:hover,
+body.jh-modern .x-xdemo:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .jh-page-tip,
+body.jh-modern .alert,
+body.jh-modern .well,
+body.jh-modern .jh-page-tip {
+    border-color: var(--jh-line) !important;
+    border-radius: 13px !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .table,
+body.jh-modern table,
+body.jh-modern table.table {
+    overflow: hidden;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 14px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .table th,
+body.jh-modern .table td,
+body.jh-modern table th,
+body.jh-modern table td {
+    border-color: var(--jh-line) !important;
+}
+
+body.jh-modern .table thead th,
+body.jh-modern table thead th,
+body.jh-modern thead th {
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern pre,
+body.jh-modern code,
+body.jh-modern kbd,
+body.jh-modern .x-code,
+body.jh-modern .rst-code,
+body.jh-modern .result-code,
+body.jh-modern .output-code,
+body.jh-modern .CodeMirror,
+body.jh-modern .CodeMirror-scroll,
+body.jh-modern .CodeMirror-gutters {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .CodeMirror {
+    border-radius: 13px !important;
+}
+
+body.jh-modern .CodeMirror-cursor {
+    border-left-color: var(--jh-primary) !important;
+}
+
+body.jh-modern .CodeMirror-selected,
+body.jh-modern .CodeMirror-activeline-background {
+    background: var(--jh-primary-soft) !important;
+}
+
+body.jh-modern .cm-keyword,
+body.jh-modern .cm-property { color: #8bd35e !important; }
+body.jh-modern .cm-string { color: #d6e86d !important; }
+body.jh-modern .cm-number { color: #e2b66d !important; }
+body.jh-modern .cm-comment { color: var(--jh-faint) !important; }
+
+body.jh-modern a,
+body.jh-modern .reg_link {
+    color: var(--jh-text);
+}
+
+body.jh-modern a:hover,
+body.jh-modern .reg_link:hover {
+    color: var(--jh-primary-deep);
+}
+
+body.jh-modern ::selection {
+    background: var(--jh-primary);
+    color: var(--jh-primary-ink);
+}
+
+body.jh-modern :focus-visible {
+    outline: 3px solid var(--jh-primary-soft) !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    body.jh-modern .wrapper,
+    body.jh-modern > .container,
+    body.jh-modern main.container,
+    body.jh-modern .main-navbar {
+        width: calc(100% - 24px);
+        margin-right: 12px;
+        margin-left: 12px;
+    }
+
+    body.jh-modern .wrapper {
+        padding-top: 12px;
+        padding-bottom: 24px;
+    }
+
+    body.jh-modern .panel-heading,
+    body.jh-modern .page-header,
+    body.jh-modern .main-navbar,
+    body.jh-modern .jh-unified-header {
+        top: 8px;
+        min-height: 56px !important;
+        padding: 10px 12px !important;
+    }
+
+    body.jh-modern .panel-body,
+    body.jh-modern .tool-panel,
+    body.jh-modern .preview-panel,
+    body.jh-modern .input-panel,
+    body.jh-modern .output-panel,
+    body.jh-modern .control-panel,
+    body.jh-modern .result-panel,
+    body.jh-modern .settings-panel,
+    body.jh-modern .option-group,
+    body.jh-modern .x-section,
+    body.jh-modern .info-card {
+        padding: 16px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.jh-modern *,
+    body.jh-modern *::before,
+    body.jh-modern *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+/* QR workbench surfaces sit outside the generic panel vocabulary. Keep them
+ * in the same Ink + Volt system when their page-specific stylesheet loads. */
+body.jh-modern .qr-topbar,
+body.jh-modern .qr-card,
+body.jh-modern .qr-left,
+body.jh-modern .qr-center,
+body.jh-modern .qr-right,
+body.jh-modern .decoder-left,
+body.jh-modern .decoder-right {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+body.jh-modern .qr-topbar .panel-heading,
+body.jh-modern .qr-card .section-title {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .qr-card .control-panel,
+body.jh-modern .qr-card .upload-panel,
+body.jh-modern #codeSource,
+body.jh-modern #decodeResult,
+body.jh-modern #opt_width,
+body.jh-modern #opt_fc,
+body.jh-modern .x-select {
+    border-color: var(--jh-line-strong) !important;
+    background-color: var(--jh-surface-soft) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .qr-card .x-select,
+body.jh-modern.theme-dark .qr-header-actions .x-switch,
+body.jh-modern.theme-dark .x-other-tools {
+    border-color: var(--jh-primary) !important;
+    background-color: var(--jh-surface-soft) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern.theme-dark .qr-header-actions .x-switch:hover,
+body.jh-modern.theme-dark .x-other-tools:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern #codeSource:focus,
+body.jh-modern #decodeResult:focus,
+body.jh-modern #opt_width:focus,
+body.jh-modern #opt_fc:focus,
+body.jh-modern .x-select:focus,
+body.jh-modern .upload-panel:hover {
+    border-color: var(--jh-primary) !important;
+    box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
+}
+
+body.jh-modern .qr-card .control-item label,
+body.jh-modern .qr-card .drag-drop-text,
+body.jh-modern .qr-card .decoder-tips {
+    color: var(--jh-muted) !important;
+}
+
+body.jh-modern .qr-card .btn-action,
+body.jh-modern .qr-card .qr-recipe-row button,
+body.jh-modern .qr-card .x-icons label {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+body.jh-modern .qr-card .btn-action:hover,
+body.jh-modern .qr-card .qr-recipe-row button:hover,
+body.jh-modern .qr-card .x-icons label:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+}
+
+body.jh-modern #confirm_button,
+body.jh-modern #upload {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern #confirm_button:hover,
+body.jh-modern #upload:hover {
+    border-color: var(--jh-primary-deep) !important;
+    background: var(--jh-primary-deep) !important;
+}
+
+body.jh-modern #preview {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+/* Final contrast pass. A few legacy tool rules carry a more specific
+ * theme-dark selector, so the shared system closes those escape hatches here
+ * with the same tokens and a single Volt accent. */
+html body.jh-modern.theme-dark .panel-heading,
+html body.jh-modern.theme-dark .page-header,
+html body.jh-modern.theme-dark .main-navbar,
+html body.jh-modern.theme-dark .encode-card-head,
+html body.jh-modern.theme-dark .section-title,
+html body.jh-modern.theme-dark .tab-btn.active,
+html body.jh-modern.theme-dark thead th,
+html body.jh-modern.theme-dark .table thead th,
+html body.jh-modern.theme-dark table thead th {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark textarea,
+html body.jh-modern.theme-dark input[type="text"],
+html body.jh-modern.theme-dark input[type="number"],
+html body.jh-modern.theme-dark input[type="password"],
+html body.jh-modern.theme-dark input[type="search"],
+html body.jh-modern.theme-dark input[type="url"],
+html body.jh-modern.theme-dark input[type="email"],
+html body.jh-modern.theme-dark select,
+html body.jh-modern.theme-dark .form-control,
+html body.jh-modern.theme-dark .x-input,
+html body.jh-modern.theme-dark .jh-input,
+html body.jh-modern.theme-dark .jh-textarea,
+html body.jh-modern.theme-dark .jh-select,
+html body.jh-modern.theme-dark .input-textarea,
+html body.jh-modern.theme-dark .output-textarea,
+html body.jh-modern.theme-dark .mod-textarea,
+html body.jh-modern.theme-dark .time-item .time-display,
+html body.jh-modern.theme-dark .CodeMirror {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+html body.jh-modern.theme-dark textarea:focus,
+html body.jh-modern.theme-dark input:focus,
+html body.jh-modern.theme-dark select:focus,
+html body.jh-modern.theme-dark .form-control:focus,
+html body.jh-modern.theme-dark .x-input:focus,
+html body.jh-modern.theme-dark .jh-input:focus,
+html body.jh-modern.theme-dark .jh-textarea:focus,
+html body.jh-modern.theme-dark .jh-select:focus,
+html body.jh-modern.theme-dark .input-textarea:focus,
+html body.jh-modern.theme-dark .output-textarea:focus {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-surface-raised) !important;
+    box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
+}
+
+html body.jh-modern.theme-dark textarea::placeholder,
+html body.jh-modern.theme-dark input::placeholder,
+html body.jh-modern.theme-dark .form-control::placeholder {
+    color: var(--jh-faint) !important;
+}
+
+html body.jh-modern.theme-dark input[readonly],
+html body.jh-modern.theme-dark textarea[readonly],
+html body.jh-modern.theme-dark input[disabled],
+html body.jh-modern.theme-dark textarea[disabled],
+html body.jh-modern.theme-dark select[disabled] {
+    background: var(--jh-subtle) !important;
+    color: var(--jh-muted) !important;
+}
+
+html body.jh-modern.theme-dark .btn-default,
+html body.jh-modern.theme-dark .btn-secondary,
+html body.jh-modern.theme-dark .btn-outline,
+html body.jh-modern.theme-dark .btn-action,
+html body.jh-modern.theme-dark .radix-tips,
+html body.jh-modern.theme-dark .encode-pill span,
+html body.jh-modern.theme-dark .x-xdemo,
+html body.jh-modern.theme-dark .tab-btn,
+html body.jh-modern.theme-dark .regex-item,
+html body.jh-modern.theme-dark .btn-copy,
+html body.jh-modern.theme-dark .quick-btn,
+html body.jh-modern.theme-dark ul.box-tools li.x-addtool,
+html body.jh-modern.theme-dark .x-sidebar ul li,
+html body.jh-modern.theme-dark .nav-tabs > li > a,
+html body.jh-modern.theme-dark .example-links a,
+html body.jh-modern.theme-dark .x-toolbox a {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+html body.jh-modern.theme-dark .btn-primary,
+html body.jh-modern.theme-dark .btn-success,
+html body.jh-modern.theme-dark .btn-info,
+html body.jh-modern.theme-dark #upload,
+html body.jh-modern.theme-dark #generate-btn,
+html body.jh-modern.theme-dark .regex-item:hover,
+html body.jh-modern.theme-dark .regex-item:focus,
+html body.jh-modern.theme-dark .btn-copy:hover,
+html body.jh-modern.theme-dark .radix-tips:hover,
+html body.jh-modern.theme-dark .quick-btn:hover,
+html body.jh-modern.theme-dark ul.box-tools li.x-addtool:hover,
+html body.jh-modern.theme-dark .x-sidebar ul li:hover,
+html body.jh-modern.theme-dark .x-sidebar ul li.x-selected,
+html body.jh-modern.theme-dark .nav-tabs > li.active > a,
+html body.jh-modern.theme-dark .nav-tabs > li.active > a:hover,
+html body.jh-modern.theme-dark .nav-tabs > li.active > a:focus,
+html body.jh-modern.theme-dark .nav-tabs > li > a:hover,
+html body.jh-modern.theme-dark .mod-radios input[type="radio"]:checked + label {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+    box-shadow: none !important;
+}
+
+html body.jh-modern.theme-dark .x-other-tools,
+html body.jh-modern.theme-dark .panel-title > .x-switch,
+html body.jh-modern.theme-dark .page-header > .x-switch,
+html body.jh-modern.theme-dark .jh-tool-actions > .x-switch,
+html body.jh-modern.theme-dark .jh-nav-btn {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark .x-other-tools:hover,
+html body.jh-modern.theme-dark .panel-title > .x-switch:hover,
+html body.jh-modern.theme-dark .page-header > .x-switch:hover,
+html body.jh-modern.theme-dark .jh-tool-actions > .x-switch:hover,
+html body.jh-modern.theme-dark .jh-nav-btn:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark .jh-page-tip,
+html body.jh-modern.theme-dark .alert-info,
+html body.jh-modern.theme-dark .well,
+html body.jh-modern.theme-dark .x-tips,
+html body.jh-modern.theme-dark .tips-panel {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark .jh-byte-control,
+html body.jh-modern.theme-dark .jh-byte-summary,
+html body.jh-modern.theme-dark .jh-byte-table-panel,
+html body.jh-modern.theme-dark .jh-byte-result-main,
+html body.jh-modern.theme-dark .jh-byte-empty,
+html body.jh-modern.theme-dark .jh-byte-preset,
+html body.jh-modern.theme-dark .jh-byte-table {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-modern.theme-dark .jh-byte-result-main {
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-primary) !important;
+}
+
+html body.jh-modern.theme-dark .jh-byte-empty {
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-modern.theme-dark .jh-byte-empty-mark,
+html body.jh-modern.theme-dark .jh-byte-table tbody > tr > td:last-child {
+    color: var(--jh-primary) !important;
+}
+
+html body.jh-modern:not(.theme-dark) .panel-heading,
+html body.jh-modern:not(.theme-dark) .page-header,
+html body.jh-modern:not(.theme-dark) .main-navbar,
+html body.jh-modern:not(.theme-dark) .section-title,
+html body.jh-modern:not(.theme-dark) textarea,
+html body.jh-modern:not(.theme-dark) input,
+html body.jh-modern:not(.theme-dark) select,
+html body.jh-modern:not(.theme-dark) .form-control,
+html body.jh-modern:not(.theme-dark) .CodeMirror {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern:not(.theme-dark) textarea,
+html body.jh-modern:not(.theme-dark) input,
+html body.jh-modern:not(.theme-dark) select,
+html body.jh-modern:not(.theme-dark) .form-control,
+html body.jh-modern:not(.theme-dark) .CodeMirror {
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-modern:not(.theme-dark) .btn-primary,
+html body.jh-modern:not(.theme-dark) .btn-success,
+html body.jh-modern:not(.theme-dark) .btn-info,
+html body.jh-modern:not(.theme-dark) #upload,
+html body.jh-modern:not(.theme-dark) #generate-btn {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Tool surfaces v3
+ *
+ * The shared tokens establish the Ink + Volt language. This layer is about
+ * composition: each tool gets a layout that mirrors its actual job instead
+ * of inheriting one generic stack of panels.
+ * ------------------------------------------------------------------------- */
+html body.jh-tool-surface:not(.uuid-tool-surface) {
+    min-height: 100dvh;
+    background:
+        radial-gradient(circle at 92% -10%, rgba(56, 201, 143, 0.16), transparent 28%),
+        radial-gradient(circle at -8% 18%, rgba(88, 127, 91, 0.12), transparent 26%),
+        var(--jh-bg);
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .wrapper,
+html body.jh-tool-surface:not(.uuid-tool-surface) > .container,
+html body.jh-tool-surface:not(.uuid-tool-surface) main.container {
+    width: min(calc(100% - 32px), 1440px);
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .wrapper {
+    padding-top: 16px;
+    padding-bottom: 36px;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .panel-heading,
+html body.jh-tool-surface:not(.uuid-tool-surface) .page-header,
+html body.jh-tool-surface:not(.uuid-tool-surface) .main-navbar,
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-unified-header {
+    position: relative;
+    top: auto;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 64px !important;
+    margin-bottom: 16px !important;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(110deg, rgba(56, 201, 143, 0.05), transparent 42%),
+        color-mix(in srgb, var(--jh-panel) 96%, transparent) !important;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .panel-heading::after,
+html body.jh-tool-surface:not(.uuid-tool-surface) .page-header::after,
+html body.jh-tool-surface:not(.uuid-tool-surface) .main-navbar::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    width: 22%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--jh-primary));
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .panel-body,
+html body.jh-tool-surface:not(.uuid-tool-surface) .main-container,
+html body.jh-tool-surface:not(.uuid-tool-surface) .tab-container {
+    border-radius: 22px !important;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .section-title,
+html body.jh-tool-surface:not(.uuid-tool-surface) .encode-card-head,
+html body.jh-tool-surface:not(.uuid-tool-surface) .output-header,
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-byte-section-head {
+    position: relative;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .section-title::after,
+html body.jh-tool-surface:not(.uuid-tool-surface) .encode-card-head::after,
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-byte-section-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 34px;
+    height: 2px;
+    background: var(--jh-primary);
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-tool-header-actions,
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-tool-actions,
+html body.jh-tool-surface:not(.uuid-tool-surface) .navbar-actions {
+    gap: 8px;
+}
+
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-tool-header-actions > *,
+html body.jh-tool-surface:not(.uuid-tool-surface) .jh-tool-actions > *,
+html body.jh-tool-surface:not(.uuid-tool-surface) .navbar-actions > * {
+    white-space: nowrap;
+}
+
+/* JSON Diff: two deliberate source lanes with a compact command strip. */
+html body.jh-tool--json-diff .panel-body.mod-json {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(520px, calc(100dvh - 178px));
+    gap: 14px;
+    min-height: 0;
+    padding: 16px !important;
+}
+
+html body.jh-tool--json-diff .panel-body.mod-json::before,
+html body.jh-tool--json-diff .panel-body.mod-json::after,
+html body.jh-tool--en-decode .mod-endecode::before,
+html body.jh-tool--en-decode .mod-endecode::after,
+html body.jh-tool--excel2json .excel2json-flex-panel::before,
+html body.jh-tool--excel2json .excel2json-flex-panel::after,
+html body.jh-tool--image-base64 .image-base64-layout::before,
+html body.jh-tool--image-base64 .image-base64-layout::after,
+html body.jh-tool--image-base64 .base64-image-layout::before,
+html body.jh-tool--image-base64 .base64-image-layout::after {
+    display: none !important;
+    content: none !important;
+}
+
+html body.jh-tool--json-diff .panel-body.mod-json .json-examples {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 4px 10px;
+    border-bottom: 1px solid var(--jh-line);
+}
+
+html body.jh-tool--json-diff .box-wrapper-left,
+html body.jh-tool--json-diff .box-wrapper-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    float: none;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0 !important;
+    border: 1px solid var(--jh-line);
+    border-radius: 18px;
+    background: var(--jh-panel);
+    overflow: hidden;
+    height: 100%;
+    min-height: 520px;
+}
+
+html body.jh-tool--json-diff .box-wrapper-left::before,
+html body.jh-tool--json-diff .box-wrapper-right::before {
+    display: block;
+    flex: 0 0 42px;
+    padding: 13px 16px 0;
+    color: var(--jh-muted);
+    font: 800 10px/1 var(--jh-mono);
+    letter-spacing: 0.16em;
+}
+
+html body.jh-tool--json-diff .box-wrapper-left::before { content: "INPUT A"; }
+html body.jh-tool--json-diff .box-wrapper-right::before { content: "INPUT B"; }
+
+html body.jh-tool--json-diff .box-wrapper-left .CodeMirror,
+html body.jh-tool--json-diff .box-wrapper-right .CodeMirror,
+html body.jh-tool--json-diff .box-wrapper-left .CodeMirror-scroll,
+html body.jh-tool--json-diff .box-wrapper-right .CodeMirror-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+html body.jh-tool--json-diff .box-wrapper-left .CodeMirror,
+html body.jh-tool--json-diff .box-wrapper-right .CodeMirror {
+    background: var(--jh-surface-soft) !important;
+}
+
+/* Encoding is a command deck: source and output occupy the main lane,
+ * conversion methods stay in a scrollable rail on the side. */
+html body.jh-tool--en-decode .mod-endecode {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas:
+        "source methods"
+        "result methods";
+    gap: 14px;
+    min-height: calc(100dvh - 128px);
+    grid-template-rows: minmax(300px, 1fr) minmax(180px, auto);
+    padding: 16px !important;
+    align-items: stretch;
+}
+
+html body.jh-tool--en-decode .encode-input-card {
+    grid-area: source;
+    min-height: 310px;
+}
+
+html body.jh-tool--en-decode .encode-options-card {
+    grid-area: methods;
+    position: static !important;
+    width: auto !important;
+    max-height: calc(100dvh - 160px);
+    height: 100%;
+    overflow: auto;
+    scrollbar-color: var(--jh-line-strong) transparent;
+}
+
+html body.jh-tool--en-decode .encode-empty-card {
+    grid-area: result;
+    min-height: 220px;
+    align-self: stretch;
+}
+
+html body.jh-tool--en-decode .encode-pill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html body.jh-tool--en-decode .encode-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 0 -22px -22px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--jh-line);
+    background: color-mix(in srgb, var(--jh-panel) 96%, transparent);
+    backdrop-filter: blur(12px);
+}
+
+/* The legacy encoder stylesheet deliberately uses a left rail and therefore
+ * has a stronger selector. Repeat the structural overrides with the modern
+ * identity in the selector so the new grid remains the source of truth. */
+html body.jh-modern.jh-tool--en-decode .mod-endecode {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 360px !important;
+    grid-template-rows: minmax(300px, 1fr) minmax(180px, auto) !important;
+    grid-template-areas: "source methods" "result methods" !important;
+    min-height: calc(100dvh - 128px) !important;
+    padding: 16px !important;
+}
+
+html body.jh-modern.jh-tool--en-decode .encode-input-card {
+    grid-area: source !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+html body.jh-modern.jh-tool--en-decode .encode-options-card {
+    position: static !important;
+    grid-area: methods !important;
+    width: auto !important;
+    height: 100% !important;
+    max-height: calc(100dvh - 160px) !important;
+    margin: 0 !important;
+}
+
+html body.jh-modern.jh-tool--en-decode .encode-empty-card {
+    grid-area: result !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+/* Markdown is an editor, not a generic panel. Keep toolbar, canvas and
+ * statusbar in one bounded workbench so the writing area gets the height. */
+html body.jh-tool--html2markdown .mod-markdown {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: calc(100dvh - 112px);
+    padding: 10px !important;
+    gap: 0;
+    overflow: hidden;
+}
+
+html body.jh-tool--html2markdown .mod-toolbar {
+    grid-row: 1;
+    border: 1px solid var(--jh-line);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--jh-surface-soft);
+}
+
+html body.jh-tool--html2markdown .mod-editor,
+html body.jh-tool--html2markdown .markdown-body {
+    min-height: 0;
+    height: auto !important;
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--html2markdown .mod-editor {
+    border-left: 1px solid var(--jh-line);
+}
+
+html body.jh-tool--html2markdown .mod-statusbar {
+    grid-row: 3;
+    border: 1px solid var(--jh-line);
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+    background: var(--jh-panel);
+}
+
+/* Base64: the uploaded asset is the visual anchor, the string output is a
+ * readable result lane. */
+html body.jh-tool--image-base64 .mod-imagebase64,
+html body.jh-tool--image-base64 .mod-base64image {
+    min-height: calc(100dvh - 128px);
+    padding: 16px !important;
+}
+
+html body.jh-tool--image-base64 .image-base64-layout,
+html body.jh-tool--image-base64 .base64-image-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 16px;
+    min-height: calc(100dvh - 178px);
+}
+
+html body.jh-tool--image-base64 .upload-section,
+html body.jh-tool--image-base64 .result-section,
+html body.jh-tool--image-base64 .input-section,
+html body.jh-tool--image-base64 .preview-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 18px;
+    border: 1px solid var(--jh-line);
+    border-radius: 18px;
+    background: var(--jh-panel);
+}
+
+html body.jh-tool--image-base64 .upload-section .x-panel,
+html body.jh-tool--image-base64 .preview-section .x-panel,
+html body.jh-tool--image-base64 #base64Result,
+html body.jh-tool--image-base64 #base64Input {
+    flex: 1 1 auto;
+    min-height: 340px;
+}
+
+html body.jh-tool--image-base64 .x-result-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 12px;
+}
+
+/* Excel and CSV use two equal document lanes, with actions fixed to each
+ * lane header so the output never feels detached from its source. */
+html body.jh-tool--excel2json .excel2json-flex-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    min-height: calc(100dvh - 170px);
+    padding: 16px !important;
+}
+
+html body.jh-tool--excel2json .input-zone,
+html body.jh-tool--excel2json .output-zone {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 16px;
+    border: 1px solid var(--jh-line);
+    border-radius: 18px;
+    background: var(--jh-panel);
+}
+
+html body.jh-tool--excel2json .input-textarea,
+html body.jh-tool--excel2json .output-textarea {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 480px;
+}
+
+html body.jh-tool--excel2json .input-ops-row,
+html body.jh-tool--excel2json .output-header-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 12px;
+}
+
+/* QR gets a clear three-lane studio rather than a tall empty rectangle. */
+html body.jh-tool--qr-code .panel-body.mod-json {
+    padding: 16px !important;
+}
+
+html body.jh-tool--qr-code .qr-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.68fr) minmax(0, 1fr);
+    gap: 14px;
+    min-height: calc(100dvh - 170px);
+}
+
+html body.jh-tool--qr-code .qr-card {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+html body.jh-tool--qr-code .qr-left .mod-textarea,
+html body.jh-tool--qr-code .qr-right #preview {
+    min-height: 560px;
+}
+
+html body.jh-tool--qr-code .qr-center .control-panel {
+    height: auto;
+    min-height: 360px;
+    padding: 18px;
+}
+
+/* Color conversion benefits from one larger source module and two compact
+ * output modules. It is intentionally not a row of four identical cards. */
+html body.jh-tool--trans-color .modules-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.94fr 0.94fr;
+    grid-template-areas:
+        "hex rgb hsl"
+        "hex hsv hsv";
+    gap: 16px;
+    align-items: stretch;
+}
+
+html body.jh-tool--trans-color .module-hex { grid-area: hex; }
+html body.jh-tool--trans-color .module-rgb { grid-area: rgb; }
+html body.jh-tool--trans-color .module-hsl { grid-area: hsl; }
+html body.jh-tool--trans-color .module-hsv { grid-area: hsv; }
+
+html body.jh-tool--trans-color .color-module {
+    min-width: 0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--jh-panel), var(--jh-surface-soft)) !important;
+}
+
+html body.jh-tool--trans-color .global-alpha-slider {
+    display: grid;
+    grid-template-columns: auto minmax(180px, 560px) auto;
+    align-items: center;
+    gap: 14px;
+    max-width: 760px;
+    padding: 14px 16px;
+    border: 1px solid var(--jh-line);
+    border-radius: 14px;
+    background: var(--jh-panel);
+}
+
+/* Timestamp: each conversion is a quiet module, while the world clock gets
+ * a dedicated full-width table treatment. */
+html body.jh-tool--timestamp .mod-stamp {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px !important;
+}
+
+html body.jh-tool--timestamp .mod-stamp > .x-wd {
+    margin: 0;
+    padding: 16px 18px 10px;
+    border: 1px solid var(--jh-line);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--jh-surface-soft);
+}
+
+html body.jh-tool--timestamp .mod-stamp > .x-cnt,
+html body.jh-tool--timestamp .mod-stamp > .row.x-cnt {
+    min-height: 120px;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--jh-line);
+    border-radius: 0 0 16px 16px;
+    background: var(--jh-panel);
+}
+
+html body.jh-tool--timestamp .mod-stamp > .x-wd:nth-last-of-type(1),
+html body.jh-tool--timestamp .mod-stamp > table {
+    grid-column: 1 / -1;
+}
+
+html body.jh-tool--timestamp .mod-stamp > table {
+    margin: 0;
+    width: 100%;
+}
+
+html body.jh-tool--timestamp .mod-stamp > table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--jh-surface-soft) 68%, transparent);
+}
+
+html body.jh-modern.jh-tool--timestamp .mod-stamp {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 16px !important;
+}
+
+html body.jh-modern.jh-tool--timestamp .mod-stamp::before,
+html body.jh-modern.jh-tool--timestamp .mod-stamp::after {
+    display: none !important;
+    content: none !important;
+}
+
+html body.jh-modern.jh-tool--timestamp .jh-time-card {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--jh-line);
+    border-radius: 16px;
+    background: var(--jh-panel);
+}
+
+html body.jh-modern.jh-tool--timestamp .jh-time-card .x-wd {
+    margin: 0 !important;
+    padding: 15px 18px 11px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-modern.jh-tool--timestamp .jh-time-card > .x-cnt,
+html body.jh-modern.jh-tool--timestamp .jh-time-card > .row.x-cnt {
+    flex: 1 1 auto;
+    min-height: 126px;
+    margin: 0 !important;
+    padding: 18px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+html body.jh-modern.jh-tool--timestamp .jh-time-world-clock {
+    grid-column: 1 / -1;
+}
+
+html body.jh-modern.jh-tool--timestamp .jh-time-world-clock table {
+    width: 100%;
+    margin: 0;
+}
+
+/* Regex reference is a catalogue. Put the category label in a rail and let
+ * the patterns flow in a responsive grid. */
+html body.jh-tool--regexp .tab-container {
+    padding: 16px !important;
+}
+
+html body.jh-tool--regexp .regex-visual-debugger {
+    padding: 22px !important;
+    border-radius: 20px;
+    background: linear-gradient(140deg, var(--jh-panel), var(--jh-surface-soft)) !important;
+}
+
+html body.jh-tool--regexp .category-section {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--jh-line);
+    background: transparent !important;
+}
+
+html body.jh-tool--regexp .category-title {
+    position: sticky;
+    top: 84px;
+    margin: 0;
+    padding: 10px 0 0 14px;
+    border-left: 2px solid var(--jh-primary);
+    color: var(--jh-text);
+    font-size: 16px;
+}
+
+html body.jh-tool--regexp .category-btn-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+html body.jh-tool--regexp .regex-item {
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+}
+
+/* Datetime calculator already has a good information model. Give its tab
+ * bar and result stack the same sense of depth as the UUID workbench. */
+html body.jh-tool--datetime-calc .tab-content,
+html body.jh-tool--datetime-calc .tab-container {
+    padding: 16px !important;
+}
+
+html body.jh-tool--datetime-calc .tab-content.active {
+    border-radius: 20px;
+    background: linear-gradient(140deg, var(--jh-panel), var(--jh-surface-soft)) !important;
+}
+
+html body.jh-tool--datetime-calc .quick-actions-module,
+html body.jh-tool--datetime-calc .input-time-module,
+html body.jh-tool--datetime-calc .current-time-module,
+html body.jh-tool--datetime-calc .parse-results-module {
+    min-height: 0;
+    border-radius: 18px !important;
+}
+
+/* Small conversion tools should still feel intentional when their content is
+ * short. Use an asymmetric control/result split instead of empty whitespace. */
+html body.jh-tool--byte-unit .jh-byte-layout,
+html body.jh-tool--trans-radix .special-layout,
+html body.jh-tool--websocket .x-wrapper,
+html body.jh-tool--postman .special-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr) !important;
+    gap: 16px;
+}
+
+html body.jh-tool--byte-unit .jh-byte-panel,
+html body.jh-tool--trans-radix .panel-body,
+html body.jh-tool--websocket .panel-body,
+html body.jh-tool--postman .panel-body {
+    padding: 16px !important;
+}
+
+html body.jh-tool--byte-unit .jh-byte-result-main {
+    min-height: 150px;
+    display: grid;
+    place-items: center start;
+    padding: 22px;
+    border-radius: 16px;
+    font-size: clamp(24px, 3vw, 42px);
+    letter-spacing: -0.04em;
+}
+
+html body.jh-tool--websocket .x-wrapper,
+html body.jh-tool--postman .special-layout {
+    align-items: stretch;
+}
+
+html body.jh-tool--websocket textarea,
+html body.jh-tool--postman textarea {
+    min-height: 170px;
+}
+
+/* Compact tools (password, crontab, code formatters) get a centered command
+ * card with a visible result zone, not a page-sized empty canvas. */
+html body.jh-tool--password .panel-body,
+html body.jh-tool--crontab .panel-body,
+html body.jh-tool--code-beautify .panel-body,
+html body.jh-tool--code-compress .panel-body {
+    max-width: none;
+    min-height: 0;
+    padding: 18px !important;
+}
+
+html body.jh-tool--password .panel-body > *,
+html body.jh-tool--crontab .panel-body > * {
+    max-width: 980px;
+    margin-inline: auto;
+}
+
+html body.jh-tool--code-beautify .form-control,
+html body.jh-tool--code-compress .CodeMirror,
+html body.jh-tool--code-compress textarea {
+    min-height: 460px;
+}
+
+html body.jh-tool--code-beautify .mod-json,
+html body.jh-tool--code-compress .mod-json {
+    display: grid;
+    grid-template-rows: minmax(420px, 1fr) auto;
+    gap: 16px;
+}
+
+@media (max-width: 980px) {
+    html body.jh-tool--json-diff .panel-body.mod-json,
+    html body.jh-tool--excel2json .excel2json-flex-panel,
+    html body.jh-tool--image-base64 .image-base64-layout,
+    html body.jh-tool--image-base64 .base64-image-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    html body.jh-tool--en-decode .mod-endecode {
+        grid-template-columns: 1fr;
+        grid-template-areas: "source" "methods" "result";
+    }
+
+    html body.jh-tool--en-decode .encode-options-card {
+        max-height: none;
+    }
+
+    html body.jh-tool--qr-code .qr-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    html body.jh-tool--qr-code .qr-right {
+        grid-column: 1 / -1;
+    }
+
+    html body.jh-tool--trans-color .modules-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "hex hex" "rgb hsl" "hsv hsv";
+    }
+
+    html body.jh-tool--timestamp .mod-stamp {
+        grid-template-columns: 1fr;
+    }
+
+    html body.jh-modern.jh-tool--timestamp .jh-time-world-clock {
+        grid-column: 1;
+    }
+
+    html body.jh-tool--timestamp .mod-stamp > table,
+    html body.jh-tool--timestamp .mod-stamp > .x-wd {
+        grid-column: 1;
+    }
+
+    html body.jh-tool--regexp .category-section {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    html body.jh-tool--regexp .category-title {
+        position: static;
+    }
+
+    html body.jh-tool--byte-unit .jh-byte-layout,
+    html body.jh-tool--trans-radix .special-layout,
+    html body.jh-tool--websocket .x-wrapper,
+    html body.jh-tool--postman .special-layout {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    html body.jh-tool-surface:not(.uuid-tool-surface) .wrapper,
+    html body.jh-tool-surface:not(.uuid-tool-surface) > .container,
+    html body.jh-tool-surface:not(.uuid-tool-surface) main.container {
+        width: calc(100% - 20px);
+    }
+
+    html body.jh-tool-surface:not(.uuid-tool-surface) .panel-heading,
+    html body.jh-tool-surface:not(.uuid-tool-surface) .page-header,
+    html body.jh-tool-surface:not(.uuid-tool-surface) .main-navbar {
+        min-height: 56px !important;
+        padding: 10px 12px !important;
+        border-radius: 16px !important;
+    }
+
+    html body.jh-tool--json-diff .panel-body.mod-json {
+        grid-template-columns: 1fr;
+    }
+
+    html body.jh-tool--qr-code .qr-layout,
+    html body.jh-tool--trans-color .modules-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+    }
+
+    html body.jh-tool--trans-color .module-hex,
+    html body.jh-tool--trans-color .module-rgb,
+    html body.jh-tool--trans-color .module-hsl,
+    html body.jh-tool--trans-color .module-hsv {
+        grid-area: auto;
+    }
+
+    html body.jh-tool--regexp .category-btn-group {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * Tool surfaces v4 — the remaining legacy workspaces
+ *
+ * The generator page set already speaks Ink + Volt.  These compositions bring
+ * the same editorial rhythm to the less frequently used tools without
+ * rewriting their Vue/jQuery contracts.  The rules are deliberately scoped
+ * by the runtime tool identity added in tool-layout.js.
+ * ------------------------------------------------------------------------- */
+
+html body.jh-modern.jh-tool-surface .panel,
+html body.jh-modern.jh-tool-surface .x-panel,
+html body.jh-modern.jh-tool-surface .result-panel,
+html body.jh-modern.jh-tool-surface .tool-panel,
+html body.jh-modern.jh-tool-surface .preview-panel,
+html body.jh-modern.jh-tool-surface .chart-container {
+    border-color: var(--jh-line) !important;
+    border-radius: 20px !important;
+    background: color-mix(in srgb, var(--jh-panel) 96%, transparent) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-modern.jh-tool-surface button,
+html body.jh-modern.jh-tool-surface .btn,
+html body.jh-modern.jh-tool-surface input,
+html body.jh-modern.jh-tool-surface select,
+html body.jh-modern.jh-tool-surface textarea {
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+html body.jh-modern.jh-tool-surface button:focus-visible,
+html body.jh-modern.jh-tool-surface input:focus-visible,
+html body.jh-modern.jh-tool-surface select:focus-visible,
+html body.jh-modern.jh-tool-surface textarea:focus-visible {
+    outline: 0;
+    border-color: var(--jh-primary) !important;
+    box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
+}
+
+/* Mock data: a narrow command rail beside an intentionally generous output
+ * canvas.  The result stays legible when the generated payload is long. */
+html body.jh-tool--mock-data .panel-body {
+    padding: 18px !important;
+}
+
+html body.jh-tool--mock-data .main-content-layout {
+    display: grid !important;
+    grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+    min-height: calc(100dvh - 178px);
+}
+
+html body.jh-tool--mock-data .config-section,
+html body.jh-tool--mock-data .result-section {
+    min-width: 0;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 18px;
+    background: var(--jh-panel) !important;
+}
+
+html body.jh-tool--mock-data .config-section {
+    padding: 18px !important;
+    overflow: auto;
+    scrollbar-color: var(--jh-line-strong) transparent;
+}
+
+html body.jh-tool--mock-data .result-section {
+    padding: 12px !important;
+}
+
+html body.jh-tool--mock-data .result-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+html body.jh-tool--mock-data .template-section.template-top,
+html body.jh-tool--mock-data .data-type-section,
+html body.jh-tool--mock-data .data-content,
+html body.jh-tool--mock-data .generate-config {
+    padding: 14px !important;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 14px;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--mock-data .template-section.template-top,
+html body.jh-tool--mock-data .data-type-section,
+html body.jh-tool--mock-data .data-content {
+    margin-bottom: 12px !important;
+}
+
+html body.jh-tool--mock-data .template-section.template-top h4,
+html body.jh-tool--mock-data .data-type-section h4,
+html body.jh-tool--mock-data .field-group h5 {
+    margin: 0 0 10px !important;
+    color: var(--jh-text) !important;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+html body.jh-tool--mock-data .template-buttons,
+html body.jh-tool--mock-data .action-buttons-top,
+html body.jh-tool--mock-data .data-type-tabs {
+    gap: 8px !important;
+}
+
+html body.jh-tool--mock-data .action-buttons-top {
+    margin: 0 0 12px !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid var(--jh-line);
+}
+
+html body.jh-tool--mock-data .data-type-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html body.jh-tool--mock-data .data-tab {
+    min-height: 38px;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 10px !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-muted) !important;
+}
+
+html body.jh-tool--mock-data .data-tab.active {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+}
+
+html body.jh-tool--mock-data .field-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+
+html body.jh-tool--mock-data .field-row label {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--jh-panel) 76%, transparent);
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--mock-data .field-row label:hover {
+    border-color: var(--jh-line-strong);
+}
+
+html body.jh-tool--mock-data .field-row input {
+    accent-color: var(--jh-primary);
+}
+
+html body.jh-tool--mock-data .result-header {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--mock-data .result-header h4 {
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--mock-data .result-content {
+    flex: 1 1 auto;
+    min-height: 520px;
+    background: #111a12 !important;
+}
+
+html body.jh-tool--mock-data .result-content pre {
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 20px !important;
+    color: #d8f2af !important;
+    font: 13px/1.75 var(--jh-mono);
+}
+
+/* Page Monkey: make the script catalogue read like a small product surface,
+ * not a form with a toolbar attached. */
+html body.jh-tool--page-monkey .jh-subbar {
+    width: min(calc(100% - 48px), 1380px);
+    margin: 0 auto 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 16px;
+    background: var(--jh-panel) !important;
+    box-shadow: var(--jh-shadow);
+}
+
+html body.jh-tool--page-monkey .jh-main {
+    width: min(calc(100% - 48px), 1380px);
+    max-width: none;
+    padding: 0 0 34px;
+}
+
+html body.jh-tool--page-monkey .jh-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+html body.jh-tool--page-monkey .jh-stat,
+html body.jh-tool--page-monkey .jh-filter-bar,
+html body.jh-tool--page-monkey .jh-card,
+html body.jh-tool--page-monkey .jh-empty,
+html body.jh-tool--page-monkey .jh-editor {
+    border-color: var(--jh-line) !important;
+    border-radius: 18px !important;
+    background: var(--jh-panel) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-tool--page-monkey .jh-stat {
+    min-height: 82px;
+    padding: 14px 16px;
+}
+
+html body.jh-tool--page-monkey .jh-stat-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--jh-line);
+    border-radius: 12px;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-primary) !important;
+    font: 800 11px/1 var(--jh-mono);
+}
+
+html body.jh-tool--page-monkey .jh-filter-bar {
+    padding: 12px !important;
+    gap: 10px;
+}
+
+html body.jh-tool--page-monkey .jh-search,
+html body.jh-tool--page-monkey .jh-filter-tabs {
+    border-color: var(--jh-line) !important;
+    border-radius: 11px;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--page-monkey .jh-search input {
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--page-monkey .jh-filter-tab.active {
+    border: 1px solid var(--jh-primary);
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+    box-shadow: none;
+}
+
+html body.jh-tool--page-monkey .jh-card {
+    padding: 18px;
+}
+
+html body.jh-tool--page-monkey .jh-card:hover {
+    border-color: var(--jh-primary) !important;
+    transform: translateY(-2px);
+}
+
+html body.jh-tool--page-monkey .jh-card-pattern,
+html body.jh-tool--page-monkey .jh-editor-body {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+/* SVG conversion is a three-stage pipeline.  Turn the legacy table into a
+ * proper source → transform → result workbench while preserving its cells. */
+html body.jh-tool--svg-converter .mod-main {
+    padding: 0 0 36px !important;
+}
+
+html body.jh-tool--svg-converter .main-inner {
+    padding: 18px !important;
+    border-color: var(--jh-line) !important;
+    border-radius: 22px !important;
+    background: var(--jh-panel) !important;
+}
+
+html body.jh-tool--svg-converter .mod-table,
+html body.jh-tool--svg-converter .mod-table tbody,
+html body.jh-tool--svg-converter .mod-table tr {
+    display: grid;
+    width: 100%;
+}
+
+html body.jh-tool--svg-converter .mod-table {
+    border-spacing: 0 !important;
+}
+
+html body.jh-tool--svg-converter .mod-table tr {
+    grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr);
+    gap: 14px;
+}
+
+html body.jh-tool--svg-converter .mod-table td,
+html body.jh-tool--svg-converter .mod-table td.converter-col {
+    display: block;
+    width: auto !important;
+    padding: 0 !important;
+}
+
+html body.jh-tool--svg-converter .x-panel {
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--svg-converter .x-panel-title {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--jh-line);
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+    font: 850 12px/1 var(--jh-mono);
+    letter-spacing: 0.08em;
+}
+
+html body.jh-tool--svg-converter .panel-content {
+    min-height: 360px;
+    padding: 18px;
+    background: transparent !important;
+}
+
+html body.jh-tool--svg-converter .upload-zone,
+html body.jh-tool--svg-converter .result-zone {
+    min-height: 300px;
+    border: 1px dashed var(--jh-line-strong);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--jh-panel) 72%, transparent);
+}
+
+html body.jh-tool--svg-converter .upload-zone p,
+html body.jh-tool--svg-converter .result-zone p {
+    color: var(--jh-muted) !important;
+}
+
+html body.jh-tool--svg-converter .converter-box {
+    min-height: 420px;
+    justify-content: center;
+    padding: 18px 12px;
+    border: 1px solid var(--jh-line);
+    border-radius: 18px;
+    background: var(--jh-surface-soft);
+}
+
+html body.jh-tool--svg-converter .converter-inputs .input-group {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+html body.jh-tool--svg-converter .converter-inputs label {
+    color: var(--jh-text) !important;
+    font-weight: 800;
+}
+
+html body.jh-tool--svg-converter .converter-inputs input,
+html body.jh-tool--svg-converter .converter-inputs select {
+    width: 100% !important;
+    border-color: var(--jh-line-strong) !important;
+    border-radius: 11px !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--svg-converter .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+html body.jh-tool--svg-converter .btn-convert,
+html body.jh-tool--svg-converter .download-btn .btn {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+}
+
+html body.jh-tool--svg-converter .file-info-panel {
+    margin-top: 12px;
+    border-color: var(--jh-line) !important;
+    border-radius: 14px;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+/* Screenshot: treat the canvas as a dark inspection stage and make the save
+ * affordance part of the stage header instead of a floating legacy button. */
+html body.jh-tool--screenshot .panel-body {
+    padding: 16px !important;
+}
+
+html body.jh-tool--screenshot .jh-page-tip {
+    margin: 0 0 14px !important;
+}
+
+html body.jh-tool--screenshot .x-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin: 0 !important;
+    padding: 0 14px 0 16px !important;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 14px 14px 0 0;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--screenshot #btnSave {
+    margin: 0 0 0 auto !important;
+}
+
+html body.jh-tool--screenshot .img-container {
+    position: relative;
+    inset: auto;
+    max-height: calc(100dvh - 230px);
+    min-height: 520px;
+    margin: 0 !important;
+    padding: 14px;
+    border: 1px solid var(--jh-line) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 18px 18px;
+    background: #0a0e0b !important;
+}
+
+html body.jh-tool--screenshot .img-result {
+    width: auto;
+    max-width: 100%;
+}
+
+/* Loan calculator: turn the formula controls into a compact header card and
+ * reserve the full width for the amortisation table. */
+html body.jh-tool--loan-rate .panel-body {
+    padding: 18px !important;
+}
+
+html body.jh-tool--loan-rate .mod-inputs,
+html body.jh-tool--loan-rate .mod-value,
+html body.jh-tool--loan-rate .row.x-tips {
+    padding: 14px 16px;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: 14px;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--loan-rate .mod-inputs,
+html body.jh-tool--loan-rate .mod-value {
+    margin: 0 0 10px !important;
+}
+
+html body.jh-tool--loan-rate .mod-inputs .form-control,
+html body.jh-tool--loan-rate .mod-value .x-input,
+html body.jh-tool--loan-rate select.x-select {
+    border-color: var(--jh-line-strong) !important;
+    border-radius: 11px !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--loan-rate .x-calc-title {
+    margin: 18px 0 12px !important;
+    padding: 0 0 10px !important;
+    border-bottom-color: var(--jh-line) !important;
+    color: var(--jh-text) !important;
+    font-size: 15px;
+}
+
+html body.jh-tool--loan-rate #containerPayback {
+    overflow: auto;
+    border: 1px solid var(--jh-line);
+    border-radius: 16px;
+}
+
+html body.jh-tool--loan-rate #containerPayback table {
+    margin: 0;
+    background: var(--jh-panel) !important;
+}
+
+html body.jh-tool--loan-rate #containerPayback thead th {
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+/* Mind-map archive and notes are document managers; give their empty states
+ * a clear reading column and make the navigation rail feel intentional. */
+html body.jh-tool--naotu .naotu-shell,
+html body.jh-tool--sticky-notes .x-wrapper {
+    border-color: var(--jh-line) !important;
+    border-radius: 20px !important;
+    background: var(--jh-panel) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-tool--naotu .naotu-shell {
+    padding: 18px !important;
+}
+
+html body.jh-tool--naotu .naotu-hero {
+    padding: 18px !important;
+    border-radius: 16px !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--naotu .my-naotu-list .mm-tips {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--naotu .my-naotu-list table {
+    overflow: hidden;
+    border-color: var(--jh-line) !important;
+    border-radius: 14px;
+}
+
+html body.jh-tool--sticky-notes .x-wrapper {
+    min-height: calc(100dvh - 124px);
+    overflow: hidden;
+}
+
+html body.jh-tool--sticky-notes .x-wrapper .x-sidebar {
+    width: 280px;
+    border-right-color: var(--jh-line) !important;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--sticky-notes .x-sidebar .x-tools {
+    padding: 12px 14px;
+    border-bottom-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+}
+
+html body.jh-tool--sticky-notes .x-sidebar ul li {
+    padding: 10px 14px;
+    border-bottom-color: var(--jh-line) !important;
+    background: transparent !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--sticky-notes .x-sidebar ul li:hover,
+html body.jh-tool--sticky-notes .x-sidebar ul li.x-selected {
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+}
+
+html body.jh-tool--sticky-notes .x-wrapper #main {
+    min-height: calc(100dvh - 180px);
+    margin-left: 280px;
+    padding: 24px;
+    background: var(--jh-panel) !important;
+}
+
+/* Chart maker and poster maker already own rich controls; this pass removes
+ * the generic white-card defaults so their canvas and settings read as one
+ * coherent studio. */
+html body.jh-tool--chart-maker .app-container {
+    max-width: none;
+    grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+    gap: 18px;
+    min-height: calc(100dvh - 170px);
+}
+
+html body.jh-tool--chart-maker .sidebar,
+html body.jh-tool--chart-maker .panel,
+html body.jh-tool--chart-maker .main-content,
+html body.jh-tool--chart-maker .chart-container {
+    min-width: 0;
+}
+
+html body.jh-tool--chart-maker .panel,
+html body.jh-tool--chart-maker .chart-container {
+    border-color: var(--jh-line) !important;
+    border-radius: 20px !important;
+    background: var(--jh-panel) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-tool--chart-maker .panel h2,
+html body.jh-tool--chart-maker .chart-type-gallery h3 {
+    color: var(--jh-text) !important;
+    border-bottom-color: var(--jh-line) !important;
+}
+
+html body.jh-tool--chart-maker .panel h2::after,
+html body.jh-tool--chart-maker .chart-type-gallery h3::after {
+    background: var(--jh-primary) !important;
+}
+
+html body.jh-tool--chart-maker .input-group input[type="text"],
+html body.jh-tool--chart-maker .input-group select,
+html body.jh-tool--chart-maker .input-group textarea {
+    border-color: var(--jh-line-strong) !important;
+    border-radius: 11px !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--chart-maker #chart-wrapper {
+    min-height: 460px;
+    border-color: var(--jh-line) !important;
+    border-radius: 16px;
+    background: #111a12 !important;
+}
+
+html body.jh-tool--chart-maker .chart-type-item {
+    border-color: var(--jh-line) !important;
+    border-radius: 12px;
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-tool--chart-maker .chart-type-item.active,
+html body.jh-tool--chart-maker .chart-type-item:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+}
+
+html body.jh-tool--poster-maker .app-container {
+    max-width: none;
+    padding: 0 !important;
+}
+
+html body.jh-tool--poster-maker .app-main {
+    height: calc(100dvh - 132px);
+    min-height: 620px;
+    gap: 18px;
+}
+
+html body.jh-tool--poster-maker .tool-panel,
+html body.jh-tool--poster-maker .preview-panel {
+    border-color: var(--jh-line) !important;
+    border-radius: 20px !important;
+    background: var(--jh-panel) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-tool--poster-maker .panel-tabs,
+html body.jh-tool--poster-maker .preview-header {
+    border-bottom-color: var(--jh-line) !important;
+}
+
+html body.jh-tool--poster-maker .panel-tab.active {
+    border-bottom-color: var(--jh-primary) !important;
+    color: var(--jh-primary) !important;
+}
+
+html body.jh-tool--poster-maker .category-btn,
+html body.jh-tool--poster-maker .zoom-btn,
+html body.jh-tool--poster-maker .form-control {
+    border-color: var(--jh-line-strong) !important;
+    border-radius: 11px !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-tool--poster-maker .category-btn.active,
+html body.jh-tool--poster-maker .zoom-btn:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary) !important;
+    color: var(--jh-primary-ink) !important;
+}
+
+html body.jh-tool--poster-maker .preview-container {
+    background: #111a12 !important;
+}
+
+@media (max-width: 900px) {
+    html body.jh-tool--mock-data .main-content-layout,
+    html body.jh-tool--chart-maker .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    html body.jh-tool--page-monkey .jh-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html body.jh-tool--svg-converter .mod-table tr {
+        grid-template-columns: 1fr;
+    }
+
+    html body.jh-tool--svg-converter .converter-box {
+        min-height: 0;
+    }
+
+    html body.jh-tool--sticky-notes .x-wrapper .x-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: 120px;
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--jh-line) !important;
+    }
+
+    html body.jh-tool--sticky-notes .x-wrapper #main {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    html body.jh-tool--page-monkey .jh-subbar,
+    html body.jh-tool--page-monkey .jh-main {
+        width: calc(100% - 20px);
+    }
+
+    html body.jh-tool--page-monkey .jh-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    html body.jh-tool--mock-data .field-row,
+    html body.jh-tool--mock-data .data-type-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    html body.jh-tool--screenshot .img-container {
+        min-height: 360px;
+    }
+}
+
+/* The encoder stylesheet has a legacy fixed rail with higher specificity;
+ * repeat the narrow layout after every v4 rule so phones never inherit that
+ * two-column geometry. */
+@media (max-width: 980px) {
+    html body.jh-modern.jh-tool--en-decode .mod-endecode {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto auto !important;
+        grid-template-areas: "source" "methods" "result" !important;
+        min-height: 0 !important;
+    }
+
+    html body.jh-modern.jh-tool--en-decode .encode-input-card,
+    html body.jh-modern.jh-tool--en-decode .encode-options-card,
+    html body.jh-modern.jh-tool--en-decode .encode-empty-card {
+        width: auto !important;
+        max-height: none !important;
+        height: auto !important;
+    }
+}

@@ -41,7 +41,7 @@ window.qrcodeContentScript = function () {
         loadImage(imgUrl).then(dataUrl => {
 
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'qr-decode',
                 params: {
                     uri: dataUrl || imgUrl

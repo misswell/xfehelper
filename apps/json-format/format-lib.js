@@ -59,10 +59,10 @@ Date.prototype.format = function (pattern) {
 window.toast = function (content) {
     window.clearTimeout(window.feHelperAlertMsgTid);
     var safe = String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    let elAlertMsg = document.querySelector("#fehelper_alertmsg");
+    let elAlertMsg = document.querySelector("#jshelper_alertmsg");
     if (!elAlertMsg) {
         let elWrapper = document.createElement('div');
-        elWrapper.innerHTML = '<div id="fehelper_alertmsg" style="position:fixed;bottom:25px;left:5px;z-index:1000000">' +
+        elWrapper.innerHTML = '<div id="jshelper_alertmsg" style="position:fixed;bottom:25px;left:5px;z-index:1000000">' +
             '<p style="background:#000;display:inline-block;color:#fff;text-align:center;' +
             'padding:10px 10px;margin:0 auto;font-size:14px;border-radius:4px;">' + safe + '</p></div>';
         elAlertMsg = elWrapper.childNodes[0];
@@ -79,7 +79,7 @@ window.toast = function (content) {
 
 
 /**
- * XFeHelper Json Format Lib，入口文件
+ * JsHelper Json Format Lib，入口文件
  * @example
  *  Formatter.format(jsonString)
  */
@@ -151,7 +151,7 @@ window.Formatter = (function () {
 
     let _updatePlainJsonControls = function () {
         let optionBar = $('#optionBar');
-        optionBar.find('.fh-json-meta-toggle').text(plainJsonViewEnabled ? 'JSON视图' : '元数据');
+        optionBar.find('.jh-json-meta-toggle').text(plainJsonViewEnabled ? 'JSON视图' : '元数据');
     };
 
     let _exitPrettyJsonSelection = function () {
@@ -479,7 +479,7 @@ window.Formatter = (function () {
         function tryDownload() {
             try {
                 let aLink = document.createElement('a');
-                aLink.download = 'XFeHelper-' + dt + '.json';
+                aLink.download = 'JsHelper-' + dt + '.json';
                 aLink.href = URL.createObjectURL(blob);
                 aLink.style.display = 'none';
                 
@@ -518,7 +518,7 @@ window.Formatter = (function () {
                         url: URL.createObjectURL(blob),
                         saveAs: true,
                         conflictAction: 'overwrite',
-                        filename: 'XFeHelper-' + dt + '.json'
+                        filename: 'JsHelper-' + dt + '.json'
                     }, (downloadId) => {
                         if (chrome.runtime.lastError) {
                             console.error('Chrome下载失败:', chrome.runtime.lastError);
@@ -684,7 +684,7 @@ window.Formatter = (function () {
             langSelector.on('change', function() {
                 // 保存选择的语言到本地存储（如果可用）
                 try {
-                    localStorage.setItem('fehelper_json_path_lang', $(this).val());
+                    localStorage.setItem('jshelper_json_path_lang', $(this).val());
                 } catch (e) {
                     // 在沙盒环境中忽略localStorage错误
                     console.warn('localStorage不可用，跳过保存语言选择');
@@ -697,7 +697,7 @@ window.Formatter = (function () {
             // 从本地存储恢复语言选择（如果可用）
             let savedLang = 'javascript';
             try {
-                savedLang = localStorage.getItem('fehelper_json_path_lang') || 'javascript';
+                savedLang = localStorage.getItem('jshelper_json_path_lang') || 'javascript';
             } catch (e) {
                 // 在沙盒环境中使用默认值
                 console.warn('localStorage不可用，使用默认语言选择');
@@ -909,7 +909,7 @@ window.Formatter = (function () {
 
             if (typeof chrome === 'undefined' || !chrome.permissions) {
                 // 下载JSON的简单形式
-                $(this).attr('download', 'XFeHelper-' + dt + '.json').attr('href', URL.createObjectURL(blob));
+                $(this).attr('download', 'JsHelper-' + dt + '.json').attr('href', URL.createObjectURL(blob));
             } else {
                 // 请求权限
                 chrome.permissions.request({
@@ -920,7 +920,7 @@ window.Formatter = (function () {
                             url: URL.createObjectURL(blob),
                             saveAs: true,
                             conflictAction: 'overwrite',
-                            filename: 'XFeHelper-' + dt + '.json'
+                            filename: 'JsHelper-' + dt + '.json'
                         });
                     } else {
                         toast('必须接受授权，才能正常下载！');
@@ -1148,7 +1148,7 @@ window.Formatter = (function () {
 
     let _emitSelectionChange = function (el) {
         try {
-            document.dispatchEvent(new CustomEvent('fh-json-selection-change', {
+            document.dispatchEvent(new CustomEvent('jh-json-selection-change', {
                 detail: _getSelectionInfo(el)
             }));
         } catch (e) {
@@ -1157,7 +1157,7 @@ window.Formatter = (function () {
 
     let _emitFormatReady = function () {
         try {
-            document.dispatchEvent(new CustomEvent('fh-json-format-ready', {
+            document.dispatchEvent(new CustomEvent('jh-json-format-ready', {
                 detail: _getSelectionInfo(_getSelectedJsonElement())
             }));
         } catch (e) {
@@ -1198,7 +1198,7 @@ window.Formatter = (function () {
     };
 
     let _clearJsonSearch = function () {
-        $('#jfContent .fh-json-search-match, #jfContent .fh-json-search-active').removeClass('fh-json-search-match fh-json-search-active');
+        $('#jfContent .jh-json-search-match, #jfContent .jh-json-search-active').removeClass('jh-json-search-match jh-json-search-active');
         jsonSearchState = {
             query: '',
             matches: [],
@@ -1229,10 +1229,10 @@ window.Formatter = (function () {
 
         let total = jsonSearchState.matches.length;
         jsonSearchState.index = (index + total) % total;
-        $('#jfContent .fh-json-search-active').removeClass('fh-json-search-active');
+        $('#jfContent .jh-json-search-active').removeClass('jh-json-search-active');
 
         let target = $(jsonSearchState.matches[jsonSearchState.index]);
-        target.addClass('fh-json-search-active');
+        target.addClass('jh-json-search-active');
         _selectJsonElement(target);
 
         return _getSearchResultState();
@@ -1257,7 +1257,7 @@ window.Formatter = (function () {
         jsonSearchState.query = query;
         jsonSearchState.matches = matches;
         jsonSearchState.index = -1;
-        $(matches).addClass('fh-json-search-match');
+        $(matches).addClass('jh-json-search-match');
 
         if (matches.length) {
             return _selectSearchMatch(0);
@@ -1329,7 +1329,7 @@ window.Formatter = (function () {
             _setPlainJsonView(false);
         }
         collapse($('#jfContent .item-object, #jfContent .item-block'));
-        $('#optionBar .fh-json-collapse-toggle').text('展开');
+        $('#optionBar .jh-json-collapse-toggle').text('展开');
         jfStatusBar && jfStatusBar.hide();
     };
 
@@ -1338,7 +1338,7 @@ window.Formatter = (function () {
             _setPlainJsonView(false);
         }
         $('.item-object,.item-block').removeClass('collapsed');
-        $('#optionBar .fh-json-collapse-toggle').text('折叠');
+        $('#optionBar .jh-json-collapse-toggle').text('折叠');
         jfStatusBar && jfStatusBar.hide();
     };
 
@@ -1354,9 +1354,9 @@ window.Formatter = (function () {
 
         let optionBar = $('#optionBar');
         if (optionBar.length) {
-            optionBar.html('').show().addClass('fh-option-bar');
+            optionBar.html('').show().addClass('jh-option-bar');
         } else {
-            optionBar = $('<span id="optionBar" class="fh-option-bar" />').appendTo(jfContent.parent());
+            optionBar = $('<span id="optionBar" class="jh-option-bar" />').appendTo(jfContent.parent());
         }
 
         plainJsonViewEnabled = false;
@@ -1365,9 +1365,9 @@ window.Formatter = (function () {
         jfContent.show();
 
         $('<span class="x-split">|</span>').appendTo(optionBar);
-        let buttonFormatted = $('<button class="xjf-btn xjf-btn-left fh-json-meta-toggle">元数据</button>').appendTo(optionBar);
-        let buttonCollapseAll = $('<button class="xjf-btn xjf-btn-mid fh-json-collapse-toggle">折叠</button>').appendTo(optionBar);
-        let buttonCopyPlain = $('<button class="xjf-btn xjf-btn-mid fh-json-copy-plain" title="复制格式化后的 JSON 全文">复制</button>').appendTo(optionBar);
+        let buttonFormatted = $('<button class="xjf-btn xjf-btn-left jh-json-meta-toggle">元数据</button>').appendTo(optionBar);
+        let buttonCollapseAll = $('<button class="xjf-btn xjf-btn-mid jh-json-collapse-toggle">折叠</button>').appendTo(optionBar);
+        let buttonCopyPlain = $('<button class="xjf-btn xjf-btn-mid jh-json-copy-plain" title="复制格式化后的 JSON 全文">复制</button>').appendTo(optionBar);
 
         buttonFormatted.bind('click', function (e) {
             e.preventDefault();
@@ -1455,12 +1455,12 @@ window.Formatter = (function () {
             
             // 清除之前的悬停样式
             if (currentHoverElement) {
-                currentHoverElement.removeClass('fh-hover');
+                currentHoverElement.removeClass('jh-hover');
             }
             
             // 添加当前悬停样式
             let el = $(this);
-            el.addClass('fh-hover');
+            el.addClass('jh-hover');
             currentHoverElement = el;
             
             // 严格阻止事件冒泡和默认行为
@@ -1472,7 +1472,7 @@ window.Formatter = (function () {
         $('#jfContent .item').bind('mouseleave', function (e) {
             // 只处理视觉效果，不触发任何其他逻辑
             let el = $(this);
-            el.removeClass('fh-hover');
+            el.removeClass('jh-hover');
             
             // 如果当前移除的元素是记录的悬停元素，清空记录
             if (currentHoverElement && currentHoverElement[0] === el[0]) {
@@ -1487,7 +1487,7 @@ window.Formatter = (function () {
         // 为整个jfContent区域添加鼠标离开事件，确保彻底清除悬停样式
         $('#jfContent').bind('mouseleave', function (e) {
             if (currentHoverElement) {
-                currentHoverElement.removeClass('fh-hover');
+                currentHoverElement.removeClass('jh-hover');
                 currentHoverElement = null;
             }
         });
@@ -1497,13 +1497,13 @@ window.Formatter = (function () {
         // 加载缓存
         function getImgCache() {
             try {
-                return JSON.parse(sessionStorage.getItem('fehelper-img-preview-cache') || '{}');
+                return JSON.parse(sessionStorage.getItem('jshelper-img-preview-cache') || '{}');
             } catch (e) { return {}; }
         }
         function setImgCache(url, isImg) {
             let cache = getImgCache();
             cache[url] = isImg;
-            sessionStorage.setItem('fehelper-img-preview-cache', JSON.stringify(cache));
+            sessionStorage.setItem('jshelper-img-preview-cache', JSON.stringify(cache));
         }
         $('#jfContent').on('mouseenter', 'a[data-is-link="1"]', function(e) {
             const url = $(this).attr('data-link-url');
@@ -1667,15 +1667,15 @@ window.Formatter = (function () {
         cachedJsonString = raw;
         jfPre.html(htmlspecialchars(previewRaw));
         jfContent.html(
-            '<section class="fh-raw-source-fallback" role="region" aria-label="原文预览">' +
-                '<div class="fh-raw-source-fallback-head">' +
-                    '<div class="fh-raw-source-fallback-copy">' +
+            '<section class="jh-raw-source-fallback" role="region" aria-label="原文预览">' +
+                '<div class="jh-raw-source-fallback-head">' +
+                    '<div class="jh-raw-source-fallback-copy">' +
                         '<strong>原文预览</strong>' +
                         '<span>JSON 解析失败，已保留原文：' + htmlspecialchars(message) + htmlspecialchars(truncatedNote) + '</span>' +
                     '</div>' +
-                    '<span class="fh-raw-source-fallback-meta">' + totalLength + ' 字符</span>' +
+                    '<span class="jh-raw-source-fallback-meta">' + totalLength + ' 字符</span>' +
                 '</div>' +
-                '<pre class="fh-raw-source-fallback-pre"><code>' + htmlspecialchars(previewRaw) + '</code></pre>' +
+                '<pre class="jh-raw-source-fallback-pre"><code>' + htmlspecialchars(previewRaw) + '</code></pre>' +
             '</section>'
         );
     };
@@ -1969,9 +1969,9 @@ window.Formatter = (function () {
 
     // 工具函数：获取或创建唯一图片预览浮窗节点
     function getOrCreateImgPreview() {
-        let $img = $('#fh-img-preview');
+        let $img = $('#jh-img-preview');
         if (!$img.length) {
-            $img = $('<div id="fh-img-preview" style="position:absolute;z-index:999999;border:1px solid #ccc;background:#fff;padding:4px;box-shadow:0 2px 8px #0002;pointer-events:none;"><img style="max-width:300px;max-height:200px;display:block;"></div>').appendTo('body');
+            $img = $('<div id="jh-img-preview" style="position:absolute;z-index:999999;border:1px solid #ccc;background:#fff;padding:4px;box-shadow:0 2px 8px #0002;pointer-events:none;"><img style="max-width:300px;max-height:200px;display:block;"></div>').appendTo('body');
         }
         return $img;
     }

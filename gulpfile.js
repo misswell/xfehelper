@@ -1,6 +1,5 @@
 /**
- * XFeHelper Chrome Extension Builder By Gulp
- * @author zhaoxianlie
+ * JsHelper 扩展构建脚本（Chrome / Edge / Firefox）
  */
 
 const gulp = require('gulp');
@@ -60,7 +59,7 @@ const BROWSER_PATCHES = {
         // 必须的 gecko 扩展元信息
         manifest.browser_specific_settings = {
             gecko: {
-                id: 'firefox@fehelper.com',
+                id: 'jshelper@nicetool.net',
                 strict_min_version: '140.0',
                 data_collection_permissions: {
                     required: ['none']
@@ -72,7 +71,7 @@ const BROWSER_PATCHES = {
         };
         // Firefox CSP 需要 wasm-unsafe-eval / worker-src / connect-src 列表
         manifest.content_security_policy = {
-            extension_pages: "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'self'; connect-src 'self' blob: https://chrome.fehelper.com https://img.shields.io;"
+            extension_pages: "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'self'; connect-src 'self' blob:;"
         };
         return manifest;
     }
@@ -201,9 +200,9 @@ function zipPackage(outputRoot = 'output-chrome', cb) {
     let manifest = JSON.parse(fs.readFileSync(pathOfMF, 'utf-8'));
     manifest.name = manifest.name.replace('-Dev', '');
     fs.writeFileSync(pathOfMF, JSON.stringify(manifest));
-    let pkgName = 'xfehelper.zip';
+    let pkgName = 'jshelper.zip';
     if (outputRoot === 'output-firefox') {
-        pkgName = 'xfehelper.xpi';
+        pkgName = 'jshelper.xpi';
     }
     // -9 maximizes deflate compression; -X removes platform metadata and -D
     // omits empty directory entries. Chrome resolves files by their paths, so
@@ -218,7 +217,7 @@ function zipPackage(outputRoot = 'output-chrome', cb) {
     } else if (outputRoot === 'output-edge') {
         console.log('    去Edge商店发布吧：https://partner.microsoft.com/zh-cn/dashboard/microsoftedge/overview');
     } else if (outputRoot === 'output-firefox') {
-        console.log('    去Firefox商店发布吧：https://addons.mozilla.org/zh-CN/developers/addon/fehelper-%E5%89%8D%E7%AB%AF%E5%8A%A9%E6%89%8B/edit');
+        console.log('    去Firefox商店发布吧：https://addons.mozilla.org/zh-CN/developers/addon/jshelper-%E5%89%8D%E7%AB%AF%E5%8A%A9%E6%89%8B/edit');
     }
     console.log('================================================================================\n\n');
     if (cb) cb();
@@ -241,7 +240,7 @@ function detectUnusedFiles(outputDir = 'output-chrome/apps', cb) {
     function shouldExcludeFile(filePath) {
         if (filePath.includes('content-script.js') || filePath.includes('content-script.css')) return true;
         if (filePath.includes('node_modules')) return true;
-        if (filePath.endsWith('fh-config.js')) return true;
+        if (filePath.endsWith('tool-config.js')) return true;
         return false;
     }
     function getAllFiles(dir) {

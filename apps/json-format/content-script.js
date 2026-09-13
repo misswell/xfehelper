@@ -1,11 +1,10 @@
 /**
- * Json Page Automatic Format Via XFeHelper
- * @author zhaoxianlie
+ * Json Page Automatic Format Via JsHelper
  */
 
 // Popup wakeup may re-inject this script into an already formatted page.
-if (!window.__FH_JSON_AUTO_FORMAT_SCRIPT_LOADED__) {
-    window.__FH_JSON_AUTO_FORMAT_SCRIPT_LOADED__ = true;
+if (!window.__JH_JSON_AUTO_FORMAT_SCRIPT_LOADED__) {
+    window.__JH_JSON_AUTO_FORMAT_SCRIPT_LOADED__ = true;
 
 window.JsonAutoFormat = (() => {
 
@@ -35,7 +34,7 @@ window.JsonAutoFormat = (() => {
         // 紧凑视图
         JSON_FORMAT_COMPACT_MODE: 'JSON_FORMAT_COMPACT_MODE',
         // 全局产品模式
-        FH_UI_MODE: 'FH_UI_MODE',
+        JH_UI_MODE: 'JH_UI_MODE',
         // JSON 格式化独立模式
         JSON_FORMAT_UI_MODE: 'JSON_FORMAT_UI_MODE',
         // JSON 自动格式化排除站点
@@ -78,7 +77,7 @@ window.JsonAutoFormat = (() => {
         originalSource: '',
         NESTED_ESCAPE_PARSE: false,
         JSON_FORMAT_COMPACT_MODE: true,
-        FH_UI_MODE: 'lite',
+        JH_UI_MODE: 'lite',
         JSON_FORMAT_UI_MODE: 'lite',
         JSON_FORMAT_EXCLUDED_ORIGINS: '',
         AUTO_DARK_MODE: false,
@@ -153,7 +152,7 @@ window.JsonAutoFormat = (() => {
         }
 
         chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
+            type: 'jh-dynamic-any-thing',
             thing:'inject-content-css',
             tool: 'json-format'
         });
@@ -166,11 +165,11 @@ window.JsonAutoFormat = (() => {
             return;
         }
         const forceCompact = _getResolvedUiMode() !== 'omni';
-        body.classList.toggle('fh-json-compact', forceCompact || !!formatOptions.JSON_FORMAT_COMPACT_MODE);
+        body.classList.toggle('jh-json-compact', forceCompact || !!formatOptions.JSON_FORMAT_COMPACT_MODE);
     };
 
     let _getResolvedUiMode = () => {
-        return String(formatOptions.JSON_FORMAT_UI_MODE || formatOptions.FH_UI_MODE || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
+        return String(formatOptions.JSON_FORMAT_UI_MODE || formatOptions.JH_UI_MODE || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
     };
 
     let _applyUiMode = () => {
@@ -179,8 +178,8 @@ window.JsonAutoFormat = (() => {
             return;
         }
         const isLiteMode = _getResolvedUiMode() !== 'omni';
-        body.classList.toggle('fh-ui-mode-lite', isLiteMode);
-        body.classList.toggle('fh-ui-mode-omni', !isLiteMode);
+        body.classList.toggle('jh-ui-mode-lite', isLiteMode);
+        body.classList.toggle('jh-ui-mode-omni', !isLiteMode);
         _syncOmniToolbarState();
     };
 
@@ -192,17 +191,17 @@ window.JsonAutoFormat = (() => {
 
         showToolBar = !!formatOptions.JSON_TOOL_BAR_ALWAYS_SHOW;
         toolbar.classList.toggle('t-collapse', !showToolBar);
-        $('.fe-feedback #toggleBtn .fh-toggle-label').text(showToolBar ? '收起' : '展开');
+        $('.fe-feedback #toggleBtn .jh-toggle-label').text(showToolBar ? '收起' : '展开');
         $('.fe-feedback #toggleBtn').attr('aria-expanded', showToolBar ? 'true' : 'false');
         $('.fe-feedback #toggleBtn').attr('title', showToolBar ? '收起工具栏' : '展开工具栏');
-        $('.fe-feedback .fh-collapse-icon').attr('title', showToolBar ? '收起工具栏' : '展开工具栏');
-        $('.fe-feedback .fh-collapse-icon').attr('aria-label', showToolBar ? '收起工具栏' : '展开工具栏');
+        $('.fe-feedback .jh-collapse-icon').attr('title', showToolBar ? '收起工具栏' : '展开工具栏');
+        $('.fe-feedback .jh-collapse-icon').attr('aria-label', showToolBar ? '收起工具栏' : '展开工具栏');
         $('#jfToolbar input[name="alwaysShowToolbar"]').prop('checked', showToolBar);
 
         _bindToolbarCollapseBehavior();
         if (showToolBar) {
             clearTimeout(toolbarCollapseAutoTuckTimer);
-            toolbar.dataset.fhJsonToolbarTucked = '0';
+            toolbar.dataset.jhJsonToolbarTucked = '0';
             toolbar.setAttribute('aria-expanded', 'true');
             toolbar.style.transform = '';
         } else {
@@ -215,7 +214,7 @@ window.JsonAutoFormat = (() => {
 
     let _saveJsonFormatOptions = (params, callback) => {
         chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
+            type: 'jh-dynamic-any-thing',
             thing: 'save-jsonformat-options',
             params: params
         }, callback);
@@ -267,7 +266,7 @@ window.JsonAutoFormat = (() => {
     };
 
     let _setExcludeSiteButtonState = excluded => {
-        $('#fhJsonExcludeSite')
+        $('#jhJsonExcludeSite')
             .text(excluded ? '恢复JSON美化' : '排除此站')
             .attr('title', excluded ? '从排除名单移除此站，刷新后重新启用 JSON 自动格式化' : '将此站加入排除名单，刷新后不再自动格式化')
             .toggleClass('is-excluded', excluded)
@@ -281,10 +280,10 @@ window.JsonAutoFormat = (() => {
     let _renderOmniSearchState = state => {
         state = state || (window.Formatter && Formatter.getSearchState && Formatter.getSearchState()) || {current: 0, total: 0};
         let text = state.total ? (state.current + '/' + state.total) : '0/0';
-        $('#fhJsonSearchCount')
+        $('#jhJsonSearchCount')
             .text(text)
             .toggleClass('is-empty', !state.total);
-        $('#fhJsonSearchTrigger')
+        $('#jhJsonSearchTrigger')
             .attr('title', state.total ? ('搜索结果：' + text) : '搜索 Key / 值')
             .toggleClass('has-result', !!state.total);
     };
@@ -303,7 +302,7 @@ window.JsonAutoFormat = (() => {
         if (Formatter.setPlainJsonView) {
             Formatter.setPlainJsonView(false);
         }
-        $('#fhJsonSearchInput').val('');
+        $('#jhJsonSearchInput').val('');
         _renderOmniSearchState({current: 0, total: 0});
     };
 
@@ -314,14 +313,14 @@ window.JsonAutoFormat = (() => {
         }
 
         let isOmni = _isOmniMode();
-        toolbar.find('.fh-auto-mode-switch button').each(function () {
+        toolbar.find('.jh-auto-mode-switch button').each(function () {
             let isActive = $(this).data('jsonUiMode') === (isOmni ? 'omni' : 'lite');
             $(this)
                 .toggleClass('selected', isActive)
                 .attr('aria-pressed', isActive ? 'true' : 'false');
         });
 
-        toolbar.find('.fh-omni-tools')
+        toolbar.find('.jh-omni-tools')
             .attr('aria-hidden', isOmni ? 'false' : 'true')
             .find('input,button')
             .prop('disabled', !isOmni);
@@ -339,7 +338,7 @@ window.JsonAutoFormat = (() => {
 
     let _setJsonFormatUiMode = mode => {
         mode = String(mode || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
-        if (formatOptions.JSON_FORMAT_UI_MODE === mode && document.body.classList.contains('fh-ui-mode-' + mode)) {
+        if (formatOptions.JSON_FORMAT_UI_MODE === mode && document.body.classList.contains('jh-ui-mode-' + mode)) {
             _syncOmniToolbarState();
             return;
         }
@@ -357,7 +356,7 @@ window.JsonAutoFormat = (() => {
             return;
         }
 
-        let query = $('#fhJsonSearchInput').val();
+        let query = $('#jhJsonSearchInput').val();
         let state;
         if (!query && Formatter.clearSearch) {
             state = Formatter.clearSearch();
@@ -420,7 +419,7 @@ window.JsonAutoFormat = (() => {
             let key = String(event.key || '').toLowerCase();
             if (key === '/') {
                 event.preventDefault();
-                $('#fhJsonSearchInput').trigger('focus');
+                $('#jhJsonSearchInput').trigger('focus');
                 return;
             }
             if (key === 'escape' && window.Formatter && Formatter.clearSelection) {
@@ -448,10 +447,10 @@ window.JsonAutoFormat = (() => {
         }
         omniSelectionEventsBound = true;
 
-        document.addEventListener('fh-json-selection-change', event => {
+        document.addEventListener('jh-json-selection-change', event => {
             event.detail && _refreshOmniSelectionState();
         });
-        document.addEventListener('fh-json-format-ready', event => {
+        document.addEventListener('jh-json-format-ready', event => {
             _renderOmniSearchState();
         });
     };
@@ -462,23 +461,23 @@ window.JsonAutoFormat = (() => {
             return;
         }
 
-        toolbar.find('.fh-auto-mode-switch button').off('click.fhOmni').on('click.fhOmni', function (e) {
+        toolbar.find('.jh-auto-mode-switch button').off('click.jhOmni').on('click.jhOmni', function (e) {
             e.preventDefault();
             e.stopPropagation();
             _setJsonFormatUiMode($(this).data('jsonUiMode'));
         });
 
         let searchTimer = null;
-        $('#fhJsonSearchTrigger').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonSearchTrigger').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
-            $('#fhJsonSearchInput').trigger('focus');
+            $('#jhJsonSearchInput').trigger('focus');
         });
-        $('#fhJsonSearchInput').off('.fhOmni')
-            .on('input.fhOmni', function () {
+        $('#jhJsonSearchInput').off('.jhOmni')
+            .on('input.jhOmni', function () {
                 clearTimeout(searchTimer);
                 searchTimer = setTimeout(() => _runOmniSearch(0), 120);
             })
-            .on('keydown.fhOmni', function (e) {
+            .on('keydown.jhOmni', function (e) {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     _runOmniSearch(e.shiftKey ? -1 : 1);
@@ -494,27 +493,27 @@ window.JsonAutoFormat = (() => {
                 }
             });
 
-        $('#fhJsonSearchPrev').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonSearchPrev').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             _runOmniSearch(-1);
         });
-        $('#fhJsonSearchNext').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonSearchNext').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             _runOmniSearch(1);
         });
-        $('#fhJsonCopyPath').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonCopyPath').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             if (window.Formatter && Formatter.copySelectedPath) {
                 Formatter.copySelectedPath();
             }
         });
-        $('#fhJsonCopyValue').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonCopyValue').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             if (window.Formatter && Formatter.copySelectedValue) {
                 Formatter.copySelectedValue();
             }
         });
-        $('#fhJsonExcludeSite').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonExcludeSite').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             _toggleCurrentOriginExclusion();
         });
@@ -540,12 +539,12 @@ window.JsonAutoFormat = (() => {
     };
 
     let _setExcludedOriginPromptTucked = tucked => {
-        let prompt = document.getElementById('fhJsonExcludedOriginPrompt');
+        let prompt = document.getElementById('jhJsonExcludedOriginPrompt');
         if (!prompt) {
             return;
         }
 
-        prompt.dataset.fhJsonTucked = tucked ? '1' : '0';
+        prompt.dataset.jhJsonTucked = tucked ? '1' : '0';
         prompt.setAttribute('aria-expanded', tucked ? 'false' : 'true');
         prompt.style.transform = tucked ? 'translateX(calc(100% - 36px))' : 'translateX(0)';
     };
@@ -561,7 +560,7 @@ window.JsonAutoFormat = (() => {
             return;
         }
 
-        toolbar.dataset.fhJsonToolbarTucked = tucked ? '1' : '0';
+        toolbar.dataset.jhJsonToolbarTucked = tucked ? '1' : '0';
         toolbar.setAttribute('aria-expanded', tucked ? 'false' : 'true');
         toolbar.style.transform = '';
     };
@@ -573,11 +572,11 @@ window.JsonAutoFormat = (() => {
 
     let _bindToolbarCollapseBehavior = () => {
         let toolbar = document.getElementById('jfToolbar');
-        if (!toolbar || toolbar.dataset.fhJsonToolbarCollapseBound) {
+        if (!toolbar || toolbar.dataset.jhJsonToolbarCollapseBound) {
             return;
         }
 
-        toolbar.dataset.fhJsonToolbarCollapseBound = '1';
+        toolbar.dataset.jhJsonToolbarCollapseBound = '1';
         toolbar.addEventListener('mouseenter', () => {
             clearTimeout(toolbarCollapseAutoTuckTimer);
             _setToolbarTucked(false);
@@ -599,8 +598,8 @@ window.JsonAutoFormat = (() => {
     };
 
     let _setExcludedOriginRestoreButtonFeedback = state => {
-        let button = document.getElementById('fhJsonExcludeSite');
-        if (!button || !document.getElementById('fhJsonExcludedOriginPrompt')) {
+        let button = document.getElementById('jhJsonExcludeSite');
+        if (!button || !document.getElementById('jhJsonExcludedOriginPrompt')) {
             return;
         }
 
@@ -616,18 +615,18 @@ window.JsonAutoFormat = (() => {
             return;
         }
 
-        button.style.color = '#2563eb';
+        button.style.color = '#0d9668';
         button.style.transform = 'translateY(0)';
     };
 
     let _bindExcludedOriginPromptBehavior = () => {
-        let prompt = document.getElementById('fhJsonExcludedOriginPrompt');
+        let prompt = document.getElementById('jhJsonExcludedOriginPrompt');
         if (!prompt) {
             return;
         }
 
-        if (!prompt.dataset.fhJsonPromptBound) {
-            prompt.dataset.fhJsonPromptBound = '1';
+        if (!prompt.dataset.jhJsonPromptBound) {
+            prompt.dataset.jhJsonPromptBound = '1';
             prompt.addEventListener('mouseenter', () => {
                 clearTimeout(excludedOriginPromptAutoTuckTimer);
                 _setExcludedOriginPromptTucked(false);
@@ -644,9 +643,9 @@ window.JsonAutoFormat = (() => {
             });
         }
 
-        let button = document.getElementById('fhJsonExcludeSite');
-        if (button && !button.dataset.fhJsonButtonBound) {
-            button.dataset.fhJsonButtonBound = '1';
+        let button = document.getElementById('jhJsonExcludeSite');
+        if (button && !button.dataset.jhJsonButtonBound) {
+            button.dataset.jhJsonButtonBound = '1';
             button.addEventListener('mouseenter', () => _setExcludedOriginRestoreButtonFeedback('hover'));
             button.addEventListener('mouseleave', () => _setExcludedOriginRestoreButtonFeedback('normal'));
             button.addEventListener('focus', () => _setExcludedOriginRestoreButtonFeedback('hover'));
@@ -678,7 +677,7 @@ window.JsonAutoFormat = (() => {
     // 获取JSON格式化的配置信息
     let _getAllOptions = (success) => {
         chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
+            type: 'jh-dynamic-any-thing',
             thing:'request-jsonformat-options',
             params: STORAGE_KEYS
         }, result => success(result));
@@ -687,60 +686,60 @@ window.JsonAutoFormat = (() => {
     let _getHtmlFragment = () => {
 
         return [
-            '<div id="jfToolbar" class="x-toolbar fh-json-viewbar" style="display:none">' +
-            '    <div class="fh-viewbar-brand">' +
-            '        <a href="https://fehelper.com" target="_blank" class="x-a-title fh-viewbar-logo">' +
-            '            <img src="' + chrome.runtime.getURL('static/img/fe-16.png') + '" alt="XFeHelper"/><span>XFeHelper</span></a>' +
-            '        <span class="fh-viewbar-title-divider" aria-hidden="true">｜</span>' +
-            '        <span class="x-b-title fh-viewbar-title">JSON 格式化</span>' +
+            '<div id="jfToolbar" class="x-toolbar jh-json-viewbar" style="display:none">' +
+            '    <div class="jh-viewbar-brand">' +
+            '        <a class="x-a-title jh-viewbar-logo">' +
+            '            <img src="' + chrome.runtime.getURL('static/img/icon-16.png') + '" alt="JsHelper"/><span>JsHelper</span></a>' +
+            '        <span class="jh-viewbar-title-divider" aria-hidden="true">｜</span>' +
+            '        <span class="x-b-title jh-viewbar-title">JSON 格式化</span>' +
             '    </div>' +
-            '    <div class="fh-viewbar-main">' +
-            '        <span class="x-sort fh-viewbar-group fh-sort-group">' +
+            '    <div class="jh-viewbar-main">' +
+            '        <span class="x-sort jh-viewbar-group jh-sort-group">' +
             '            <span class="x-split">|</span>' +
-            '            <span class="fh-sort-menu">' +
-            '                <button type="button" class="fh-sort-trigger" aria-haspopup="true" aria-label="JSON 键名排序">' +
-            '                    <span>排序</span><strong id="fhJsonSortCurrent">默认</strong><i aria-hidden="true"></i>' +
+            '            <span class="jh-sort-menu">' +
+            '                <button type="button" class="jh-sort-trigger" aria-haspopup="true" aria-label="JSON 键名排序">' +
+            '                    <span>排序</span><strong id="jhJsonSortCurrent">默认</strong><i aria-hidden="true"></i>' +
             '                </button>' +
-            '                <span class="fh-sort-options" role="radiogroup" aria-label="JSON 键名排序选项">' +
-            '                    <label class="fh-radio-pill fh-sort-option" for="sort_null"><input type="radio" name="jsonsort" id="sort_null" value="0" checked><span>默认</span></label>' +
-            '                    <label class="fh-radio-pill fh-sort-option" for="sort_asc"><input type="radio" name="jsonsort" id="sort_asc" value="1"><span>升序</span></label>' +
-            '                    <label class="fh-radio-pill fh-sort-option" for="sort_desc"><input type="radio" name="jsonsort" id="sort_desc" value="-1"><span>降序</span></label>' +
+            '                <span class="jh-sort-options" role="radiogroup" aria-label="JSON 键名排序选项">' +
+            '                    <label class="jh-radio-pill jh-sort-option" for="sort_null"><input type="radio" name="jsonsort" id="sort_null" value="0" checked><span>默认</span></label>' +
+            '                    <label class="jh-radio-pill jh-sort-option" for="sort_asc"><input type="radio" name="jsonsort" id="sort_asc" value="1"><span>升序</span></label>' +
+            '                    <label class="jh-radio-pill jh-sort-option" for="sort_desc"><input type="radio" name="jsonsort" id="sort_desc" value="-1"><span>降序</span></label>' +
             '                </span>' +
             '            </span>' +
             '        </span>' +
-            '        <span class="x-fix-encoding fh-viewbar-group"><span class="x-split">|</span><button class="xjf-btn" id="jsonGetCorrectCnt">乱码修正</button></span>' +
-            '        <span id="optionBar" class="fh-viewbar-group fh-option-bar"></span>' +
-            '        <span class="fh-viewbar-group fh-omni-tools" aria-label="JSON Omni 高级操作">' +
+            '        <span class="x-fix-encoding jh-viewbar-group"><span class="x-split">|</span><button class="xjf-btn" id="jsonGetCorrectCnt">乱码修正</button></span>' +
+            '        <span id="optionBar" class="jh-viewbar-group jh-option-bar"></span>' +
+            '        <span class="jh-viewbar-group jh-omni-tools" aria-label="JSON Omni 高级操作">' +
             '            <span class="x-split">|</span>' +
-            '            <span class="fh-search-menu">' +
-            '                <button type="button" class="fh-search-trigger" id="fhJsonSearchTrigger" aria-haspopup="true" aria-label="搜索 JSON 内容">' +
-            '                    <span>搜索</span><strong id="fhJsonSearchCount" class="fh-json-search-count is-empty">0/0</strong><i aria-hidden="true"></i>' +
+            '            <span class="jh-search-menu">' +
+            '                <button type="button" class="jh-search-trigger" id="jhJsonSearchTrigger" aria-haspopup="true" aria-label="搜索 JSON 内容">' +
+            '                    <span>搜索</span><strong id="jhJsonSearchCount" class="jh-json-search-count is-empty">0/0</strong><i aria-hidden="true"></i>' +
             '                </button>' +
-            '                <span class="fh-search-popover" role="group" aria-label="搜索与节点操作">' +
-            '                    <span class="fh-json-search-box">' +
-            '                        <input id="fhJsonSearchInput" type="search" placeholder="搜索 Key / 值" autocomplete="off" spellcheck="false" title="搜索 JSON 内容，按 Enter 跳转">' +
-            '                        <button type="button" class="xjf-btn" id="fhJsonSearchPrev" title="上一条">上</button>' +
-            '                        <button type="button" class="xjf-btn" id="fhJsonSearchNext" title="下一条">下</button>' +
+            '                <span class="jh-search-popover" role="group" aria-label="搜索与节点操作">' +
+            '                    <span class="jh-json-search-box">' +
+            '                        <input id="jhJsonSearchInput" type="search" placeholder="搜索 Key / 值" autocomplete="off" spellcheck="false" title="搜索 JSON 内容，按 Enter 跳转">' +
+            '                        <button type="button" class="xjf-btn" id="jhJsonSearchPrev" title="上一条">上</button>' +
+            '                        <button type="button" class="xjf-btn" id="jhJsonSearchNext" title="下一条">下</button>' +
             '                    </span>' +
-            '                    <span class="fh-node-actions">' +
-            '                        <button type="button" class="xjf-btn" id="fhJsonCopyPath">复制路径</button>' +
-            '                        <button type="button" class="xjf-btn" id="fhJsonCopyValue">复制节点</button>' +
+            '                    <span class="jh-node-actions">' +
+            '                        <button type="button" class="xjf-btn" id="jhJsonCopyPath">复制路径</button>' +
+            '                        <button type="button" class="xjf-btn" id="jhJsonCopyValue">复制节点</button>' +
             '                    </span>' +
             '                </span>' +
             '            </span>' +
             '        </span>' +
             '    </div>' +
-            '    <span class="fe-feedback fh-viewbar-actions">' +
-            '       <button type="button" class="xjf-btn" id="fhJsonExcludeSite">排除此站</button>' +
-            '       <span class="fh-auto-mode-switch" role="group" aria-label="JSON 自动格式化模式">' +
+            '    <span class="fe-feedback jh-viewbar-actions">' +
+            '       <button type="button" class="xjf-btn" id="jhJsonExcludeSite">排除此站</button>' +
+            '       <span class="jh-auto-mode-switch" role="group" aria-label="JSON 自动格式化模式">' +
             '           <button type="button" data-json-ui-mode="lite" aria-pressed="true">Lite</button>' +
             '           <button type="button" data-json-ui-mode="omni" aria-pressed="false">Omni</button>' +
             '       </span>' +
             '       <span class="x-settings" title="高级定制"><svg aria-hidden="true" height="16" version="1.1" viewBox="0 0 14 16" width="14">' +
             '           <path fill-rule="evenodd" d="M14 8.77v-1.6l-1.94-.64-.45-1.09.88-1.84-1.13-1.13-1.81.91-1.09-.45-.69-1.92h-1.6l-.63 1.94-1.11.45-1.84-.88-1.13 1.13.91 1.81-.45 1.09L0 7.23v1.59l1.94.64.45 1.09-.88 1.84 1.13 1.13 1.81-.91 1.09.45.69 1.92h1.59l.63-1.94 1.11-.45 1.84.88 1.13-1.13-.92-1.81.47-1.09L14 8.75v.02zM7 11c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"></path>' +
             '       </svg><span>高级定制</span></span>' +
-            '       <span class="fh-collapse-icon" role="button" tabindex="0" title="收起工具栏" aria-label="收起工具栏"><img src="' + chrome.runtime.getURL('static/img/fe-16.png') + '" alt="" aria-hidden="true"></span>' +
-            '       <a id="toggleBtn" title="收起工具栏" aria-expanded="true"><span class="fh-toggle-label">收起</span></a>' +
+            '       <span class="jh-collapse-icon" role="button" tabindex="0" title="收起工具栏" aria-label="收起工具栏"><img src="' + chrome.runtime.getURL('static/img/icon-16.png') + '" alt="" aria-hidden="true"></span>' +
+            '       <a id="toggleBtn" title="收起工具栏" aria-expanded="true"><span class="jh-toggle-label">收起</span></a>' +
             '       <a class="x-other-tools" style="cursor:pointer"><span>工具市场</span></a>' +
             '    </span>' +
             '</div>',
@@ -756,11 +755,11 @@ window.JsonAutoFormat = (() => {
 
     let _getExcludedOriginToolbarFragment = () => {
         return [
-            '<div id="fhJsonExcludedOriginPrompt" aria-expanded="true" style="position:fixed;top:10px;right:0;z-index:2147483647;display:flex;align-items:center;gap:6px;max-width:min(420px,calc(100vw - 12px));box-sizing:border-box;padding:4px 8px 4px 6px;border:1px solid #dbe3ef;border-right:0;border-radius:6px 0 0 6px;background:rgba(255,255,255,.98);box-shadow:-2px 5px 14px rgba(15,23,42,.1);color:#334155;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;transform:translateX(0);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;will-change:transform;">' +
+            '<div id="jhJsonExcludedOriginPrompt" aria-expanded="true" style="position:fixed;top:10px;right:0;z-index:2147483647;display:flex;align-items:center;gap:6px;max-width:min(420px,calc(100vw - 12px));box-sizing:border-box;padding:4px 8px 4px 6px;border:1px solid #dbe3ef;border-right:0;border-radius:6px 0 0 6px;background:rgba(255,255,255,.98);box-shadow:-2px 5px 14px rgba(15,23,42,.1);color:#334155;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;transform:translateX(0);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;will-change:transform;">' +
             '    <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;margin:0;">' +
-            '        <img src="' + chrome.runtime.getURL('static/img/fe-16.png') + '" alt="" style="display:block;width:16px;height:16px;border-radius:4px;opacity:1;position:static;top:auto;">' +
+            '        <img src="' + chrome.runtime.getURL('static/img/icon-16.png') + '" alt="" style="display:block;width:16px;height:16px;border-radius:4px;opacity:1;position:static;top:auto;">' +
             '    </span>' +
-            '    <button type="button" class="is-excluded" id="fhJsonExcludeSite" style="height:22px;min-height:22px;flex:0 0 auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#2563eb;cursor:pointer;font:800 12px/22px -apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;outline:none;transition:color .16s ease,opacity .16s ease;">恢复JSON美化</button>' +
+            '    <button type="button" class="is-excluded" id="jhJsonExcludeSite" style="height:22px;min-height:22px;flex:0 0 auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#0d9668;cursor:pointer;font:800 12px/22px -apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;outline:none;transition:color .16s ease,opacity .16s ease;">恢复JSON美化</button>' +
             '</div>'
         ].join('');
     };
@@ -786,13 +785,13 @@ window.JsonAutoFormat = (() => {
     };
 
     let _mountExcludedOriginToolbar = () => {
-        if (!document.getElementById('fhJsonExcludedOriginPrompt')) {
+        if (!document.getElementById('jhJsonExcludedOriginPrompt')) {
             $('body').prepend(_getExcludedOriginToolbarFragment());
         }
 
         _bindExcludedOriginPromptBehavior();
         _setExcludeSiteButtonState(true);
-        $('#fhJsonExcludeSite').off('click.fhOmni').on('click.fhOmni', e => {
+        $('#jhJsonExcludeSite').off('click.jhOmni').on('click.jhOmni', e => {
             e.preventDefault();
             _toggleCurrentOriginExclusion();
         });
@@ -859,7 +858,7 @@ window.JsonAutoFormat = (() => {
 
             let savePanelOptions = params => {
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'save-jsonformat-options',
                     params: params
                 });
@@ -990,8 +989,8 @@ window.JsonAutoFormat = (() => {
 
     let _syncSortMenuState = () => {
         let label = _getSortLabel(formatOptions.sortType);
-        $('#fhJsonSortCurrent').text(label);
-        $('.fh-sort-trigger').attr('title', '排序：' + label);
+        $('#jhJsonSortCurrent').text(label);
+        $('.jh-sort-trigger').attr('title', '排序：' + label);
     };
 
     let _initToolbar = () => {
@@ -1042,12 +1041,12 @@ window.JsonAutoFormat = (() => {
             _applyToolbarDisplayState();
             _saveJsonFormatOptions({JSON_TOOL_BAR_ALWAYS_SHOW: showToolBar});
         });
-        $('.fe-feedback .fh-collapse-icon').on('click', function (e) {
+        $('.fe-feedback .jh-collapse-icon').on('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
             tgBtn.trigger('click');
         });
-        $('.fe-feedback .fh-collapse-icon').on('keydown', function (e) {
+        $('.fe-feedback .jh-collapse-icon').on('keydown', function (e) {
             if (e.key !== 'Enter' && e.key !== ' ') {
                 return;
             }
@@ -1058,7 +1057,7 @@ window.JsonAutoFormat = (() => {
         
         $('.fe-feedback .x-other-tools').on('click', function (e) {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'open-options-page'
             });
         });
@@ -1136,16 +1135,6 @@ window.JsonAutoFormat = (() => {
                 $('#jfCallbackName_end').html(')');
             }
         }
-        
-        // 埋点：自动触发json-format-auto
-        chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
-            thing: 'statistics-tool-usage',
-            params: {
-                tool_name: 'json-format',
-                url: location.href
-            }
-        });
         
     };
 
@@ -1295,15 +1284,15 @@ window.JsonAutoFormat = (() => {
         } else if (formatOptions.hasOwnProperty('JSON_FORMAT_COMPACT_MODE')) {
             formatOptions.JSON_FORMAT_COMPACT_MODE = !!formatOptions.JSON_FORMAT_COMPACT_MODE;
         }
-        if (options.hasOwnProperty('FH_UI_MODE')) {
-            formatOptions.FH_UI_MODE = String(options.FH_UI_MODE || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
-        } else if (!formatOptions.FH_UI_MODE) {
-            formatOptions.FH_UI_MODE = 'lite';
+        if (options.hasOwnProperty('JH_UI_MODE')) {
+            formatOptions.JH_UI_MODE = String(options.JH_UI_MODE || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
+        } else if (!formatOptions.JH_UI_MODE) {
+            formatOptions.JH_UI_MODE = 'lite';
         }
         if (options.hasOwnProperty('JSON_FORMAT_UI_MODE')) {
             formatOptions.JSON_FORMAT_UI_MODE = String(options.JSON_FORMAT_UI_MODE || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
         } else if (!formatOptions.JSON_FORMAT_UI_MODE) {
-            formatOptions.JSON_FORMAT_UI_MODE = formatOptions.FH_UI_MODE || 'lite';
+            formatOptions.JSON_FORMAT_UI_MODE = formatOptions.JH_UI_MODE || 'lite';
         }
         if (options.hasOwnProperty('JSON_FORMAT_EXCLUDED_ORIGINS')) {
             formatOptions.JSON_FORMAT_EXCLUDED_ORIGINS = String(options.JSON_FORMAT_EXCLUDED_ORIGINS || '');
@@ -1393,12 +1382,12 @@ window.JsonAutoFormat = (() => {
             if (formatOptions['MAX_JSON_KEYS_NUMBER']) {
                 let keysCount = _getAllKeysCount(jsonObj);
                 if (keysCount > formatOptions['MAX_JSON_KEYS_NUMBER']) {
-                    let msg = '当前JSON共 <b style="color:red">' + keysCount + '</b> 个Key，大于预设值' + formatOptions['MAX_JSON_KEYS_NUMBER'] + '，已取消自动格式化；可在XFeHelper设置页的「JSON 自动格式化 Key 数上限」中调整此配置！';
+                    let msg = '当前JSON共 <b style="color:red">' + keysCount + '</b> 个Key，大于预设值' + formatOptions['MAX_JSON_KEYS_NUMBER'] + '，已取消自动格式化；可在JsHelper设置页的「JSON 自动格式化 Key 数上限」中调整此配置！';
                     return toast(msg);
                 }
             }
 
-            document.documentElement.classList.add('fh-jf');
+            document.documentElement.classList.add('jh-jf');
             _mountFormatterShell();
 
             formatOptions.originalSource = _stringifyJsonForFormatter(jsonObj);
@@ -1427,18 +1416,6 @@ window.JsonAutoFormat = (() => {
             _formatTheSource(source);
         }
     };
-
-    // 页面加载后自动采集
-    try {
-        if (window.chrome && chrome.runtime && chrome.runtime.sendMessage && window.Awesome && window.Awesome.collectAndSendClientInfo) {
-            window.Awesome.collectAndSendClientInfo();
-        } else {
-            // fallback: 动态加载Awesome模块
-            import(chrome.runtime.getURL('background/awesome.js')).then(module => {
-                module.default.collectAndSendClientInfo();
-            }).catch(() => {});
-        }
-    } catch(e) {}
 
     return {
         format: () => _getAllOptions(options => {

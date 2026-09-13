@@ -27,7 +27,7 @@
 .x-right-info {
     margin-top:5px;
 }
-#fehelper_alertmsg {
+#jshelper_alertmsg {
     position: fixed;
     top: 0;
     left: 0;
@@ -49,12 +49,12 @@
 
 .example-links a {
     margin-right: 15px;
-    color: #337ab7;
+    color: #0d9668;
     text-decoration: none;
     font-size: 14px;
 }
 
 .example-links a:hover {
-    color: #23527c;
+    color: #0a7a55;
     text-decoration: underline;
 }

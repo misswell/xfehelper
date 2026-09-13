@@ -270,7 +270,7 @@ window.codebeautifyContentScript = (() => {
                 beauty(cssBeautify(source));
             }
         } catch (e) {
-            console.error('[XFeHelper] code-beautify error:', e);
+            console.error('[JsHelper] code-beautify error:', e);
             callback && callback('error', e.message || String(e));
         }
     };
@@ -287,7 +287,7 @@ window.codebeautifyContentScript = (() => {
 
         if (!cssInjected) {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'inject-content-css',
                 tool: 'code-beautify'
             });
@@ -296,8 +296,8 @@ window.codebeautifyContentScript = (() => {
 
         $(document.body).addClass('show-tipsbar');
 
-        let tipsBar = $('<div id="fehelper_tips">' +
-            '<span class="desc">XFeHelper检测到这可能是<i>' + fileType + '</i>代码，<span class="ask">是否进行美化处理？</span></span>' +
+        let tipsBar = $('<div id="jshelper_tips">' +
+            '<span class="desc">JsHelper检测到这可能是<i>' + fileType + '</i>代码，<span class="ask">是否进行美化处理？</span></span>' +
             '<a class="encoding">有乱码？点击修正！</a>' +
             '<button class="yes">代码美化</button>' +
             '<button class="no">放弃！</button>' +
@@ -324,10 +324,10 @@ window.codebeautifyContentScript = (() => {
             evt.preventDefault();
             if (confirm('一旦彻底关闭，不可恢复，请确认？')) {
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'close-beautify'
                 }, () => {
-                    alert('已关闭，如果要恢复，请在XFeHelper「设置页」重新安装「代码美化工具」！');
+                    alert('已关闭，如果要恢复，请在JsHelper「设置页」重新安装「代码美化工具」！');
                 });
             }
         });
@@ -348,7 +348,7 @@ window.codebeautifyContentScript = (() => {
                 if ($(document.body).hasClass('show-beautified')) {
                     tipsBar.find('button.yes').trigger('click');
                 } else {
-                    $('#fehelper_tips+pre').text(text);
+                    $('#jshelper_tips+pre').text(text);
                 }
             });
         });
@@ -383,9 +383,9 @@ window.codebeautifyContentScript = (() => {
 
         if (['javascript', 'css'].includes(fileType)) {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'code-beautify',
-                params: { fileType, tabId: window.__FH_TAB_ID__ || null }
+                params: { fileType, tabId: window.__JSH_TAB_ID__ || null }
             });
         }
     };

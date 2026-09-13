@@ -7,11 +7,14 @@ function readSource(file) {
 }
 
 describe('issue #594-#596 regressions', () => {
-    it('developer docs button points to the live docs site instead of removed README_NEW.md', () => {
+    it('developer docs button is removed and no remote docs URL remains instead of removed README_NEW.md', () => {
         const source = readSource('apps/devtools/index.js');
+        const html = readSource('apps/devtools/index.html');
 
-        expect(source).toContain("window.open('https://fehelper.com/docs.html?tool=devtools')");
+        expect(source).not.toContain('jshelper.com');
         expect(source).not.toContain('README_NEW.md');
+        expect(html).not.toContain('jshelper.com');
+        expect(html).not.toContain('fhDeveloperDoc');
     });
 
     it('json-diff loads the shared JSON parser and uses it before native JSON.parse', () => {
@@ -111,13 +114,13 @@ describe('issue #594-#596 regressions', () => {
         expect(docs).toContain('content_security_policy.sandbox');
         expect(docs).toContain('window.fhdocnopageContentScript');
         expect(docs).toContain('window.fhdocnopageNoPage');
-        expect(docs).toContain('FH_CUSTOM_TOOL_OK');
-        expect(docs).toContain('FH_NOPAGE_OK');
+        expect(docs).toContain('JH_CUSTOM_TOOL_OK');
+        expect(docs).toContain('JH_NOPAGE_OK');
     });
 
     it('developer tool templates use the documented config shape', () => {
         const fileTemplate = readSource('apps/devtools/file-tpl.js');
-        const helloWorldConfig = readSource('apps/devtools/hello-world/fh-config.js');
+        const helloWorldConfig = readSource('apps/devtools/hello-world/tool-config.js');
 
         expect(fileTemplate).toContain('"contentScriptJs": #contentScript#');
         expect(fileTemplate).not.toContain('"contentScript": #contentScript#');
@@ -125,7 +128,7 @@ describe('issue #594-#596 regressions', () => {
         expect(helloWorldConfig).not.toContain('"contentScript": true');
     });
 
-    it('Issue #626: local zip import matches nested assets and honors fh-config tool id', () => {
+    it('Issue #626: local zip import matches nested assets and honors tool-config tool id', () => {
         const source = readSource('apps/devtools/index.js');
 
         expect(source).toContain('normalizeZipEntryPath(fileName)');

@@ -1,7 +1,7 @@
 {
-  "name": "XFeHelper",
-  "version": "1.0.0",
-  "description": "XFeHelper-前端助手",
+  "name": "jshelper",
+  "version": "2026.9.13",
+  "description": "JsHelper 前端开发工具箱",
   "main": "index.js",
   "overrides": {
     "fast-xml-parser": "^5.7.0",
@@ -42,15 +42,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zxlie/FeHelper.git"
+    "url": "git+https://github.com/misswell/xfehelper.git"
   },
   "keywords": [
-    "xfehelper"
+    "jshelper",
+    "chrome-extension",
+    "frontend-tools",
+    "devtools"
   ],
-  "author": "zhaoxianlie",
+  "author": "misswell",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/zxlie/FeHelper/issues"
+    "url": "https://github.com/misswell/xfehelper/issues"
   },
-  "homepage": "https://github.com/zxlie/FeHelper"
+  "homepage": "https://github.com/misswell/xfehelper"
 }

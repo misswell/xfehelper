@@ -99,7 +99,7 @@ describe('dynamic runtime developer support', () => {
 
         const recovered = runtime.recoverNativeFunction(fakeWindow, fakeDocument);
         expect(recovered('const answer = 40 + 2; return answer;')()).toBe(42);
-        expect(fakeWindow.__FH_NATIVE_FUNCTION__).toBe(recovered);
+        expect(fakeWindow.__JH_NATIVE_FUNCTION__).toBe(recovered);
         expect(removed).toBe(true);
     });
 
@@ -196,7 +196,7 @@ describe('dynamic runtime developer support', () => {
         expect(fakeDocument.body.innerHTML).toBe('');
         expect(appended[0]).toBe(fakeIframe);
         expect(fakeIframe.src).toBe('sandbox.html');
-        expect(posted[0].type).toBe('fh-dynamic-render');
+        expect(posted[0].type).toBe('jh-dynamic-render');
         expect(posted[0].payload.js).toEqual(['window.answer = 42;']);
     });
 

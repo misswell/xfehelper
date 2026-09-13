@@ -5,21 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>图表生成器 - 快速创建专业数据可视化</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
+    <link rel="stylesheet" href="../static/css/js-helper.css">
     <link rel="icon" href="chart-icon.svg" type="image/svg+xml">
     <!-- Chart.js 负责常规图表绘制；数据标签由 chart-generator 内置插件处理 -->
     <script src="lib/chart.min.js"></script>
     <!-- 轻量 XLSX 读取器复用扩展内已有的 fflate -->
     <script src="../static/vendor/fflate/fflate.min.js"></script>
     <script src="../static/vendor/xlsx-lite/xlsx-lite.js"></script>
-    <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
 </head>
-<body class="fh-modern">
+<body class="jh-modern">
     <div class="wrapper" id="pageContainer">
         <div class="page-header">
-            <a href="https://fehelper.com" target="_blank" class="header-link">
-                <img src="../static/img/fe-16.png" alt="XFeHelper"/>
-                <span class="fehelper-text">XFeHelper</span>
+            <a class="header-link">
+                <span class="jshelper-text">JsHelper</span>
             </a>
             <span class="page-title-suffix">：图表生成器</span>
             <a class="x-other-tools"><i class="icon-plus-circle"></i> 工具市场</a>
@@ -307,7 +305,7 @@
         </div>
     </main>
     
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
     <script src="main.js"></script>
     <script src="chart-generator.js"></script>
 </body>

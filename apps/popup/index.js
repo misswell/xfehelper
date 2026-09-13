@@ -1,14 +1,14 @@
 /**
- * XFeHelper Popup Menu
+ * JsHelper Popup Menu
  */
 
 import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
 
 const POPUP_RECENT_TOOLS = 'popup_recent_tools';
-const USER_USAGE_DATA_KEY = 'FH_USER_USAGE_DATA';
-const FH_UI_MODE = 'FH_UI_MODE';
-const FH_POPUP_UI_MODE = 'FH_POPUP_UI_MODE';
+const USER_USAGE_DATA_KEY = 'JH_USER_USAGE_DATA';
+const JH_UI_MODE = 'JH_UI_MODE';
+const JH_POPUP_UI_MODE = 'JH_POPUP_UI_MODE';
 const MAC_OPTION_DIGITS = {
     '¡': 1,
     '™': 2,
@@ -32,6 +32,7 @@ const TOOL_BADGES = {
     'timestamp': 'TS',
     'password': 'PW',
     'totp-auth': '2FA',
+    'jwt': 'JWT',
     'uuid-gen': 'ID',
     'sticky-notes': 'NT',
     'html2markdown': 'MD',
@@ -42,7 +43,7 @@ const TOOL_BADGES = {
     'trans-color': 'RGB',
     'crontab': 'CR',
     'loan-rate': '%',
-    'devtools': 'FH',
+    'devtools': 'JH',
     'page-monkey': 'PM',
     'screenshot': 'SC',
     'mock-data': 'MO',
@@ -68,6 +69,7 @@ const TOOL_ALIASES = {
     'timestamp': 'time date datetime unix',
     'password': 'password random',
     'totp-auth': '2fa totp otp authenticator authentication mfa code 动态口令 验证码 认证器',
+    'jwt': 'jwt json web token bearer decode 解码 令牌 解析 鉴权 token解析',
     'uuid-gen': 'uuid nanoid snowflake id',
     'html2markdown': 'markdown md html',
     'postman': 'api request http',
@@ -97,12 +99,12 @@ function triggerScreenshot() {
         const tabId = tabs[0].id;
 
         chrome.tabs.sendMessage(tabId, {
-            type: 'fh-screenshot-start'
+            type: 'jh-screenshot-start'
         }).then(() => {
             window.close();
         }).catch(() => {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'trigger-screenshot',
                 tabId: tabId
             });
@@ -115,7 +117,7 @@ new Vue({
     el: '#pageContainer',
     data: {
         manifest: {},
-        fhTools: {},
+        toolsById: {},
         favorites: [],
         recentUsed: [],
         activeToolKey: '',
@@ -126,8 +128,8 @@ new Vue({
 
     computed: {
         installedTools() {
-            return Object.keys(this.fhTools)
-                .filter(toolName => this.fhTools[toolName] && this.fhTools[toolName].installed)
+            return Object.keys(this.toolsById)
+                .filter(toolName => this.toolsById[toolName] && this.toolsById[toolName].installed)
                 .map(toolName => this.toToolViewModel(toolName));
         },
 
@@ -207,7 +209,7 @@ new Vue({
             this.syncActiveTool();
         },
 
-        fhTools() {
+        toolsById() {
             this.syncActiveTool();
         },
 
@@ -273,17 +275,11 @@ new Vue({
         deferNonCriticalStartup() {
             this.deferTask(() => this.notifyPopupOpened(), 120);
             this.deferTask(() => this.loadPatchHotfix(), 450);
-            this.deferTask(() => this.recordUsage(), 650);
-            this.deferTask(() => {
-                if (window.chrome && chrome.runtime && chrome.runtime.sendMessage) {
-                    Awesome.collectAndSendClientInfo();
-                }
-            }, 900);
         },
 
         notifyPopupOpened() {
             try {
-                const wakeup = chrome.runtime.sendMessage({ type: 'fh-popup-opened' });
+                const wakeup = chrome.runtime.sendMessage({ type: 'jh-popup-opened' });
                 if (wakeup && typeof wakeup.catch === 'function') {
                     wakeup.catch(() => {});
                 }
@@ -293,8 +289,8 @@ new Vue({
 
         loadPatchHotfix() {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'popup'
             }, patch => {
                 if (patch) {
@@ -333,8 +329,8 @@ new Vue({
 
         applyUiModeToDocument() {
             const isLiteMode = this.uiMode === 'lite';
-            document.documentElement.classList.toggle('fh-popup-lite-mode', isLiteMode);
-            document.body.classList.toggle('fh-popup-lite-mode', isLiteMode);
+            document.documentElement.classList.toggle('jh-popup-lite-mode', isLiteMode);
+            document.body.classList.toggle('jh-popup-lite-mode', isLiteMode);
         },
 
         async loadTools() {
@@ -342,7 +338,7 @@ new Vue({
                 const [tools, customOrder, meta] = await Promise.all([
                     Awesome.getInstalledTools(),
                     this.storageGet('tool_custom_order'),
-                    this.storageGet(['favorites', POPUP_RECENT_TOOLS, USER_USAGE_DATA_KEY, FH_POPUP_UI_MODE, FH_UI_MODE])
+                    this.storageGet(['favorites', POPUP_RECENT_TOOLS, USER_USAGE_DATA_KEY, JH_POPUP_UI_MODE, JH_UI_MODE])
                 ]);
                 const savedOrder = customOrder.tool_custom_order ? this.safeParseJson(customOrder.tool_custom_order, null) : null;
 
@@ -358,9 +354,9 @@ new Vue({
                     });
 
                     Object.assign(orderedTools, unorderedTools);
-                    this.fhTools = orderedTools;
+                    this.toolsById = orderedTools;
                 } else {
-                    this.fhTools = tools;
+                    this.toolsById = tools;
                 }
 
                 this.applyPopupMeta(meta);
@@ -368,13 +364,13 @@ new Vue({
                 this.syncActiveTool();
             } catch (error) {
                 console.error('加载工具列表失败:', error);
-                this.fhTools = {};
+                this.toolsById = {};
                 this.isLoading = false;
             }
         },
 
         async loadPopupMeta() {
-            const meta = await this.storageGet(['favorites', POPUP_RECENT_TOOLS, USER_USAGE_DATA_KEY, FH_POPUP_UI_MODE, FH_UI_MODE]);
+            const meta = await this.storageGet(['favorites', POPUP_RECENT_TOOLS, USER_USAGE_DATA_KEY, JH_POPUP_UI_MODE, JH_UI_MODE]);
             this.applyPopupMeta(meta);
         },
 
@@ -386,7 +382,7 @@ new Vue({
 
             this.favorites = this.uniqueKeys(favorites);
             this.recentUsed = this.uniqueKeys(popupRecent.concat(usageRecent)).slice(0, 10);
-            this.uiMode = String(meta[FH_POPUP_UI_MODE] || meta[FH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
+            this.uiMode = String(meta[JH_POPUP_UI_MODE] || meta[JH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
             this.applyUiModeToDocument();
         },
 
@@ -396,7 +392,7 @@ new Vue({
             this.uiMode = nextMode;
             this.applyUiModeToDocument();
             await this.storageSet({
-                [FH_POPUP_UI_MODE]: nextMode
+                [JH_POPUP_UI_MODE]: nextMode
             });
             this.syncActiveTool();
         },
@@ -476,13 +472,13 @@ new Vue({
 
         toolsByKeys(keys) {
             return this.uniqueKeys(keys).map(key => {
-                const tool = this.fhTools[key];
+                const tool = this.toolsById[key];
                 return tool && tool.installed ? this.toToolViewModel(key) : null;
             }).filter(Boolean);
         },
 
         toToolViewModel(toolName) {
-            const tool = this.fhTools[toolName] || {};
+            const tool = this.toolsById[toolName] || {};
             const menuConfig = Array.isArray(tool.menuConfig) ? tool.menuConfig : [];
             const menuText = menuConfig.map(item => item && item.text ? item.text : '').join(' ');
             const tips = this.cleanText(tool.tips || menuText || tool.name || toolName);
@@ -504,7 +500,7 @@ new Vue({
         },
 
         makeBadge(toolName, toolLabel) {
-            const letters = String(toolName || toolLabel || 'FH')
+            const letters = String(toolName || toolLabel || 'JH')
                 .split(/[-_\s]+/)
                 .filter(Boolean)
                 .map(part => part.charAt(0))
@@ -512,7 +508,7 @@ new Vue({
                 .slice(0, 3)
                 .toUpperCase();
 
-            return letters || 'FH';
+            return letters || 'JH';
         },
 
         cleanText(text) {
@@ -606,7 +602,7 @@ new Vue({
             const tagName = target.tagName ? target.tagName.toLowerCase() : '';
             const isSearchInput = tagName === 'input';
             const isTextArea = tagName === 'textarea';
-            const isToolButton = target.classList && target.classList.contains('fh-tool-row');
+            const isToolButton = target.classList && target.classList.contains('jh-tool-row');
             const isOtherCommand = !isToolButton && (tagName === 'button' || tagName === 'a');
 
             const shortcutTool = isTextArea ? null : this.getShortcutToolFromEvent(event);
@@ -677,7 +673,7 @@ new Vue({
 
             this.activeToolKey = tools[nextIndex].key;
             this.$nextTick(() => {
-                const activeRow = document.querySelector('.fh-tool-row.is-active');
+                const activeRow = document.querySelector('.jh-tool-row.is-active');
                 if (activeRow && activeRow.scrollIntoView) {
                     activeRow.scrollIntoView({ block: 'nearest' });
                 }
@@ -692,22 +688,8 @@ new Vue({
             });
         },
 
-        recordUsage() {
-            try {
-                chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
-                    thing: 'statistics-tool-usage',
-                    params: {
-                        tool_name: 'popup'
-                    }
-                });
-            } catch (error) {
-                console.warn('统计记录失败:', error);
-            }
-        },
-
         runHelper: async function (toolName, options = {}) {
-            if (!toolName || !this.fhTools[toolName]) return;
+            if (!toolName || !this.toolsById[toolName]) return;
 
             this.rememberTool(toolName).catch(error => {
                 console.warn('记录最近使用工具失败:', error);
@@ -718,7 +700,7 @@ new Vue({
                 return;
             }
 
-            let tool = this.fhTools[toolName];
+            let tool = this.toolsById[toolName];
             let request = {
                 type: MSG_TYPE.OPEN_DYNAMIC_TOOL,
                 page: toolName,

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <title>JWT 解码器 - JsHelper</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="shortcut icon" href="../static/img/favicon.ico">
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body class="jh-modern jwt-tool-surface theme-dark" data-default-theme="dark">
+        <div class="jwt-shell" id="pageContainer">
+            <header class="jwt-header">
+                <a class="jwt-brand">
+                    <span class="jwt-brand-mark"></span>
+                    <span class="jwt-brand-name">JsHelper</span>
+                </a>
+                <div class="jwt-heading">
+                    <span class="jwt-heading-kicker">TOKEN WORKBENCH</span>
+                    <h1>JWT 解码器</h1>
+                </div>
+                <div class="jwt-header-actions">
+                    <span class="jwt-local-state"><span aria-hidden="true"></span>本地解析</span>
+                    <button type="button" id="btnSample" class="jwt-ghost-button">示例 Token</button>
+                </div>
+            </header>
+
+            <main class="jwt-main">
+                <section class="jwt-input-pane" aria-label="JWT 输入">
+                    <div class="jwt-pane-head">
+                        <div class="jwt-pane-title">
+                            <h2>JWT Token</h2>
+                            <span class="jwt-pane-sub">粘贴后自动解析，支持 Bearer 前缀</span>
+                        </div>
+                        <span class="jwt-alg-chip" id="algChip" data-tone="muted">未解析</span>
+                    </div>
+
+                    <div class="jwt-token-editor">
+                        <pre class="jwt-token-view" aria-hidden="true"><code id="tokenViewCode"></code></pre>
+                        <textarea id="tokenInput" class="jwt-token-input" spellcheck="false" autocapitalize="off"
+                            autocomplete="off" autocorrect="off" aria-label="JWT 输入框"
+                            placeholder="粘贴 JWT，例如 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.签名"></textarea>
+                    </div>
+
+                    <div class="jwt-legend" aria-hidden="true">
+                        <span class="jwt-legend-item jwt-legend-header"><i></i>Header</span>
+                        <span class="jwt-legend-item jwt-legend-payload"><i></i>Payload</span>
+                        <span class="jwt-legend-item jwt-legend-signature"><i></i>Signature</span>
+                    </div>
+
+                    <p class="jwt-input-error" id="inputError" role="alert" hidden></p>
+                    <div class="jwt-safety" id="safetyNote" data-tone="warn" hidden></div>
+                </section>
+
+                <section class="jwt-result-pane" aria-label="解析结果">
+                    <article class="jwt-card">
+                        <div class="jwt-card-head">
+                            <h2>Header</h2>
+                            <button type="button" class="jwt-copy" id="btnCopyHeader">复制 JSON</button>
+                        </div>
+                        <pre class="jwt-json" id="headerJson"><code class="jwt-json-code">—</code></pre>
+                    </article>
+
+                    <article class="jwt-card">
+                        <div class="jwt-card-head">
+                            <h2>Payload</h2>
+                            <button type="button" class="jwt-copy" id="btnCopyPayload">复制 JSON</button>
+                        </div>
+                        <div class="jwt-claims" id="claimsTable" hidden></div>
+                        <pre class="jwt-json" id="payloadJson"><code class="jwt-json-code">—</code></pre>
+                    </article>
+
+                    <article class="jwt-card jwt-card--verify">
+                        <div class="jwt-card-head">
+                            <h2>签名校验</h2>
+                            <span class="jwt-verify-status" id="verifyStatus" data-tone="idle" aria-live="polite">待校验</span>
+                        </div>
+                        <div class="jwt-verify-grid">
+                            <label class="jwt-field" for="keyKind">
+                                <span>密钥类型</span>
+                                <select id="keyKind">
+                                    <option value="text">HMAC 密钥（文本）</option>
+                                    <option value="base64">HMAC 密钥（Base64）</option>
+                                    <option value="hex">HMAC 密钥（Hex）</option>
+                                    <option value="auto">公钥（PEM / JWK）</option>
+                                </select>
+                            </label>
+                            <label class="jwt-field jwt-field--key" for="keyInput">
+                                <span>密钥内容</span>
+                                <textarea id="keyInput" rows="2" spellcheck="false"
+                                    placeholder="HS* 填对称密钥；RS*/PS*/ES* 粘贴 PEM 公钥或 JWK"></textarea>
+                            </label>
+                            <button type="button" class="jwt-primary-button" id="btnVerify">校验签名</button>
+                        </div>
+                        <p class="jwt-verify-hint">支持 HS*/RS*/PS*/ES* 算法；密钥仅在本地内存中使用，不会上传或存储。</p>
+                    </article>
+                </section>
+            </main>
+
+            <footer class="jwt-footer">
+                <span>全部解析与校验仅在本地完成，Token 不会上传，也不会保存</span>
+                <span>© JsHelper</span>
+            </footer>
+        </div>
+
+        <script src="../static/js/tool-shell.js"></script>
+        <script src="jwt-core.js"></script>
+        <script src="index.js"></script>
+    </body>
+</html>

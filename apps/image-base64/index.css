@@ -51,7 +51,7 @@ td .x-panel .x-tips {
 }
 #upload {
     font-size: 20px;
-    background: #00b7ee;
+    background: #10a56f;
     border-radius: 3px;
     line-height: 44px;
     height: 45px;
@@ -64,7 +64,7 @@ td .x-panel .x-tips {
     text-decoration: none;
 }
 #upload:hover {
-    background: #00a2d4;
+    background: #0d9668;
 }
 #preview {max-width: 260px;max-height: 260px;margin-top:50px;}
 form {display: none}
@@ -118,7 +118,7 @@ form {display: none}
 .x-switch {
     font-size: 14px;
     font-weight: 500;
-    color: #2563eb;
+    color: #0d9668;
     cursor: pointer;
     text-decoration: none;
     border: none;
@@ -127,12 +127,12 @@ form {display: none}
     margin-right: auto;
     padding: 8px 16px;
     border-radius: 20px;
-    background-color: #eff6ff;
+    background-color: #e6f7f0;
     transition: all 0.2s ease;
     position: relative;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 1px 2px rgba(13, 150, 104, 0.1);
 }
 
 .x-switch::before {
@@ -148,10 +148,10 @@ form {display: none}
 }
 
 .x-switch:hover {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+    background-color: #d5f2e6;
+    color: #0a7a55;
     text-decoration: none;
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 2px 4px rgba(13, 150, 104, 0.15);
     transform: translateY(-1px);
 }
 
@@ -311,7 +311,7 @@ form {display: none}
 
 #upload {
     font-size: 16px;
-    background: #00b7ee;
+    background: #10a56f;
     border-radius: 4px;
     line-height: 40px;
     height: 40px;
@@ -327,7 +327,7 @@ form {display: none}
 }
 
 #upload:hover {
-    background: #00a2d4;
+    background: #0d9668;
     box-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 

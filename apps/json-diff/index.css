@@ -52,13 +52,13 @@ body[browser-extension] .wp-json .mod-json {
 .json-examples a {
     display: inline-block;
     margin-right: 0;
-    color: #337ab7;
+    color: #0d9668;
     text-decoration: none;
     font-size: 14px;
 }
 
 .json-examples a:hover {
-    color: #23527c;
+    color: #0a7a55;
     text-decoration: underline;
 }
 
@@ -120,7 +120,7 @@ body[browser-extension] .wp-json .mod-json {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #d8e2f5;
+    border: 1px solid #d9e9e1;
     border-radius: 999px;
     background: #f8fafc;
     color: #64748b;
@@ -132,9 +132,9 @@ body[browser-extension] .wp-json .mod-json {
 
 .json-diff-summary-close:hover,
 .json-diff-summary-close:focus {
-    border-color: #9db7ee;
-    background: #eef4ff;
-    color: #1f6feb;
+    border-color: #8fccb2;
+    background: #ecf6f1;
+    color: #0d9668;
     outline: 0;
 }
 
@@ -187,7 +187,7 @@ body[browser-extension] .wp-json .mod-json {
     overflow: hidden;
     text-overflow: ellipsis;
     color: #0f172a;
-    background: #eef4ff;
+    background: #ecf6f1;
     border-radius: 4px;
     padding: 2px 4px;
     white-space: nowrap;
@@ -208,7 +208,7 @@ body[browser-extension] .wp-json .mod-json {
 .compare-mode-switch {
     display: inline-flex;
     align-items: center;
-    border: 1px solid #d8e2f5;
+    border: 1px solid #d9e9e1;
     border-radius: 999px;
     background: #f7f9fc;
     padding: 2px;
@@ -226,7 +226,7 @@ body[browser-extension] .wp-json .mod-json {
 }
 
 .mode-button.active {
-    background: #1f6feb;
+    background: #0d9668;
     color: #fff;
     box-shadow: 0 4px 12px rgba(31, 111, 235, 0.22);
 }
@@ -242,7 +242,7 @@ body[browser-extension] .wp-json .mod-json {
 .diff-action-button {
     height: 30px;
     padding: 0 12px;
-    border: 1px solid #d8e2f5;
+    border: 1px solid #d9e9e1;
     border-radius: 6px;
     background: #fff;
     color: #334155;
@@ -253,7 +253,7 @@ body[browser-extension] .wp-json .mod-json {
 
 .diff-action-button:hover,
 .diff-action-button:focus {
-    border-color: #9db7ee;
+    border-color: #8fccb2;
     background: #f7f9fc;
     outline: 0;
 }
@@ -270,22 +270,22 @@ body[browser-extension] .wp-json .mod-json {
 }
 
 .diff-action-primary {
-    border-color: #1f6feb;
-    background: #1f6feb;
+    border-color: #0d9668;
+    background: #0d9668;
     color: #fff;
 }
 
 .diff-action-primary:hover,
 .diff-action-primary:focus {
-    border-color: #185bc4;
-    background: #185bc4;
+    border-color: #0a7a55;
+    background: #0a7a55;
 }
 
-.CodeMirror-linebackground.fh-diff-line-left {
+.CodeMirror-linebackground.jh-diff-line-left {
     background: rgba(221, 68, 68, 0.16);
 }
 
-.CodeMirror-linebackground.fh-diff-line-right {
+.CodeMirror-linebackground.jh-diff-line-right {
     background: rgba(75, 162, 255, 0.16);
 }
 
@@ -325,10 +325,10 @@ body[browser-extension] .wp-json .mod-json {
     user-select: none;
     color: #333;
     float: right;
-    background-color: #f5f8ff;
+    background-color: #f3f8f5;
     padding: 5px 10px;
     border-radius: 15px;
-    border: 1px solid #d0d9ff;
+    border: 1px solid #cdeadd;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -347,7 +347,7 @@ body[browser-extension] .wp-json .mod-json {
 
 .panel-title>a.x-other-tools .tool-market-badge {
     display: inline-block;
-    background-color: #4d89fe;
+    background-color: #3bbd8b;
     color: white;
     padding: 2px 6px;
     border-radius: 10px;
@@ -358,7 +358,7 @@ body[browser-extension] .wp-json .mod-json {
 
 .panel-title>a.x-other-tools:hover {
     color: #333;
-    background-color: #e6edff;
+    background-color: #e6f7f0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     transform: translateY(-1px);
 }

@@ -807,10 +807,10 @@ body {
   user-select: none;
   color: #333;
   float: right;
-  background-color: #f5f8ff;
+  background-color: #f3f8f5;
   padding: 5px 10px;
   border-radius: 15px;
-  border: 1px solid #d0d9ff;
+  border: 1px solid #cdeadd;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
@@ -829,7 +829,7 @@ body {
 
 .panel-title>a.x-other-tools .tool-market-badge {
   display: inline-block;
-  background-color: #4d89fe;
+  background-color: #3bbd8b;
   color: white;
   padding: 2px 6px;
   border-radius: 10px;
@@ -840,7 +840,7 @@ body {
 
 .panel-title>a.x-other-tools:hover {
   color: #333;
-  background-color: #e6edff;
+  background-color: #e6f7f0;
   box-shadow: 0 2px 5px rgba(0,0,0,0.15);
   transform: translateY(-1px);
 }

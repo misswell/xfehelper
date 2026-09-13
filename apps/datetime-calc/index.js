@@ -1,5 +1,5 @@
 /**
- * XFeHelper - 专业时间戳工具
+ * JsHelper - 专业时间戳工具
  * 使用原生JavaScript实现，无需Vue依赖，兼容Chrome扩展CSP策略
  */
 
@@ -569,7 +569,7 @@ var TimestampApp = {
             if (!activeTab) return;
 
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing: 'request-page-content',
                 tabId: activeTab.id
             }).then(resp => {
@@ -1148,8 +1148,8 @@ var TimestampApp = {
 function loadPatchHotfix() {
     // 页面加载时自动获取并注入页面的补丁
     chrome.runtime.sendMessage({
-        type: 'fh-dynamic-any-thing',
-        thing: 'fh-get-tool-patch',
+        type: 'jh-dynamic-any-thing',
+        thing: 'jh-get-tool-patch',
         toolName: 'datetime-calc'
     }, patch => {
         if (patch) {

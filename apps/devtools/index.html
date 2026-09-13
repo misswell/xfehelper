@@ -1,32 +1,29 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
     <head>
-        <title>FH开发者工具</title>
+        <title>工具开发平台</title>
         <meta charset="UTF-8">
         <link rel="shortcut icon" href="../static/img/favicon.ico">
         <link rel="stylesheet" href="index.css" />
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-        <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
-    <body class="fh-modern">
+    <body class="jh-modern">
         <div class="wrapper wp-json" id="pageContainer">
             <div class="panel panel-default" style="margin-bottom: 0px;">
                 <div class="panel-heading">
                     <h3 class="panel-title">
-                        <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                            <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a>：开发者工具
+                        <a class="x-a-high"> JsHelper</a>：开发者工具
                     </h3>
                 </div>
             </div>
 
             <div class="panel-body">
-                <button class="btn btn-primary" @click="addNewTool">开始我的第一个FH工具</button>
+                <button class="btn btn-primary" @click="addNewTool">开始我的第一个自定义工具</button>
                 <button class="btn btn-default ui-ml-10" @click="startByDemo()">来个HelloWorld试试</button>
                 <button class="btn btn-default ui-ml-10" @click="loadTool(false)">载入本地工具包（*.zip）</button>
                 <button class="btn btn-default ui-ml-10" @click="addNewTool('url')">从远程服务载入工具</button>
                 <button class="btn btn-default ui-ml-10" @click="givenIcons()">获取现成的图标</button>
-                <button class="btn btn-default ui-ml-10" @click="fhDeveloperDoc">FH工具开发文档</button>
 
                 <hr>
                 <ul class="box-tools">
@@ -51,7 +48,7 @@
                 </ul>
             </div>
 
-            <div class="fh-editor" v-cloak v-show="showEditorFlag">
+            <div class="jh-editor" v-cloak v-show="showEditorFlag">
                 <div class="x-mask"></div>
                 <div class="x-editor-container">
                     <div class="x-topbar">
@@ -63,7 +60,7 @@
                         <ul class="box-files">
                             <li v-for="file in model.files" @click="editFile(model.tool,file)" :class="model.editingFile === file ? 'x-selected' : ''">
                                 <span class="x-file">{{file.split('/').pop()}} <i class="x-folder" v-if="file.split('/').length>1">({{file.substr(0,file.lastIndexOf('/')).split('/').splice(-2,2).join('/')}})</i></span>
-                                <span class="x-delete" @click="deleteFile(model.tool,file,$event)" v-if="!['index.html','fh-config.js'].includes(file)">删除</span>
+                                <span class="x-delete" @click="deleteFile(model.tool,file,$event)" v-if="!['index.html','jh-config.js'].includes(file)">删除</span>
                             </li>
 
                             <li class="x-tools">
@@ -73,13 +70,13 @@
                         </ul>
                     </div>
                     <div class="x-rightside">
-                        <textarea class="form-control" id="txtEditor" ref="txtEditor" placeholder="FH开发者工具-编辑器"></textarea>
+                        <textarea class="form-control" id="txtEditor" ref="txtEditor" placeholder="工具开发平台-编辑器"></textarea>
                     </div>
                 </div>
             </div>
 
             <div class="given-icons" v-cloak v-if="showGivenIcons">
-                <h3>XFeHelper为您提供的字符图标</h3>
+                <h3>JsHelper为您提供的字符图标</h3>
                 <span class="ui-fl-r x-close" @click="givenIcons(true)">关闭</span>
                 <hr>
                 <div class="the-icons">
@@ -152,7 +149,7 @@
         <script src="../static/vendor/codemirror/formatting.js"></script>
 
         <script src="./file-tpl.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
         <script type="module" src="./index.js"></script>
     </body>
 </html>

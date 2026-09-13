@@ -528,8 +528,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'mock-data'
             }, patch => {
                 if (patch) {

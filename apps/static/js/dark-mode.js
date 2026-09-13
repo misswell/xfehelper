@@ -212,7 +212,7 @@ var DarkModeMgr = (function () {
         });
 
         try {
-            window.dispatchEvent(new CustomEvent('fh-dark-mode-change', {
+            window.dispatchEvent(new CustomEvent('jh-dark-mode-change', {
                 detail: {enabled}
             }));
         } catch (e) {}

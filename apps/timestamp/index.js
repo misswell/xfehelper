@@ -1,5 +1,5 @@
 /**
- * XFeHelper Timestamp Tools
+ * JsHelper Timestamp Tools
  */
 new Vue({
     el: '#pageContainer',
@@ -99,10 +99,10 @@ new Vue({
         toast(content) {
             window.clearTimeout(window.feHelperAlertMsgTid);
             let safe = String(content).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-            let elAlertMsg = document.querySelector("#fehelper_alertmsg");
+            let elAlertMsg = document.querySelector("#jshelper_alertmsg");
             if (!elAlertMsg) {
                 let elWrapper = document.createElement('div');
-                elWrapper.innerHTML = '<div id="fehelper_alertmsg">' + safe + '</div>';
+                elWrapper.innerHTML = '<div id="jshelper_alertmsg">' + safe + '</div>';
                 elAlertMsg = elWrapper.childNodes[0];
                 document.body.appendChild(elAlertMsg);
             } else {
@@ -141,8 +141,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'timestamp'
             }, patch => {
                 if (patch) {

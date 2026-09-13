@@ -175,11 +175,11 @@ let toolMap = {
         }]
     },
     'devtools': {
-        name: 'FH开发者工具',
-        tips: '以开发平台的思想，XFeHelper支持用户进行本地开发，将自己的插件功能集成进FH工具市场',
+        name: '工具开发平台',
+        tips: '以开发平台的思想，JsHelper支持用户进行本地开发，将自己的插件功能集成进工具市场',
         menuConfig: [{
             icon: 'DEV',
-            text: 'FH开发者工具'
+            text: '工具开发平台'
         }]
     },
     'page-monkey': {
@@ -295,6 +295,14 @@ let toolMap = {
         menuConfig: [{
             icon: '2FA',
             text: '2FA 动态口令'
+        }]
+    },
+    'jwt': {
+        name: 'JWT 解码器',
+        tips: '解析 JWT 的 Header、Payload 与签名，时间类声明人文化展示，支持 HS*/RS*/PS*/ES* 签名本地校验',
+        menuConfig: [{
+            icon: 'JWT',
+            text: 'JWT 解码器'
         }]
     }
 };

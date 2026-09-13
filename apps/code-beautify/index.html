@@ -5,17 +5,15 @@
     <meta charset="UTF-8">
     <link rel="shortcut icon" href="../static/img/favicon.ico">
 	    <link rel="stylesheet" href="index.css"/>
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-    <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
     <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
 </head>
-<body class="fh-modern">
+<body class="jh-modern">
 <div class="wrapper" id="pageContainer">
     <div class="panel panel-default" style="margin-bottom: 0px;">
         <div class="panel-heading">
             <h3 class="panel-title">
-                <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                    <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a>：代码美化 - <span id="codeTitle">{{selectedType}}</span>
+                <a class="x-a-high"> JsHelper</a>：代码美化 - <span id="codeTitle">{{selectedType}}</span>
                 <span class="example-links">
                     <a href="#" @click.prevent="loadExample('js',$event)" class="example-link">JS示例</a>
                     <a href="#" @click.prevent="loadExample('css',$event)" class="example-link">CSS示例</a>
@@ -67,7 +65,7 @@
 <script type="text/javascript" src="beautify-css.js"></script>
 <script type="text/javascript" src="../static/vendor/prism/prism.js"></script>
 <script type="text/javascript" src="../html2markdown/libs/marked.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
 <script type="module" src="index.js"></script>
 
 </body>

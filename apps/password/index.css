@@ -53,7 +53,7 @@
     border: none;
 }
 .password-card .checkbox input[type=checkbox] {
-    accent-color: #0078d7;
+    accent-color: #0d9668;
     width: 18px;
     height: 18px;
     margin-right: 8px;
@@ -157,7 +157,7 @@
     border: none;
 }
 .password-card .btn-success.main-btn {
-    background: linear-gradient(90deg, #0078d7 0%, #00c6fb 100%);
+    background: linear-gradient(90deg, #0d9668 0%, #00c6fb 100%);
     color: #fff;
     border: none;
 }
@@ -176,7 +176,7 @@
     width: 100%;
     min-height: 60px;
     font-size: 20px;
-    color: #0078d7;
+    color: #0d9668;
     background: transparent;
     border: none;
     resize: none;
@@ -188,7 +188,7 @@
     margin: 20px auto;
 }
 
-.fh-toast {
+.jh-toast {
     position: fixed;
     left: 50%;
     top: 80px;

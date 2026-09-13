@@ -52,7 +52,7 @@ describe('background URL injection policy', () => {
 
     it('does not show an unsupported-page notification from popup wakeup', () => {
         const backgroundSource = fs.readFileSync(path.resolve('apps/background/background.js'), 'utf8');
-        const marker = "else if (request.type === 'fh-popup-opened')";
+        const marker = "else if (request.type === 'jh-popup-opened')";
         const start = backgroundSource.indexOf(marker);
         const end = backgroundSource.indexOf('// 截屏', start);
         const popupWakeupBranch = backgroundSource.slice(start, end);

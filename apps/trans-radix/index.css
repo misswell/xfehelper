@@ -3,7 +3,7 @@
 /* 全局样式 */
 .panel-body {
     background: #f8f9fa;
-    color: #2c3e50;
+    color: #2c3540;
     padding: 30px;
     border-radius: 8px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
@@ -20,7 +20,7 @@
     padding: 15px;
     background: #ffffff;
     border-radius: 6px;
-    border-left: 4px solid #3498db;
+    border-left: 4px solid #12a874;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
@@ -52,14 +52,14 @@
 }
 
 .mod-radios input[type="radio"]:checked + label {
-    background: #3498db;
+    background: #12a874;
     color: #fff;
-    border-color: #3498db;
+    border-color: #12a874;
 }
 
 .mod-radios label:hover {
-    border-color: #3498db;
-    color: #3498db;
+    border-color: #12a874;
+    color: #12a874;
 }
 
 /* 输入框组样式 */
@@ -70,7 +70,7 @@
 .mod-value label {
     margin-right: 15px;
     font-size: 15px;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 .mod-value .x-input {
@@ -78,14 +78,14 @@
     width: 400px;
     background: #ffffff;
     border: 1px solid #e0e0e0;
-    color: #2c3e50;
+    color: #2c3540;
     padding: 8px 12px;
     border-radius: 6px;
     transition: all 0.2s ease;
 }
 
 .mod-value .x-input:focus {
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
     outline: none;
 }
@@ -96,7 +96,7 @@ select.x-select {
     width: 114px;
     background: #ffffff;
     border: 1px solid #e0e0e0;
-    color: #2c3e50;
+    color: #2c3540;
     padding: 8px;
     border-radius: 6px;
     cursor: pointer;
@@ -104,7 +104,7 @@ select.x-select {
 }
 
 select.x-select:focus {
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
     outline: none;
 }
@@ -126,9 +126,9 @@ select.x-select:focus {
 }
 
 .radix-tips:hover {
-    background: #3498db;
+    background: #12a874;
     color: #ffffff;
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 2px 6px rgba(52, 152, 219, 0.2);
 }
 

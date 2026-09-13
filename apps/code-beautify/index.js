@@ -1,5 +1,5 @@
 /**
- * XFeHelper 代码美化工具
+ * JsHelper 代码美化工具
  */
 
 new Vue({
@@ -24,7 +24,7 @@ new Vue({
             chrome.tabs.query({currentWindow: true,active: true, }, (tabs) => {
                 let activeTab = tabs.filter(tab => tab.active)[0];
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'request-page-content',
                     tabId: activeTab.id
                 }).then(resp => {
@@ -48,8 +48,8 @@ new Vue({
             }
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'code-beautify'
             }, patch => {
                 if (patch) {
@@ -173,7 +173,7 @@ new Vue({
          */
         toast (content, type = 'info') {
             window.clearTimeout(window.feHelperAlertMsgTid);
-            let elAlertMsg = document.querySelector("#fehelper_alertmsg");
+            let elAlertMsg = document.querySelector("#jshelper_alertmsg");
             
             // 根据类型配置样式
             const typeConfig = {
@@ -204,7 +204,7 @@ new Vue({
             if (!elAlertMsg) {
                 let elWrapper = document.createElement('div');
                 elWrapper.innerHTML = `
-                    <div id="fehelper_alertmsg" style="
+                    <div id="jshelper_alertmsg" style="
                         position: fixed;
                         top: 20px;
                         right: 20px;

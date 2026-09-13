@@ -189,13 +189,13 @@ const TEXT_EXAMPLES = {
     },
     nginxConfig: {
         label: '配置文件',
-        left: 'server {\n    listen 80;\n    server_name fehelper.local;\n    location /api {\n        proxy_pass http://127.0.0.1:3000;\n    }\n}',
-        right: 'server {\n    listen 443 ssl;\n    server_name fehelper.local;\n    location /api {\n        proxy_pass http://127.0.0.1:3100;\n        proxy_set_header X-Env preview;\n    }\n}'
+        left: 'server {\n    listen 80;\n    server_name jshelper.local;\n    location /api {\n        proxy_pass http://127.0.0.1:3000;\n    }\n}',
+        right: 'server {\n    listen 443 ssl;\n    server_name jshelper.local;\n    location /api {\n        proxy_pass http://127.0.0.1:3100;\n        proxy_set_header X-Env preview;\n    }\n}'
     },
     htmlSnippet: {
         label: 'HTML片段',
-        left: '<section class=\"hero\">\n  <h1>XFeHelper</h1>\n  <p>JSON 比对工具</p>\n</section>',
-        right: '<section class=\"hero hero-compact\">\n  <h1>XFeHelper</h1>\n  <p>内容比对工具</p>\n  <button>立即试用</button>\n</section>'
+        left: '<section class=\"hero\">\n  <h1>JsHelper</h1>\n  <p>JSON 比对工具</p>\n</section>',
+        right: '<section class=\"hero hero-compact\">\n  <h1>JsHelper</h1>\n  <p>内容比对工具</p>\n  <button>立即试用</button>\n</section>'
     },
     logOutput: {
         label: '日志输出',
@@ -423,8 +423,8 @@ window.vueApp = new Vue({
             this.resetFeedback();
 
             const result = diffUtils.compareTextByLine(leftText, rightText);
-            this.applyLineHighlights('left', result.changedLeftLines, 'fh-diff-line-left');
-            this.applyLineHighlights('right', result.changedRightLines, 'fh-diff-line-right');
+            this.applyLineHighlights('left', result.changedLeftLines, 'jh-diff-line-left');
+            this.applyLineHighlights('right', result.changedRightLines, 'jh-diff-line-right');
 
             this.differenceCount = result.changeCount;
             this.isDifferent = result.isDifferent;
@@ -641,8 +641,8 @@ window.vueApp = new Vue({
 
         loadPatchHotfix: function() {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'json-diff'
             }, patch => {
                 if (patch) {

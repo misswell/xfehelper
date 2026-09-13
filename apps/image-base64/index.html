@@ -1,22 +1,20 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
     <head>
-        <title>图片Base64工具（DataURI数据）</title>
+        <title>图片Base64工具 - JsHelper</title>
         <meta charset="UTF-8">
         <link rel="shortcut icon" href="../static/img/favicon.ico">
         <link rel="stylesheet" href="index.css" />
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-        <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
-    <body class="fh-modern">
+    <body class="jh-modern">
         <div class="wrapper" id="pageContainer">
             <div class="panel panel-default" style="margin-bottom: 0px;">
                 <div class="panel-heading">
                     <h3 class="panel-title">
                         <span class="title-text-wrapper">
-                            <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                                <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a><span class="title-text-wrapper-text">| {{ toolName[curType] }}</span>
+                            <a class="x-a-high"> JsHelper</a><span class="title-text-wrapper-text">| {{ toolName[curType] }}</span>
                         </span>
                         <span class="x-switch" ref="btnSwitch" @click="trans">{{toolName[nextType]}}</span>
                         <a class="x-other-tools" @click="openOptionsPage($event)"><i class="icon-plus-circle"></i> 工具市场</a>
@@ -88,7 +86,7 @@
 
         <script src="../static/vendor/jquery/jquery-3.3.1.min.js"></script>
         <script type="text/javascript" src="../static/js/utils.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
         <script type="text/javascript" src="index.js"></script>
     </body>
 </html>

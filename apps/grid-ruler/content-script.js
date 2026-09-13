@@ -1,6 +1,5 @@
 /**
  * 栅格相关处理
- * @author zhaoxianlie
  */
 window.gridrulerContentScript = function () {
 
@@ -157,7 +156,7 @@ window.gridrulerContentScript = function () {
         // 提前注入css
         if(!cssInjected) {
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
+                type: 'jh-dynamic-any-thing',
                 thing:'inject-content-css',
                 tool: 'grid-ruler'
             });

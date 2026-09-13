@@ -1,5 +1,5 @@
 /*
- * XFeHelper JavaScript minifier
+ * JsHelper JavaScript minifier
  *
  * This is a dependency-free lexical minifier. It preserves strings, template
  * literals, regular expressions, protected comments, and the whitespace that

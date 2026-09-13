@@ -44,10 +44,10 @@ describe('options page UX policy', () => {
         const optionsCss = readSource('apps/options/index.css');
         const optionsSource = readSource('apps/options/index.js');
 
-        expect(optionsHtml).toContain('<title>XFeHelper-控制台</title>');
+        expect(optionsHtml).toContain('<title>JsHelper 控制台</title>');
         expect(optionsHtml).toContain("{{ uiMode === 'lite' ? 'Lite 控制台' : '开发者工具控制台' }}");
-        expect(optionsHtml).toContain("['fh-workspace-grid', uiMode === 'lite' ? 'is-lite' : 'is-omni']");
-        expect(optionsHtml).toContain('class="fh-context-rail" v-if="uiMode === \'omni\'"');
+        expect(optionsHtml).toContain("['jh-workspace-grid', uiMode === 'lite' ? 'is-lite' : 'is-omni']");
+        expect(optionsHtml).toContain('class="jh-context-rail" v-if="uiMode === \'omni\'"');
         expect(optionsHtml).toContain('v-for="card in visibleRecommendationCards"');
         expect(optionsHtml).toContain('v-if="promoRecommendationCard"');
         expect(optionsHtml).toContain('合作入口');
@@ -57,11 +57,11 @@ describe('options page UX policy', () => {
         expect(optionsCss).toContain('white-space: nowrap;');
         expect(optionsCss).toContain('@media (max-width: 720px)');
         expect(optionsCss).not.toContain('grid-template-columns: 228px minmax(0, 1fr);');
-        expect(optionsHtml).not.toContain('class="fh-hero');
-        expect(optionsHtml).not.toContain('fh-hero-stats');
+        expect(optionsHtml).not.toContain('class="jh-hero');
+        expect(optionsHtml).not.toContain('jh-hero-stats');
         expect(optionsHtml).not.toContain('Extension console');
         expect(optionsHtml).not.toContain('Focused workspace');
-        expect(optionsHtml.indexOf('class="fh-tools-panel"')).toBeLessThan(optionsHtml.indexOf('class="fh-context-rail" v-if="uiMode === \'omni\'"'));
+        expect(optionsHtml.indexOf('class="jh-tools-panel"')).toBeLessThan(optionsHtml.indexOf('class="jh-context-rail" v-if="uiMode === \'omni\'"'));
     });
 
     it('allows search, category, and user view filters to stay combined', () => {
@@ -79,7 +79,7 @@ describe('options page UX policy', () => {
         });
         expect(handleCategory).not.toContain("this.currentView = 'all'");
         expect(optionsSource).toContain('hasActiveFilter()');
-        expect(optionsHtml).toContain('class="fh-clear-filter"');
+        expect(optionsHtml).toContain('class="jh-clear-filter"');
         expect(optionsHtml).toContain('v-if="hasActiveFilter"');
     });
 
@@ -100,7 +100,7 @@ describe('options page UX policy', () => {
         const settingsSource = readSource('apps/options/settings.js');
         const saveSettingsBlock = sourceBetween(optionsSource, '// 构建设置对象', 'opts = this.normalizeDarkModeOptions(opts);');
 
-        expect(popupHtml).not.toContain('fh-ai-router');
+        expect(popupHtml).not.toContain('jh-ai-router');
         expect(popupHtml).not.toContain('智能识别');
         expect(popupHtml).not.toContain('剪贴板');
         expect(popupSource).not.toContain('aiRouter');
@@ -117,18 +117,18 @@ describe('options page UX policy', () => {
         const popupCss = readSource('apps/popup/index.css');
         const litePageSizing = sourceBetween(
             popupCss,
-            'html.fh-popup-lite-mode,',
-            'html[data-fh-theme-pending="true"]'
+            'html.jh-popup-lite-mode,',
+            'html[data-jh-theme-pending="true"]'
         );
         const liteShellSizing = sourceBetween(
             popupCss,
-            '.fh-popup.is-lite-mode {',
-            '.fh-popup.is-lite-mode .fh-header'
+            '.jh-popup.is-lite-mode {',
+            '.jh-popup.is-lite-mode .jh-header'
         );
         const liteListSizing = sourceBetween(
             popupCss,
-            '.fh-popup.is-lite-mode .fh-command-list {',
-            '.fh-popup.is-lite-mode .fh-command-list::-webkit-scrollbar'
+            '.jh-popup.is-lite-mode .jh-command-list {',
+            '.jh-popup.is-lite-mode .jh-command-list::-webkit-scrollbar'
         );
 
         expect(litePageSizing).toContain('min-height: 0;');
@@ -136,7 +136,7 @@ describe('options page UX policy', () => {
         expect(liteShellSizing).toContain('min-height: 0;');
         expect(liteShellSizing).not.toContain('100vh');
         expect(liteListSizing).toContain('flex: 0 1 auto;');
-        expect(popupCss).not.toContain('.fh-popup.few-tools,\n.fh-popup.very-few-tools');
+        expect(popupCss).not.toContain('.jh-popup.few-tools,\n.jh-popup.very-few-tools');
     });
 
     it('gives modal dialogs semantic roles and keyboard handling', () => {
@@ -188,6 +188,6 @@ describe('options page UX policy', () => {
         expect(optionsSource).toContain("thing: 'save-jsonformat-options'");
         expect(optionsSource).toContain('await this.saveJsonFormatSettings();');
         expect(optionsCss).toContain('.setting-number-control');
-        expect(contentScript).toContain('XFeHelper设置页的「JSON 自动格式化 Key 数上限」');
+        expect(contentScript).toContain('JsHelper设置页的「JSON 自动格式化 Key 数上限」');
     });
 });

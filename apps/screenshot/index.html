@@ -1,28 +1,26 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
 <head>
-    <title>XFeHelper网页截屏工具</title>
+    <title>网页截屏工具 - JsHelper</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="index.css"/>
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-    <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
     <script type="text/javascript" src="../static/vendor/jquery/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
 </head>
-<body class="fh-modern">
+<body class="jh-modern">
 
 <div class="wrapper" id="pageContainer">
     <div class="panel panel-default" style="margin-bottom: 0px;">
         <div class="panel-heading">
             <h3 class="panel-title">
-                <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                    <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a>：网页截屏工具
+                <a class="x-a-high"> JsHelper</a>：网页截屏工具
                     <a class="x-other-tools" @click="openOptionsPage($event)"><i class="icon-plus-circle"></i> 工具市场</a>
             </h3>
         </div>
     </div>
 
-    <div class="fh-page-tip">从右键菜单进行网页截屏，效果更佳。初次安装后如果菜单未出现，请重启浏览器。</div>
+    <div class="jh-page-tip">从右键菜单进行网页截屏，效果更佳。初次安装后如果菜单未出现，请重启浏览器。</div>
 
     <div class="panel-body">
         <div class="row" ref="resultBox" >
@@ -30,13 +28,13 @@
                 <input id="btnSave" class="btn btn-warning btn-sm ui-fl-r" type="button" value="保存图片到本地" @click="save">
             </h5>
             <div class="panel panel-default img-container" id="imageEditor">
-                <canvas id="fehelper_resultCanvas"></canvas>
-                <img id="fehelper_resultImg" style="display:none;">
+                <canvas id="jshelper_resultCanvas"></canvas>
+                <img id="jshelper_resultImg" style="display:none;">
             </div>
         </div>
     </div>
 </div>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
 <script type="text/javascript" src="index.js"></script>
 </body>
 </html>

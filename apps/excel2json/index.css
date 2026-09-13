@@ -3,7 +3,7 @@ body {
     font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     margin: 0;
     padding: 0;
-    color: #2c3e50;
+    color: #2c3540;
 }
 .wrapper {
     margin: 0 auto;
@@ -73,7 +73,7 @@ body {
     gap: 20px;
 }
 
-body.fh-modern #excel2jsonContainer .main-container {
+body.jh-modern #excel2jsonContainer .main-container {
     padding: 0;
     border: 0;
     background: transparent;
@@ -85,7 +85,7 @@ body.fh-modern #excel2jsonContainer .main-container {
     display: flex;
     align-items: center;
     padding: 15px 20px;
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    background: linear-gradient(135deg, #12a874, #0c7a54);
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     margin-bottom: 10px;
@@ -136,13 +136,13 @@ body.fh-modern #excel2jsonContainer .main-container {
 }
 .input-section label {
     font-weight: 600;
-    color: #2c3e50;
+    color: #2c3540;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 .input-section label i {
-    color: #3498db;
+    color: #12a874;
 }
 
 /* 文件输入样式 */
@@ -156,14 +156,14 @@ body.fh-modern #excel2jsonContainer .main-container {
     border-radius: 6px;
     background: #f7fafd;
     font-size: 14px;
-    color: #2c3e50;
+    color: #2c3540;
     transition: all 0.3s;
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 .file-input-wrapper input[type="file"]:hover,
 .file-input-wrapper input[type="file"]:focus {
-    border: 1px solid #3498db;
-    background: #f0f7ff;
+    border: 1px solid #12a874;
+    background: #eff7f3;
     box-shadow: 0 3px 10px rgba(52, 152, 219, 0.1);
 }
 
@@ -175,7 +175,7 @@ body.fh-modern #excel2jsonContainer .main-container {
     border-radius: 6px;
     padding: 8px 15px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    border-left: 3px solid #3498db;
+    border-left: 3px solid #12a874;
 }
 .example-section span {
     color: #667790;
@@ -188,9 +188,9 @@ body.fh-modern #excel2jsonContainer .main-container {
 }
 .example-btn {
     display: inline-block;
-    background: #ecf5fe;
-    color: #3498db;
-    border: 1px solid #c4e1ff;
+    background: #e9f6f0;
+    color: #12a874;
+    border: 1px solid #c7e8d8;
     margin-right: 4px;
     font-size: 13px;
     border-radius: 5px;
@@ -205,9 +205,9 @@ body.fh-modern #excel2jsonContainer .main-container {
     margin-right: 0;
 }
 .example-btn:hover, .example-btn:focus {
-    background: #d9ebfd;
-    color: #2980b9;
-    border-color: #3498db;
+    background: #dcf2e8;
+    color: #0c7a54;
+    border-color: #12a874;
     transform: translateY(-1px);
     box-shadow: 0 2px 5px rgba(52, 152, 219, 0.15);
     text-decoration: none;
@@ -232,29 +232,29 @@ body.fh-modern #excel2jsonContainer .main-container {
     transition: all 0.2s;
 }
 .btn-primary {
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    background: linear-gradient(135deg, #12a874, #0c7a54);
     color: #fff;
     border: none;
     box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
 }
 .btn-primary:hover {
-    background: linear-gradient(135deg, #2980b9, #2573a7);
+    background: linear-gradient(135deg, #0c7a54, #2573a7);
     transform: translateY(-1px);
     box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
 }
 .btn-outline {
     background: transparent;
-    color: #3498db;
-    border: 1px solid #3498db;
+    color: #12a874;
+    border: 1px solid #12a874;
 }
 .btn-outline:hover {
-    background: #f0f7ff;
+    background: #eff7f3;
     box-shadow: 0 2px 5px rgba(52, 152, 219, 0.15);
 }
 .btn-secondary {
-    background: #ecf5fe;
-    color: #3498db;
-    border: 1px solid #c4e1ff;
+    background: #e9f6f0;
+    color: #12a874;
+    border: 1px solid #c7e8d8;
     font-size: 13px;
     border-radius: 5px;
     padding: 5px 12px;
@@ -265,9 +265,9 @@ body.fh-modern #excel2jsonContainer .main-container {
     line-height: 1.6;
 }
 .btn-secondary:hover, .btn-secondary:focus {
-    background: #d9ebfd;
-    color: #2980b9;
-    border-color: #3498db;
+    background: #dcf2e8;
+    color: #0c7a54;
+    border-color: #12a874;
     transform: translateY(-1px);
     box-shadow: 0 2px 5px rgba(52, 152, 219, 0.15);
     text-decoration: none;
@@ -286,7 +286,7 @@ body.fh-modern #excel2jsonContainer .main-container {
 }
 .output-header label {
     font-weight: 600;
-    color: #2c3e50;
+    color: #2c3540;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -308,7 +308,7 @@ body.fh-modern #excel2jsonContainer .main-container {
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
 }
 #pasteInput:focus,#jsonOutput:focus {
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
     outline: none;
 }
@@ -344,7 +344,7 @@ body.fh-modern #excel2jsonContainer .main-container {
     gap: 8px;
 }
 .footer-info p i {
-    color: #3498db;
+    color: #12a874;
 }
 .footer-info p:last-child i {
     color: #27ae60;
@@ -469,7 +469,7 @@ body.fh-modern #excel2jsonContainer .main-container {
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
 }
 .input-textarea:focus {
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
     outline: none;
 }
@@ -502,10 +502,10 @@ body.fh-modern #excel2jsonContainer .main-container {
     user-select: none;
     color: #333;
     float: right;
-    background-color: #f5f8ff;
+    background-color: #f3f8f5;
     padding: 5px 10px;
     border-radius: 15px;
-    border: 1px solid #d0d9ff;
+    border: 1px solid #cdeadd;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -525,7 +525,7 @@ body.fh-modern #excel2jsonContainer .main-container {
 
 .panel-title>a.x-other-tools .tool-market-badge {
     display: inline-block;
-    background-color: #4d89fe;
+    background-color: #3bbd8b;
     color: white;
     padding: 2px 6px;
     border-radius: 10px;
@@ -536,7 +536,7 @@ body.fh-modern #excel2jsonContainer .main-container {
 
 .panel-title>a.x-other-tools:hover {
     color: #333;
-    background-color: #e6edff;
+    background-color: #e6f7f0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     transform: translateY(-1px);
 }

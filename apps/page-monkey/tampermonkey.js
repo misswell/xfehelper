@@ -94,21 +94,21 @@ window.TampermonkeyParser = (function () {
 
         lines.push(pad('run-at') + (monkey.mRunAt || 'document-end'));
 
-        // XFeHelper 私有扩展字段
-        lines.push(pad('fh-id') + monkey.id);
-        lines.push(pad('fh-style') + (monkey.mStyle ? 'inline' : ''));
-        lines.push(pad('fh-world') + (monkey.mWorld || 'MAIN'));
-        lines.push(pad('fh-allframes') + (monkey.mAllFrames ? 'true' : 'false'));
-        lines.push(pad('fh-refresh') + (monkey.mRefresh || 0));
-        lines.push(pad('fh-disabled') + (monkey.mDisabled ? 'true' : 'false'));
-        lines.push(pad('fh-tags') + (monkey.mTags || []).join(','));
-        lines.push(pad('fh-updated') + (monkey.mUpdatedAt || ''));
+        // JsHelper 私有扩展字段
+        lines.push(pad('jh-id') + monkey.id);
+        lines.push(pad('jh-style') + (monkey.mStyle ? 'inline' : ''));
+        lines.push(pad('jh-world') + (monkey.mWorld || 'MAIN'));
+        lines.push(pad('jh-allframes') + (monkey.mAllFrames ? 'true' : 'false'));
+        lines.push(pad('jh-refresh') + (monkey.mRefresh || 0));
+        lines.push(pad('jh-disabled') + (monkey.mDisabled ? 'true' : 'false'));
+        lines.push(pad('jh-tags') + (monkey.mTags || []).join(','));
+        lines.push(pad('jh-updated') + (monkey.mUpdatedAt || ''));
 
         lines.push('// ==/UserScript==');
         lines.push('');
 
         if (monkey.mStyle && monkey.mStyle.trim()) {
-            lines.push('// === XFeHelper Inline CSS ===');
+            lines.push('// === JsHelper Inline CSS ===');
             lines.push('// /* ' + monkey.mStyle.replace(/\*\//g, '*\\/') + ' */');
             lines.push('');
         }
@@ -118,7 +118,7 @@ window.TampermonkeyParser = (function () {
     }
 
     /**
-     * 从导出的 .user.js 文本中再读出 fh-style 等私有字段
+     * 从导出的 .user.js 文本中再读出 jh-style 等私有字段
      * （用于双向兼容：导出 → 再导入 不丢字段）
      */
     function parseFhExtras(text, monkey) {
@@ -127,7 +127,7 @@ window.TampermonkeyParser = (function () {
         if (!m) return monkey;
         let block = m[1];
         block.split(/\r?\n/).forEach(line => {
-            let mm = line.match(/^\s*\/\/\s*@fh-([\w-]+)\s+(.*)$/);
+            let mm = line.match(/^\s*\/\/\s*@jh-([\w-]+)\s+(.*)$/);
             if (!mm) return;
             let k = mm[1], v = mm[2].trim();
             if (k === 'id') monkey.id = v || monkey.id;
@@ -139,7 +139,7 @@ window.TampermonkeyParser = (function () {
             else if (k === 'updated') monkey.mUpdatedAt = v;
         });
         let cssMatch = text.match(/\/\/\s*\/\*\s*([\s\S]*?)\s*\*\//);
-        if (cssMatch && /=== (?:FeHelper|XFeHelper) Inline CSS ===/.test(text)) monkey.mStyle = cssMatch[1];
+        if (cssMatch && /=== (?:JsHelper|JsHelper) Inline CSS ===/.test(text)) monkey.mStyle = cssMatch[1];
         return monkey;
     }
 

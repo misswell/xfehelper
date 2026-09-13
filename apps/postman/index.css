@@ -85,7 +85,7 @@ textarea.form-control.f-param {
 .x-xdemo,a.x-xdemo {
     margin-left: 15px;
     font-size: 12px;
-    color: #007bff;
+    color: #0d9668;
     cursor: pointer;
     text-decoration: underline;
     user-select: none;
@@ -98,8 +98,8 @@ textarea.form-control.f-param {
 .x-xdemo:hover {
     text-decoration: none;
     background-color: #e9ecef;
-    border-color: #007bff;
-    color: #0056b3;
+    border-color: #0d9668;
+    color: #0a7a55;
 }
 .x-toolbar {
     margin:0;

@@ -47,12 +47,12 @@ body {
 }
 
 .x-a-high {
-    color: #337ab7;
+    color: #0d9668;
     text-decoration: none;
 }
 
 .x-a-high:hover {
-    color: #23527c;
+    color: #0a7a55;
     text-decoration: underline;
 }
 
@@ -97,17 +97,17 @@ body {
     border-radius: 6px;
     padding: 8px 18px;
     font-size: 15px;
-    color: #1976d2;
+    color: #0d9668;
     cursor: pointer;
     margin-bottom: 8px;
     transition: background 0.2s, box-shadow 0.2s, color 0.2s;
     outline: none;
 }
 .regex-item:hover, .regex-item:focus {
-    background: #e3f2fd;
+    background: #e6f7f0;
     color: #0d47a1;
     box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
-    border-color: #90caf9;
+    border-color: #7ddcb4;
 }
 
 @media (max-width: 600px) {
@@ -137,7 +137,7 @@ body {
 }
 
 .regex-item:hover {
-    background-color: #3498db;
+    background-color: #12a874;
     color: #fff;
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -151,7 +151,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     padding: 0.4rem 0.8rem;
-    background-color: #2c3e50;
+    background-color: #2c3540;
     color: #fff;
     font-size: 0.8rem;
     border-radius: 4px;
@@ -171,7 +171,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     border: 6px solid transparent;
-    border-top-color: #2c3e50;
+    border-top-color: #2c3540;
     opacity: 0;
     visibility: hidden;
     transition: all 0.2s ease;
@@ -246,7 +246,7 @@ body {
 .version h3 {
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 pre {
@@ -261,7 +261,7 @@ pre {
 .copy-btn {
     margin-top: 0.5rem;
     padding: 0.3rem 0.8rem;
-    background-color: #3498db;
+    background-color: #12a874;
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -271,7 +271,7 @@ pre {
 }
 
 .copy-btn:hover {
-    background-color: #2980b9;
+    background-color: #0c7a54;
 }
 
 .regex-description {
@@ -283,7 +283,7 @@ pre {
 .regex-description h3 {
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 .regex-description p {
@@ -345,7 +345,7 @@ pre {
 .search-box input {
     width: 100%;
     padding: 15px 45px 15px 20px;
-    border: 2px solid #3498db;
+    border: 2px solid #12a874;
     border-radius: 25px;
     font-size: 16px;
     transition: all 0.3s ease;
@@ -355,7 +355,7 @@ pre {
 }
 
 .search-box input:focus {
-    border-color: #2980b9;
+    border-color: #0c7a54;
     box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
     background-color: #ffffff;
     transform: translateY(-1px);
@@ -370,20 +370,20 @@ pre {
     right: 20px;
     top: 50%;
     transform: translateY(-50%);
-    color: #3498db;
+    color: #12a874;
     font-size: 20px;
     pointer-events: none;
     transition: all 0.3s ease;
 }
 
 .search-box input:focus + .search-icon {
-    color: #2980b9;
+    color: #0c7a54;
 }
 
 /* 搜索结果高亮样式 */
 .regex-item.highlight {
     background-color: #fff3cd;
-    border-color: #3498db;
+    border-color: #12a874;
     box-shadow: 0 2px 4px rgba(52, 152, 219, 0.15);
     transform: translateY(-1px);
 }
@@ -415,9 +415,9 @@ pre {
 }
 .regex-visual-debugger h2 {
     font-size: 1.1rem;
-    color: #2563eb;
+    color: #0d9668;
     margin-bottom: 0.8rem;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid #0d9668;
     padding-left: 0.6rem;
 }
 .visual-debugger-form {
@@ -428,14 +428,14 @@ pre {
 .visual-debugger-form input[type="text"] {
     flex: 1;
     padding: 0.5rem 0.8rem;
-    border: 1.5px solid #3498db;
+    border: 1.5px solid #12a874;
     border-radius: 4px;
     font-size: 1rem;
     background: #f8f9fa;
     transition: border-color 0.2s;
 }
 .visual-debugger-form input[type="text"]:focus {
-    border-color: #2563eb;
+    border-color: #0d9668;
     background: #fff;
 }
 #visualTestText {
@@ -450,7 +450,7 @@ pre {
     transition: border-color 0.2s;
 }
 #visualTestText:focus {
-    border-color: #2563eb;
+    border-color: #0d9668;
     background: #fff;
 }
 .match-position {
@@ -464,7 +464,7 @@ pre {
     margin-bottom: 0.5rem;
 }
 #visualTestBtn {
-    background: #3498db;
+    background: #12a874;
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -474,7 +474,7 @@ pre {
     transition: background 0.2s;
 }
 #visualTestBtn:hover {
-    background: #2563eb;
+    background: #0d9668;
 }
 .visual-error-msg {
     color: #e74c3c;
@@ -507,7 +507,7 @@ pre {
 }
 .visual-group {
     background: #e3f6fc;
-    color: #0077b6;
+    color: #0a7a55;
     border-radius: 2px;
     margin-right: 4px;
     padding: 0 3px;
@@ -518,7 +518,7 @@ pre {
     min-width: 180px;
     max-width: 260px;
     padding: 0.5rem 0.8rem;
-    border: 1.5px solid #3498db;
+    border: 1.5px solid #12a874;
     border-radius: 4px;
     font-size: 1rem;
     background: #f8f9fa;
@@ -526,7 +526,7 @@ pre {
     margin-right: 0.5rem;
 }
 .visual-debugger-form select#visualRegexPreset:focus {
-    border-color: #2563eb;
+    border-color: #0d9668;
     background: #fff;
 }
 
@@ -540,7 +540,7 @@ pre {
     display: flex;
     align-items: center;
     background: #f8f9fa;
-    border: 1.5px solid #3498db;
+    border: 1.5px solid #12a874;
     border-radius: 4px;
     padding: 0.2rem 0.7rem;
     font-size: 1rem;
@@ -554,13 +554,13 @@ pre {
     margin-right: 3px;
 }
 .flag-btn:hover {
-    background: #e6f0fa;
-    border-color: #2563eb;
+    background: #e6f7f0;
+    border-color: #0d9668;
 }
 .flag-btn input[type="checkbox"]:checked + span,
 .flag-btn input[type="checkbox"]:checked {
     font-weight: bold;
-    color: #2563eb;
+    color: #0d9668;
 }
 .flag-desc {
     color: #888;
@@ -584,7 +584,7 @@ body {
 
 /* 头部样式 */
 .header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #38c98f 0%, #0a7a55 100%);
     color: white;
     padding: 20px 0;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -659,13 +659,13 @@ body {
 
 .tab-btn:hover {
     background: #e6e6e6;
-    color: #337ab7;
+    color: #0d9668;
 }
 
 .tab-btn.active {
     background: #fff !important;
-    color: #337ab7 !important;
-    border-bottom: 2px solid #337ab7 !important;
+    color: #0d9668 !important;
+    border-bottom: 2px solid #0d9668 !important;
 }
 
 .tab-content {
@@ -772,7 +772,7 @@ body {
 
 .visual-debugger-actions button {
     padding: 8px 16px;
-    background: #667eea;
+    background: #38c98f;
     color: white;
     border: none;
     border-radius: 4px;
@@ -782,7 +782,7 @@ body {
 }
 
 .visual-debugger-actions button:hover {
-    background: #5a6fd8;
+    background: #2fae7d;
 }
 
 .visual-error-msg {
@@ -820,7 +820,7 @@ body {
 
 .search-box input:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #38c98f;
 }
 
 .search-icon {
@@ -872,7 +872,7 @@ body {
 }
 
 .regex-item:hover {
-    background: #667eea;
+    background: #38c98f;
     color: white;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
@@ -948,7 +948,7 @@ body {
 }
 
 .copy-btn {
-    background: #667eea;
+    background: #38c98f;
     color: white;
     border: none;
     padding: 6px 12px;
@@ -959,14 +959,14 @@ body {
 }
 
 .copy-btn:hover {
-    background: #5a6fd8;
+    background: #2fae7d;
 }
 
 .regex-description {
     background: #f8f9fa;
     padding: 15px;
     border-radius: 6px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #38c98f;
 }
 
 .regex-description h3 {
@@ -1170,8 +1170,8 @@ html {
 
 .active {
     background: #fff !important;
-    color: #337ab7 !important;
-    border-color: #337ab7 !important;
+    color: #0d9668 !important;
+    border-color: #0d9668 !important;
 }
 
 .num {
@@ -1262,7 +1262,7 @@ html {
     width: 20px;
     height: 20px;
     border: 3px solid #f3f3f3;
-    border-top: 3px solid #667eea;
+    border-top: 3px solid #38c98f;
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -1302,10 +1302,10 @@ html {
 }
 
 /* 移除所有蓝色背景色 */
-[style*="background: #1677ff"],
-[style*="background-color: #1677ff"],
-[style*="background: #1890ff"],
-[style*="background-color: #1890ff"] {
+[style*="background: #12a874"],
+[style*="background-color: #12a874"],
+[style*="background: #12a874"],
+[style*="background-color: #12a874"] {
     background: #fff !important;
     background-color: #fff !important;
 }

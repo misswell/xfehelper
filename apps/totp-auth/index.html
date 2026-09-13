@@ -5,16 +5,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="shortcut icon" href="../static/img/favicon.ico">
-        <link rel="stylesheet" href="../static/css/fehelper-tools.css">
+        <link rel="stylesheet" href="../static/css/js-helper.css">
         <link rel="stylesheet" href="index.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
-    <body class="fh-modern">
+    <body class="jh-modern">
         <div id="pageContainer" class="totp-page" v-cloak>
             <header class="totp-header">
-                <a href="https://fehelper.com" target="_blank" class="totp-brand">
-                    <img src="../static/img/fe-16.png" alt="XFeHelper">
-                    <span>XFeHelper</span>
+                <a class="totp-brand">
+                    <span>JsHelper</span>
                 </a>
                 <h1>2FA 动态口令</h1>
                 <button type="button" class="totp-ghost-button" v-if="vaultReady" @click="toggleSecretReveal">{{ revealSecrets ? '隐藏密钥' : '显示密钥' }}</button>
@@ -116,7 +115,7 @@
             <div class="totp-notice" v-if="noticeText">{{ noticeText }}</div>
         </div>
 
-        <script src="../static/js/tool-layout.js"></script>
+        <script src="../static/js/tool-shell.js"></script>
         <script src="totp-core.js"></script>
         <script src="index.js"></script>
     </body>

@@ -1,5 +1,5 @@
 // 创建一个处理BigInt的JSON解析器
-const PRESERVED_INTEGER_KEY_PREFIX = '__FH_PRESERVE_INTEGER_KEY__';
+const PRESERVED_INTEGER_KEY_PREFIX = '__JH_PRESERVE_INTEGER_KEY__';
 
 function isIntegerIndexKey(key) {
     if (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)) return false;

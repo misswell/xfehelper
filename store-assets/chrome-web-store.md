@@ -1,24 +1,24 @@
-# XFeHelper Chrome Web Store 发布资料
+# JsHelper Chrome Web Store 发布资料
 
-这份资料对应当前构建包 `output-chrome/xfehelper.zip`。在 Chrome Web Store 开发者信息中心创建或编辑商品后，切换到“隐私权规范”标签页，逐项粘贴下面的说明，最后点击“保存草稿”。
+这份资料对应当前构建包 `output-chrome/xjshelper.zip`。在 Chrome Web Store 开发者信息中心创建或编辑商品后，切换到“隐私权规范”标签页，逐项粘贴下面的说明，最后点击“保存草稿”。
 
 ## 商品信息
 
-- 名称：`XFeHelper`
+- 名称：`JsHelper`
 - 语言：`简体中文`
 - 类别：`开发者工具`
 - 图标：[../apps/static/img/fe-128.png](../apps/static/img/fe-128.png)
 - 截图：
-  - [screenshots/xfehelper-console-omni.png](screenshots/xfehelper-console-omni.png)
-  - [screenshots/xfehelper-json-format.png](screenshots/xfehelper-json-format.png)
+  - [screenshots/xjshelper-console-omni.png](screenshots/xjshelper-console-omni.png)
+  - [screenshots/xjshelper-json-format.png](screenshots/xjshelper-json-format.png)
 
 详细说明：
 
-> XFeHelper 是面向前端开发者的本地工具箱，提供 JSON 格式化与对比、编码解码、二维码、代码美化、正则、时间戳、UUID、图表、Excel 转换、网页调试和自定义工具等功能。所有内置工具随扩展提供，默认启用，离线即可使用。
+> JsHelper 是面向前端开发者的本地工具箱，提供 JSON 格式化与对比、编码解码、二维码、代码美化、正则、时间戳、UUID、图表、Excel 转换、网页调试和自定义工具等功能。所有内置工具随扩展提供，默认启用，离线即可使用。
 
 单一用途说明：
 
-> XFeHelper 是一款面向前端开发者的离线工具箱，用于在浏览器中完成 JSON、编码解码、二维码、代码处理、页面调试和开发效率工具操作。所有内置工具服务于前端开发与网页调试这一单一用途，不用于广告、跟踪或收集用户浏览数据。
+> JsHelper 是一款面向前端开发者的离线工具箱，用于在浏览器中完成 JSON、编码解码、二维码、代码处理、页面调试和开发效率工具操作。所有内置工具服务于前端开发与网页调试这一单一用途，不用于广告、跟踪或收集用户浏览数据。
 
 ## 权限说明
 
@@ -76,12 +76,12 @@
 
 - 用户数据：不出售、不转移给第三方、不用于广告、不用于信用评估或贷款资格判断。
 - 数据收集：扩展不收集或上传用户输入、网页内容、浏览历史、身份信息、财务信息或健康信息；工具输入和设置只在本地浏览器处理或保存。
-- 隐私权政策网址：`https://fehelper.com/privacy-policy.html`
+- 隐私权政策网址：`https://jshelper.com/privacy-policy.html`
 - 勾选“确认数据使用情况符合开发者计划政策”。
 
 ## 发布前检查
 
-1. 上传 `output-chrome/xfehelper.zip`，不要上传源码目录。
+1. 上传 `output-chrome/xjshelper.zip`，不要上传源码目录。
 2. 确认商品图标使用 128×128 的 `apps/static/img/fe-128.png`。
 3. 上传至少一张 1280×800 截图；当前资料已准备两张。
 4. 选择简体中文和“开发者工具”。

@@ -1,6 +1,5 @@
 /**
- * XFeHelper Settings Tools
- * @author zhaoxianlie
+ * JsHelper Settings Tools
  */
 
 import Awesome from '../background/awesome.js';

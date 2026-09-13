@@ -1,15 +1,15 @@
 /**
- * 默认启用内置工具。
+ * 内置工具自动启用
  *
- * XFeHelper 原本把工具页面和右键菜单都当成按需安装项，扩展首次安装后
- * 只有 systemInstalled 工具可用。XFeHelper 的发行包已经包含全部工具，
- * 因此这里仅负责把首次启动时缺失的状态补齐到 storage，不下载或执行远程代码。
+ * 工具页面和右键菜单不再作为按需安装项管理：扩展首次安装后
+ * 全部工具即装即用。发行包已经包含全部工具，
+ * 这里仅负责把首次启动时缺失的状态补齐到 storage，不下载或执行远程代码。
  */
 
-export const BUILTIN_TOOLS_INITIALIZED_KEY = 'FH_ALL_BUILTIN_TOOLS_INITIALIZED';
+export const BUILTIN_TOOLS_INITIALIZED_KEY = 'JH_ALL_BUILTIN_TOOLS_INITIALIZED';
 export const TOOL_STORAGE_PREFIX = 'DYNAMIC_TOOL:';
 export const MENU_STORAGE_PREFIX = 'DYNAMIC_MENU:';
-export const DEFAULT_MENU_NAMES = ['download-crx'];
+export const DEFAULT_MENU_NAMES = [];
 
 const hasValue = (storage, key) => {
     return Object.prototype.hasOwnProperty.call(storage, key)

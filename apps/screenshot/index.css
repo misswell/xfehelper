@@ -70,13 +70,13 @@ th.x-op {
     margin-left: 20px;
 }
 
-body.fh-modern .fh-page-tip {
+body.jh-modern .jh-page-tip {
     margin: 0 0 12px;
     padding: 11px 14px;
-    border: 1px solid #bfdbfe;
-    border-radius: var(--fh-radius);
-    background: var(--fh-primary-soft);
-    color: #1e40af;
+    border: 1px solid #b9e8d4;
+    border-radius: var(--jh-radius);
+    background: var(--jh-primary-soft);
+    color: #0c6b4b;
     font-size: 13px;
     font-weight: 800;
     line-height: 1.55;

@@ -3,7 +3,7 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 13px;
-    color: #2c3e50;
+    color: #2c3540;
     margin: 0 auto;
     background-color: #f5f7fa;
 }
@@ -34,7 +34,7 @@ body {
 }
 
 .info-item span {
-    color: #2c3e50;
+    color: #2c3540;
     word-break: break-all;
 }
 
@@ -142,7 +142,7 @@ body {
 
 .timing-value {
     font-weight: 500;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 /* 内存使用样式 */
@@ -161,7 +161,7 @@ body {
 
 .memory-value {
     font-weight: 500;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 .memory-bar {
@@ -310,7 +310,7 @@ body {
 
 .performance-section h3 {
     margin: 0 0 20px;
-    color: #2c3e50;
+    color: #2c3540;
     font-size: 18px;
     font-weight: 600;
     border-bottom: 2px solid #eee;
@@ -351,15 +351,15 @@ body {
 }
 
 .category-info {
-    background: #e3f2fd;
-    color: #1976d2;
+    background: #e6f7f0;
+    color: #0d9668;
 }
 
 .suggestion-title {
     margin: 10px 0;
     font-size: 16px;
     font-weight: 600;
-    color: #2c3e50;
+    color: #2c3540;
 }
 
 .suggestion-description {
@@ -375,7 +375,7 @@ body {
 
 .suggestion-list li {
     margin: 8px 0;
-    color: #3c4858;
+    color: #3c454f;
     line-height: 1.5;
     position: relative;
     padding-left: 5px;

@@ -1,5 +1,5 @@
 /**
- * XFeHelper 简易版Postman
+ * JsHelper 简易版Postman
  */
 const JSON_SORT_TYPE_KEY = 'json_sort_type_key';
 new Vue({
@@ -77,8 +77,8 @@ new Vue({
             }
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'postman'
             }, patch => {
                 if (patch) {
@@ -104,7 +104,7 @@ new Vue({
                 window.addEventListener('load', () => {
                     navigator.serviceWorker.register('./sw.js')
                         .then((registration) => {
-                            console.log('已启用 XFeHelper Mock Server 已注册:', registration.scope);
+                            console.log('已启用 JsHelper Mock Server 已注册:', registration.scope);
                             // 通知Vue组件Mock服务器已就绪
                             window.dispatchEvent(new CustomEvent('mockServerReady'));
                         })
@@ -479,9 +479,9 @@ new Vue({
                 this.urlContent = window.location.origin + '/api/mock';
                 this.methodContent = 'POST';
                 this.paramContent = JSON.stringify({
-                    username: 'fehelper_user',
+                    username: 'jshelper_user',
                     password: '123456',
-                    email: 'test@fehelper.com',
+                    email: 'test@example.com',
                     action: 'login',
                     timestamp: new Date().toISOString()
                 }, null, 2);
@@ -513,9 +513,9 @@ new Vue({
                 this.methodContent = 'POST';
                 this.paramContent = JSON.stringify({
                     title: '测试数据',
-                    content: '这是一个通过XFeHelper Mock服务器创建的测试数据',
+                    content: '这是一个通过JsHelper Mock服务器创建的测试数据',
                     category: 'test',
-                    tags: ['mock', 'test', 'fehelper']
+                    tags: ['mock', 'test', 'jshelper']
                 }, null, 2);
                 
                 this.headerList = [new Date() * 1];

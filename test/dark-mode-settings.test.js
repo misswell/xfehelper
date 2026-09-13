@@ -49,7 +49,7 @@ describe('dark mode settings policy', () => {
             'apps/options/index.js',
             'apps/options/theme-boot.js',
             'apps/static/js/dark-mode.js',
-            'apps/static/js/tool-layout.js',
+            'apps/static/js/tool-shell.js',
             'apps/popup/theme-boot.js',
             'apps/json-format/content-script.js'
         ].forEach(filePath => {

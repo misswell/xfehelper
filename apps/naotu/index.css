@@ -49,7 +49,7 @@ a.x-a-high, a.x-a-high:visited {
     padding-bottom: 5px;
 }
 .my-naotu-list .x-toolbox a.x-tool {
-    color: #00a2d4;
+    color: #0d9668;
 }
 .my-naotu-list .x-toolbox a.x-tool:hover {
     color:#00f;
@@ -102,70 +102,70 @@ th.th-op {
     width:100px;
 }
 
-body.fh-modern {
+body.jh-modern {
     height: auto;
     overflow: auto;
 }
 
-body.fh-modern h1.editor-title {
+body.jh-modern h1.editor-title {
     display: none;
 }
 
-body.fh-modern kityminder-editor {
+body.jh-modern kityminder-editor {
     display: none;
 }
 
-body.fh-modern .naotu-shell {
+body.jh-modern .naotu-shell {
     min-height: calc(100dvh - 116px);
 }
 
-body.fh-modern .naotu-hero {
+body.jh-modern .naotu-hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 14px;
     padding: 14px;
-    border: 1px solid var(--fh-line);
-    border-radius: var(--fh-radius);
-    background: var(--fh-subtle);
+    border: 1px solid var(--jh-line);
+    border-radius: var(--jh-radius);
+    background: var(--jh-subtle);
 }
 
-body.fh-modern .naotu-hero h2 {
+body.jh-modern .naotu-hero h2 {
     margin: 0;
-    color: var(--fh-text);
+    color: var(--jh-text);
     font-size: 18px;
     font-weight: 800;
 }
 
-body.fh-modern .naotu-hero p {
+body.jh-modern .naotu-hero p {
     margin: 6px 0 0;
-    color: var(--fh-muted);
+    color: var(--jh-muted);
     font-size: 13px;
     line-height: 1.5;
 }
 
-body.fh-modern .my-naotu-list {
+body.jh-modern .my-naotu-list {
     margin: 0;
 }
 
-body.fh-modern .my-naotu-list .mm-tips {
+body.jh-modern .my-naotu-list .mm-tips {
     margin: 0 0 14px;
     padding: 14px 16px;
-    border: 1px solid #bfdbfe;
-    border-radius: var(--fh-radius);
-    background: var(--fh-primary-soft);
-    color: #1e40af;
+    border: 1px solid #b9e8d4;
+    border-radius: var(--jh-radius);
+    background: var(--jh-primary-soft);
+    color: #0c6b4b;
     font-size: 14px;
     line-height: 1.7;
 }
 
-body.fh-modern .my-naotu-list .mm-tips a {
-    color: var(--fh-primary);
+body.jh-modern .my-naotu-list .mm-tips a {
+    color: var(--jh-primary);
     font-weight: 800;
 }
 
-body.fh-modern .x-y {
+body.jh-modern .x-y {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -173,28 +173,28 @@ body.fh-modern .x-y {
     min-height: 36px;
     margin: 0 0 10px;
     padding-bottom: 8px;
-    border-bottom: 1px solid var(--fh-line);
-    color: var(--fh-text);
+    border-bottom: 1px solid var(--jh-line);
+    color: var(--jh-text);
     font-size: 14px;
     font-weight: 900;
 }
 
-body.fh-modern .x-toolbox {
+body.jh-modern .x-toolbox {
     float: none;
     margin-left: 0;
 }
 
-body.fh-modern .my-naotu-list .x-toolbox a.x-tool {
-    color: var(--fh-primary);
+body.jh-modern .my-naotu-list .x-toolbox a.x-tool {
+    color: var(--jh-primary);
     font-weight: 800;
 }
 
-body.fh-modern .my-naotu-list table {
+body.jh-modern .my-naotu-list table {
     margin-bottom: 0;
 }
 
 @media (max-width: 760px) {
-    body.fh-modern .naotu-hero {
+    body.jh-modern .naotu-hero {
         align-items: flex-start;
         flex-direction: column;
     }

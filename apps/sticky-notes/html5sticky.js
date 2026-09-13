@@ -1,6 +1,5 @@
 /**
  * 笔记管理工具
- * @author zxlie
  */
 
 let stickywidth = 220;  // width of sticky note (can't be less than 200)

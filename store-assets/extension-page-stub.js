@@ -1,8 +1,8 @@
 (() => {
   const manifest = {
-    name: 'XFeHelper - JSON格式化、编解码、二维码、开发者工具箱',
+    name: 'JsHelper - JSON格式化、编解码、二维码、开发者工具箱',
     version: '2026.7.28',
-    homepage_url: 'https://fehelper.com/'
+    homepage_url: 'https://jshelper.com/'
   };
   const values = Object.create(null);
   const resolveGet = (keys) => {

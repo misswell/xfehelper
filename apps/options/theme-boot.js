@@ -1,6 +1,6 @@
 (function () {
     var root = document.documentElement;
-    var pendingAttr = 'data-fh-theme-pending';
+    var pendingAttr = 'data-jh-theme-pending';
     var autoKey = 'AUTO_DARK_MODE';
     var alwaysKey = 'ALWAYS_DARK_MODE';
 

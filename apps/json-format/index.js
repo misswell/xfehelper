@@ -1,5 +1,5 @@
 /**
- * XFeHelper Json Format Tools
+ * JsHelper Json Format Tools
  */
 
 import { buildRenderableTableViewData, canBuildTableViewData } from './table-utils.js';
@@ -11,7 +11,7 @@ let JSON_LINT = 'jsonformat:json-lint-switch';
 let EDIT_ON_CLICK = 'jsonformat:edit-on-click';
 let AUTO_DECODE = 'jsonformat:auto-decode';
 let JSON_WINDOW_NOTE = 'jsonformat:window-note';
-let FH_UI_MODE = 'FH_UI_MODE';
+let JH_UI_MODE = 'JH_UI_MODE';
 let JSON_FORMAT_UI_MODE = 'JSON_FORMAT_UI_MODE';
 
 
@@ -23,14 +23,14 @@ function syncJsonPageDarkMode(enabled) {
 
 function syncJsonPageUiMode(mode) {
     const isLiteMode = mode !== 'omni';
-    document.body.classList.toggle('fh-ui-mode-lite', isLiteMode);
-    document.body.classList.toggle('fh-ui-mode-omni', !isLiteMode);
+    document.body.classList.toggle('jh-ui-mode-lite', isLiteMode);
+    document.body.classList.toggle('jh-ui-mode-omni', !isLiteMode);
 }
 
 new Vue({
     el: '#pageContainer',
     data: {
-        defaultResultTpl: '<div class="x-placeholder"><div class="fh-empty-state"><div class="fh-empty-mark">JSON</div><strong>粘贴 JSON 后自动格式化</strong><p>支持 BigInt、JSONP、嵌套转义解析和 JSONPath 提取。</p></div></div>',
+        defaultResultTpl: '<div class="x-placeholder"><div class="jh-empty-state"><div class="jh-empty-mark">JSON</div><strong>粘贴 JSON 后自动格式化</strong><p>支持 BigInt、JSONP、嵌套转义解析和 JSONPath 提取。</p></div></div>',
         placeHolder: '',
         jsonFormattedSource: '',
         errorMsg: '',
@@ -129,7 +129,7 @@ new Vue({
             chrome.tabs.query({currentWindow: true,active: true, }, (tabs) => {
                 let activeTab = tabs.filter(tab => tab.active)[0];
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'request-page-content',
                     tabId: activeTab.id
                 }).then(resp => {
@@ -216,11 +216,11 @@ new Vue({
                 ? '<li>原文已保留在左侧输入框，可按错误位置修正。</li>'
                 : '';
             return [
-                '<div class="fh-error-state">',
-                '  <div class="fh-error-badge">解析失败</div>',
+                '<div class="jh-error-state">',
+                '  <div class="jh-error-badge">解析失败</div>',
                 '  <strong>当前内容没有稳定解析成可展示的 JSON 结构。</strong>',
-                `  <p class="fh-error-message">${escapedMessage}</p>`,
-                '  <ul class="fh-error-hints">',
+                `  <p class="jh-error-message">${escapedMessage}</p>`,
+                '  <ul class="jh-error-hints">',
                 '    <li>如果接口混入了前缀、注释或半截响应，先看原文最稳。</li>',
                 nestedHint,
                 rawHint,
@@ -283,8 +283,8 @@ new Vue({
                 syncJsonPageUiMode(this.uiMode);
                 return;
             }
-            chrome.storage.local.get([JSON_FORMAT_UI_MODE, FH_UI_MODE], result => {
-                this.uiMode = String(result[JSON_FORMAT_UI_MODE] || result[FH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
+            chrome.storage.local.get([JSON_FORMAT_UI_MODE, JH_UI_MODE], result => {
+                this.uiMode = String(result[JSON_FORMAT_UI_MODE] || result[JH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
                 syncJsonPageUiMode(this.uiMode);
                 this.$nextTick(() => {
                     this.changeLayout(this.currentLayout);
@@ -338,11 +338,11 @@ new Vue({
             const tagged = JSON.stringify(obj, function(key, value) {
                 if (typeof value === 'bigint') {
                     // 用占位符标记，稍后去掉外层引号
-                    return `__FH_BIGINT__${value.toString()}`;
+                    return `__JH_BIGINT__${value.toString()}`;
                 }
                 if (typeof value === 'number' && value.toString().includes('e')) {
                     // 转成完整字符串，再在末尾转换为数字文本（通过占位）
-                    return `__FH_NUMSTR__${value.toLocaleString('fullwide', {useGrouping: false})}`;
+                    return `__JH_NUMSTR__${value.toLocaleString('fullwide', {useGrouping: false})}`;
                 }
                 if (value && typeof value === 'object' && typeof value.s === 'number' && typeof value.e === 'number' && Array.isArray(value.c)) {
                     let numText = '';
@@ -377,16 +377,16 @@ new Vue({
                             numText = fracPart ? (sign + intPart + '.' + fracPart) : (sign + intPart);
                         }
                     }
-                    return `__FH_BIGNUM__${numText}`;
+                    return `__JH_BIGNUM__${numText}`;
                 }
                 return value;
             }, space);
             // 去掉占位符外层引号，恢复为裸数字文本
             return tagged
-                .replace(/"__FH_BIGINT__(-?\d+)"/g, '$1')
-                .replace(/"__FH_NUMSTR__(-?\d+)"/g, '$1')
-                .replace(/"__FH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
-                .replace(/"__FH_PRESERVE_INTEGER_KEY__(\d+)":/g, '"$1":');
+                .replace(/"__JH_BIGINT__(-?\d+)"/g, '$1')
+                .replace(/"__JH_NUMSTR__(-?\d+)"/g, '$1')
+                .replace(/"__JH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
+                .replace(/"__JH_PRESERVE_INTEGER_KEY__(\d+)":/g, '"$1":');
         },
         // 安全获取localStorage值（在沙盒环境中可能不可用）
         safeGetLocalStorage(key) {
@@ -477,7 +477,7 @@ new Vue({
                 return;
             }
             const target = event && event.target;
-            const control = document.querySelector('.fh-window-note-control');
+            const control = document.querySelector('.jh-window-note-control');
             if (control && target && control.contains(target)) {
                 return;
             }
@@ -496,8 +496,8 @@ new Vue({
             }
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'json-format'
             }, patch => {
                 if (patch) {
@@ -808,7 +808,7 @@ new Vue({
         },
 
         setDemo: function () {
-            let demo = '{"BigIntSupported":995815895020119788889,"date":"20180322","url":"https://www.baidu.com?wd=fehelper","img":"http://gips0.baidu.com/it/u=1490237218,4115737545&fm=3028&app=3028&f=JPEG&fmt=auto?w=1280&h=720","message":"Success !","status":200,"city":"北京","count":632,"data":{"shidu":"34%","pm25":73,"pm10":91,"quality":"良","wendu":"5","ganmao":"极少数敏感人群应减少户外活动","yesterday":{"date":"21日星期三","sunrise":"06:19","high":"高温 11.0℃","low":"低温 1.0℃","sunset":"18:26","aqi":85,"fx":"南风","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"},"forecast":[{"date":"22日星期四","sunrise":"06:17","high":"高温 17.0℃","low":"低温 1.0℃","sunset":"18:27","aqi":98,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"23日星期五","sunrise":"06:16","high":"高温 18.0℃","low":"低温 5.0℃","sunset":"18:28","aqi":118,"fx":"无持续风向","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"},{"date":"24日星期六","sunrise":"06:14","high":"高温 21.0℃","low":"低温 7.0℃","sunset":"18:29","aqi":52,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"25日星期日","sunrise":"06:13","high":"高温 22.0℃","low":"低温 7.0℃","sunset":"18:30","aqi":71,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"26日星期一","sunrise":"06:11","high":"高温 21.0℃","low":"低温 8.0℃","sunset":"18:31","aqi":97,"fx":"西南风","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"}]}}';
+            let demo = '{"BigIntSupported":995815895020119788889,"date":"20180322","url":"https://www.baidu.com?wd=jshelper","img":"http://gips0.baidu.com/it/u=1490237218,4115737545&fm=3028&app=3028&f=JPEG&fmt=auto?w=1280&h=720","message":"Success !","status":200,"city":"北京","count":632,"data":{"shidu":"34%","pm25":73,"pm10":91,"quality":"良","wendu":"5","ganmao":"极少数敏感人群应减少户外活动","yesterday":{"date":"21日星期三","sunrise":"06:19","high":"高温 11.0℃","low":"低温 1.0℃","sunset":"18:26","aqi":85,"fx":"南风","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"},"forecast":[{"date":"22日星期四","sunrise":"06:17","high":"高温 17.0℃","low":"低温 1.0℃","sunset":"18:27","aqi":98,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"23日星期五","sunrise":"06:16","high":"高温 18.0℃","low":"低温 5.0℃","sunset":"18:28","aqi":118,"fx":"无持续风向","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"},{"date":"24日星期六","sunrise":"06:14","high":"高温 21.0℃","low":"低温 7.0℃","sunset":"18:29","aqi":52,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"25日星期日","sunrise":"06:13","high":"高温 22.0℃","low":"低温 7.0℃","sunset":"18:30","aqi":71,"fx":"西南风","fl":"<3级","type":"晴","notice":"愿你拥有比阳光明媚的心情"},{"date":"26日星期一","sunrise":"06:11","high":"高温 21.0℃","low":"低温 8.0℃","sunset":"18:31","aqi":97,"fx":"西南风","fl":"<3级","type":"多云","notice":"阴晴之间，谨防紫外线侵扰"}]}}';
             editor.setValue(demo);
             this.$nextTick(() => {
                 this.format();

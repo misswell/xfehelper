@@ -1374,7 +1374,7 @@ function initTabSwitching() {
     tabContents.forEach(content => content.classList.remove('active'));
 
     // 新增：页面加载时恢复上次选中的Tab
-    let lastTab = localStorage.getItem('fh-regexp-last-tab');
+    let lastTab = localStorage.getItem('jh-regexp-last-tab');
     let found = false;
     if (lastTab) {
         tabBtns.forEach(btn => {
@@ -1402,7 +1402,7 @@ function initTabSwitching() {
             this.classList.add('active');
             document.getElementById(targetTab).classList.add('active');
             // 新增：切换Tab时保存当前Tab到localStorage
-            localStorage.setItem('fh-regexp-last-tab', targetTab);
+            localStorage.setItem('jh-regexp-last-tab', targetTab);
         });
     });
 }

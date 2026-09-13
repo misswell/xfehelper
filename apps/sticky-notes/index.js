@@ -1,6 +1,5 @@
 /**
  * 便签笔记入口程序
- * @author zhaoxianlie
  */
 
 let StickyNotes = (() => {
@@ -120,8 +119,8 @@ let StickyNotes = (() => {
     function loadPatchHotfix() {
         // 页面加载时自动获取并注入页面的补丁
         chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
-            thing: 'fh-get-tool-patch',
+            type: 'jh-dynamic-any-thing',
+            thing: 'jh-get-tool-patch',
             toolName: 'sticky-notes'
         }, patch => {
             if (patch) {

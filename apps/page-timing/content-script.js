@@ -1,6 +1,5 @@
 /**
  * 计算并保存网页加载时间
- * @author zhaoxianlie
  */
 window.pagetimingContentScript = function () {
 
@@ -274,7 +273,7 @@ window.pagetimingContentScript = function () {
                 wpoInfo.webVitals = webVitals;
                 
                 chrome.runtime.sendMessage({
-                    type: 'fh-dynamic-any-thing',
+                    type: 'jh-dynamic-any-thing',
                     thing: 'set-page-timing-data',
                     wpoInfo: wpoInfo
                 }, () => {

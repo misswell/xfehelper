@@ -69,7 +69,7 @@ main {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
 }
 
 .panel h2 {
@@ -89,7 +89,7 @@ main {
     left: 0;
     width: 60px;
     height: 3px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
     border-radius: 3px;
 }
 
@@ -120,7 +120,7 @@ main {
 .input-group input[type="text"]:focus,
 .input-group select:focus,
 .input-group textarea:focus {
-    border-color: #4568dc;
+    border-color: #38c98f;
     outline: none;
     box-shadow: 0 0 0 3px rgba(69, 104, 220, 0.2);
     background-color: white;
@@ -142,7 +142,7 @@ main {
 
 .checkbox-group input[type="checkbox"] {
     margin-right: 2px;
-    accent-color: #4568dc;
+    accent-color: #38c98f;
     width: 16px;
     height: 16px;
 }
@@ -183,13 +183,13 @@ main {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #4568dc, #5c7be5);
+    background: linear-gradient(135deg, #38c98f, #4bbd8f);
     color: white;
     box-shadow: 0 5px 15px rgba(69, 104, 220, 0.3);
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #3a56bb, #4d69cd);
+    background: linear-gradient(135deg, #0b7c56, #4d69cd);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(69, 104, 220, 0.4);
 }
@@ -249,7 +249,7 @@ main {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
 }
 
 .chart-container:hover {
@@ -315,7 +315,7 @@ main {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
 }
 
 .tips-panel h3 {
@@ -333,7 +333,7 @@ main {
     left: 0;
     width: 40px;
     height: 3px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
     border-radius: 3px;
 }
 
@@ -354,7 +354,7 @@ main {
     top: 8px;
     width: 8px;
     height: 8px;
-    background: linear-gradient(135deg, #4568dc, #b06ab3);
+    background: linear-gradient(135deg, #38c98f, #15855d);
     border-radius: 50%;
 }
 
@@ -405,7 +405,7 @@ main {
     height: 45px;
     border: 4px solid rgba(69, 104, 220, 0.3);
     border-radius: 50%;
-    border-top: 4px solid #4568dc;
+    border-top: 4px solid #38c98f;
     animation: spin 1s linear infinite;
     box-shadow: 0 0 10px rgba(69, 104, 220, 0.2);
 }
@@ -474,7 +474,7 @@ main {
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
     border-radius: 3px;
 }
 
@@ -497,7 +497,7 @@ main {
 }
 
 .chart-type-scroller::-webkit-scrollbar-thumb {
-    background: linear-gradient(90deg, #4568dc, #b06ab3);
+    background: linear-gradient(90deg, #38c98f, #15855d);
     border-radius: 10px;
 }
 
@@ -534,13 +534,13 @@ main {
 }
 
 .chart-type-item:hover {
-    background-color: #f0f8ff;
+    background-color: #f0f7f3;
     box-shadow: 0 8px 15px rgba(0,0,0,0.1);
 }
 
 .chart-type-item.active {
-    background: linear-gradient(135deg, #e6f2ff, #eef8ff);
-    border: 1px solid #b3d7ff;
+    background: linear-gradient(135deg, #e7f5ef, #eef7f2);
+    border: 1px solid #bfe8d5;
     box-shadow: 0 5px 15px rgba(69, 104, 220, 0.15);
 }
 
@@ -644,7 +644,7 @@ canvas#chart-canvas[data-chart-rendered] {
 }
 
 .page-header .header-link:hover {
-    color: #4e73df;
+    color: #38c98f;
 }
 
 .page-header .header-link img {
@@ -653,7 +653,7 @@ canvas#chart-canvas[data-chart-rendered] {
     width: 18px;
 }
 
-.page-header .header-link .fehelper-text {
+.page-header .header-link .jshelper-text {
     font-weight: 700;
 }
 
@@ -694,7 +694,7 @@ canvas#chart-canvas[data-chart-rendered] {
 
 .page-header>a.x-other-tools .tool-market-badge {
     display: inline-block;
-    background-color: #007bff; /* Match theme blue */
+    background-color: #0d9668; /* Match theme blue */
     color: white;
     padding: 2px 7px;
     border-radius: 4px; /* Slightly less round */

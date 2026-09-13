@@ -5,19 +5,17 @@
         <meta charset="UTF-8">
         <link rel="shortcut icon" href="../static/img/favicon.ico">
         <link rel="stylesheet" href="index.css" />
-    <link rel="stylesheet" href="../static/css/fehelper-tools.css">
-        <script type="text/javascript" src="../static/vendor/evalCore.min.js"></script>
+    <link rel="stylesheet" href="../static/css/js-helper.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
-    <body class="fh-modern">
+    <body class="jh-modern">
 
     <div class="wrapper" id="pageContainer">
         <div class="panel panel-default panel-no-margin-bottom">
             <div class="panel-heading">
                 <h3 class="panel-title">
                     <span>
-                        <a href="https://fehelper.com" target="_blank" class="x-a-high">
-                            <img src="../static/img/fe-16.png" alt="XFeHelper"/> XFeHelper</a>
+                        <a class="x-a-high"> JsHelper</a>
                         <span class="page-title-suffix">| 时间戳转换工具</span>
                     </span>
 
@@ -32,7 +30,7 @@
                             <option value="-6">中央标准时间 (GMT-6)</option>
                             <option value="-5">东部时间 (GMT-5)</option>
                             <option value="-4">大西洋时间 (GMT-4)</option>
-                            <option value="-3">Brazilia (GMT-3)</option>
+                            <option value="-3">巴西利亚 (GMT-3)</option>
                             <option value="-2">大西洋中部时间(GMT-2)</option>
                             <option value="-1">亚述尔群岛 (GMT-1)</option>
                             <option value="0">格林威治标准（GMT）</option>
@@ -40,13 +38,13 @@
                             <option value="2">以色列 (GMT +2)</option>
                             <option value="3">莫斯科 (GMT +3)</option>
                             <option value="4">巴库 (GMT +4)</option>
-                            <option value="5">New Delhi (GMT +5)</option>
-                            <option value="6">Dhakar (GMT +6)</option>
+                            <option value="5">新德里 (GMT +5)</option>
+                            <option value="6">达卡 (GMT +6)</option>
                             <option value="7">曼谷 (GMT +7)</option>
                             <option value="8">北京 (GMT +8)</option>
                             <option value="9">东京 (GMT +9)</option>
                             <option value="10">悉尼 (GMT +10)</option>
-                            <option value="11">Magadan (GMT +11)</option>
+                            <option value="11">马加丹 (GMT +11)</option>
                             <option value="12">惠灵顿 (GMT +12)</option>
                         </select>
                     </span>
@@ -54,13 +52,6 @@
                 </h3>
             </div>
         </div>
-
-        <!-- 醒目升级提示 -->
-        <div id="fh-timestamp-upgrade-tip">
-            时间戳转化工具已经升级了，功能更强大更好用，请点击安装新版：
-            <a href="/options/index.html?query=时间戳计算器" target="_blank" class="fh-tip-link">时间戳计算器</a>
-        </div>
-
 
         <div class="panel-body mod-stamp">
         <h4 class="x-wd">Unix时间戳定义</h4>
@@ -100,11 +91,11 @@
         </div>
 
         <h4 class="x-wd">Windows FILETIME 转换</h4>
-        <div class="row x-cnt fh-filetime-row">
-            <input class="form-control ui-d-ib fh-filetime-source" v-model="txtFileTime" type="text" placeholder="Windows FILETIME (eg: 133574880000000000)">
+        <div class="row x-cnt jh-filetime-row">
+            <input class="form-control ui-d-ib jh-filetime-source" v-model="txtFileTime" type="text" placeholder="Windows FILETIME (eg: 133574880000000000)">
             <input class="mod-time-input form-control ui-d-ib btn btn-primary ui-ml-10 ui-mr-10" @click="fileTimeToDate()" type="button" value="FileTime→日期" tabindex="-1">
             <input class="mod-time-input form-control ui-d-ib btn btn-default ui-ml-10 ui-mr-10" @click="dateToFileTime()" type="button" value="当前时间→FileTime" tabindex="-1">
-            <input class="form-control ui-d-ib fh-filetime-result" v-model="txtFileTimeResult" type="text" readonly @click="copyToClipboard($event.target.value)">
+            <input class="form-control ui-d-ib jh-filetime-result" v-model="txtFileTimeResult" type="text" readonly @click="copyToClipboard($event.target.value)">
         </div>
 
         <h4 class="x-wd">世界时钟</h4>
@@ -151,13 +142,13 @@
             <tr>
                 <th>太平洋时间 (GMT-8)</th>
                 <td>{{worldTime['-8']}}</td>
-                <th>New Delhi (GMT +5)</th>
+                <th>新德里 (GMT +5)</th>
                 <td>{{worldTime['+5']}}</td>
             </tr>
             <tr>
                 <th>山脉时间 (GMT-7)</th>
                 <td>{{worldTime['-7']}}</td>
-                <th>Dhakar (GMT +6)</th>
+                <th>达卡 (GMT +6)</th>
                 <td>{{worldTime['+6']}}</td>
             </tr>
             <tr>
@@ -179,7 +170,7 @@
                 <td>{{worldTime['+9']}}</td>
             </tr>
             <tr>
-                <th>Brazilia (GMT-3)</th>
+                <th>巴西利亚 (GMT-3)</th>
                 <td>{{worldTime['-3']}}</td>
                 <th>悉尼 (GMT +10)</th>
                 <td>{{worldTime['+10']}}</td>
@@ -187,7 +178,7 @@
             <tr>
                 <th>大西洋中部时间(GMT-2)</th>
                 <td>{{worldTime['-2']}}</td>
-                <th>Magadan (GMT +11)</th>
+                <th>马加丹 (GMT +11)</th>
                 <td>{{worldTime['+11']}}</td>
             </tr>
             <tr>
@@ -202,7 +193,7 @@
     </div>
     <script src="../static/vendor/jquery/jquery-3.3.1.min.js"></script>
     <script type="text/javascript" src="../static/js/utils.js"></script>
-    <script src="../static/js/tool-layout.js"></script>
+    <script src="../static/js/tool-shell.js"></script>
     <script type="text/javascript" src="index.js"></script>
 
     </body>

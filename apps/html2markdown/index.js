@@ -1,5 +1,5 @@
 /**
- * XFeHelper HTML转Markdown
+ * JsHelper HTML转Markdown
  */
 
 
@@ -9,10 +9,10 @@ let noticeTimeoutId;
 let previewElm;
 let previewTextArea;
 
-const MARKDOWN_DRAFT_KEY = 'fh-html2markdown:draft';
-const MARKDOWN_DRAFT_TIME_KEY = 'fh-html2markdown:draft-time';
-const MARKDOWN_DRAFT_WINDOW_ID_KEY = 'fh-html2markdown:draft-window-id';
-const MARKDOWN_DRAFT_INDEX_KEY = 'fh-html2markdown:draft-index';
+const MARKDOWN_DRAFT_KEY = 'jh-html2markdown:draft';
+const MARKDOWN_DRAFT_TIME_KEY = 'jh-html2markdown:draft-time';
+const MARKDOWN_DRAFT_WINDOW_ID_KEY = 'jh-html2markdown:draft-window-id';
+const MARKDOWN_DRAFT_INDEX_KEY = 'jh-html2markdown:draft-index';
 
 new Vue({
     el: '#pageContainer',
@@ -45,8 +45,8 @@ new Vue({
         loadPatchHotfix() {
             // 页面加载时自动获取并注入页面的补丁
             chrome.runtime.sendMessage({
-                type: 'fh-dynamic-any-thing',
-                thing: 'fh-get-tool-patch',
+                type: 'jh-dynamic-any-thing',
+                thing: 'jh-get-tool-patch',
                 toolName: 'html2markdown'
             }, patch => {
                 if (patch) {
@@ -400,7 +400,7 @@ new Vue({
         saveMarkdown(type) {
 
             let date = new Date();
-            let name = "FH-" + date.getFullYear() + (date.getMonth() + 1) + date.getDate()
+            let name = "JH-" + date.getFullYear() + (date.getMonth() + 1) + date.getDate()
                 + date.getHours() + date.getMinutes() + date.getSeconds() + `.${type}`;
 
             let code = editor.getValue();

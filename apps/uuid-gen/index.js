@@ -1,5 +1,5 @@
 /**
- * XFeHelper UUID/ID Generator
+ * JsHelper UUID/ID Generator
  */
 (function () {
     var snowflakeSeq = 0;
@@ -121,8 +121,8 @@
 
     function loadPatchHotfix() {
         chrome.runtime.sendMessage({
-            type: 'fh-dynamic-any-thing',
-            thing: 'fh-get-tool-patch',
+            type: 'jh-dynamic-any-thing',
+            thing: 'jh-get-tool-patch',
             toolName: 'uuid-gen'
         }, function (patch) {
             if (patch) {

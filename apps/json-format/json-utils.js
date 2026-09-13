@@ -2,7 +2,7 @@
  * JSON 核心纯函数模块 —— 可被 Vitest 直接测试，也供 format-lib / json-worker 引用
  */
 
-const PRESERVED_INTEGER_KEY_PREFIX = '__FH_PRESERVE_INTEGER_KEY__';
+const PRESERVED_INTEGER_KEY_PREFIX = '__JH_PRESERVE_INTEGER_KEY__';
 
 // ─── HTML 转义 ──────────────────────────────────────────────
 export function htmlspecialchars(str) {
@@ -347,22 +347,22 @@ export function safeStringify(obj, space) {
         obj,
         function (_key, value) {
             if (typeof value === 'bigint') {
-                return `__FH_BIGINT__${value.toString()}`;
+                return `__JH_BIGINT__${value.toString()}`;
             }
             if (typeof value === 'number' && value.toString().includes('e')) {
-                return `__FH_NUMSTR__${value.toLocaleString('fullwide', { useGrouping: false })}`;
+                return `__JH_NUMSTR__${value.toLocaleString('fullwide', { useGrouping: false })}`;
             }
             if (isBigNumberLike(value)) {
-                return `__FH_BIGNUM__${getBigNumberDisplayString(value)}`;
+                return `__JH_BIGNUM__${getBigNumberDisplayString(value)}`;
             }
             return value;
         },
         space,
     );
     return tagged
-        .replace(/"__FH_BIGINT__(-?\d+)"/g, '$1')
-        .replace(/"__FH_NUMSTR__(-?\d+)"/g, '$1')
-        .replace(/"__FH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
+        .replace(/"__JH_BIGINT__(-?\d+)"/g, '$1')
+        .replace(/"__JH_NUMSTR__(-?\d+)"/g, '$1')
+        .replace(/"__JH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
         .replace(new RegExp('"' + PRESERVED_INTEGER_KEY_PREFIX + '(\\d+)":', 'g'), '"$1":');
 }
 
@@ -412,7 +412,7 @@ export function getStringBytes(str) {
 export function createSafeToastHTML(content) {
     const safe = htmlspecialchars(content);
     return (
-        '<div id="fehelper_alertmsg" style="position:fixed;top:5px;right:5px;z-index:1000000">' +
+        '<div id="jshelper_alertmsg" style="position:fixed;top:5px;right:5px;z-index:1000000">' +
         '<p style="background:#000;display:inline-block;color:#fff;text-align:center;' +
         'padding:10px 10px;margin:0 auto;font-size:14px;border-radius:4px;">' +
         safe +

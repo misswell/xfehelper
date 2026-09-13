@@ -1,10 +1,17 @@
+/**
+ * JsHelper 工具页外壳
+ *
+ * 为所有工具页面提供统一的外壳行为：
+ *  1. 工具标识：body[data-tool] 与 jh-tool--<slug>，供设计系统做按工具的布局微调；
+ *  2. 统一页头：品牌（点击进入工具市场）+ 工具名 + 动作区；
+ *  3. 暗色模式：显式设置（跟随系统 / 始终深色）优先于页面默认主题，storage 变更实时同步。
+ */
 (function () {
     let mediaQueryList = null;
     let mediaQueryHandler = null;
 
-    /* Give every surface a stable identity so the shared visual system can
-     * compose layouts by tool job, without touching the DOM contracts that
-     * the individual tools rely on. */
+    /* ---------- 工具标识 ---------- */
+
     function applyToolIdentity() {
         if (!document.body) {
             return;
@@ -19,8 +26,10 @@
         slug = slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'home';
 
         document.body.dataset.tool = slug;
-        document.body.classList.add('fh-tool-surface', 'fh-tool--' + slug);
+        document.body.classList.add('jh-tool-surface', 'jh-tool--' + slug);
     }
+
+    /* ---------- 时间戳工具的卡片化布局 ---------- */
 
     function composeTimestampLayout() {
         if (!document.body || document.body.dataset.tool !== 'timestamp') {
@@ -39,12 +48,12 @@
             const node = children[i];
             if (node.tagName === 'H4') {
                 const block = document.createElement('section');
-                block.className = 'fh-time-card';
+                block.className = 'jh-time-card';
                 block.appendChild(node);
                 const content = children[i + 1];
                 if (content && content.tagName !== 'H4') {
                     if (content.tagName === 'TABLE') {
-                        block.classList.add('fh-time-world-clock');
+                        block.classList.add('jh-time-world-clock');
                     }
                     block.appendChild(content);
                     i += 1;
@@ -52,7 +61,7 @@
                 fragment.appendChild(block);
             } else if (node.tagName === 'TABLE') {
                 const block = document.createElement('section');
-                block.className = 'fh-time-card fh-time-world-clock';
+                block.className = 'jh-time-card jh-time-world-clock';
                 block.appendChild(node);
                 fragment.appendChild(block);
             } else if (node.parentNode === root) {
@@ -63,6 +72,8 @@
         root.replaceChildren(fragment);
         root.dataset.composed = 'true';
     }
+
+    /* ---------- 暗色模式 ---------- */
 
     function isElement(node) {
         return node && node.nodeType === 1;
@@ -108,13 +119,13 @@
     function shouldUsePageDefaultTheme(settings) {
         return !!(
             document.body &&
-            document.body.classList.contains('fh-modern') &&
+            document.body.classList.contains('jh-modern') &&
             document.body.getAttribute('data-default-theme') !== 'light' &&
             !hasStoredThemeSetting(settings)
         );
     }
 
-    function prefersColorSchemeDark() {
+    function prefersSystemDark() {
         try {
             return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         } catch (e) {
@@ -122,21 +133,21 @@
         }
     }
 
-    function getToolDarkModeState(settings) {
-        let auto = readSetting('AUTO_DARK_MODE', settings);
+    function resolveDarkModeState(settings) {
         let always = readSetting('ALWAYS_DARK_MODE', settings);
-
         if (always) {
             return true;
         }
+
+        let auto = readSetting('AUTO_DARK_MODE', settings);
         if (!auto) {
             return shouldUsePageDefaultTheme(settings);
         }
-        return prefersColorSchemeDark();
+        return prefersSystemDark();
     }
 
-    function applyToolDarkMode(enabled) {
-        if (!document.body || !document.body.classList.contains('fh-modern')) {
+    function applyDarkMode(enabled) {
+        if (!document.body || !document.body.classList.contains('jh-modern')) {
             return;
         }
 
@@ -167,26 +178,26 @@
         }
     }
 
-    function syncToolDarkMode(settings) {
-        applyToolDarkMode(getToolDarkModeState(settings));
+    function syncDarkMode(settings) {
+        applyDarkMode(resolveDarkModeState(settings));
     }
 
-    function syncToolDarkModeFromStorage() {
-        syncToolDarkMode(null);
+    function syncDarkModeFromStorage() {
+        syncDarkMode(null);
         readChromeStorageSettings(settings => {
             if (settings) {
-                syncToolDarkMode(settings);
+                syncDarkMode(settings);
             }
         });
     }
 
-    function ensureToolDarkModeWatcher() {
+    function ensureDarkModeWatchers() {
         if (mediaQueryHandler) {
             return;
         }
 
         mediaQueryHandler = function () {
-            syncToolDarkModeFromStorage();
+            syncDarkModeFromStorage();
         };
 
         try {
@@ -202,7 +213,7 @@
 
         window.addEventListener('storage', function (event) {
             if (event.key === 'AUTO_DARK_MODE' || event.key === 'ALWAYS_DARK_MODE') {
-                syncToolDarkModeFromStorage();
+                syncDarkModeFromStorage();
             }
         });
 
@@ -217,11 +228,24 @@
                     areaName === 'local' &&
                     (changes.AUTO_DARK_MODE || changes.ALWAYS_DARK_MODE)
                 ) {
-                    syncToolDarkModeFromStorage();
+                    syncDarkModeFromStorage();
                 }
             });
         }
     }
+
+    function initDarkMode() {
+        if (!document.body || !document.body.classList.contains('jh-modern')) {
+            return;
+        }
+
+        syncDarkModeFromStorage();
+        ensureDarkModeWatchers();
+        // 部分 Vue 页面在挂载后会重写 body class，延迟一次兜底同步。
+        window.setTimeout(syncDarkModeFromStorage, 100);
+    }
+
+    /* ---------- 统一页头 ---------- */
 
     function cleanTextNode(node) {
         if (!node || node.nodeType !== 3) {
@@ -246,17 +270,6 @@
         Array.from(node.childNodes).forEach(cleanTitleNode);
     }
 
-    function cleanBrandLink(brandLink) {
-        if (!brandLink) {
-            return;
-        }
-        Array.from(brandLink.childNodes).forEach(node => {
-            if (node.nodeType === 3) {
-                node.nodeValue = node.nodeValue.replace(/[：:|｜]\s*$/, '');
-            }
-        });
-    }
-
     function isBlankNode(node) {
         return node && node.nodeType === 3 && !node.nodeValue.trim();
     }
@@ -268,7 +281,7 @@
         if (node === brandLink || node.contains(brandLink)) {
             return false;
         }
-        if (node.matches('.x-other-tools, .x-switch, .fh-nav-btn, .example-links, .x-xdemo, .x-toolbox, .x-gmt-setting, .fh-tool-actions, .qr-header-actions, .navbar-actions, .mod-head-actions')) {
+        if (node.matches('.x-other-tools, .x-switch, .jh-nav-btn, .example-links, .x-xdemo, .x-toolbox, .x-gmt-setting, .jh-tool-actions, .qr-header-actions, .navbar-actions, .mod-head-actions')) {
             return true;
         }
         if (node.matches('button')) {
@@ -312,49 +325,66 @@
     function getFallbackTitle() {
         let title = (document.title || '').trim();
         return title
-            .replace(/^XFeHelper\s*[-|｜:：]\s*/i, '')
-            .replace(/\s*[-|｜:：]\s*XFeHelper$/i, '')
-            .replace(/^XFeHelper/i, '')
+            .replace(/^JsHelper\s*[-|｜:：]\s*/i, '')
+            .replace(/\s*[-|｜:：]\s*JsHelper$/i, '')
+            .replace(/^JsHelper/i, '')
             .trim();
     }
 
-    function appendActions(actionsWrap, actionNodes) {
-        let regularNodes = [];
+    /**
+     * 品牌位重建：统一为 JsHelper 字标，点击进入工具市场。
+     */
+    function renderBrand(brandLink) {
+        brandLink.classList.add('jh-brand');
+        brandLink.setAttribute('aria-label', 'JsHelper 工具市场');
+        if (!brandLink.getAttribute('href')) {
+            brandLink.setAttribute('href', '../options/index.html');
+        }
 
+        const mark = document.createElement('span');
+        mark.className = 'jh-brand-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = 'Js';
+
+        const name = document.createElement('span');
+        name.className = 'jh-brand-name';
+        name.textContent = 'JsHelper';
+
+        while (brandLink.firstChild) {
+            brandLink.removeChild(brandLink.firstChild);
+        }
+        brandLink.appendChild(mark);
+        brandLink.appendChild(name);
+    }
+
+    function appendActions(actionsWrap, actionNodes) {
         actionNodes.forEach(node => {
             if (!node || isBlankNode(node)) {
                 return;
             }
-            regularNodes.push(node);
-        });
-
-        regularNodes.forEach(node => {
             if (isElement(node)) {
-                node.classList.add('fh-header-action-item');
+                node.classList.add('jh-header-action-item');
             }
             actionsWrap.appendChild(node);
         });
     }
 
     function rebuildHeader(container, brandLink, titleNodes, actionNodes) {
-        if (!container || !brandLink || container.classList.contains('fh-tool-layout-ready')) {
+        if (!container || !brandLink || container.classList.contains('jh-tool-header-ready')) {
             return;
         }
 
-        cleanBrandLink(brandLink);
-        brandLink.classList.add('fh-tool-brand-link');
-        brandLink.setAttribute('aria-label', 'XFeHelper');
+        renderBrand(brandLink);
 
         let brandLine = document.createElement('span');
-        brandLine.className = 'fh-tool-brand-line';
+        brandLine.className = 'jh-tool-brand-line';
 
         let divider = document.createElement('span');
-        divider.className = 'fh-tool-title-divider';
+        divider.className = 'jh-tool-title-divider';
         divider.setAttribute('aria-hidden', 'true');
-        divider.textContent = '｜';
 
         let title = document.createElement('span');
-        title.className = 'fh-tool-title';
+        title.className = 'jh-tool-title';
 
         titleNodes.forEach(node => {
             cleanTitleNode(node);
@@ -372,7 +402,7 @@
         }
 
         let actions = document.createElement('span');
-        actions.className = 'fh-tool-header-actions';
+        actions.className = 'jh-tool-header-actions';
         appendActions(actions, actionNodes);
 
         while (container.firstChild) {
@@ -388,7 +418,7 @@
         if (actions.childNodes.length) {
             container.appendChild(actions);
         }
-        container.classList.add('fh-tool-layout-ready');
+        container.classList.add('jh-tool-header-ready');
     }
 
     function normalizeFlatContainer(container, brandSelector, titleSelector) {
@@ -462,40 +492,36 @@
             }
         });
 
-        header.classList.add('fh-unified-header');
+        header.classList.add('jh-unified-header');
         rebuildHeader(container, brandLink, titleNodes, actionNodes);
         return true;
     }
 
-    function normalizeMainNavbar(header) {
-        header.classList.add('fh-unified-header');
-        return normalizeFlatContainer(header, '.brand-link', '.brand-subtitle');
-    }
-
     function normalizePageHeader(header) {
-        header.classList.add('fh-unified-header');
+        header.classList.add('jh-unified-header');
         return normalizeFlatContainer(header, '.header-link', '.page-title-suffix');
     }
 
     function normalizeToolHeader() {
-        if (!document.body || !document.body.classList.contains('fh-modern')) {
+        if (!document.body || !document.body.classList.contains('jh-modern')) {
             return;
         }
 
         let header = document.querySelector('.main-navbar, .page-header, .panel-heading');
-        if (!header || header.classList.contains('fh-unified-header')) {
+        if (!header || header.classList.contains('jh-unified-header')) {
             return;
         }
 
-        document.body.classList.add('fh-tool-layout');
+        document.body.classList.add('jh-tool-header-page');
 
         let wrapper = header.closest('.wrapper');
         if (wrapper && wrapper.nextElementSibling && wrapper.nextElementSibling.matches('main.container')) {
-            wrapper.classList.add('fh-header-only-wrapper');
+            wrapper.classList.add('jh-header-only-wrapper');
         }
 
         if (header.classList.contains('main-navbar')) {
-            normalizeMainNavbar(header);
+            header.classList.add('jh-unified-header');
+            normalizeFlatContainer(header, '.brand-link', '.brand-subtitle');
             return;
         }
         if (header.classList.contains('page-header')) {
@@ -505,20 +531,10 @@
         normalizePanelHeading(header);
     }
 
-    function normalizeToolDarkMode() {
-        if (!document.body || !document.body.classList.contains('fh-modern')) {
-            return;
-        }
-
-        syncToolDarkModeFromStorage();
-        ensureToolDarkModeWatcher();
-        window.setTimeout(syncToolDarkModeFromStorage, 0);
-        window.setTimeout(syncToolDarkModeFromStorage, 100);
-        window.setTimeout(syncToolDarkModeFromStorage, 500);
-    }
+    /* ---------- 启动 ---------- */
 
     applyToolIdentity();
     composeTimestampLayout();
-    normalizeToolDarkMode();
+    initDarkMode();
     normalizeToolHeader();
 })();

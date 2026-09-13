@@ -40,7 +40,7 @@
     background: white;
     color: #495057;
     border: none;
-    border-bottom: 3px solid #007bff;
+    border-bottom: 3px solid #0d9668;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
@@ -64,7 +64,7 @@
     font-size: 24px;
     font-weight: 600;
     margin-bottom: 10px;
-    border-left: 4px solid #007bff;
+    border-left: 4px solid #0d9668;
     padding-left: 15px;
 }
 
@@ -82,7 +82,7 @@
 
 /* 实时时间显示样式 */
 .current-time-display {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #38c98f 0%, #0a7a55 100%);
     color: white;
     padding: 20px;
     border-radius: 8px;
@@ -209,9 +209,9 @@
 .quick-buttons .btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    background-color: #007bff;
+    background-color: #0d9668;
     color: white;
-    border-color: #007bff;
+    border-color: #0d9668;
 }
 
 /* 通用标签样式 */
@@ -324,13 +324,13 @@
 
 /* 不同颜色的快捷按钮 */
 .quick-btn[data-action="now"] {
-    border-color: #007bff;
-    color: #007bff;
+    border-color: #0d9668;
+    color: #0d9668;
 }
 
 .quick-btn[data-action="now"]:hover {
-    background: #e3f2fd;
-    border-color: #0056b3;
+    background: #e6f7f0;
+    border-color: #0a7a55;
 }
 
 .quick-btn[data-action="today"] {
@@ -474,7 +474,7 @@
 
 .time-item .time-display:hover {
     border-color: #4299e1;
-    background: #ebf8ff;
+    background: #eaf6f0;
 }
 
 /* 解析结果模块 */
@@ -554,7 +554,7 @@
 
 .result-item .result-value:hover {
     border-color: #4299e1;
-    background: #ebf8ff;
+    background: #eaf6f0;
 }
 
 /* ISO 8601 结果项特殊样式 */
@@ -866,7 +866,7 @@
     font-weight: 600;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(135deg, #007bff, #0056b3);
+    background: linear-gradient(135deg, #0d9668, #0a7a55);
     color: white;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -878,7 +878,7 @@
 .generate-btn:hover,
 .timezone-convert-btn:hover,
 .db-generate-btn:hover {
-    background: linear-gradient(135deg, #0056b3, #004085);
+    background: linear-gradient(135deg, #0a7a55, #004085);
     box-shadow: 0 5px 16px rgba(0, 123, 255, 0.35);
     transform: translateY(-2px);
 }
@@ -911,7 +911,7 @@
 }
 
 .panel-section .form-control:focus {
-    border-color: #007bff;
+    border-color: #0d9668;
     box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
     outline: none;
 }
@@ -1135,11 +1135,11 @@
 
 .converted-value {
     cursor: pointer;
-    color: #007bff;
+    color: #0d9668;
 }
 
 .converted-value:hover {
-    background: #e3f2fd;
+    background: #e6f7f0;
 }
 
 /* 时区专家样式 */
@@ -1182,7 +1182,7 @@
 .clock-time {
     font-size: 18px;
     font-weight: 700;
-    color: #007bff;
+    color: #0d9668;
     margin-bottom: 5px;
 }
 
@@ -1273,7 +1273,7 @@
 }
 
 .history-action {
-    color: #007bff;
+    color: #0d9668;
     font-weight: 500;
     margin-right: 10px;
 }
@@ -1391,25 +1391,25 @@
 
 /* 表单增强样式 */
 .form-control:focus {
-    border-color: #007bff;
+    border-color: #0d9668;
     box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    background: linear-gradient(135deg, #0d9668 0%, #0a7a55 100%);
     border: none;
     font-weight: 500;
     transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    background: linear-gradient(135deg, #0a7a55 0%, #004085 100%);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0,123,255,0.3);
 }
 
 /* Toast 提示样式 */
-#fehelper_alertmsg {
+#jshelper_alertmsg {
     position: fixed;
     top: 0;
     left: 0;

@@ -45,7 +45,7 @@
     border-bottom: 1px solid #f00;
 }
 
-body.fh-modern #pageContainer {
+body.jh-modern #pageContainer {
     height: 100dvh;
     min-height: 100dvh;
     display: flex;
@@ -53,11 +53,11 @@ body.fh-modern #pageContainer {
     overflow: hidden;
 }
 
-body.fh-modern #pageContainer > .panel-default {
+body.jh-modern #pageContainer > .panel-default {
     flex: 0 0 auto;
 }
 
-body.fh-modern #pageContainer > .panel-body.mod-markdown {
+body.jh-modern #pageContainer > .panel-body.mod-markdown {
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
@@ -66,15 +66,15 @@ body.fh-modern #pageContainer > .panel-body.mod-markdown {
     overflow: hidden;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions {
+body.jh-modern #pageContainer .jh-tool-header-actions {
     height: 28px;
     min-height: 28px;
     gap: 5px;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions .x-xdemo,
-body.fh-modern #pageContainer .fh-tool-header-actions .x-other-tools,
-body.fh-modern #pageContainer .fh-tool-header-actions .x-switch {
+body.jh-modern #pageContainer .jh-tool-header-actions .x-xdemo,
+body.jh-modern #pageContainer .jh-tool-header-actions .x-other-tools,
+body.jh-modern #pageContainer .jh-tool-header-actions .x-switch {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -82,7 +82,7 @@ body.fh-modern #pageContainer .fh-tool-header-actions .x-switch {
     height: 26px;
     min-height: 26px;
     padding: 0 9px;
-    border: 1px solid var(--fh-line);
+    border: 1px solid var(--jh-line);
     border-radius: 7px;
     background: #ffffff;
     color: #334155;
@@ -94,28 +94,28 @@ body.fh-modern #pageContainer .fh-tool-header-actions .x-switch {
     transform: none;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions .x-switch {
-    border-color: #bfdbfe;
-    background: #eff6ff;
-    color: #1d4ed8;
+body.jh-modern #pageContainer .jh-tool-header-actions .x-switch {
+    border-color: #b9e8d4;
+    background: #e6f7f0;
+    color: #0a7a55;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions .x-xdemo:hover,
-body.fh-modern #pageContainer .fh-tool-header-actions .x-other-tools:hover {
+body.jh-modern #pageContainer .jh-tool-header-actions .x-xdemo:hover,
+body.jh-modern #pageContainer .jh-tool-header-actions .x-other-tools:hover {
     border-color: #cbd5e1;
     background: #f8fafc;
     color: #0f172a;
     text-decoration: none !important;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions .x-switch:hover {
-    border-color: #93c5fd;
-    background: #dbeafe;
-    color: #1e40af;
+body.jh-modern #pageContainer .jh-tool-header-actions .x-switch:hover {
+    border-color: #7ddcb4;
+    background: #d5f2e6;
+    color: #0c6b4b;
     text-decoration: none !important;
 }
 
-body.fh-modern #pageContainer .fh-tool-header-actions .nav-icon {
+body.jh-modern #pageContainer .jh-tool-header-actions .nav-icon {
     width: 16px;
     height: 16px;
     margin-right: 5px;
@@ -148,16 +148,16 @@ body.fh-modern #pageContainer .fh-tool-header-actions .nav-icon {
     border: 1px solid #ddd;
 }
 
-body.fh-modern .mod-toolbar {
+body.jh-modern .mod-toolbar {
     top: 0;
     height: 42px;
     border: 0;
-    border-bottom: 1px solid var(--fh-line);
-    background: var(--fh-panel);
+    border-bottom: 1px solid var(--jh-line);
+    background: var(--jh-panel);
     box-shadow: none;
 }
 
-body.fh-modern .editor-toolbar {
+body.jh-modern .editor-toolbar {
     height: 41px;
     margin: 0 8px;
     display: flex;
@@ -168,16 +168,16 @@ body.fh-modern .editor-toolbar {
     scrollbar-width: none;
 }
 
-body.fh-modern .editor-toolbar::-webkit-scrollbar {
+body.jh-modern .editor-toolbar::-webkit-scrollbar {
     display: none;
 }
 
-body.fh-modern .editor-toolbar::before,
-body.fh-modern .editor-toolbar::after {
+body.jh-modern .editor-toolbar::before,
+body.jh-modern .editor-toolbar::after {
     display: none;
 }
 
-body.fh-modern .editor-toolbar a {
+body.jh-modern .editor-toolbar a {
     flex: 0 0 auto;
     width: 27px;
     height: 27px;
@@ -187,12 +187,12 @@ body.fh-modern .editor-toolbar a {
     line-height: 27px;
 }
 
-body.fh-modern .editor-toolbar a::before {
+body.jh-modern .editor-toolbar a::before {
     line-height: 27px;
 }
 
-body.fh-modern .editor-toolbar a:hover,
-body.fh-modern .editor-toolbar a.active {
+body.jh-modern .editor-toolbar a:hover,
+body.jh-modern .editor-toolbar a.active {
     border-color: #cbd5e1;
     background: #f8fafc;
 }
@@ -203,7 +203,7 @@ body.fh-modern .editor-toolbar a.active {
     align-items: center;
     gap: 2px;
     padding-right: 5px;
-    border-right: 1px solid var(--fh-line);
+    border-right: 1px solid var(--jh-line);
 }
 
 .toolbar-group:last-child {
@@ -277,8 +277,8 @@ body.fh-modern .editor-toolbar a.active {
 }
 
 .toolbar-select:focus {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    border-color: #7ddcb4;
+    box-shadow: 0 0 0 2px rgba(13, 150, 104, 0.12);
 }
 
 .toolbar-select:disabled {
@@ -470,11 +470,11 @@ body.fh-modern .editor-toolbar a.active {
     margin-left: auto;
 }
 
-body.fh-modern .editor-toolbar i.separator {
+body.jh-modern .editor-toolbar i.separator {
     flex: 0 0 auto;
     height: 20px;
     margin: 0 7px;
-    border-left-color: var(--fh-line);
+    border-left-color: var(--jh-line);
     border-right: 0;
 }
 
@@ -501,43 +501,43 @@ body.fh-modern .editor-toolbar i.separator {
     padding: 16px 20px 20px 24px;
     left: 50%;
     right: 0;
-    border-left: 1px solid var(--fh-line, #dbe3ef);
+    border-left: 1px solid var(--jh-line, #dbe3ef);
     background: transparent;
     box-shadow: none;
 }
 
-body.fh-modern .mod-editor,
-body.fh-modern .markdown-body {
+body.jh-modern .mod-editor,
+body.jh-modern .markdown-body {
     top: 42px;
 }
 
-body.fh-modern .mod-editor {
+body.jh-modern .mod-editor {
     background: #ffffff;
 }
 
-body.fh-modern .mod-editor .CodeMirror {
+body.jh-modern .mod-editor .CodeMirror {
     height: 100%;
     background: #ffffff;
     color: #1f2937;
-    font-family: var(--fh-mono);
+    font-family: var(--jh-mono);
     font-size: 13px;
     line-height: 1.55;
 }
 
-body.fh-modern .mod-editor .CodeMirror-gutters {
-    border-right: 1px solid var(--fh-line);
+body.jh-modern .mod-editor .CodeMirror-gutters {
+    border-right: 1px solid var(--jh-line);
     background: #f8fafc;
 }
 
-body.fh-modern .mod-editor .CodeMirror-linenumber {
+body.jh-modern .mod-editor .CodeMirror-linenumber {
     color: #94a3b8;
 }
 
-body.fh-modern .mod-editor .CodeMirror-cursor {
-    border-left-color: var(--fh-primary);
+body.jh-modern .mod-editor .CodeMirror-cursor {
+    border-left-color: var(--jh-primary);
 }
 
-body.fh-modern .mod-markdown > .markdown-body {
+body.jh-modern .mod-markdown > .markdown-body {
     max-width: none;
     margin: 0;
     padding: 18px 22px 24px;
@@ -546,7 +546,7 @@ body.fh-modern .mod-markdown > .markdown-body {
     background: #ffffff;
 }
 
-body.fh-modern .mod-markdown > .markdown-body:empty::before {
+body.jh-modern .mod-markdown > .markdown-body:empty::before {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -556,7 +556,7 @@ body.fh-modern .mod-markdown > .markdown-body:empty::before {
     content: "开始输入 Markdown 后这里会实时预览";
 }
 
-body.fh-modern .mod-markdown > .markdown-body table {
+body.jh-modern .mod-markdown > .markdown-body table {
     display: table;
     width: max-content;
     min-width: 100%;
@@ -565,8 +565,8 @@ body.fh-modern .mod-markdown > .markdown-body table {
     table-layout: auto;
 }
 
-body.fh-modern .mod-markdown > .markdown-body table th,
-body.fh-modern .mod-markdown > .markdown-body table td {
+body.jh-modern .mod-markdown > .markdown-body table th,
+body.jh-modern .mod-markdown > .markdown-body table td {
     overflow-wrap: normal;
     word-break: normal;
 }
@@ -583,7 +583,7 @@ body.fh-modern .mod-markdown > .markdown-body table td {
     align-items: center;
     gap: 10px;
     padding: 0 12px;
-    border-top: 1px solid var(--fh-line, #dbe3ef);
+    border-top: 1px solid var(--jh-line, #dbe3ef);
     background: rgba(248, 250, 252, 0.98);
     color: #64748b;
     font-size: 12px;
@@ -618,7 +618,7 @@ body.fh-modern .mod-markdown > .markdown-body table td {
 
 .status-notice {
     min-width: 110px;
-    color: #2563eb;
+    color: #0d9668;
     font-weight: 700;
     text-align: center;
     white-space: nowrap;
@@ -669,7 +669,7 @@ body.fh-modern .mod-markdown > .markdown-body table td {
 }
 
 .status-view-switch button.active {
-    background: #2563eb;
+    background: #0d9668;
     color: #ffffff;
 }
 
@@ -683,8 +683,8 @@ body.fh-modern .mod-markdown > .markdown-body table td {
 .status-action-button:focus,
 .status-view-switch button:not(.active):hover,
 .status-view-switch button:not(.active):focus {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #e6f7f0;
+    color: #0a7a55;
     outline: 0;
 }
 
@@ -770,11 +770,11 @@ fieldset {
     width: 356px;
 }
 
-body.fh-modern .mod-markdown.mode-h2m .editor-toolbar .x-mask {
+body.jh-modern .mod-markdown.mode-h2m .editor-toolbar .x-mask {
     display: none;
 }
 
-body.fh-modern .mod-markdown.mode-h2m > .markdown-body {
+body.jh-modern .mod-markdown.mode-h2m > .markdown-body {
     padding: 0;
 }
 
@@ -815,149 +815,149 @@ body.fh-modern .mod-markdown.mode-h2m > .markdown-body {
     opacity: 0.2;
 }
 
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-xdemo,
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-other-tools {
-    border-color: var(--fh-line);
-    background: #1d2634;
-    color: var(--fh-text);
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-xdemo,
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-other-tools {
+    border-color: var(--jh-line);
+    background: #1d242e;
+    color: var(--jh-text);
 }
 
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-switch {
-    border-color: var(--fh-line);
-    background: #202b3a;
-    color: var(--fh-text);
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-switch {
+    border-color: var(--jh-line);
+    background: #222934;
+    color: var(--jh-text);
 }
 
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-xdemo:hover,
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-other-tools:hover,
-body.fh-modern.theme-dark #pageContainer .fh-tool-header-actions .x-switch:hover {
-    border-color: #5d8df5;
-    background: #263650;
-    color: #c9dcff;
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-xdemo:hover,
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-other-tools:hover,
+body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-switch:hover {
+    border-color: #38c98f;
+    background: #272f3a;
+    color: #cbe9db;
 }
 
-body.fh-modern.theme-dark .mod-toolbar {
-    border-bottom-color: var(--fh-line);
-    background: var(--fh-panel) !important;
+body.jh-modern.theme-dark .mod-toolbar {
+    border-bottom-color: var(--jh-line);
+    background: var(--jh-panel) !important;
 }
 
-body.fh-modern.theme-dark .editor-toolbar a {
-    color: var(--fh-text) !important;
+body.jh-modern.theme-dark .editor-toolbar a {
+    color: var(--jh-text) !important;
 }
 
-body.fh-modern.theme-dark .editor-toolbar a:hover,
-body.fh-modern.theme-dark .editor-toolbar a.active {
-    border-color: var(--fh-line-strong);
-    background: #263244;
+body.jh-modern.theme-dark .editor-toolbar a:hover,
+body.jh-modern.theme-dark .editor-toolbar a.active {
+    border-color: var(--jh-line-strong);
+    background: #272f3a;
 }
 
-body.fh-modern.theme-dark .toolbar-button {
-    color: var(--fh-text);
+body.jh-modern.theme-dark .toolbar-button {
+    color: var(--jh-text);
 }
 
-body.fh-modern.theme-dark .toolbar-symbol {
+body.jh-modern.theme-dark .toolbar-symbol {
     color: #e2e8f0;
 }
 
-body.fh-modern.theme-dark .toolbar-select {
-    border-color: var(--fh-line);
-    background: #202b3a;
-    color: var(--fh-text);
+body.jh-modern.theme-dark .toolbar-select {
+    border-color: var(--jh-line);
+    background: #222934;
+    color: var(--jh-text);
 }
 
-body.fh-modern.theme-dark .toolbar-button:hover,
-body.fh-modern.theme-dark .toolbar-button:focus {
-    border-color: var(--fh-line-strong);
-    background: #263244;
-    color: #c9dcff;
+body.jh-modern.theme-dark .toolbar-button:hover,
+body.jh-modern.theme-dark .toolbar-button:focus {
+    border-color: var(--jh-line-strong);
+    background: #272f3a;
+    color: #cbe9db;
 }
 
-body.fh-modern.theme-dark .toolbar-button:disabled,
-body.fh-modern.theme-dark .toolbar-button:disabled:hover,
-body.fh-modern.theme-dark .toolbar-button:disabled:focus {
-    color: var(--fh-faint);
+body.jh-modern.theme-dark .toolbar-button:disabled,
+body.jh-modern.theme-dark .toolbar-button:disabled:hover,
+body.jh-modern.theme-dark .toolbar-button:disabled:focus {
+    color: var(--jh-faint);
     background: transparent;
     border-color: transparent;
 }
 
-body.fh-modern.theme-dark .toolbar-action {
-    border-color: var(--fh-line);
-    background: #202b3a;
+body.jh-modern.theme-dark .toolbar-action {
+    border-color: var(--jh-line);
+    background: #222934;
 }
 
-body.fh-modern.theme-dark .mod-editor,
-body.fh-modern.theme-dark .mod-editor .CodeMirror,
-body.fh-modern.theme-dark .mod-markdown > .markdown-body {
-    background: #171f2b !important;
-    color: var(--fh-text) !important;
+body.jh-modern.theme-dark .mod-editor,
+body.jh-modern.theme-dark .mod-editor .CodeMirror,
+body.jh-modern.theme-dark .mod-markdown > .markdown-body {
+    background: #191f27 !important;
+    color: var(--jh-text) !important;
 }
 
-body.fh-modern.theme-dark .mod-statusbar {
-    border-top-color: var(--fh-line);
+body.jh-modern.theme-dark .mod-statusbar {
+    border-top-color: var(--jh-line);
     background: rgba(25, 35, 50, 0.98);
-    color: var(--fh-muted);
+    color: var(--jh-muted);
 }
 
-body.fh-modern.theme-dark .status-view-switch,
-body.fh-modern.theme-dark .status-action-button {
-    border-color: var(--fh-line);
-    background: #202b3a;
-    color: var(--fh-text);
+body.jh-modern.theme-dark .status-view-switch,
+body.jh-modern.theme-dark .status-action-button {
+    border-color: var(--jh-line);
+    background: #222934;
+    color: var(--jh-text);
 }
 
-body.fh-modern.theme-dark .status-view-switch button.active {
-    background: #5d8df5;
+body.jh-modern.theme-dark .status-view-switch button.active {
+    background: #38c98f;
     color: #ffffff;
 }
 
-body.fh-modern.theme-dark .status-action-button:hover,
-body.fh-modern.theme-dark .status-action-button:focus,
-body.fh-modern.theme-dark .status-view-switch button:not(.active):hover,
-body.fh-modern.theme-dark .status-view-switch button:not(.active):focus {
-    background: #263650;
-    color: #c9dcff;
+body.jh-modern.theme-dark .status-action-button:hover,
+body.jh-modern.theme-dark .status-action-button:focus,
+body.jh-modern.theme-dark .status-view-switch button:not(.active):hover,
+body.jh-modern.theme-dark .status-view-switch button:not(.active):focus {
+    background: #272f3a;
+    color: #cbe9db;
 }
 
-body.fh-modern.theme-dark .status-notice {
-    color: #8db7ff;
+body.jh-modern.theme-dark .status-notice {
+    color: #7ddcb4;
 }
 
-body.fh-modern.theme-dark .mod-editor .CodeMirror-gutters {
-    border-right-color: var(--fh-line);
-    background: #192332 !important;
+body.jh-modern.theme-dark .mod-editor .CodeMirror-gutters {
+    border-right-color: var(--jh-line);
+    background: #1a212b !important;
 }
 
-body.fh-modern.theme-dark .mod-editor .CodeMirror-linenumber {
-    color: var(--fh-faint);
+body.jh-modern.theme-dark .mod-editor .CodeMirror-linenumber {
+    color: var(--jh-faint);
 }
 
-body.fh-modern.theme-dark .mod-editor .CodeMirror-cursor {
-    border-left-color: var(--fh-primary);
+body.jh-modern.theme-dark .mod-editor .CodeMirror-cursor {
+    border-left-color: var(--jh-primary);
 }
 
 @media (max-width: 760px) {
-    body.fh-modern #pageContainer {
+    body.jh-modern #pageContainer {
         height: 100dvh;
     }
 
-    body.fh-modern #pageContainer .fh-tool-header-actions {
+    body.jh-modern #pageContainer .jh-tool-header-actions {
         justify-content: flex-start;
     }
 
-    body.fh-modern .mod-editor {
+    body.jh-modern .mod-editor {
         right: 0;
         bottom: calc(45% + 34px);
     }
 
-    body.fh-modern .markdown-body {
+    body.jh-modern .markdown-body {
         top: 55%;
         left: 0;
         right: 0;
-        border-top: 1px solid var(--fh-line);
+        border-top: 1px solid var(--jh-line);
         border-left: 0;
     }
 
-    body.fh-modern .mod-markdown.preview-closed .mod-editor {
+    body.jh-modern .mod-markdown.preview-closed .mod-editor {
         bottom: 0;
     }
 

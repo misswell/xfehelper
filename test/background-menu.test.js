@@ -7,8 +7,7 @@ const MENU_TOOL_NAMES = Object.keys(toolMap);
 
 function createStorageSeed(toolNames = MENU_TOOL_NAMES) {
     const seed = {
-        'DYNAMIC_MENU:download-crx': '0',
-        'DYNAMIC_MENU:fehelper-setting': '0'
+        'DYNAMIC_MENU:setting': '0'
     };
 
     const enabledTools = new Set(toolNames);
@@ -64,7 +63,7 @@ function createChromeMock(storageSeed = createStorageSeed()) {
     const chromeMock = {
         runtime: {
             lastError: null,
-            getManifest: () => ({ homepage_url: 'https://fehelper.com/' }),
+            getManifest: () => ({ homepage_url: 'https://jshelper.com/' }),
             openOptionsPage: vi.fn()
         },
         contextMenus: {
@@ -122,11 +121,11 @@ async function loadAndRebuildMenu() {
 }
 
 function getChildMenus(createdMenus) {
-    return createdMenus.filter(item => item.parentId === 'fhm_main' && item.type !== 'separator');
+    return createdMenus.filter(item => item.parentId === 'jhm_main' && item.type !== 'separator');
 }
 
 function getToolMenus(createdMenus) {
-    return createdMenus.filter(item => item.type !== 'separator' && String(item.id || '').startsWith('fhm_c'));
+    return createdMenus.filter(item => item.type !== 'separator' && String(item.id || '').startsWith('jhm_c'));
 }
 
 function clickMenuByText(createdMenus, clickListeners, text, info = {}, tab = { id: 7, url: 'https://example.com/' }) {
@@ -142,7 +141,7 @@ describe('background context menu wiring', () => {
         vi.useFakeTimers();
         chromeState = createChromeMock();
         globalThis.chrome = chromeState.chromeMock;
-        globalThis.FeHelperBg = {
+        globalThis.JsHelperBg = {
             DynamicToolRunner: vi.fn()
         };
     });
@@ -151,7 +150,7 @@ describe('background context menu wiring', () => {
         vi.useRealTimers();
         vi.restoreAllMocks();
         delete globalThis.chrome;
-        delete globalThis.FeHelperBg;
+        delete globalThis.JsHelperBg;
     });
 
     it('creates a child menu for every configured built-in menu item', async () => {
@@ -168,7 +167,7 @@ describe('background context menu wiring', () => {
         expect(toolTitles).toHaveLength(expectedTitles.length);
         expect(toolTitles).not.toContain('J  JSON格式化');
         expect(toolTitles).not.toContain('FMT  代码美化工具');
-        expect(toolTitles).not.toContain('SET  XFeHelper设置');
+        expect(toolTitles).not.toContain('SET  JsHelper设置');
     });
 
     it('groups large menu sets by task family instead of flooding the root menu', async () => {
@@ -186,8 +185,8 @@ describe('background context menu wiring', () => {
         const jsonMenu = getToolMenus(chromeState.createdMenus).find(menu => menu.title === 'JSON格式化');
         const screenshotMenu = getToolMenus(chromeState.createdMenus).find(menu => menu.title === '网页截屏工具');
 
-        expect(jsonMenu.parentId).toBe('fhm_g_text-code');
-        expect(screenshotMenu.parentId).toBe('fhm_g_page-debug');
+        expect(jsonMenu.parentId).toBe('jhm_g_text-code');
+        expect(screenshotMenu.parentId).toBe('jhm_g_page-debug');
     });
 
     it('keeps small menu sets flat for direct access', async () => {
@@ -229,7 +228,7 @@ describe('background context menu wiring', () => {
                 chromeState.clickListeners,
                 toolMap[toolName].menuConfig[0].text
             );
-            expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith(expect.objectContaining({
+            expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith(expect.objectContaining({
                 tool: toolName,
                 noPage: true
             }));
@@ -245,7 +244,7 @@ describe('background context menu wiring', () => {
             'JSON格式化',
             { selectionText: '{"a":1}' }
         );
-        expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
+        expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
             tool: 'json-format',
             withContent: '{"a":1}'
         });
@@ -256,7 +255,7 @@ describe('background context menu wiring', () => {
             '字符串编解码',
             { linkUrl: 'https://example.com/a?b=1', selectionText: 'ignored' }
         );
-        expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
+        expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
             tool: 'en-decode',
             withContent: 'https://example.com/a?b=1'
         });
@@ -267,7 +266,7 @@ describe('background context menu wiring', () => {
             '二维码生成器',
             { srcUrl: 'https://example.com/image.png', pageUrl: 'https://example.com/' }
         );
-        expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
+        expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
             tool: 'qr-code',
             withContent: 'https://example.com/image.png'
         });
@@ -278,7 +277,7 @@ describe('background context menu wiring', () => {
             '图片与base64',
             { srcUrl: 'https://example.com/image.png' }
         );
-        expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith(expect.objectContaining({
+        expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith(expect.objectContaining({
             tool: 'image-base64',
             withContent: 'https://example.com/image.png'
         }));
@@ -289,7 +288,7 @@ describe('background context menu wiring', () => {
             '时间戳计算器',
             { selectionText: '1699999999' }
         );
-        expect(globalThis.FeHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
+        expect(globalThis.JsHelperBg.DynamicToolRunner).toHaveBeenLastCalledWith({
             tool: 'datetime-calc',
             withContent: '1699999999'
         });

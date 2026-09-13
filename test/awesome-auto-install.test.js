@@ -44,7 +44,7 @@ function createStorageMock(seed = {}) {
         data,
         chrome: {
             runtime: {
-                getManifest: () => ({ homepage_url: 'https://fehelper.com/' })
+                getManifest: () => ({})
             },
             storage: {
                 local: { get, set, remove }
@@ -59,8 +59,7 @@ describe('built-in tool auto-install', () => {
             ['json-format', 'json-diff'],
             {
                 [`${TOOL_STORAGE_PREFIX}json-format`]: 0,
-                [`${MENU_STORAGE_PREFIX}json-format`]: '0',
-                [`${MENU_STORAGE_PREFIX}download-crx`]: '0'
+                [`${MENU_STORAGE_PREFIX}json-format`]: '0'
             },
             1700000000000
         );
@@ -97,21 +96,20 @@ describe('built-in tool auto-install', () => {
 
         expect(toolKeys).toHaveLength(Object.keys(toolMap).length);
         expect(menuKeys).toHaveLength(Object.keys(toolMap).length + DEFAULT_MENU_NAMES.length);
-        expect(changes[`${MENU_STORAGE_PREFIX}download-crx`]).toBe('1');
         expect(changes[BUILTIN_TOOLS_INITIALIZED_KEY]).toBe(JSON.stringify({
             version: 1,
             tools: Object.keys(toolMap).sort()
         }));
     });
 
-    it('preserves an explicitly disabled system menu', () => {
+    it('does not resurrect removed legacy menu entries', () => {
         const changes = getAutoInstallChanges(
             [],
-            { [`${MENU_STORAGE_PREFIX}download-crx`]: '0' },
+            {},
             1700000000000
         );
 
-        expect(changes[`${MENU_STORAGE_PREFIX}download-crx`]).toBeUndefined();
+        expect(Object.keys(changes)).toEqual([BUILTIN_TOOLS_INITIALIZED_KEY]);
     });
 
     it('exposes the auto-install module to content-script imports', () => {

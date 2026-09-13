@@ -1,6 +1,6 @@
 /**
- * 工具更新
- * @type {{download}}
+ * 工具仓库与状态管理
+ * 提供工具安装状态、storage 与 content-script 资源的统一访问入口
  */
 import toolMap from './tools.js';
 import {
@@ -12,10 +12,7 @@ import {
 
 let Awesome = (() => {
 
-    let manifest = chrome.runtime ? chrome.runtime.getManifest() : {};
 
-    const SERVER_SITE = manifest.homepage_url;
-    const URL_TOOL_TPL = `${SERVER_SITE}/#TOOL-NAME#/index.html`;
     const TOOL_NAME_TPL = `${TOOL_STORAGE_PREFIX}#TOOL-NAME#`;
     const TOOL_CONTENT_SCRIPT_TPL = 'DYNAMIC_TOOL:CS:#TOOL-NAME#';
     const TOOL_CONTENT_SCRIPT_CSS_TPL = 'DYNAMIC_TOOL:CS:CSS:#TOOL-NAME#';
@@ -114,7 +111,7 @@ let Awesome = (() => {
                     return StorageMgr.set(changes).then(() => changes);
                 })
                 .catch(error => {
-                    console.warn('[XFeHelper] 自动启用内置工具失败:', error);
+                    console.warn('[JsHelper] 自动启用内置工具失败:', error);
                     return {};
                 });
         }
@@ -303,20 +300,6 @@ let Awesome = (() => {
     let getToolTpl = (toolName) => StorageMgr.get(TOOL_NAME_TPL.replace('#TOOL-NAME#', toolName));
 
     /**
-     * 从服务器检查，看本地已安装的工具，有哪些又已经升级过了
-     * @param tool
-     */
-    let checkUpgrade = (tool) => {
-        let getOnline = (toolName) => fetch(URL_TOOL_TPL.replace('#TOOL-NAME#', toolName)).then(resp => resp.text());
-        let getOffline = (toolName) => StorageMgr.get(TOOL_NAME_TPL.replace('#TOOL-NAME#', toolName));
-        return Promise.all([getOnline(tool), getOffline(tool)]).then(values => {
-            let onlineData = _tplHandler(tool, values[0]);
-            let local = values[1];
-            return local !== onlineData.html;
-        });
-    };
-
-    /**
      * 管理右键菜单
      * @param toolName
      * @param action 具体动作install/offload/get
@@ -338,63 +321,6 @@ let Awesome = (() => {
     };
 
 
-    /**
-     * 采集客户端信息并发送给background
-     */
-    let collectAndSendClientInfo = () => {
-        try {
-            const nav = navigator;
-            const screenInfo = window.screen;
-            const protocol = window.location && window.location.protocol ? window.location.protocol : '';
-            const lang = nav.language || nav.userLanguage || '';
-            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            const ua = nav.userAgent;
-            const platform = nav.platform;
-            const vendor = nav.vendor;
-            const colorDepth = screenInfo.colorDepth;
-            const screenWidth = screenInfo.width;
-            const screenHeight = screenInfo.height;
-            const deviceMemory = nav.deviceMemory || '';
-            const hardwareConcurrency = nav.hardwareConcurrency || '';
-            const connection = nav.connection || nav.mozConnection || nav.webkitConnection || {};
-            const screenOrientation = screenInfo.orientation ? screenInfo.orientation.type : '';
-            const touchSupport = ('ontouchstart' in window) || (nav.maxTouchPoints > 0);
-            const cookieEnabled = protocol === 'file:' ? '' : nav.cookieEnabled;
-            let memoryJSHeapSize = '';
-            if (window.performance && window.performance.memory) {
-                memoryJSHeapSize = window.performance.memory.jsHeapSizeLimit;
-            }
-            const clientInfo = {
-                language: lang,
-                timezone,
-                userAgent: ua,
-                platform,
-                vendor,
-                colorDepth,
-                screenWidth,
-                screenHeight,
-                deviceMemory,
-                hardwareConcurrency,
-                networkType: connection.effectiveType || '',
-                downlink: connection.downlink || '',
-                rtt: connection.rtt || '',
-                online: nav.onLine,
-                touchSupport,
-                cookieEnabled,
-                doNotTrack: nav.doNotTrack,
-                appVersion: nav.appVersion,
-                appName: nav.appName,
-                product: nav.product,
-                vendorSub: nav.vendorSub,
-                screenOrientation,
-                memoryJSHeapSize
-            };
-            chrome.runtime.sendMessage({ type: 'clientInfo', data: clientInfo });
-        } catch (e) {
-            // 忽略采集异常
-        }
-    };
-
     return {
         StorageMgr,
         detectInstall,
@@ -402,12 +328,10 @@ let Awesome = (() => {
         offLoad,
         getInstalledTools,
         menuMgr,
-        checkUpgrade,
         getContentScript,
         getToolTpl,
         gcLocalFiles,
         getAllTools,
-        collectAndSendClientInfo,
         ensureAllToolsInstalled,
         BUILTIN_TOOLS_INITIALIZED_KEY,
         TOOL_STORAGE_PREFIX,

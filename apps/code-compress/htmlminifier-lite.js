@@ -1,5 +1,5 @@
 /*
- * XFeHelper HTML minifier
+ * JsHelper HTML minifier
  *
  * A small, dependency-free replacement for HTMLMinifier. It intentionally
  * favors valid output over aggressive optional-tag removal so pasted pages

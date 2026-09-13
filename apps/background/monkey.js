@@ -70,19 +70,19 @@ const buildGmApi = (monkey) => {
         description: monkey.mDescription || ''
     });
     return `
-        const __GM_PREFIX = '__FH_GM_' + ${JSON.stringify(monkey.id)} + '_';
-        const GM_info = { script: ${meta}, version: '2.0', scriptHandler: 'XFeHelper Monkey' };
+        const __GM_PREFIX = '__JH_GM_' + ${JSON.stringify(monkey.id)} + '_';
+        const GM_info = { script: ${meta}, version: '2.0', scriptHandler: 'JsHelper Monkey' };
         const GM_setValue = function(k, v){ try { localStorage.setItem(__GM_PREFIX + k, JSON.stringify(v)); } catch(e){} };
         const GM_getValue = function(k, d){ try { var v = localStorage.getItem(__GM_PREFIX + k); return v != null ? JSON.parse(v) : d; } catch(e){ return d; } };
         const GM_deleteValue = function(k){ try { localStorage.removeItem(__GM_PREFIX + k); } catch(e){} };
         const GM_listValues = function(){ try { return Object.keys(localStorage).filter(function(k){ return k.indexOf(__GM_PREFIX) === 0; }).map(function(k){ return k.slice(__GM_PREFIX.length); }); } catch(e){ return []; } };
         const GM_addStyle = function(css){ var s = document.createElement('style'); s.textContent = css; (document.head || document.documentElement).appendChild(s); return s; };
-        const GM_log = function(){ try { console.log.apply(console, ['[FH-Monkey:' + (GM_info.script.name || '') + ']'].concat([].slice.call(arguments))); } catch(e){} };
+        const GM_log = function(){ try { console.log.apply(console, ['[JH-Monkey:' + (GM_info.script.name || '') + ']'].concat([].slice.call(arguments))); } catch(e){} };
         const GM_openInTab = function(url, opts){ try { return window.open(url, (opts && opts.active === false) ? '_blank' : '_blank'); } catch(e){} };
         const GM_setClipboard = function(text){ try { navigator.clipboard && navigator.clipboard.writeText(text); } catch(e){} };
         const GM_notification = function(opts){
             try {
-                var title = typeof opts === 'string' ? '' : (opts && opts.title) || 'XFeHelper';
+                var title = typeof opts === 'string' ? '' : (opts && opts.title) || 'JsHelper';
                 var text  = typeof opts === 'string' ? opts : (opts && opts.text) || '';
                 if (window.Notification && Notification.permission === 'granted') {
                     new Notification(title, { body: text });
@@ -134,7 +134,7 @@ const buildFinalCode = (monkey) => {
     let idStr = JSON.stringify(monkey.id);
 
     // 注意：MAIN world 没有 chrome.runtime API，所以日志一律走
-    // window.postMessage('FH_MONKEY_LOG' channel)，由 ISOLATED world
+    // window.postMessage('JH_MONKEY_LOG' channel)，由 ISOLATED world
     // 桥接器（_injectLogBridge）转发到 background。
     return `
         (function(){
@@ -157,7 +157,7 @@ const buildFinalCode = (monkey) => {
             };
             var __reportError = function(e){
                 __post('error', e);
-                try { console.error('[FH-Monkey:' + ${nameStr} + ']', e); } catch(_) {}
+                try { console.error('[JH-Monkey:' + ${nameStr} + ']', e); } catch(_) {}
             };
 
             // 让 GM_log 也回流到运行日志面板（每个脚本作用域独立闭包，必须每次都 hook）
@@ -327,7 +327,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                     if (d.__fh_monkey_log === true) {
                         try {
                             chrome.runtime.sendMessage({
-                                type: 'fh-dynamic-any-thing',
+                                type: 'jh-dynamic-any-thing',
                                 thing: 'page-monkey-log',
                                 params: d.payload || {}
                             });
@@ -340,7 +340,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                         var reqId = d.reqId, url = d.url;
                         try {
                             chrome.runtime.sendMessage({
-                                type: 'fh-dynamic-any-thing',
+                                type: 'jh-dynamic-any-thing',
                                 thing: 'page-monkey-require-fetch',
                                 params: { url: url }
                             }, function (resp) {

@@ -128,17 +128,17 @@ ul.box-tools li.x-addtool:hover {
     opacity: 0.4;
 }
 
-.fh-editor {
+.jh-editor {
     position: fixed;
     inset: 0;
     z-index: 40;
 }
 
-.fh-editor .x-mask {
+.jh-editor .x-mask {
     z-index: 0;
 }
 
-.fh-editor .x-editor-container {
+.jh-editor .x-editor-container {
     width: 90%;
     margin: 0 auto;
     position: absolute;
@@ -151,7 +151,7 @@ ul.box-tools li.x-addtool:hover {
     box-shadow: 3px 3px #aaa;
 }
 
-.fh-editor .x-editor-container .x-topbar {
+.jh-editor .x-editor-container .x-topbar {
     background: #f5f5f5;
     height: 30px;
     border-radius: 4px 4px 0 0;
@@ -159,7 +159,7 @@ ul.box-tools li.x-addtool:hover {
     padding: 0 10px 0 10px;
 }
 
-.fh-editor .x-editor-container .x-leftside {
+.jh-editor .x-editor-container .x-leftside {
     background: #fff;
     width: 250px;
     height: calc(100% - 30px);
@@ -170,7 +170,7 @@ ul.box-tools li.x-addtool:hover {
     overflow-y: auto;
 }
 
-.fh-editor .x-editor-container .x-rightside {
+.jh-editor .x-editor-container .x-rightside {
     position: absolute;
     left: 250px;
     right: 0;
@@ -178,32 +178,32 @@ ul.box-tools li.x-addtool:hover {
     bottom: 0;
 }
 
-.fh-editor .x-editor-container .CodeMirror {
+.jh-editor .x-editor-container .CodeMirror {
     width: 100%;
     height: 100%;
     border-radius: 0 0 4px 0;
 }
 
-.fh-editor .x-editor-container .x-topbar .x-icon {
+.jh-editor .x-editor-container .x-topbar .x-icon {
     color: #f00;
     font-style: normal;
 }
 
-.fh-editor .x-editor-container .x-topbar .x-close {
+.jh-editor .x-editor-container .x-topbar .x-close {
     color: #f00;
     font-size: 14px;
     cursor: pointer;
 }
 
-.fh-editor .x-editor-container .x-topbar .x-close:hover {
+.jh-editor .x-editor-container .x-topbar .x-close:hover {
     text-decoration: underline;
 }
 
-.fh-editor .x-editor-container .x-topbar .x-save {
+.jh-editor .x-editor-container .x-topbar .x-save {
     color: #48b;
 }
 
-.fh-editor .x-editor-container .x-topbar .x-save:hover {
+.jh-editor .x-editor-container .x-topbar .x-save:hover {
     color: #68b;
 }
 
@@ -270,7 +270,7 @@ ul.box-files li.x-tools:hover {
     border-radius: 6px;
 }
 
-#fehelper_alertmsg {
+#jshelper_alertmsg {
     position: fixed;
     top: 0;
     left: 0;

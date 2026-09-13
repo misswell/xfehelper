@@ -10,7 +10,7 @@
     }
     root.FHJsonAutoUtils = utils;
 })(typeof globalThis !== 'undefined' ? globalThis : window, function () {
-    const PRESERVED_INTEGER_KEY_PREFIX = '__FH_PRESERVE_INTEGER_KEY__';
+    const PRESERVED_INTEGER_KEY_PREFIX = '__JH_PRESERVE_INTEGER_KEY__';
 
     function isBigNumberLike(value) {
         return (
@@ -293,13 +293,13 @@
             obj,
             function (_key, value) {
                 if (typeof value === 'bigint') {
-                    return `__FH_BIGINT__${value.toString()}`;
+                    return `__JH_BIGINT__${value.toString()}`;
                 }
                 if (typeof value === 'number' && value.toString().includes('e')) {
-                    return `__FH_NUMSTR__${value.toLocaleString('fullwide', { useGrouping: false })}`;
+                    return `__JH_NUMSTR__${value.toLocaleString('fullwide', { useGrouping: false })}`;
                 }
                 if (isBigNumberLike(value)) {
-                    return `__FH_BIGNUM__${getBigNumberDisplayString(value)}`;
+                    return `__JH_BIGNUM__${getBigNumberDisplayString(value)}`;
                 }
                 return value;
             },
@@ -307,9 +307,9 @@
         );
 
         return tagged
-            .replace(/"__FH_BIGINT__(-?\d+)"/g, '$1')
-            .replace(/"__FH_NUMSTR__(-?\d+)"/g, '$1')
-            .replace(/"__FH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
+            .replace(/"__JH_BIGINT__(-?\d+)"/g, '$1')
+            .replace(/"__JH_NUMSTR__(-?\d+)"/g, '$1')
+            .replace(/"__JH_BIGNUM__(-?\d+(?:\.\d+)?)"/g, '$1')
             .replace(new RegExp('"' + PRESERVED_INTEGER_KEY_PREFIX + '(\\d+)":', 'g'), '"$1":');
     }
 
@@ -505,7 +505,7 @@
 
         let pathname = '';
         try {
-            pathname = new URL(String(url || ''), 'https://fehelper.local').pathname;
+            pathname = new URL(String(url || ''), 'https://jshelper.local').pathname;
         } catch (_) {
             pathname = String(url || '').split(/[?#]/)[0];
         }

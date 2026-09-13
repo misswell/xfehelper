@@ -1,6 +1,5 @@
 /**
- * FeJson后台运行程序
- * @author zhaoxianlie
+ * AppState后台运行程序
  */
 
 
@@ -10,7 +9,6 @@ import Menu from './menu.js';
 import Awesome from './awesome.js';
 import InjectTools from './inject-tools.js';
 import Monkey from './monkey.js';
-import Statistics from './statistics.js';
 import {
     getPopupWakeupTarget,
     isInjectableTabUrl
@@ -23,14 +21,12 @@ const CONTENT_SCRIPT_JQUERY_TOOLS = new Set(['json-format', 'code-beautify', 'gr
 
 let BgPageInstance = (function () {
 
-    let FeJson = {
+    let AppState = {
         notifyTimeoutId: -1
     };
 
-    const FeHelperBg = {};
+    const JsHelperBg = {};
 
-    // 全局缓存最新的客户端信息
-    let FH_CLIENT_INFO = {};
 
     /**
      * 文本格式，可以设置一个图标和标题
@@ -41,15 +37,15 @@ let BgPageInstance = (function () {
      * @config {string} message 内容
      */
     let notifyText = function (options) {
-        let notifyId = 'FeJson-notify-id';
+        let notifyId = 'AppState-notify-id';
 
-        clearTimeout(FeJson.notifyTimeoutId);
+        clearTimeout(AppState.notifyTimeoutId);
         if (options.closeImmediately) {
             return chrome.notifications.clear(notifyId);
         }
 
         if (!options.icon) {
-            options.icon = "static/img/fe-48.png";
+            options.icon = "static/img/icon-48.png";
         }
         if (!options.title) {
             options.title = "温馨提示";
@@ -61,7 +57,7 @@ let BgPageInstance = (function () {
             message: options.message
         });
 
-        FeJson.notifyTimeoutId = setTimeout(() => {
+        AppState.notifyTimeoutId = setTimeout(() => {
             chrome.notifications.clear(notifyId);
         }, parseInt(options.autoClose || 3000, 10));
 
@@ -110,20 +106,20 @@ let BgPageInstance = (function () {
         }
 
         try {
-            let key = `fh-content-${tabId}`;
+            let key = `jh-content-${tabId}`;
             if (chrome.storage && chrome.storage.session) {
                 chrome.storage.session.set({[key]: {content: withContent}}).catch(() => {});
             } else {
-                FeJson[tabId] = {content: withContent};
+                AppState[tabId] = {content: withContent};
             }
         } catch (_) {
-            FeJson[tabId] = {content: withContent};
+            AppState[tabId] = {content: withContent};
         }
     };
 
     let _notifyToolOpenFailure = function (tool, error) {
         let message = `打开「${tool || '工具'}」失败：${(error && error.message) || error || '请重新点击插件图标后再试'}`;
-        console.error('[XFeHelper] DynamicToolRunner failed:', message, error);
+        console.error('[JsHelper] DynamicToolRunner failed:', message, error);
         notifyText({
             title: '工具打开失败',
             message,
@@ -197,7 +193,7 @@ let BgPageInstance = (function () {
                     });
                 }
             });
-            // 其他开发者自定义工具脚本注入======For FH DevTools
+            // 其他开发者自定义工具脚本注入（工具开发平台）
             let list = Object.keys(tools).filter(tool => tools[tool]._devTool);
 
             // 注入js脚本
@@ -221,7 +217,7 @@ let BgPageInstance = (function () {
      * @config noPage 无页面模式
      * @constructor
      */
-    FeHelperBg.DynamicToolRunner = async function (configs) {
+    JsHelperBg.DynamicToolRunner = async function (configs) {
 
         if (!configs || typeof configs !== 'object') return {ok: false, error: '工具配置无效'};
         let tool = configs.tool || configs.page;
@@ -377,31 +373,25 @@ let BgPageInstance = (function () {
             const installedTools = Object.keys(tools).filter(tool => tools[tool].installed);
             if (installedTools.length === 1) {
                 const singleTool = installedTools[0];
-                FeHelperBg.DynamicToolRunner({
+                JsHelperBg.DynamicToolRunner({
                     tool: singleTool,
                     noPage: !!tools[singleTool].noPage
                 });
                 
-                // 记录工具使用
-                Statistics.recordToolUsage(singleTool);
             } else {
                 // 备用方案：如果检测失败，打开JSON格式化工具
-                FeHelperBg.DynamicToolRunner({
+                JsHelperBg.DynamicToolRunner({
                     tool: MSG_TYPE.JSON_FORMAT
                 });
                 
-                // 记录工具使用
-                Statistics.recordToolUsage(MSG_TYPE.JSON_FORMAT);
             }
         }).catch(error => {
             console.error('获取工具列表失败，使用默认工具:', error);
             // 出错时的备用方案
-            FeHelperBg.DynamicToolRunner({
+            JsHelperBg.DynamicToolRunner({
                 tool: MSG_TYPE.JSON_FORMAT
             });
             
-            // 记录工具使用
-            Statistics.recordToolUsage(MSG_TYPE.JSON_FORMAT);
         });
     };
 
@@ -464,7 +454,7 @@ let BgPageInstance = (function () {
             let actionTxt;
             switch (action) {
                 case 'install':
-                    actionTxt = '工具已「安装」成功，并已添加到弹出下拉列表，点击XFeHelper图标可正常使用！';
+                    actionTxt = '工具已「安装」成功，并已添加到弹出下拉列表，点击JsHelper图标可正常使用！';
                     break;
                 case 'offload':
                     actionTxt = '工具已「卸载」成功，并已从弹出下拉列表中移除！';
@@ -505,7 +495,7 @@ let BgPageInstance = (function () {
             return;
         }
         
-        FeHelperBg.DynamicToolRunner({
+        JsHelperBg.DynamicToolRunner({
             tool: 'screenshot',
             withContent: data
         });
@@ -554,7 +544,6 @@ let BgPageInstance = (function () {
                 } else {
                     triggerDetect();
                 }
-                Statistics.recordToolUsage('code-beautify');
             }
         });
     };
@@ -578,7 +567,7 @@ let BgPageInstance = (function () {
                 callback && callback();
             }
             // Popup 打开：兜底注入内容脚本（兼容 Chrome「站点访问权限=点击时」导致的注入缺失）
-            else if (request.type === 'fh-popup-opened') {
+            else if (request.type === 'jh-popup-opened') {
                 chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
                     const activeTab = tabs && tabs[0];
                     const wakeupTarget = getPopupWakeupTarget(activeTab);
@@ -588,9 +577,9 @@ let BgPageInstance = (function () {
                     }
 
                     // 先注入 tabId 标记，再注入工具内容脚本
-                    InjectTools.inject(wakeupTarget.tabId, { func: (id) => { window.__FH_TAB_ID__ = id; }, args: [wakeupTarget.tabId] }, () => {
+                    InjectTools.inject(wakeupTarget.tabId, { func: (id) => { window.__JSH_TAB_ID__ = id; }, args: [wakeupTarget.tabId] }, () => {
                         if (chrome.runtime.lastError) {
-                            console.warn('fh-popup-opened: inject __FH_TAB_ID__ failed:', chrome.runtime.lastError);
+                            console.warn('jh-popup-opened: inject __JSH_TAB_ID__ failed:', chrome.runtime.lastError);
                         }
                         _injectContentScripts(wakeupTarget.tabId, {silent: false});
                         callback && callback({ok: true});
@@ -601,22 +590,16 @@ let BgPageInstance = (function () {
             // 截屏
             else if (request.type === MSG_TYPE.CAPTURE_VISIBLE_PAGE) {
                 _captureVisibleTab(callback);
-                // 记录工具使用
-                Statistics.recordToolUsage('screenshot');
             }
             // 直接处理content-script.js中的截图请求
-            else if (request.type === 'fh-screenshot-capture-visible') {
+            else if (request.type === 'jh-screenshot-capture-visible') {
                 _captureVisibleTab(callback);
-                // 记录工具使用
-                Statistics.recordToolUsage('screenshot');
             }
             // 打开动态工具页面
             else if (request.type === MSG_TYPE.OPEN_DYNAMIC_TOOL) {
-                FeHelperBg.DynamicToolRunner(request).then(result => {
+                JsHelperBg.DynamicToolRunner(request).then(result => {
                     if (!result || result.ok !== false) {
-                        // 记录工具使用
                         if (request.page) {
-                            Statistics.recordToolUsage(request.page);
                         }
                     }
                     callback && callback(result || {ok: true});
@@ -631,13 +614,11 @@ let BgPageInstance = (function () {
             }
             // 打开其他页面
             else if (request.type === MSG_TYPE.OPEN_PAGE) {
-                FeHelperBg.DynamicToolRunner({
+                JsHelperBg.DynamicToolRunner({
                     tool: request.page
                 }).then(result => {
                     if (!result || result.ok !== false) {
-                        // 记录工具使用
                         if (request.page) {
-                            Statistics.recordToolUsage(request.page);
                         }
                     }
                     callback && callback(result || {ok: true});
@@ -699,14 +680,10 @@ let BgPageInstance = (function () {
                     // 颜色拾取器截图功能
                     case 'color-picker-capture':
                         _colorPickerCapture(request.params);
-                        // 记录工具使用
-                        Statistics.recordToolUsage('color-picker');
                         break;
                     // 分页截图功能
                     case 'add-screen-shot-by-pages':
                         _addScreenShotByPages(request.params,callback);
-                        // 记录工具使用
-                        Statistics.recordToolUsage('screenshot');
                         return true;
                     // 页面截图完成处理
                     case 'page-screenshot-done':
@@ -769,17 +746,8 @@ let BgPageInstance = (function () {
                     case 'load-local-script':
                         loadLocalScript(request.script, callback);
                         return true; // 异步响应需要返回true
-                    // 工具使用统计埋点
-                    case 'statistics-tool-usage':
-                        // 埋点：自动触发json-format-auto
-                        Statistics.recordToolUsage(request.params.tool_name,request.params);
-                        break;
-                    // 获取热修复脚本
-                    case 'fetch-hotfix-json':
-                        fetchHotfixJson(callback);
-                        return true; // 异步响应必须返回true
-                    // 获取指定工具的补丁
-                    case 'fh-get-tool-patch':
+                    // 获取指定工具的本地补丁（css/js）
+                    case 'jh-get-tool-patch':
                         getToolPatch(request.toolName, callback);
                         return true;
                 }
@@ -796,7 +764,7 @@ let BgPageInstance = (function () {
         chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
             if (String(changeInfo.status).toLowerCase() === "complete") {
                 if(isInjectableTabUrl(tab.url)){
-                    InjectTools.inject(tabId, { func: (id) => { window.__FH_TAB_ID__ = id; }, args: [tabId] });
+                    InjectTools.inject(tabId, { func: (id) => { window.__JSH_TAB_ID__ = id; }, args: [tabId] });
                     _injectContentScripts(tabId, {silent: true});
                 }
             }
@@ -834,21 +802,13 @@ let BgPageInstance = (function () {
         }
 
         // 安装与更新
-        chrome.runtime.onInstalled.addListener(({reason, previousVersion}) => {
+        chrome.runtime.onInstalled.addListener(({reason}) => {
             switch (reason) {
                 case 'install':
                     chrome.runtime.openOptionsPage();
-                    Statistics.recordInstallation();
                     break;
                 case 'update':
                     _animateTips('+++1');
-                    Statistics.recordUpdate(previousVersion);
-                    if (previousVersion === '2019.12.2415') {
-                        notifyText({
-                            message: '历尽千辛万苦，XFeHelper已升级到最新版本，可以到插件设置页去安装旧版功能了！',
-                            autoClose: 5000
-                        });
-                    }
                     break;
             }
             Menu.rebuild();
@@ -858,9 +818,6 @@ let BgPageInstance = (function () {
         chrome.runtime.onStartup.addListener(() => {
             Menu.rebuild();
         });
-        
-        // 卸载
-        chrome.runtime.setUninstallURL(chrome.runtime.getManifest().homepage_url);
     };
 
     let _isEnabledSetting = function (value) {
@@ -869,7 +826,7 @@ let BgPageInstance = (function () {
 
     let _notifyExtensionUpdateDeferred = function () {
         notifyText({
-            title: 'XFeHelper 更新',
+            title: 'JsHelper 更新',
             message: '已发现新版本。为避免关闭正在使用的工具页，请到插件设置页手动点击“立即更新”。',
             autoClose: 8000
         });
@@ -877,7 +834,7 @@ let BgPageInstance = (function () {
 
     let _applyExtensionUpdate = function () {
         notifyText({
-            title: 'XFeHelper 更新',
+            title: 'JsHelper 更新',
             message: '已发现新版本，正在应用更新...',
             autoClose: 3000
         });
@@ -932,7 +889,7 @@ let BgPageInstance = (function () {
     };
 
     chrome.alarms.onAlarm.addListener((alarm) => {
-        if (alarm.name === 'fehelper-check-update') {
+        if (alarm.name === 'jshelper-check-update') {
             runUpdateCheck();
         }
     });
@@ -942,7 +899,7 @@ let BgPageInstance = (function () {
      * @private
      */
     let _checkUpdate = function () {
-        chrome.alarms.create('fehelper-check-update', { periodInMinutes: 1440 });
+        chrome.alarms.create('jshelper-check-update', { periodInMinutes: 1440 });
         runUpdateCheck();
     };
 
@@ -952,7 +909,6 @@ let BgPageInstance = (function () {
     let _init = function () {
         _checkUpdate();
         _addExtensionListener();
-        Statistics.init();
         Menu.rebuild();
         
         setTimeout(() => {
@@ -967,37 +923,28 @@ let BgPageInstance = (function () {
     function _triggerScreenshotTool(tabId) {
         // 先尝试直接发送消息给content script
         chrome.tabs.sendMessage(tabId, {
-            type: 'fh-screenshot-start'
+            type: 'jh-screenshot-start'
         }).then(() => {
             // 成功触发
         }).catch(() => {
             // 如果发送消息失败，使用noPage模式
-            FeHelperBg.DynamicToolRunner({
+            JsHelperBg.DynamicToolRunner({
                 tool: 'screenshot',
                 noPage: true
             });
         });
     }
 
-    // 监听options页面传递的客户端信息
-    chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
-        if (request && request.type === 'clientInfo' && request.data) {
-            FH_CLIENT_INFO = request.data;
-        }
-    });
-
     // 处理从popup触发的截图请求
     function handleTriggerScreenshot(tabId) {
         if (tabId) {
             _triggerScreenshotTool(tabId);
         } else {
-            FeHelperBg.DynamicToolRunner({
+            JsHelperBg.DynamicToolRunner({
                 tool: 'screenshot',
                 noPage: true
             });
         }
-        // 记录工具使用
-        Statistics.recordToolUsage('screenshot');
     }
 
     // 请求JSON格式化选项配置
@@ -1012,7 +959,7 @@ let BgPageInstance = (function () {
             KEEP_KEY_VALUE_DBL_QUOTE: true,
             NESTED_ESCAPE_PARSE: false,
             JSON_FORMAT_COMPACT_MODE: true,
-            FH_UI_MODE: 'lite',
+            JH_UI_MODE: 'lite',
             JSON_FORMAT_UI_MODE: 'lite',
             JSON_FORMAT_EXCLUDED_ORIGINS: '',
             MAX_JSON_KEYS_NUMBER: 10000,
@@ -1021,18 +968,18 @@ let BgPageInstance = (function () {
             ALWAYS_DARK_MODE: false
         };
         const numberOptions = ['MAX_JSON_KEYS_NUMBER', 'JSON_FORMAT_THEME'];
-        const stringOptions = ['FH_UI_MODE', 'JSON_FORMAT_UI_MODE'];
+        const stringOptions = ['JH_UI_MODE', 'JSON_FORMAT_UI_MODE'];
         const rawStringOptions = ['JSON_FORMAT_EXCLUDED_ORIGINS'];
 
         let storageQuery;
         if (Array.isArray(params)) {
-            storageQuery = ['FH_JSONFORMAT_DEFAULTS_MIGRATED', 'FH_JSONFORMAT_FIX_ENCODING_RESTORED'].concat(params);
+            storageQuery = ['JH_JSONFORMAT_DEFAULTS_MIGRATED', 'JH_JSONFORMAT_FIX_ENCODING_RESTORED'].concat(params);
         } else if (typeof params === 'string') {
-            storageQuery = ['FH_JSONFORMAT_DEFAULTS_MIGRATED', 'FH_JSONFORMAT_FIX_ENCODING_RESTORED', params];
+            storageQuery = ['JH_JSONFORMAT_DEFAULTS_MIGRATED', 'JH_JSONFORMAT_FIX_ENCODING_RESTORED', params];
         } else {
             storageQuery = {
-                FH_JSONFORMAT_DEFAULTS_MIGRATED: false,
-                FH_JSONFORMAT_FIX_ENCODING_RESTORED: false
+                JH_JSONFORMAT_DEFAULTS_MIGRATED: false,
+                JH_JSONFORMAT_FIX_ENCODING_RESTORED: false
             };
             Object.keys(params || {}).forEach(key => {
                 storageQuery[key] = defaultOptions.hasOwnProperty(key) ? defaultOptions[key] : params[key];
@@ -1041,8 +988,8 @@ let BgPageInstance = (function () {
 
         Awesome.StorageMgr.get(storageQuery).then(result => {
             result = result || {};
-            const migrated = String(result.FH_JSONFORMAT_DEFAULTS_MIGRATED) === 'true';
-            const fixEncodingRestored = String(result.FH_JSONFORMAT_FIX_ENCODING_RESTORED) === 'true';
+            const migrated = String(result.JH_JSONFORMAT_DEFAULTS_MIGRATED) === 'true';
+            const fixEncodingRestored = String(result.JH_JSONFORMAT_FIX_ENCODING_RESTORED) === 'true';
             const migrationParams = {};
 
             if (!migrated) {
@@ -1053,7 +1000,7 @@ let BgPageInstance = (function () {
                     JSON_TOOL_BAR_ALWAYS_SHOW: 'true',
                     ENABLE_JSON_KEY_SORT: 'true',
                     NESTED_ESCAPE_PARSE: 'false',
-                    FH_JSONFORMAT_DEFAULTS_MIGRATED: 'true'
+                    JH_JSONFORMAT_DEFAULTS_MIGRATED: 'true'
                 });
             }
 
@@ -1061,7 +1008,7 @@ let BgPageInstance = (function () {
                 result.FIX_ERROR_ENCODING = true;
                 Object.assign(migrationParams, {
                     FIX_ERROR_ENCODING: 'true',
-                    FH_JSONFORMAT_FIX_ENCODING_RESTORED: 'true'
+                    JH_JSONFORMAT_FIX_ENCODING_RESTORED: 'true'
                 });
             }
 
@@ -1070,7 +1017,7 @@ let BgPageInstance = (function () {
             }
 
             Object.keys(params || result).forEach(key => {
-                if (key === 'FH_JSONFORMAT_DEFAULTS_MIGRATED') {
+                if (key === 'JH_JSONFORMAT_DEFAULTS_MIGRATED') {
                     return;
                 }
                 if (numberOptions.includes(key)) {
@@ -1102,8 +1049,6 @@ let BgPageInstance = (function () {
         Awesome.StorageMgr.set(params).then(() => {
             callback && callback();
         });
-        // 记录工具使用
-        Statistics.recordToolUsage('save-jsonformat-options');
     }
 
     // 切换JSON格式化选项显示状态
@@ -1114,35 +1059,29 @@ let BgPageInstance = (function () {
                 callback && callback(!show);
             });
         });
-        // 记录工具使用
-        Statistics.recordToolUsage('json-format');
     }
 
     // 关闭代码美化功能
     function handleCloseBeautify() {
         Awesome.StorageMgr.set('JS_CSS_PAGE_BEAUTIFY',0);
-        // 记录工具使用
-        Statistics.recordToolUsage('code-beautify-close');
     }
 
     // 处理二维码解码
     function handleQrDecode(uri) {
-        FeHelperBg.DynamicToolRunner({
+        JsHelperBg.DynamicToolRunner({
             withContent: uri,
             tool: 'qr-code',
             query: `mode=decode`
         });
-        // 记录工具使用
-        Statistics.recordToolUsage('qr-code');
     }
 
     // 处理页面内容请求：优先从 chrome.storage.session 读取（SW 重启后仍可用），
-    // 兼容老路径：如果 storage 里没有，再回退到内存中的 FeJson。
+    // 兼容老路径：如果 storage 里没有，再回退到内存中的 AppState。
     function handleRequestPageContent(request, callback) {
         let tabId = request.tabId;
-        let key = `fh-content-${tabId}`;
-        let memHit = FeJson[tabId];
-        if (memHit) delete FeJson[tabId];
+        let key = `jh-content-${tabId}`;
+        let memHit = AppState[tabId];
+        if (memHit) delete AppState[tabId];
 
         if (chrome.storage && chrome.storage.session) {
             chrome.storage.session.get(key).then(items => {
@@ -1161,12 +1100,10 @@ let BgPageInstance = (function () {
 
     // 处理页面性能数据设置
     function handleSetPageTimingData(wpoInfo) {
-        FeHelperBg.DynamicToolRunner({
+        JsHelperBg.DynamicToolRunner({
             tool: 'page-timing',
             withContent: wpoInfo
         });
-        // 记录工具使用
-        Statistics.recordToolUsage('page-timing');
     }
 
     // 获取指定工具的补丁（css/js）
@@ -1178,7 +1115,7 @@ let BgPageInstance = (function () {
         }
 
         let version = String(chrome.runtime.getManifest().version).split('.').map(n => parseInt(n)).join('.');
-        const storageKey = `FH_PATCH_HOTFIX_${version}`;
+        const storageKey = `JH_PATCH_HOTFIX_${version}`;
         chrome.storage.local.get(storageKey, result => {
             const patchs = result[storageKey];
             if (patchs && patchs[toolName]) {
@@ -1203,95 +1140,7 @@ let BgPageInstance = (function () {
             });
     }
 
-    // 获取热修复脚本，代理请求 hotfix.json，解决CORS问题
-    function fetchHotfixJson(callback) {
-        let url = 'https://fehelper.com/static/js/hotfix.json?v=' + Date.now();
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                }
-                return response.text();
-            })
-            .then(scriptContent => {
-                callback && callback({ success: true, content: scriptContent });
-            })
-            .catch(error => {
-                console.warn('[XFeHelper] hotfix.json 获取失败:', url, error && error.message);
-                callback && callback({ success: false, error: (error && error.message) || String(error) });
-            });
-    }
-
-    // 检查并获取补丁（带频率控制）
-    function checkAndFetchPatchs() {
-        const PATCH_CHECK_INTERVAL = 5 * 60 * 1000; // 5min
-        const STORAGE_KEY = 'FH_LAST_PATCH_CHECK';
-        
-        chrome.storage.local.get(STORAGE_KEY, (result) => {
-            const lastCheck = result[STORAGE_KEY] || 0;
-            const now = Date.now();
-            
-            if (now - lastCheck > PATCH_CHECK_INTERVAL) {
-                console.log(`[XFeHelper] 距离上次检查已超过5min，开始检查热更新...`);
-                
-                fetchFehelperPatchs((result) => {
-                    if (result && result.success) {
-                        console.log(`[XFeHelper] 自动热更新成功，版本: v${result.version}`);
-                    } else if (result && result.notFound) {
-                        console.log(`[XFeHelper] 当前版本暂无热更新补丁`);
-                    } else {
-                        console.log(`[XFeHelper] 自动热更新检查失败:`, result?.error);
-                    }
-                    
-                    // 更新最后检查时间
-                    chrome.storage.local.set({ [STORAGE_KEY]: now });
-                });
-            } else {
-                const nextCheck = new Date(lastCheck + PATCH_CHECK_INTERVAL);
-                console.log(`[XFeHelper] 距离上次检查不足5min，下次检查时间: ${nextCheck.toLocaleString()}`);
-            }
-        });
-    }
-
-    // 获取XFeHelper热修复补丁
-    function fetchFehelperPatchs(callback) {
-        let version = String(chrome.runtime.getManifest().version).split('.').map(n => parseInt(n)).join('.');
-        let patchUrl = `https://fehelper.com/v1/fh-patchs/v${version}.json`;
-        
-        // 先检测文件是否存在（使用HEAD请求）
-        fetch(patchUrl, { method: 'HEAD' })
-            .then(response => {
-                if (response.ok) {
-                    // 文件存在，进行正常的fetch操作
-                    return fetch(`${patchUrl}?t=${Date.now()}`)
-                        .then(resp => {
-                            if (!resp.ok) {
-                                throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
-                            }
-                            return resp.json();
-                        })
-                        .then(data => {
-                            const patchs = data.patchs || data;
-                            const storageData = {};
-                            storageData[`FH_PATCH_HOTFIX_${version}`] = patchs;
-                            chrome.storage.local.set(storageData, () => {
-                                console.log(`[XFeHelper] 成功获取版本 v${version} 的热修复补丁`);
-                                callback && callback({ success: true, version });
-                            });
-                        });
-                } else {
-                    // 文件不存在
-                    console.log(`[XFeHelper] 服务器上不存在版本 v${version} 的补丁文件`);
-                    callback && callback({ success: false, error: '补丁文件不存在', notFound: true });
-                }
-            })
-            .catch(e => {
-                console.warn('[XFeHelper] 热修复补丁获取失败:', patchUrl, e && e.message);
-                callback && callback({ success: false, error: (e && e.message) || '没有需要修复的补丁' });
-            });
-    }
-
-    globalThis.FeHelperBg = FeHelperBg;
+    globalThis.JsHelperBg = JsHelperBg;
 
     return {
         pageCapture: _captureVisibleTab,
