@@ -1,6 +1,6 @@
 const TOTP_VAULT_STORAGE_KEY = 'JH_TOTP_ENCRYPTED_VAULT';
 const TOTP_LEGACY_STORAGE_KEY = 'JH_TOTP_ACCOUNTS';
-const TOTP_CORE = window.FHTotpCore;
+const TOTP_CORE = window.JHTotpCore;
 
 new Vue({
     el: '#pageContainer',

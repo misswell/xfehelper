@@ -20,10 +20,7 @@ export let MSG_TYPE = {
     DYNAMIC_TOOL_INSTALL_OR_OFFLOAD: 'dynamic-tool-install-or-offload',
 
     // 工具页与后台之间的通用请求通道
-    DYNAMIC_ANY_THING: 'jh-dynamic-any-thing',
-
-    // 捕获当前标签页可视区域
-    CAPTURE_VISIBLE_PAGE: 'capture-visible-page'
+    DYNAMIC_ANY_THING: 'jh-dynamic-any-thing'
 };
 
 export default MSG_TYPE;

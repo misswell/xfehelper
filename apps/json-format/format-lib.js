@@ -57,12 +57,12 @@ Date.prototype.format = function (pattern) {
  * @param content
  */
 window.toast = function (content) {
-    window.clearTimeout(window.feHelperAlertMsgTid);
+    window.clearTimeout(window.jshAlertMsgTid);
     var safe = String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    let elAlertMsg = document.querySelector("#jshelper_alertmsg");
+    let elAlertMsg = document.querySelector("#jsh-alertmsg");
     if (!elAlertMsg) {
         let elWrapper = document.createElement('div');
-        elWrapper.innerHTML = '<div id="jshelper_alertmsg" style="position:fixed;bottom:25px;left:5px;z-index:1000000">' +
+        elWrapper.innerHTML = '<div id="jsh-alertmsg" style="position:fixed;bottom:25px;left:5px;z-index:1000000">' +
             '<p style="background:#000;display:inline-block;color:#fff;text-align:center;' +
             'padding:10px 10px;margin:0 auto;font-size:14px;border-radius:4px;">' + safe + '</p></div>';
         elAlertMsg = elWrapper.childNodes[0];
@@ -72,7 +72,7 @@ window.toast = function (content) {
         elAlertMsg.style.display = 'block';
     }
 
-    window.feHelperAlertMsgTid = window.setTimeout(function () {
+    window.jshAlertMsgTid = window.setTimeout(function () {
         elAlertMsg.style.display = 'none';
     }, 1000);
 };
@@ -1849,10 +1849,10 @@ window.Formatter = (function () {
     let _parseWithBigInt = function(text) {
         if (
             typeof window !== 'undefined' &&
-            window.FHJsonAutoUtils &&
-            typeof window.FHJsonAutoUtils.parseWithBigInt === 'function'
+            window.JHJsonAutoUtils &&
+            typeof window.JHJsonAutoUtils.parseWithBigInt === 'function'
         ) {
-            return window.FHJsonAutoUtils.parseWithBigInt(text);
+            return window.JHJsonAutoUtils.parseWithBigInt(text);
         }
 
         // 先解析JSON，然后在对象层面处理大整数
@@ -1936,10 +1936,10 @@ window.Formatter = (function () {
     let _safeStringify = function(value, space) {
         if (
             typeof window !== 'undefined' &&
-            window.FHJsonAutoUtils &&
-            typeof window.FHJsonAutoUtils.safeStringify === 'function'
+            window.JHJsonAutoUtils &&
+            typeof window.JHJsonAutoUtils.safeStringify === 'function'
         ) {
-            return window.FHJsonAutoUtils.safeStringify(value, space);
+            return window.JHJsonAutoUtils.safeStringify(value, space);
         }
 
         return JSON.stringify(value, function(key, item) {
@@ -1959,10 +1959,10 @@ window.Formatter = (function () {
     let _normalizePreservedKey = function(key) {
         if (
             typeof window !== 'undefined' &&
-            window.FHJsonAutoUtils &&
-            typeof window.FHJsonAutoUtils.normalizePreservedKey === 'function'
+            window.JHJsonAutoUtils &&
+            typeof window.JHJsonAutoUtils.normalizePreservedKey === 'function'
         ) {
-            return window.FHJsonAutoUtils.normalizePreservedKey(key);
+            return window.JHJsonAutoUtils.normalizePreservedKey(key);
         }
         return key;
     };

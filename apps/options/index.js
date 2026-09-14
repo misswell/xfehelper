@@ -1,6 +1,7 @@
 import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
 import Settings from './settings.js';
+import Usage from '../background/usage.js';
 
 const JH_UI_MODE = 'JH_UI_MODE';
 const JH_OPTIONS_UI_MODE = 'JH_OPTIONS_UI_MODE';
@@ -81,9 +82,8 @@ new Vue({
         showSettingsModal: false,
         defaultKey: 'Alt+Shift+J', // 默认快捷键
         countDown: 0, // 夜间模式倒计时
-        selectedOpts: [], // 选中的选项（已支持FORBID_STATISTICS）
-        menuDownloadCrx: false, // 菜单-插件下载
-        menuJsHelperSeting: false, // 菜单-JsHelper设置
+        selectedOpts: [], // 选中的选项
+        menuJsHelperSetting: false, // 菜单-JsHelper设置
         jsonFormatKeyLimit: DEFAULT_JSON_KEY_LIMIT,
         isFirefox: false, // 是否Firefox浏览器
 
@@ -156,7 +156,7 @@ new Vue({
         }
         // 2. 初始化数据
         await this.initData();
-        this.recentCount = (await Statistics.getRecentUsedTools(10)).length;
+        this.recentCount = (await Usage.getRecentUsedTools(10)).length;
         // 初始化后更新已安装工具数量
         this.updateInstalledCount();
         // 恢复用户的视图模式设置
@@ -618,8 +618,8 @@ new Vue({
         },
 
         async getRecentUsedData() {
-            // 直接从Statistics模块获取最近使用的工具
-            return await Statistics.getRecentUsedTools(10);
+            // 从本地使用记录获取最近使用的工具
+            return await Usage.getRecentUsedTools(10);
         },
 
         async saveFavorites() {
@@ -1037,8 +1037,7 @@ new Vue({
                     }
                     
                     // 加载右键菜单设置
-                    this.menuDownloadCrx = await Awesome.menuMgr('download-crx', 'get') === '1';
-                    this.menuJsHelperSeting = await Awesome.menuMgr('jshelper-setting', 'get') !== '0';
+                    this.menuJsHelperSetting = await Awesome.menuMgr('setting', 'get') !== '0';
                     
                     // 获取快捷键
                     chrome.commands.getAll((commands) => {
@@ -1343,8 +1342,7 @@ new Vue({
                     'CONTENT_SCRIPT_ALLOW_ALL_FRAMES',
                     'JSON_PAGE_FORMAT',
                     'AUTO_DARK_MODE',
-                    'ALWAYS_DARK_MODE',
-                    'FORBID_STATISTICS' // 新增，确保保存
+                    'ALWAYS_DARK_MODE'
                 ].forEach(key => {
                     opts[key] = this.selectedOpts.includes(key).toString();
                 });
@@ -1372,13 +1370,8 @@ new Vue({
                         await this.saveJsonFormatSettings();
 
                         // 处理右键菜单
-                        const crxAction = this.menuDownloadCrx ? 'install' : 'offload';
-                        const settingAction = this.menuJsHelperSeting ? 'install' : 'offload';
-                        
-                        await Promise.all([
-                            Awesome.menuMgr('download-crx', crxAction),
-                            Awesome.menuMgr('jshelper-setting', settingAction)
-                        ]);
+                        const settingAction = this.menuJsHelperSetting ? 'install' : 'offload';
+                        await Awesome.menuMgr('setting', settingAction);
                         
                         // 通知后台更新右键菜单
                         chrome.runtime.sendMessage({
@@ -1456,14 +1449,14 @@ new Vue({
 
         // 补充 getRecentCount，保证模板调用不报错，且数据源唯一
         async getRecentCount() {
-            const recent = await Statistics.getRecentUsedTools(10);
+            const recent = await Usage.getRecentUsedTools(10);
             return recent.length;
         },
 
         async showRecentUsed() {
             this.currentView = 'recent';
             // 重新获取最近使用的工具数据
-            this.recentUsed = await Statistics.getRecentUsedTools(10);
+            this.recentUsed = await Usage.getRecentUsedTools(10);
             this.recentCount = this.recentUsed.length;
             // activeTools会通过currentView的watcher自动更新
         },

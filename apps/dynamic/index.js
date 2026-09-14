@@ -3,7 +3,7 @@
  */
 
 let DynamicTool = (() => {
-    let Runtime = window.FHDynamicRuntime || {};
+    let Runtime = window.JHDynamicRuntime || {};
 
     // 工具渲染
     let render = (toolName, Awesome) => {

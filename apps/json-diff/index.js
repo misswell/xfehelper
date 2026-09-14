@@ -205,8 +205,8 @@ const TEXT_EXAMPLES = {
 };
 
 function stringifyJSONForEditor(value) {
-    if (window.FHJsonAutoUtils && typeof window.FHJsonAutoUtils.safeStringify === 'function') {
-        return window.FHJsonAutoUtils.safeStringify(value, 4);
+    if (window.JHJsonAutoUtils && typeof window.JHJsonAutoUtils.safeStringify === 'function') {
+        return window.JHJsonAutoUtils.safeStringify(value, 4);
     }
     return JSON.stringify(value, null, 4);
 }
@@ -216,8 +216,8 @@ function stringifyExample(value) {
 }
 
 function parseJsonForDiff(text) {
-    if (window.FHJsonAutoUtils && typeof window.FHJsonAutoUtils.parseJSONLike === 'function') {
-        const parsed = window.FHJsonAutoUtils.parseJSONLike(text, {
+    if (window.JHJsonAutoUtils && typeof window.JHJsonAutoUtils.parseJSONLike === 'function') {
+        const parsed = window.JHJsonAutoUtils.parseJSONLike(text, {
             nestedEscapeParse: true
         });
         if (parsed) return parsed.value;
@@ -226,8 +226,8 @@ function parseJsonForDiff(text) {
 }
 
 function normalizeDiffPointer(path) {
-    if (window.FHJsonAutoUtils && typeof window.FHJsonAutoUtils.normalizePreservedJsonPointer === 'function') {
-        return window.FHJsonAutoUtils.normalizePreservedJsonPointer(path);
+    if (window.JHJsonAutoUtils && typeof window.JHJsonAutoUtils.normalizePreservedJsonPointer === 'function') {
+        return window.JHJsonAutoUtils.normalizePreservedJsonPointer(path);
     }
     return path;
 }

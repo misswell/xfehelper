@@ -133,9 +133,9 @@ const buildFinalCode = (monkey) => {
     let nameStr = JSON.stringify(monkey.mName || '');
     let idStr = JSON.stringify(monkey.id);
 
-    // 注意：MAIN world 没有 chrome.runtime API，所以日志一律走
-    // window.postMessage('JH_MONKEY_LOG' channel)，由 ISOLATED world
-    // 桥接器（_injectLogBridge）转发到 background。
+    // 注意：MAIN world 没有 chrome.runtime API，所以日志通过带
+    // __jh_monkey_log 标志的 window.postMessage 发出，由 ISOLATED world
+    // 桥接器转发到 background。
     return `
         (function(){
             ${buildGmApi(monkey)}
@@ -143,7 +143,7 @@ const buildFinalCode = (monkey) => {
             var __post = function(level, msg){
                 try {
                     window.postMessage({
-                        __fh_monkey_log: true,
+                        __jh_monkey_log: true,
                         payload: {
                             id: ${idStr},
                             name: ${nameStr},
@@ -185,7 +185,7 @@ const buildFinalCode = (monkey) => {
                     var __postGlobal = function(level, msg){
                         try {
                             window.postMessage({
-                                __fh_monkey_log: true,
+                                __jh_monkey_log: true,
                                 payload: {
                                     id: '__global__', name: 'page-monkey',
                                     level: level, msg: String((msg && msg.stack) || msg),
@@ -239,7 +239,7 @@ const buildFinalCode = (monkey) => {
                         resolve({ok:false, err:'require timeout'});
                     }, 15000);
                     function onMsg(e){
-                        if (!e || !e.data || e.data.__fh_monkey_require_resp !== true) return;
+                        if (!e || !e.data || e.data.__jh_monkey_require_resp !== true) return;
                         if (e.data.reqId !== reqId) return;
                         clearTimeout(timer);
                         window.removeEventListener('message', onMsg, false);
@@ -247,7 +247,7 @@ const buildFinalCode = (monkey) => {
                     }
                     window.addEventListener('message', onMsg, false);
                     try {
-                        window.postMessage({__fh_monkey_require: true, reqId: reqId, url: url}, '*');
+                        window.postMessage({__jh_monkey_require: true, reqId: reqId, url: url}, '*');
                     } catch (err) {
                         clearTimeout(timer);
                         window.removeEventListener('message', onMsg, false);
@@ -324,7 +324,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                     if (!e || !e.data) return;
                     var d = e.data;
                     // 1) 日志桥
-                    if (d.__fh_monkey_log === true) {
+                    if (d.__jh_monkey_log === true) {
                         try {
                             chrome.runtime.sendMessage({
                                 type: 'jh-dynamic-any-thing',
@@ -336,7 +336,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                     }
                     // 2) @require 代理：通过 background fetch 远程脚本，
                     //    避免页面 CSP/CORS 限制 MAIN world 直接 fetch
-                    if (d.__fh_monkey_require === true && d.url && d.reqId) {
+                    if (d.__jh_monkey_require === true && d.url && d.reqId) {
                         var reqId = d.reqId, url = d.url;
                         try {
                             chrome.runtime.sendMessage({
@@ -346,7 +346,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                             }, function (resp) {
                                 try {
                                     window.postMessage({
-                                        __fh_monkey_require_resp: true,
+                                        __jh_monkey_require_resp: true,
                                         reqId: reqId,
                                         ok: !!(resp && resp.ok),
                                         text: (resp && resp.text) || '',
@@ -357,7 +357,7 @@ const _injectLogBridge = (tabId, allFrames, frameId) => {
                         } catch (err) {
                             try {
                                 window.postMessage({
-                                    __fh_monkey_require_resp: true,
+                                    __jh_monkey_require_resp: true,
                                     reqId: reqId, ok: false, text: '',
                                     err: String(err && err.message || err)
                                 }, '*');
@@ -399,7 +399,7 @@ const _injectScript = (tabId, frameId, monkey) => {
                         // 注入阶段的 eval 错误也走桥接
                         try {
                             window.postMessage({
-                                __fh_monkey_log: true,
+                                __jh_monkey_log: true,
                                 payload: { level: 'error', msg: 'inject eval error: ' + ((e && e.stack) || e), time: Date.now() }
                             }, '*');
                         } catch (_) {}

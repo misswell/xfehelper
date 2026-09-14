@@ -3245,7 +3245,7 @@ html body.jh-tool--code-compress .mod-json {
  * The generator page set already speaks Ink + Volt.  These compositions bring
  * the same editorial rhythm to the less frequently used tools without
  * rewriting their Vue/jQuery contracts.  The rules are deliberately scoped
- * by the runtime tool identity added in tool-layout.js.
+ * by the runtime tool identity added in tool-shell.js.
  * ------------------------------------------------------------------------- */
 
 html body.jh-modern.jh-tool-surface .panel,

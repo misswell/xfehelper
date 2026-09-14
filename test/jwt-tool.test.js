@@ -48,7 +48,7 @@ describe('jwt tool registration', () => {
         expect(html).toContain('<title>JWT 解码器 - JsHelper</title>');
         expect(html).toContain('<script src="jwt-core.js"></script>');
         expect(html).toContain('data-default-theme="dark"');
-        expect(js).toContain('window.FHJwtCore');
+        expect(js).toContain('window.JHJwtCore');
         expect(core).toContain('module.exports');
     });
 

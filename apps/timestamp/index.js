@@ -97,12 +97,12 @@ new Vue({
             this.toast('已复制到剪贴板，随处粘贴可用：[ ' + text + ' ]');
         },
         toast(content) {
-            window.clearTimeout(window.feHelperAlertMsgTid);
+            window.clearTimeout(window.jshAlertMsgTid);
             let safe = String(content).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-            let elAlertMsg = document.querySelector("#jshelper_alertmsg");
+            let elAlertMsg = document.querySelector("#jsh-alertmsg");
             if (!elAlertMsg) {
                 let elWrapper = document.createElement('div');
-                elWrapper.innerHTML = '<div id="jshelper_alertmsg">' + safe + '</div>';
+                elWrapper.innerHTML = '<div id="jsh-alertmsg">' + safe + '</div>';
                 elAlertMsg = elWrapper.childNodes[0];
                 document.body.appendChild(elAlertMsg);
             } else {
@@ -110,7 +110,7 @@ new Vue({
                 elAlertMsg.style.display = 'block';
             }
 
-            window.feHelperAlertMsgTid = window.setTimeout(function () {
+            window.jshAlertMsgTid = window.setTimeout(function () {
                 elAlertMsg.style.display = 'none';
             }, 3000);
         },

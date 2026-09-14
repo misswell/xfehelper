@@ -92,7 +92,7 @@ window.JsonAutoFormat = (() => {
 
     let _isEnabledSetting = value => value === true || value === 'true';
 
-    let _getJsonAutoUtils = () => window.FHJsonAutoUtils || {};
+    let _getJsonAutoUtils = () => window.JHJsonAutoUtils || {};
 
     let _getJsonParseOptions = overrides => Object.assign({
         nestedEscapeParse: !!formatOptions.NESTED_ESCAPE_PARSE

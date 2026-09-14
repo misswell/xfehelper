@@ -1,5 +1,5 @@
 /*
- * XFeHelper XLSX reader
+ * JsHelper XLSX reader
  *
  * This intentionally implements the small part of the SheetJS API used by
  * chart-maker and excel2json.  Keeping the ZIP/XML work in the browser lets us

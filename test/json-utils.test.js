@@ -404,7 +404,7 @@ describe('createSafeToastHTML', () => {
     it('正常内容安全输出', () => {
         const html = createSafeToastHTML('操作成功');
         expect(html).toContain('操作成功');
-        expect(html).toContain('jshelper_alertmsg');
+        expect(html).toContain('jsh-alertmsg');
     });
 });
 

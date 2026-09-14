@@ -10,8 +10,11 @@ import { describe, expect, it } from 'vitest';
 const FORBIDDEN_PATTERNS = [
     'fehelper.com',
     'FeHelper',
+    'feHelper',
     'XFeHelper',
     'zhaoxianlie',
+    'baidufe',
+    '__fh_',
     'zxlie',
     // FeHelper 的 Chrome Web Store 扩展 ID
     'pkgccpejnmalmdinmhkkfafefagiiiad'
@@ -37,12 +40,22 @@ describe('upstream brand sweep', () => {
         const appsDir = path.resolve('apps');
         const offenders = [];
 
+        const fhPrefix = /\bFH[A-Z_]/;
+
         for (const file of walkSourceFiles(appsDir)) {
-            const content = fs.readFileSync(file, 'utf8');
+            let content = fs.readFileSync(file, 'utf8');
+            // 存储迁移映射按设计引用旧键名，扫描前摘除该代码块
+            content = content.replace(
+                /const STORAGE_KEY_MIGRATIONS = \{[\s\S]*?\n    \};/,
+                ''
+            );
             for (const pattern of FORBIDDEN_PATTERNS) {
                 if (content.includes(pattern)) {
                     offenders.push(`${path.relative(process.cwd(), file)} -> ${pattern}`);
                 }
+            }
+            if (fhPrefix.test(content)) {
+                offenders.push(`${path.relative(process.cwd(), file)} -> FH-prefixed identifier`);
             }
         }
 
@@ -59,6 +72,32 @@ describe('upstream brand sweep', () => {
         for (const pattern of FORBIDDEN_PATTERNS) {
             expect(serialized, pattern).not.toContain(pattern);
         }
+    });
+
+    it('web surfaces carry no upstream branding except the owner repo URL', () => {
+        const roots = ['website', 'store-assets'];
+        const files = [];
+        roots.forEach(root => {
+            const base = path.resolve(root);
+            if (!fs.existsSync(base)) return;
+            walkSourceFiles(base, files);
+        });
+        ['package.json', 'gulpfile.js'].forEach(f => {
+            if (fs.existsSync(path.resolve(f))) files.push(path.resolve(f));
+        });
+
+        const offenders = [];
+        for (const file of files) {
+            // misswell/xfehelper 是项目所有者自己的仓库地址，豁免后扫描其余内容
+            const content = fs.readFileSync(file, 'utf8').replaceAll('misswell/xfehelper', '');
+            for (const pattern of FORBIDDEN_PATTERNS) {
+                if (content.includes(pattern)) {
+                    offenders.push(`${path.relative(process.cwd(), file)} -> ${pattern}`);
+                }
+            }
+        }
+
+        expect(offenders).toEqual([]);
     });
 
     it('built chrome manifest carries no remote homepage or tracking URLs', () => {

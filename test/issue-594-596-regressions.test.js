@@ -23,7 +23,7 @@ describe('issue #594-#596 regressions', () => {
 
         expect(html).toContain('../json-format/json-auto-utils.js');
         expect(source).toContain('function parseJsonForDiff(text)');
-        expect(source).toContain('window.FHJsonAutoUtils.parseJSONLike');
+        expect(source).toContain('window.JHJsonAutoUtils.parseJSONLike');
         expect(source).toContain('leftJson = parseJsonForDiff(leftText);');
         expect(source).toContain('rightJson = parseJsonForDiff(rightText);');
     });
@@ -91,7 +91,7 @@ describe('issue #594-#596 regressions', () => {
         expect(tools).toContain("name: '文本/JSON Diff'");
         expect(tools).toContain('支持文本 Diff、JSON 结构化比对');
         expect(popup).toContain("'json-diff': 'json diff compare text 文本 比对 对比 diffcheck markdown log'");
-        expect(html).toContain('<title>文本/JSON Diff</title>');
+        expect(html).toContain('<title>文本/JSON Diff - JsHelper</title>');
         expect(html).toContain('文本/JSON Diff');
     });
 

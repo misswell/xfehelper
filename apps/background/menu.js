@@ -40,7 +40,7 @@ const TOOL_MENU_GROUPS = [
 
 export default (function () {
 
-    let AppState = {
+    let menuState = {
         contextMenuId:"jhm_main",
         menuClickHandlers: {}
     };
@@ -155,7 +155,7 @@ export default (function () {
 
     // MV3: 单一全局监听器，通过 handler map 分发点击事件（避免 SW 重启后监听器丢失）
     chrome.contextMenus.onClicked.addListener((info, tab) => {
-        let handler = AppState.menuClickHandlers[info.menuItemId];
+        let handler = menuState.menuClickHandlers[info.menuItemId];
         if (handler) {
             handler(info, tab);
         }
@@ -178,10 +178,10 @@ export default (function () {
                 id: menuItemId,
                 title: menu.text,
                 contexts: menu.contexts || ['all'],
-                parentId: parentId || AppState.contextMenuId
+                parentId: parentId || menuState.contextMenuId
             }, () => {
                 if (chrome.runtime.lastError) return;
-                AppState.menuClickHandlers[menuItemId] = menu.onClick || (() => {
+                menuState.menuClickHandlers[menuItemId] = menu.onClick || (() => {
                     globalThis.JsHelperBg.DynamicToolRunner({ tool: toolName });
                 });
             });
@@ -213,7 +213,7 @@ export default (function () {
             id: groupId,
             title: title,
             contexts: ROOT_MENU_CONTEXTS,
-            parentId: AppState.contextMenuId
+            parentId: menuState.contextMenuId
         }, () => { chrome.runtime.lastError; });
     };
 
@@ -226,7 +226,7 @@ export default (function () {
         chrome.contextMenus.create({
             id: 'jhm_s' + Math.ceil(Math.random()*10e9),
             type: 'separator',
-            parentId: parentId || AppState.contextMenuId
+            parentId: parentId || menuState.contextMenuId
         }, () => { chrome.runtime.lastError; });
     };
 
@@ -240,10 +240,10 @@ export default (function () {
     };
 
     let _doInitMenus = function () {
-        AppState.menuClickHandlers = {};
+        menuState.menuClickHandlers = {};
         _removeContextMenu(() => {
             chrome.contextMenus.create({
-                id: AppState.contextMenuId,
+                id: menuState.contextMenuId,
                 title: "JsHelper",
                 contexts: ROOT_MENU_CONTEXTS,
                 documentUrlPatterns: ROOT_DOCUMENT_PATTERNS

@@ -8,7 +8,7 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = core;
     }
-    root.FHJwtCore = core;
+    root.JHJwtCore = core;
 })(typeof globalThis !== 'undefined' ? globalThis : window, function () {
 
     const CLAIM_META = {

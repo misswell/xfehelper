@@ -4,7 +4,7 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = core;
     }
-    root.FHTotpCore = core;
+    root.JHTotpCore = core;
 })(typeof globalThis !== 'undefined' ? globalThis : window, function () {
     const VAULT_VERSION = 1;
     const KDF_ITERATIONS = 150000;

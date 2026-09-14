@@ -412,7 +412,7 @@ export function getStringBytes(str) {
 export function createSafeToastHTML(content) {
     const safe = htmlspecialchars(content);
     return (
-        '<div id="jshelper_alertmsg" style="position:fixed;top:5px;right:5px;z-index:1000000">' +
+        '<div id="jsh-alertmsg" style="position:fixed;top:5px;right:5px;z-index:1000000">' +
         '<p style="background:#000;display:inline-block;color:#fff;text-align:center;' +
         'padding:10px 10px;margin:0 auto;font-size:14px;border-radius:4px;">' +
         safe +

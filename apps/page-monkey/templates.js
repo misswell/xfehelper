@@ -20,8 +20,8 @@ const toast = (text, time = 1500) => {
   }
   el.textContent = text;
   el.style.display = 'block';
-  clearTimeout(window.__fh_demo_t);
-  window.__fh_demo_t = setTimeout(() => el.style.display = 'none', time);
+  clearTimeout(window.__jh_demo_t);
+  window.__jh_demo_t = setTimeout(() => el.style.display = 'none', time);
 };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

@@ -139,7 +139,7 @@
         return true;
     }
 
-    global.FHDynamicRuntime = {
+    global.JHDynamicRuntime = {
         normalizeSourceKey,
         collectAssetKeys,
         recoverNativeFunction,

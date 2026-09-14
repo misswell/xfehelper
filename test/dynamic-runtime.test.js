@@ -16,7 +16,7 @@ function loadRuntime(overrides = {}) {
     sandbox.globalThis = sandbox;
     sandbox.window = sandbox.window || sandbox;
     vm.runInNewContext(runtimeSource, sandbox, { filename: runtimePath });
-    return sandbox.window.FHDynamicRuntime;
+    return sandbox.window.JHDynamicRuntime;
 }
 
 describe('dynamic runtime developer support', () => {

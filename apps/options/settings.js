@@ -14,8 +14,7 @@ export default (() => {
         'AUTO_APPLY_EXTENSION_UPDATE': false,
         'AUTO_DARK_MODE': false,
         'ALWAYS_DARK_MODE': false,
-        'CONTENT_SCRIPT_ALLOW_ALL_FRAMES': false,
-        'FORBID_STATISTICS': false
+        'CONTENT_SCRIPT_ALLOW_ALL_FRAMES': false
     };
 
     /**

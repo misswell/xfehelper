@@ -54,7 +54,7 @@ describe('background URL injection policy', () => {
         const backgroundSource = fs.readFileSync(path.resolve('apps/background/background.js'), 'utf8');
         const marker = "else if (request.type === 'jh-popup-opened')";
         const start = backgroundSource.indexOf(marker);
-        const end = backgroundSource.indexOf('// 截屏', start);
+        const end = backgroundSource.indexOf('// 直接处理content-script.js中的截图请求', start);
         const popupWakeupBranch = backgroundSource.slice(start, end);
 
         expect(start).toBeGreaterThan(-1);

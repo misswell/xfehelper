@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const Core = window.FHJwtCore;
+    const Core = window.JHJwtCore;
     const TOKEN_RENDER_DELAY = 100;
     const VERIFY_RENDER_DELAY = 300;
     const SAMPLE_SECRET = 'jshelper-demo-secret';

@@ -307,16 +307,8 @@
                             </label>
 
                             <div class="setting-child-group" :class="{'is-disabled':!selectedOpts.includes('OPT_ITEM_CONTEXTMENUS')}">
-                                <label class="setting-toggle-row is-child" for="MENU_DOWNLOAD_CRX">
-                                    <input class="setting-switch-input" type="checkbox" id="MENU_DOWNLOAD_CRX" v-model="menuDownloadCrx" :disabled="!selectedOpts.includes('OPT_ITEM_CONTEXTMENUS')"/>
-                                    <span class="setting-switch" aria-hidden="true"></span>
-                                    <span class="setting-copy">
-                                        <strong>插件分享/下载入口</strong>
-                                        <small>在右键菜单中显示插件分享和下载相关入口。</small>
-                                    </span>
-                                </label>
                                 <label class="setting-toggle-row is-child" for="MENU_JSHELPER_SETTING">
-                                    <input class="setting-switch-input" type="checkbox" id="MENU_JSHELPER_SETTING" v-model="menuJsHelperSeting" :disabled="!selectedOpts.includes('OPT_ITEM_CONTEXTMENUS')"/>
+                                    <input class="setting-switch-input" type="checkbox" id="MENU_JSHELPER_SETTING" v-model="menuJsHelperSetting" :disabled="!selectedOpts.includes('OPT_ITEM_CONTEXTMENUS')"/>
                                     <span class="setting-switch" aria-hidden="true"></span>
                                     <span class="setting-copy">
                                         <strong>JsHelper 设置入口</strong>
@@ -415,14 +407,6 @@
                                 </span>
                             </label>
 
-                            <label class="setting-toggle-row" for="FORBID_STATISTICS">
-                                <input class="setting-switch-input" type="checkbox" value="FORBID_STATISTICS" id="FORBID_STATISTICS" v-model="selectedOpts"/>
-                                <span class="setting-switch" aria-hidden="true"></span>
-                                <span class="setting-copy">
-                                    <strong>关闭使用统计</strong>
-                                    <small>开启后不会向服务器上报插件访问统计。</small>
-                                </span>
-                            </label>
                         </div>
                     </section>
 

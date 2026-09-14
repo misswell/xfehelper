@@ -172,8 +172,8 @@ new Vue({
          * @param type 通知类型：success、error、warning、info（默认）
          */
         toast (content, type = 'info') {
-            window.clearTimeout(window.feHelperAlertMsgTid);
-            let elAlertMsg = document.querySelector("#jshelper_alertmsg");
+            window.clearTimeout(window.jshAlertMsgTid);
+            let elAlertMsg = document.querySelector("#jsh-alertmsg");
             
             // 根据类型配置样式
             const typeConfig = {
@@ -204,7 +204,7 @@ new Vue({
             if (!elAlertMsg) {
                 let elWrapper = document.createElement('div');
                 elWrapper.innerHTML = `
-                    <div id="jshelper_alertmsg" style="
+                    <div id="jsh-alertmsg" style="
                         position: fixed;
                         top: 20px;
                         right: 20px;
@@ -281,7 +281,7 @@ new Vue({
                 elAlertMsg.style.transform = 'translateX(0)';
             }
 
-            window.feHelperAlertMsgTid = window.setTimeout(function () {
+            window.jshAlertMsgTid = window.setTimeout(function () {
                 // 淡出动画
                 elAlertMsg.style.opacity = '0';
                 elAlertMsg.style.transform = 'translateX(100%)';

@@ -1,5 +1,5 @@
 /**
- * AppState后台运行程序
+ * JsHelper 后台 Service Worker
  */
 
 
@@ -7,6 +7,7 @@ import MSG_TYPE from '../static/js/common.js';
 import Settings from '../options/settings.js';
 import Menu from './menu.js';
 import Awesome from './awesome.js';
+import Usage from './usage.js';
 import InjectTools from './inject-tools.js';
 import Monkey from './monkey.js';
 import {
@@ -21,7 +22,7 @@ const CONTENT_SCRIPT_JQUERY_TOOLS = new Set(['json-format', 'code-beautify', 'gr
 
 let BgPageInstance = (function () {
 
-    let AppState = {
+    let bgState = {
         notifyTimeoutId: -1
     };
 
@@ -37,9 +38,9 @@ let BgPageInstance = (function () {
      * @config {string} message 内容
      */
     let notifyText = function (options) {
-        let notifyId = 'AppState-notify-id';
+        let notifyId = 'bgState-notify-id';
 
-        clearTimeout(AppState.notifyTimeoutId);
+        clearTimeout(bgState.notifyTimeoutId);
         if (options.closeImmediately) {
             return chrome.notifications.clear(notifyId);
         }
@@ -57,7 +58,7 @@ let BgPageInstance = (function () {
             message: options.message
         });
 
-        AppState.notifyTimeoutId = setTimeout(() => {
+        bgState.notifyTimeoutId = setTimeout(() => {
             chrome.notifications.clear(notifyId);
         }, parseInt(options.autoClose || 3000, 10));
 
@@ -110,10 +111,10 @@ let BgPageInstance = (function () {
             if (chrome.storage && chrome.storage.session) {
                 chrome.storage.session.set({[key]: {content: withContent}}).catch(() => {});
             } else {
-                AppState[tabId] = {content: withContent};
+                bgState[tabId] = {content: withContent};
             }
         } catch (_) {
-            AppState[tabId] = {content: withContent};
+            bgState[tabId] = {content: withContent};
         }
     };
 
@@ -333,12 +334,14 @@ let BgPageInstance = (function () {
                     active: true
                 });
                 _saveContentForTab(tab && tab.id, withContent);
+                Usage.recordToolUsage(tool);
                 return {ok: true, action: 'create', tabId: tab && tab.id};
             }
 
             await chrome.tabs.update(tabId, {highlighted: true});
             _saveContentForTab(tabId, withContent);
             await chrome.tabs.reload(tabId);
+            Usage.recordToolUsage(tool);
             return {ok: true, action: 'reuse', tabId};
         } catch (e) {
             let error = (e && e.message) || _getChromeLastErrorMessage('标签页打开失败');
@@ -587,10 +590,6 @@ let BgPageInstance = (function () {
                 });
                 return true;
             }
-            // 截屏
-            else if (request.type === MSG_TYPE.CAPTURE_VISIBLE_PAGE) {
-                _captureVisibleTab(callback);
-            }
             // 直接处理content-script.js中的截图请求
             else if (request.type === 'jh-screenshot-capture-visible') {
                 _captureVisibleTab(callback);
@@ -742,10 +741,6 @@ let BgPageInstance = (function () {
                             callback && callback(false);
                         }
                         return true;
-                    // 加载本地脚本文件
-                    case 'load-local-script':
-                        loadLocalScript(request.script, callback);
-                        return true; // 异步响应需要返回true
                     // 获取指定工具的本地补丁（css/js）
                     case 'jh-get-tool-patch':
                         getToolPatch(request.toolName, callback);
@@ -904,13 +899,51 @@ let BgPageInstance = (function () {
     };
 
     /**
+     * 一次性存储键迁移：品牌更名后把旧键的既有用户数据补到新键，
+     * 旧键保留不删，避免降级或异常时丢数据。
+     */
+    const STORAGE_KEY_MIGRATIONS = {
+        'FH_UI_MODE': 'JH_UI_MODE',
+        'FH_POPUP_UI_MODE': 'JH_POPUP_UI_MODE',
+        'FH_OPTIONS_UI_MODE': 'JH_OPTIONS_UI_MODE',
+        'FH_JSONFORMAT_DEFAULTS_MIGRATED': 'JH_JSONFORMAT_DEFAULTS_MIGRATED',
+        'FH_JSONFORMAT_FIX_ENCODING_RESTORED': 'JH_JSONFORMAT_FIX_ENCODING_RESTORED',
+        'FH_TOTP_ENCRYPTED_VAULT': 'JH_TOTP_ENCRYPTED_VAULT',
+        'FH_TOTP_ACCOUNTS': 'JH_TOTP_ACCOUNTS',
+        'FH_USER_USAGE_DATA': 'JH_USER_USAGE_DATA',
+        'DYNAMIC_MENU:jshelper-setting': 'DYNAMIC_MENU:setting'
+    };
+
+    let _migrateStorageKeys = function () {
+        if (!chrome.storage || !chrome.storage.local || !chrome.storage.local.get) {
+            return;
+        }
+        chrome.storage.local.get(null, storage => {
+            if (chrome.runtime.lastError || !storage) {
+                return;
+            }
+            const changes = {};
+            Object.keys(STORAGE_KEY_MIGRATIONS).forEach(oldKey => {
+                const newKey = STORAGE_KEY_MIGRATIONS[oldKey];
+                if (storage[oldKey] !== undefined && storage[newKey] === undefined) {
+                    changes[newKey] = storage[oldKey];
+                }
+            });
+            if (Object.keys(changes).length) {
+                chrome.storage.local.set(changes);
+            }
+        });
+    };
+
+    /**
      * 初始化
      */
     let _init = function () {
+        _migrateStorageKeys();
         _checkUpdate();
         _addExtensionListener();
         Menu.rebuild();
-        
+
         setTimeout(() => {
             Awesome.gcLocalFiles();
         }, 1000 * 10);
@@ -1076,12 +1109,12 @@ let BgPageInstance = (function () {
     }
 
     // 处理页面内容请求：优先从 chrome.storage.session 读取（SW 重启后仍可用），
-    // 兼容老路径：如果 storage 里没有，再回退到内存中的 AppState。
+    // 兼容老路径：如果 storage 里没有，再回退到内存中的 bgState。
     function handleRequestPageContent(request, callback) {
         let tabId = request.tabId;
         let key = `jh-content-${tabId}`;
-        let memHit = AppState[tabId];
-        if (memHit) delete AppState[tabId];
+        let memHit = bgState[tabId];
+        if (memHit) delete bgState[tabId];
 
         if (chrome.storage && chrome.storage.session) {
             chrome.storage.session.get(key).then(items => {
@@ -1125,19 +1158,6 @@ let BgPageInstance = (function () {
                 callback && callback({ css: '', js: '' });
             }
         });
-    }
-
-    // 加载本地脚本，处理加载JSON格式化相关脚本的请求
-    function loadLocalScript(scriptUrl, callback) {
-        fetch(scriptUrl)
-            .then(response => response.text())
-            .then(scriptContent => {
-                callback && callback(scriptContent);
-            })
-            .catch(error => {
-                console.error('加载脚本失败:', error);
-                callback && callback(null);
-            });
     }
 
     globalThis.JsHelperBg = JsHelperBg;

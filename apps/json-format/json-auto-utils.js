@@ -8,7 +8,7 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = utils;
     }
-    root.FHJsonAutoUtils = utils;
+    root.JHJsonAutoUtils = utils;
 })(typeof globalThis !== 'undefined' ? globalThis : window, function () {
     const PRESERVED_INTEGER_KEY_PREFIX = '__JH_PRESERVE_INTEGER_KEY__';
 

@@ -122,8 +122,8 @@ describe('json-format settings regression guards', () => {
         expect(source).toContain("this.changeLayout(this.currentLayout);");
         expect(source).toContain("const selectedSortInput = document.querySelector('[name=\"jsonsort\"]:checked');");
         expect(source).toContain("const sortType = String(this.sortType || (selectedSortInput ? selectedSortInput.value : '0'));");
-        expect(source).toContain('typeof window.FHJsonAutoUtils.safeStringify === \'function\'');
-        expect(source).toContain('return window.FHJsonAutoUtils.safeStringify(obj, space);');
+        expect(source).toContain('typeof window.JHJsonAutoUtils.safeStringify === \'function\'');
+        expect(source).toContain('return window.JHJsonAutoUtils.safeStringify(obj, space);');
         expect(source).toContain('.replace(/"__JH_PRESERVE_INTEGER_KEY__(\\d+)":/g, \'"$1":\');');
         expect(html).toContain('<section class="jh-inline-command-bar" aria-label="JSON 主要操作" v-if="uiMode === \'lite\'">');
         expect(html).toContain('id="sortBar"');

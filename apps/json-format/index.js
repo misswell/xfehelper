@@ -329,10 +329,10 @@ new Vue({
         safeStringify(obj, space) {
             if (
                 typeof window !== 'undefined' &&
-                window.FHJsonAutoUtils &&
-                typeof window.FHJsonAutoUtils.safeStringify === 'function'
+                window.JHJsonAutoUtils &&
+                typeof window.JHJsonAutoUtils.safeStringify === 'function'
             ) {
-                return window.FHJsonAutoUtils.safeStringify(obj, space);
+                return window.JHJsonAutoUtils.safeStringify(obj, space);
             }
 
             const tagged = JSON.stringify(obj, function(key, value) {
@@ -1456,10 +1456,10 @@ function normalizeLooseJSONSource(text) {
 function parseWithBigInt(text) {
     if (
         typeof window !== 'undefined' &&
-        window.FHJsonAutoUtils &&
-        typeof window.FHJsonAutoUtils.parseWithBigInt === 'function'
+        window.JHJsonAutoUtils &&
+        typeof window.JHJsonAutoUtils.parseWithBigInt === 'function'
     ) {
-        return window.FHJsonAutoUtils.parseWithBigInt(text);
+        return window.JHJsonAutoUtils.parseWithBigInt(text);
     }
 
     let fixed = normalizeLooseJSONSource(text);
