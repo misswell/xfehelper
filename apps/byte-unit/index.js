@@ -32,9 +32,6 @@ new Vue({
             this.convert();
         }
     },
-    mounted: function () {
-        this.loadPatchHotfix();
-    },
     methods: {
         resetResult: function () {
             this.errorMsg = '';
@@ -118,31 +115,6 @@ new Vue({
             window.jshAlertMsgTid = window.setTimeout(function () {
                 elAlertMsg.style.display = 'none';
             }, 2500);
-        },
-        loadPatchHotfix() {
-            if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
-                return;
-            }
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'byte-unit'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('byte-unit补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
         }
     }
 });

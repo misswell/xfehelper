@@ -274,7 +274,6 @@ new Vue({
 
         deferNonCriticalStartup() {
             this.deferTask(() => this.notifyPopupOpened(), 120);
-            this.deferTask(() => this.loadPatchHotfix(), 450);
         },
 
         notifyPopupOpened() {
@@ -285,29 +284,6 @@ new Vue({
                 }
             } catch (e) {
             }
-        },
-
-        loadPatchHotfix() {
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'popup'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('popup补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
         },
 
         getLayoutClasses() {

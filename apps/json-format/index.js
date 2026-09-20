@@ -14,7 +14,6 @@ let JSON_WINDOW_NOTE = 'jsonformat:window-note';
 let JH_UI_MODE = 'JH_UI_MODE';
 let JSON_FORMAT_UI_MODE = 'JSON_FORMAT_UI_MODE';
 
-
 function syncJsonPageDarkMode(enabled) {
     document.body.classList.toggle('theme-dark', !!enabled);
     document.body.classList.toggle('theme-default', !enabled);
@@ -141,7 +140,6 @@ new Vue({
         }
 
         // 页面加载时自动获取并注入json-format页面的补丁
-        this.loadPatchHotfix();
         document.addEventListener('keydown', this.handleGlobalKeydown, true);
         document.addEventListener('click', this.handleWindowNoteOutsideClick, true);
     },
@@ -487,33 +485,6 @@ new Vue({
         handleSortChange() {
             this.$nextTick(() => {
                 this.format();
-            });
-        },
-
-        loadPatchHotfix() {
-            if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
-                return;
-            }
-            // 页面加载时自动获取并注入页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'json-format'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('json-format补丁JS执行失败', e);
-                        }
-                    }
-                }
             });
         },
 
@@ -1383,7 +1354,6 @@ function unpackTopLevelEscapedJSON(value) {
 
     return value;
 }
-
 
 function isInsideQuotedSegment(text, offset) {
     let quote = '';

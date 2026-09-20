@@ -213,27 +213,6 @@
         }
     }
 
-    function loadPatchHotfix() {
-        chrome.runtime.sendMessage({
-            type: 'jh-dynamic-any-thing',
-            thing: 'jh-get-tool-patch',
-            toolName: 'uuid-gen'
-        }, function (patch) {
-            if (patch) {
-                if (patch.css) {
-                    var style = document.createElement('style');
-                    style.textContent = patch.css;
-                    document.head.appendChild(style);
-                }
-                if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                    var script = document.createElement('script');
-                    script.textContent = patch.js;
-                    document.head.appendChild(script);
-                }
-            }
-        });
-    }
-
     $('btnGenUUID').addEventListener('click', generateUUIDs);
     $('btnGenSnowflake').addEventListener('click', generateSnowflakes);
     $('btnParseSnowflake').addEventListener('click', parseSnowflake);
@@ -254,5 +233,4 @@
     bindConfigPersistence();
 
     generateUUIDs();
-    loadPatchHotfix();
 })();

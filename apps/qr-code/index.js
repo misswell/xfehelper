@@ -79,7 +79,6 @@ new Vue({
             e.stopPropagation();
         }, false);
 
-
         //监听paste事件
         document.addEventListener('paste', (event) => {
             if (this.qrEncodeMode) return;
@@ -95,36 +94,9 @@ new Vue({
             }
         })
 
-        this.loadPatchHotfix();
     },
     methods: {
 
-        loadPatchHotfix() {
-            if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.sendMessage) {
-                return;
-            }
-            // 页面加载时自动获取并注入页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'qr-code'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('qr-code补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
-        },
         convert: function () {
             this.showResult = true;
             this.$nextTick(() => {

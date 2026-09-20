@@ -16,10 +16,8 @@ describe('popup open regressions', () => {
         expect(mountedIndex).toBeGreaterThan(createdIndex);
         expect(source.slice(createdIndex, mountedIndex)).toContain('this.loadTools();');
         expect(source.slice(createdIndex, mountedIndex)).not.toContain('jh-popup-opened');
-        expect(source.slice(createdIndex, mountedIndex)).not.toContain('loadPatchHotfix');
         expect(source).toContain('deferNonCriticalStartup()');
         expect(source).toContain('this.deferTask(() => this.notifyPopupOpened(), 120);');
-        expect(source).toContain('this.deferTask(() => this.loadPatchHotfix(), 450);');
         expect(source).toContain('Promise.all([\n                    Awesome.getInstalledTools(),');
     });
 

@@ -173,7 +173,6 @@ new Vue({
         this.loadRemoteRecommendationCards();
 
         // 页面加载时自动获取并注入options页面的补丁
-        this.loadPatchHotfix();
 
         this.applyUiModeToDocument();
     },
@@ -1432,7 +1431,6 @@ new Vue({
             }
         },
 
-
         // 补充 getRecentCount，保证模板调用不报错，且数据源唯一
         async getRecentCount() {
             const recent = await Usage.getRecentUsedTools(10);
@@ -1812,30 +1810,6 @@ new Vue({
                     type: 'error'
                 });
             }
-        },
-
-        loadPatchHotfix() {
-            // 页面加载时自动获取并注入options页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'options'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('options补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
         }
     },
 

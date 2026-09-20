@@ -30,7 +30,6 @@ new Vue({
         // 进制转换的初始化
         this.paybackConvert();
 
-        this.loadPatchHotfix();
     },
 
     methods: {
@@ -164,7 +163,6 @@ new Vue({
             }
         },
 
-
         /**
          * 等额本金还款公式
          *
@@ -197,7 +195,6 @@ new Vue({
                 leftOver: (Math.round(leftOver * 100) / 100).toFixed(2),
                 leftInterest: (Math.round(allInterest * 100) / 100).toFixed(2)
             }];
-
 
             // 每期利息
             let interest = 0;
@@ -289,7 +286,6 @@ new Vue({
                 return delta >= 0 && delta <= ((target - money) / money * month / 12 / 0.1374) ? [year] : (total > target ? [year, 1] : [year, 0]);
             };
 
-
             // 迭代推演
             let guessRate = (money, month, total, method) => {
                 retryArr = [[0, 0], [0, 0]];
@@ -325,30 +321,6 @@ new Vue({
             chrome.runtime.openOptionsPage();
         },
 
-
-        loadPatchHotfix() {
-            // 页面加载时自动获取并注入页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'loan-rate'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('loan-rate补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
-        },
         
         
     }

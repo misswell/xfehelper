@@ -66,7 +66,7 @@ describe('已安装工具拖拽排序', () => {
         expect(sourceBetween(optionsJs, 'async loadSortableTools() {', 'handleToolDragStart'))
             .toContain('this.hasCustomToolOrder');
         // 设置弹窗保存后要立刻同步给控制台
-        expect(sourceBetween(optionsJs, 'async saveToolOrder() {', 'loadPatchHotfix'))
+        expect(sourceBetween(optionsJs, 'async saveToolOrder() {', 'watch: {'))
             .toContain('this.customToolOrder = toolOrder');
     });
 

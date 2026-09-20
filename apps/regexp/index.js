@@ -1847,11 +1847,6 @@ function highlightMatchesV2(text, regex) {
     return text.replace(regex, '<mark>$&</mark>');
 }
 
-function loadPatchHotfix() {
-    // 可以在这里添加热修复逻辑
-    console.log('正则表达式工具已加载');
-}
-
 // jQuery自适应高度插件（用于旧版功能）
 if (typeof $ !== 'undefined') {
     $.fn.extend({

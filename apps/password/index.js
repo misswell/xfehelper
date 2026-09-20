@@ -32,7 +32,6 @@ new Vue({
             this.customSpecialChar = savedSpecialChars;
             this.chars.specialChar = savedSpecialChars;
         }
-        this.loadPatchHotfix();
     },
 
     methods: {
@@ -132,7 +131,6 @@ new Vue({
             this.$refs.rstCode.select();
         },
 
-
         copyResult: async function () {
             // 选中要复制的内容
             this.getResult();
@@ -165,29 +163,6 @@ new Vue({
             event.preventDefault();
             event.stopPropagation();
             chrome.runtime.openOptionsPage();
-        },
-        loadPatchHotfix() {
-            // 页面加载时自动获取并注入页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'password'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('password补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
         },
     }
 });

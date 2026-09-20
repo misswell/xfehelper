@@ -2,6 +2,15 @@
  * XFeHelper 简易版Postman
  */
 const JSON_SORT_TYPE_KEY = 'json_sort_type_key';
+
+// 宽松兜底解析：MV3 扩展页 CSP 禁止 new Function，统一交给 json-auto-utils 归一化
+function parseLooseJSValue(text) {
+    if (window.JHJsonAutoUtils && typeof window.JHJsonAutoUtils.parseLooseJSValue === 'function') {
+        return window.JHJsonAutoUtils.parseLooseJSValue(text);
+    }
+    return JSON.parse(text);
+}
+
 new Vue({
     el: '#pageContainer',
     data: {
@@ -66,37 +75,9 @@ new Vue({
 
     mounted: function () {
         this.$refs.url.focus();
-        this.loadPatchHotfix();
         this.initMockServer();
     },
     methods: {
-
-        loadPatchHotfix() {
-            if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.sendMessage) {
-                return;
-            }
-            // 页面加载时自动获取并注入页面的补丁
-            chrome.runtime.sendMessage({
-                type: 'jh-dynamic-any-thing',
-                thing: 'jh-get-tool-patch',
-                toolName: 'postman'
-            }, patch => {
-                if (patch) {
-                    if (patch.css) {
-                        const style = document.createElement('style');
-                        style.textContent = patch.css;
-                        document.head.appendChild(style);
-                    }
-                    if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                        try {
-                            new Function(patch.js)();
-                        } catch (e) {
-                            console.error('postman补丁JS执行失败', e);
-                        }
-                    }
-                }
-            });
-        },
 
         initMockServer() {
             // 注册Service Worker用于Mock服务器
@@ -360,7 +341,6 @@ new Vue({
             }
         },
 
-
         jsonFormat: function (source) {
             this.errorMsgForJson = '';
             this.jfCallbackName_start = '';
@@ -387,20 +367,11 @@ new Vue({
                 // 这里可能会throw exception
                 jsonObj = JSON.parse(source);
             } catch (ex) {
-                // new Function的方式，能自动给key补全双引号，但是不支持bigint，所以是下下策，放在try-catch里搞
+                // JSON.parse 失败时按 JS 对象字面量宽松解析（无引号 key、单引号、尾逗号等）
                 try {
-                    jsonObj = new Function("return " + source)();
+                    jsonObj = parseLooseJSValue(source);
                 } catch (exx) {
-                    try {
-                        // 再给你一次机会，是不是下面这种情况：  "{\"ret\":\"0\", \"msg\":\"ok\"}"
-                        jsonObj = new Function("return '" + source + "'")();
-                        if (typeof jsonObj === 'string') {
-                            // 最后给你一次机会，是个字符串，老夫给你再转一次
-                            jsonObj = new Function("return " + jsonObj)();
-                        }
-                    } catch (exxx) {
-                        this.errorMsgForJson = exxx.message;
-                    }
+                    this.errorMsgForJson = exx.message;
                 }
             }
 

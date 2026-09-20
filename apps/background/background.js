@@ -741,10 +741,6 @@ let BgPageInstance = (function () {
                             callback && callback(false);
                         }
                         return true;
-                    // 获取指定工具的本地补丁（css/js）
-                    case 'jh-get-tool-patch':
-                        getToolPatch(request.toolName, callback);
-                        return true;
                 }
                 callback && callback(request.params);
             } else {
@@ -1137,27 +1133,6 @@ let BgPageInstance = (function () {
         JsHelperBg.DynamicToolRunner({
             tool: 'page-timing',
             withContent: wpoInfo
-        });
-    }
-
-    // 获取指定工具的补丁（css/js）
-    function getToolPatch(toolName, callback) {
-        // 如果没有提供toolName，直接返回空补丁
-        if (!toolName) {
-            callback && callback({ css: '', js: '' });
-            return;
-        }
-
-        let version = String(chrome.runtime.getManifest().version).split('.').map(n => parseInt(n)).join('.');
-        const storageKey = `JH_PATCH_HOTFIX_${version}`;
-        chrome.storage.local.get(storageKey, result => {
-            const patchs = result[storageKey];
-            if (patchs && patchs[toolName]) {
-                const { css, js } = patchs[toolName];
-                callback && callback({ css, js });
-            } else {
-                callback && callback({ css: '', js: '' });
-            }
         });
     }
 

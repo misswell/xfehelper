@@ -307,31 +307,6 @@
         tokenInput.focus();
     }
 
-    function loadPatchHotfix() {
-        if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.sendMessage) {
-            return;
-        }
-        chrome.runtime.sendMessage({
-            type: 'jh-dynamic-any-thing',
-            thing: 'jh-get-tool-patch',
-            toolName: 'jwt'
-        }, patch => {
-            if (!patch) {
-                return;
-            }
-            if (patch.css) {
-                const style = document.createElement('style');
-                style.textContent = patch.css;
-                document.head.appendChild(style);
-            }
-            if (patch.js && typeof patch.js === 'string' && patch.js.length < 50000) {
-                const script = document.createElement('script');
-                script.textContent = patch.js;
-                document.head.appendChild(script);
-            }
-        });
-    }
-
     function bindEvents() {
         tokenInput.addEventListener('input', () => {
             clearTimeout(renderTimerId);
@@ -368,7 +343,6 @@
 
     async function init() {
         bindEvents();
-        loadPatchHotfix();
 
         try {
             currentParseSampleToken = await buildSampleToken();
