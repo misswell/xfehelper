@@ -129,14 +129,14 @@ new Vue({
             if (window.location.hash) {
                 let h = window.location.hash.replace(/^#/, '');
                 if (h.slice(0, 5) === 'view:') {
-                    let val = decodeURIComponent(escape(RawDeflate.inflate(atob(h.slice(5)))));
+                    let val = JHHashPayload.decode(h.slice(5));
                     previewElm.innerHTML = marked(val);
                     previewElm.querySelectorAll('pre code').forEach((block) => {
                         Prism.highlightElement(block);
                     });
                     document.body.className = 'view';
                 } else {
-                    editor.setValue(decodeURIComponent(escape(RawDeflate.inflate(atob(h)))));
+                    editor.setValue(JHHashPayload.decode(h));
                     this.updateHashAndPreview(editor);
                     editor.focus();
                 }
@@ -177,7 +177,7 @@ new Vue({
                     this.$nextTick(() => this.syncPreviewScroll());
                     clearTimeout(hashtoTimeoutId);
                     hashtoTimeoutId = setTimeout(function () {
-                        window.location.hash = btoa(RawDeflate.deflate(unescape(encodeURIComponent(source))))
+                        window.location.hash = JHHashPayload.encode(source)
                     }, 1000);
                 }
             } catch (e) {

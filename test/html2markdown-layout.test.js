@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
@@ -108,5 +109,42 @@ describe('html2markdown preview layout', () => {
         expect(css).toContain('table-layout: auto;');
         expect(css).toContain('body.jh-modern .mod-markdown > .markdown-body table th,');
         expect(css).toContain('word-break: normal;');
+    });
+});
+
+describe('html2markdown 分享链接编解码', () => {
+    // rawdeflate.js 对同一篇文档产出的历史 hash（RFC1951 raw DEFLATE + base64）
+    const LEGACY_HASH = 'ATMAzP8jIOagh+mimAoKPHA+5re35ZCIIDxiPkhUTUw8L2I+IOS4jiBlbW9qaSDwn5iAPC9wPgo=';
+    const LEGACY_TEXT = '# 标题\n\n<p>混合 <b>HTML</b> 与 emoji \u{1F600}</p>\n';
+
+    function loadCodec() {
+        const req = createRequire(path.resolve('package.json'));
+        globalThis.fflate = req('./apps/static/vendor/fflate/fflate.min.js');
+        return req('./apps/html2markdown/hash-payload.js');
+    }
+
+    it('页面改用包内已有的 fflate，不再自带 deflate 实现', () => {
+        const html = readSource('apps/html2markdown/index.html');
+        const source = readSource('apps/html2markdown/index.js');
+
+        expect(html).toContain('../static/vendor/fflate/fflate.min.js');
+        expect(html).toContain('hash-payload.js');
+        expect(html).not.toContain('rawdeflate');
+        expect(html).not.toContain('rawinflate');
+        expect(source).toContain('JHHashPayload.decode(h.slice(5))');
+        expect(source).toContain('JHHashPayload.encode(source)');
+        expect(source).not.toContain('RawDeflate');
+        expect(fs.existsSync(path.resolve('apps/html2markdown/libs/rawdeflate.js'))).toBe(false);
+    });
+
+    it('历史分享链接仍可解码，且新链接往返一致', () => {
+        const codec = loadCodec();
+
+        expect(codec.decode(LEGACY_HASH)).toBe(LEGACY_TEXT);
+
+        const long = '# 大文档\n' + '中文内容 with mixed <tag> and emoji \u{1F680}\n'.repeat(4000);
+        expect(codec.decode(codec.encode(long))).toBe(long);
+        // 压缩后必须仍能塞进 URL，长度应远小于原文
+        expect(codec.encode(long).length).toBeLessThan(long.length / 4);
     });
 });
