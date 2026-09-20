@@ -1,7 +1,7 @@
 {
-  "name": "jshelper",
-  "version": "2026.9.13",
-  "description": "JsHelper 前端开发工具箱",
+  "name": "xfehelper",
+  "version": "2026.9.20",
+  "description": "XFeHelper 前端开发工具箱",
   "main": "index.js",
   "overrides": {
     "fast-xml-parser": "^5.7.0",
@@ -45,7 +45,7 @@
     "url": "git+https://github.com/misswell/xfehelper.git"
   },
   "keywords": [
-    "jshelper",
+    "xfehelper",
     "chrome-extension",
     "frontend-tools",
     "devtools"

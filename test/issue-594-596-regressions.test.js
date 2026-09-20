@@ -7,16 +7,6 @@ function readSource(file) {
 }
 
 describe('issue #594-#596 regressions', () => {
-    it('developer docs button is removed and no remote docs URL remains instead of removed README_NEW.md', () => {
-        const source = readSource('apps/devtools/index.js');
-        const html = readSource('apps/devtools/index.html');
-
-        expect(source).not.toContain('jshelper.com');
-        expect(source).not.toContain('README_NEW.md');
-        expect(html).not.toContain('jshelper.com');
-        expect(html).not.toContain('fhDeveloperDoc');
-    });
-
     it('json-diff loads the shared JSON parser and uses it before native JSON.parse', () => {
         const html = readSource('apps/json-diff/index.html');
         const source = readSource('apps/json-diff/index.js');
@@ -91,7 +81,7 @@ describe('issue #594-#596 regressions', () => {
         expect(tools).toContain("name: '文本/JSON Diff'");
         expect(tools).toContain('支持文本 Diff、JSON 结构化比对');
         expect(popup).toContain("'json-diff': 'json diff compare text 文本 比对 对比 diffcheck markdown log'");
-        expect(html).toContain('<title>文本/JSON Diff - JsHelper</title>');
+        expect(html).toContain('<title>文本/JSON Diff - XFeHelper</title>');
         expect(html).toContain('文本/JSON Diff');
     });
 
@@ -103,43 +93,5 @@ describe('issue #594-#596 regressions', () => {
         expect(background).toContain('Awesome.getContentScript(tool)');
         expect(background).toContain("tool.replace(/[-_]/g, '')");
         expect(injectTools).toContain("new Function('window', 'document', 'globalThis', 'self', code)(window, document, window, window)");
-    });
-
-    it('developer docs describe a runnable custom tool path', () => {
-        const docs = readSource('website/docs/devtools.md');
-
-        expect(docs).toContain('DYNAMIC_TOOL:<toolId>');
-        expect(docs).toContain('dynamic/index.html?tool=<toolId>');
-        expect(docs).toContain('dynamic/sandbox.html');
-        expect(docs).toContain('content_security_policy.sandbox');
-        expect(docs).toContain('window.fhdocnopageContentScript');
-        expect(docs).toContain('window.fhdocnopageNoPage');
-        expect(docs).toContain('JH_CUSTOM_TOOL_OK');
-        expect(docs).toContain('JH_NOPAGE_OK');
-    });
-
-    it('developer tool templates use the documented config shape', () => {
-        const fileTemplate = readSource('apps/devtools/file-tpl.js');
-        const helloWorldConfig = readSource('apps/devtools/hello-world/tool-config.js');
-
-        expect(fileTemplate).toContain('"contentScriptJs": #contentScript#');
-        expect(fileTemplate).not.toContain('"contentScript": #contentScript#');
-        expect(helloWorldConfig).toContain('"contentScriptJs": true');
-        expect(helloWorldConfig).not.toContain('"contentScript": true');
-    });
-
-    it('Issue #626: local zip import matches nested assets and honors tool-config tool id', () => {
-        const source = readSource('apps/devtools/index.js');
-
-        expect(source).toContain('normalizeZipEntryPath(fileName)');
-        expect(source).toContain('stripZipRootPath(fileName)');
-        expect(source).toContain('resolveImportedZipAssetName(toolName, htmlAssetRef, zipEntryName)');
-        expect(source).toContain('fflate.unzipSync');
-        expect(source).toContain('let activeToolName = toolName;');
-        expect(source).toContain('activeToolName = configToolNames[0];');
-        expect(source).toContain('this.resolveImportedZipAssetName(');
-        expect(source).toContain('activeToolName,');
-        expect(source).toContain('asset[0],');
-        expect(source).not.toContain('file[0].indexOf(jcEntry.filename) > -1');
     });
 });

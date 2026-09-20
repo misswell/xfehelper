@@ -78,9 +78,9 @@ new Vue({
                     class: 'totp-brand'
                 }, [
                     h('img', {
-                        attrs: {src: '../static/img/icon-16.png', alt: 'JsHelper'}
+                        attrs: {src: '../static/img/icon-16.png', alt: 'XFeHelper'}
                     }),
-                    h('span', 'JsHelper')
+                    h('span', 'XFeHelper')
                 ]),
                 h('h1', '2FA 动态口令'),
                 vm.vaultReady ? h('button', {

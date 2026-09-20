@@ -1,5 +1,5 @@
 /**
- * JsHelper 右键菜单管理
+ * XFeHelper 右键菜单管理
  * @type {{manage}}
  */
 
@@ -14,7 +14,7 @@ const TOOL_MENU_GROUPS = [
     {
         id: 'text-code',
         title: '文本与代码',
-        tools: ['json-format', 'json-diff', 'code-beautify', 'code-compress', 'regexp', 'html2markdown']
+        tools: ['json-format', 'json-diff', 'code-beautify', 'code-compress', 'regexp', 'html2markdown', 'string-stat']
     },
     {
         id: 'encode-convert',
@@ -24,7 +24,7 @@ const TOOL_MENU_GROUPS = [
     {
         id: 'page-debug',
         title: '页面与调试',
-        tools: ['screenshot', 'color-picker', 'grid-ruler', 'page-timing', 'postman', 'websocket', 'page-monkey', 'devtools']
+        tools: ['screenshot', 'color-picker', 'grid-ruler', 'page-timing', 'postman', 'websocket', 'page-monkey']
     },
     {
         id: 'image-qr',
@@ -34,7 +34,7 @@ const TOOL_MENU_GROUPS = [
     {
         id: 'efficiency-generate',
         title: '效率与生成',
-        tools: ['sticky-notes', 'mock-data', 'password', 'crontab', 'loan-rate', 'naotu', 'excel2json']
+        tools: ['sticky-notes', 'mock-data', 'password', 'crontab', 'loan-rate', 'excel2json']
     }
 ];
 
@@ -49,7 +49,7 @@ export default (function () {
     let defaultMenuOptions = {
         'setting': {
             icon: 'SET',
-            text: 'JsHelper 设置',
+            text: 'XFeHelper 设置',
             onClick: function (info, tab) {
                 chrome.runtime.openOptionsPage();
             }
@@ -80,6 +80,7 @@ export default (function () {
                 case 'code-beautify':
                 case 'en-decode':
                 case 'datetime-calc':
+                case 'string-stat':
                     toolMap[tool].menuConfig[0].onClick = function (info, tab) {
                         chrome.scripting.executeScript({
                             target: {tabId:tab.id,allFrames:false},
@@ -244,7 +245,7 @@ export default (function () {
         _removeContextMenu(() => {
             chrome.contextMenus.create({
                 id: menuState.contextMenuId,
-                title: "JsHelper",
+                title: "XFeHelper",
                 contexts: ROOT_MENU_CONTEXTS,
                 documentUrlPatterns: ROOT_DOCUMENT_PATTERNS
             }, () => {
@@ -273,8 +274,10 @@ export default (function () {
             return _buildGroupedToolMenus(tools, allMenus);
         }
 
-        let onlineTools = allMenus.filter(tool => tool !== 'devtools' && !tools[tool].hasOwnProperty('_devTool'));
-        let devTools = allMenus.filter(tool => tool === 'devtools' || tools[tool].hasOwnProperty('_devTool'));
+        // 动态安装的工具（_devTool）单独排在最后，与内置工具用分隔线隔开
+        let isDynamicTool = tool => Object.prototype.hasOwnProperty.call(tools[tool], '_devTool');
+        let onlineTools = allMenus.filter(tool => !isDynamicTool(tool));
+        let devTools = allMenus.filter(isDynamicTool);
         let itemCount = 0;
 
         onlineTools.forEach(tool => {

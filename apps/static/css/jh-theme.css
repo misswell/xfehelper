@@ -1,0 +1,1003 @@
+/* =============================================================================
+ * XFeHelper 主题层 —— 靛蓝（Indigo Console）
+ *
+ * 由 html[data-jh-theme="indigo"] 激活，沿用各页面既有的明暗开关
+ * （工具页 / popup / JWT / UUID 用 body.theme-dark，options / popup 用
+ *  html[dark-mode="on"]，JSON 页用 body.theme-default/theme-dark），
+ * 因此「主题（视觉语言）」与「夜间模式（明暗）」是两个正交维度。
+ *
+ * 本文件只做两件事：
+ *   1. 重映射各页面已有的设计令牌（--jh-* / --jh-popup-* / --jwt-* / --uuid-*）；
+ *   2. 用一层很薄的组件校正，把「白底细描边 + 靛蓝点缀 + 墨黑主按钮」的
+ *      控制台语言落到按钮、输入框、表格与代码面上。
+ * 不改动任何页面的 DOM 结构与交互契约。
+ *
+ * 加载顺序要求：本文件必须排在页面自身样式表之后（见 theme-switch 测试）。
+ * ========================================================================== */
+
+/* =============================================================================
+ * 1. 工具页（apps/static/css/js-helper.css，body.jh-modern）
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"] body.jh-modern {
+    --jh-page-gap: 14px;
+    --jh-bg: #ffffff;
+    --jh-panel: #ffffff;
+    --jh-panel-solid: #ffffff;
+    --jh-surface-soft: #f6f6f8;
+    --jh-subtle: #f6f6f8;
+    --jh-line: #ececef;
+    --jh-line-soft: #f2f2f5;
+    --jh-line-strong: #d9d9e0;
+    --jh-text: #0a0a0b;
+    --jh-muted: #8a8a93;
+    --jh-faint: #b3b3bb;
+    --jh-primary: #5b5bf5;
+    --jh-primary-deep: #4141d8;
+    --jh-primary-soft: #efefff;
+    --jh-primary-ink: #ffffff;
+    --jh-success: #0f9d76;
+    --jh-success-soft: #e9f8f2;
+    --jh-warning: #b4700a;
+    --jh-warning-soft: #fff6e6;
+    --jh-danger: #d64545;
+    --jh-danger-soft: #fdeeee;
+    --jh-ink: #111114;
+    --jh-ink-hover: #26262e;
+    --jh-ink-text: #ffffff;
+    --primary: #5b5bf5;
+    --primary-deep: #4141d8;
+    --tag-bg: #efefff;
+    --tag-color: #3f3fd0;
+    --bg-grad-1: rgba(91, 91, 245, 0.06);
+    --bg-grad-2: rgba(91, 91, 245, 0.03);
+    --jh-radius: 16px;
+    --jh-radius-sm: 10px;
+    --jh-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+    --jh-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    color-scheme: light;
+    background: var(--jh-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark {
+    --jh-bg: #0b0b0d;
+    --jh-panel: #121215;
+    --jh-panel-solid: #121215;
+    --jh-surface-soft: #17171b;
+    --jh-subtle: #17171b;
+    --jh-line: #232328;
+    --jh-line-soft: #1b1b20;
+    --jh-line-strong: #34343c;
+    --jh-text: #f2f2f5;
+    --jh-muted: #9a9aa4;
+    --jh-faint: #6f6f7a;
+    --jh-primary: #8b8bff;
+    --jh-primary-deep: #a5a5ff;
+    --jh-primary-soft: rgba(139, 139, 255, 0.14);
+    --jh-primary-ink: #0b0b0d;
+    --jh-success: #3ecf9c;
+    --jh-success-soft: rgba(62, 207, 156, 0.13);
+    --jh-warning: #e0a662;
+    --jh-warning-soft: rgba(224, 166, 98, 0.14);
+    --jh-danger: #ef8586;
+    --jh-danger-soft: rgba(239, 133, 134, 0.14);
+    --jh-ink: #f2f2f5;
+    --jh-ink-hover: #ffffff;
+    --jh-ink-text: #0b0b0d;
+    --primary: #8b8bff;
+    --primary-deep: #a5a5ff;
+    --tag-bg: rgba(139, 139, 255, 0.14);
+    --tag-color: #a5a5ff;
+    --bg-grad-1: rgba(139, 139, 255, 0.05);
+    --bg-grad-2: rgba(139, 139, 255, 0.02);
+    --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+    background: var(--jh-bg) !important;
+}
+
+/* =============================================================================
+ * 2. 设置页 / 弹窗（:root 令牌集；这两个界面的 body 没有 jh-modern）
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not(.dark-mode),
+html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not(.dark-mode) body:not(.jh-modern) {
+    --jh-bg: #ffffff;
+    --jh-surface: #ffffff;
+    --jh-surface-soft: #f6f6f8;
+    --jh-surface-raised: #ffffff;
+    --jh-panel: #ffffff;
+    --jh-panel-soft: #f6f6f8;
+    --jh-text: #0a0a0b;
+    --jh-muted: #8a8a93;
+    --jh-subtle: #b3b3bb;
+    --jh-line: #ececef;
+    --jh-line-soft: #f2f2f5;
+    --jh-line-strong: #d9d9e0;
+    --jh-accent: #5b5bf5;
+    --jh-accent-dark: #4141d8;
+    --jh-accent-soft: #efefff;
+    --jh-green: #0f9d76;
+    --jh-green-soft: #e9f8f2;
+    --jh-red: #d64545;
+    --jh-red-soft: #fdeeee;
+    --jh-amber: #b4700a;
+    --jh-amber-soft: #fff6e6;
+    --jh-radius: 16px;
+    --jh-radius-sm: 10px;
+    --jh-shadow: 0 1px 2px rgba(16, 16, 24, 0.05);
+    --jh-ink: #111114;
+    --jh-ink-text: #ffffff;
+    --jh-popup-bg: #ffffff;
+    --jh-popup-panel: #ffffff;
+    --jh-popup-soft: #f6f6f8;
+    --jh-popup-line: #ececef;
+    --jh-popup-line-strong: #d9d9e0;
+    --jh-popup-text: #0a0a0b;
+    --jh-popup-muted: #8a8a93;
+    --jh-popup-faint: #b3b3bb;
+    --jh-popup-accent: #5b5bf5;
+    --jh-popup-accent-deep: #4141d8;
+    --jh-popup-accent-ink: #ffffff;
+}
+
+html[data-jh-theme="indigo"]:not(.jh-jf)[dark-mode="on"],
+html[data-jh-theme="indigo"]:not(.jh-jf)[dark-mode="on"] body:not(.jh-modern),
+html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode,
+html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode body:not(.jh-modern) {
+    --jh-bg: #0b0b0d;
+    --jh-surface: #121215;
+    --jh-surface-soft: #17171b;
+    --jh-surface-raised: #17171b;
+    --jh-panel: #121215;
+    --jh-panel-soft: #17171b;
+    --jh-text: #f2f2f5;
+    --jh-muted: #9a9aa4;
+    --jh-subtle: #6f6f7a;
+    --jh-line: #232328;
+    --jh-line-soft: #1b1b20;
+    --jh-line-strong: #34343c;
+    --jh-accent: #8b8bff;
+    --jh-accent-dark: #a5a5ff;
+    --jh-accent-soft: rgba(139, 139, 255, 0.14);
+    --jh-green: #3ecf9c;
+    --jh-green-soft: rgba(62, 207, 156, 0.13);
+    --jh-red: #ef8586;
+    --jh-red-soft: rgba(239, 133, 134, 0.14);
+    --jh-amber: #e0a662;
+    --jh-amber-soft: rgba(224, 166, 98, 0.14);
+    --jh-radius: 16px;
+    --jh-radius-sm: 10px;
+    --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --jh-ink: #f2f2f5;
+    --jh-ink-text: #0b0b0d;
+    --jh-popup-bg: #0b0b0d;
+    --jh-popup-panel: #121215;
+    --jh-popup-soft: #17171b;
+    --jh-popup-line: #232328;
+    --jh-popup-line-strong: #34343c;
+    --jh-popup-text: #f2f2f5;
+    --jh-popup-muted: #9a9aa4;
+    --jh-popup-faint: #6f6f7a;
+    --jh-popup-accent: #8b8bff;
+    --jh-popup-accent-deep: #a5a5ff;
+    --jh-popup-accent-ink: #0b0b0d;
+    color-scheme: dark;
+}
+
+/* popup 把令牌定义在 .jh-popup 自身，需要显式覆盖 */
+html[data-jh-theme="indigo"]:not([dark-mode="on"]) .jh-popup {
+    --jh-popup-bg: #ffffff;
+    --jh-popup-panel: #ffffff;
+    --jh-popup-soft: #f6f6f8;
+    --jh-popup-line: #ececef;
+    --jh-popup-line-strong: #d9d9e0;
+    --jh-popup-text: #0a0a0b;
+    --jh-popup-muted: #8a8a93;
+    --jh-popup-faint: #b3b3bb;
+    --jh-popup-accent: #5b5bf5;
+    --jh-popup-accent-deep: #4141d8;
+    --jh-popup-accent-ink: #ffffff;
+}
+
+html[data-jh-theme="indigo"][dark-mode="on"] .jh-popup {
+    --jh-popup-bg: #0b0b0d;
+    --jh-popup-panel: #121215;
+    --jh-popup-soft: #17171b;
+    --jh-popup-line: #232328;
+    --jh-popup-line-strong: #34343c;
+    --jh-popup-text: #f2f2f5;
+    --jh-popup-muted: #9a9aa4;
+    --jh-popup-faint: #6f6f7a;
+    --jh-popup-accent: #8b8bff;
+    --jh-popup-accent-deep: #a5a5ff;
+    --jh-popup-accent-ink: #0b0b0d;
+}
+
+/* =============================================================================
+ * 3. JSON 格式化页（html.jh-jf）
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"].jh-jf,
+html[data-jh-theme="indigo"].jh-jf body.theme-dark {
+    --jh-bg: #0b0b0d;
+    --jh-surface: #121215;
+    --jh-surface-raised: #17171b;
+    --jh-surface-soft: #17171b;
+    --jh-line: #232328;
+    --jh-line-strong: #34343c;
+    --jh-line-soft: #1b1b20;
+    --jh-text: #f2f2f5;
+    --jh-muted: #9a9aa4;
+    --jh-faint: #6f6f7a;
+    --jh-accent: #8b8bff;
+    --jh-accent-strong: #a5a5ff;
+    --jh-accent-soft: rgba(139, 139, 255, 0.14);
+    --jh-accent-ink: #0b0b0d;
+    --jh-success: #3ecf9c;
+    --jh-danger: #ef8586;
+    --jh-danger-soft: rgba(239, 133, 134, 0.13);
+    --jh-warning: #e0a662;
+    --jh-warning-soft: rgba(224, 166, 98, 0.13);
+    --jh-ink: #f2f2f5;
+    --jh-ink-text: #0b0b0d;
+    --jh-radius: 16px;
+    --jh-radius-sm: 10px;
+    --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --jh-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --jh-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color-scheme: dark;
+}
+
+html[data-jh-theme="indigo"].jh-jf body.theme-default {
+    --jh-bg: #ffffff;
+    --jh-surface: #ffffff;
+    --jh-surface-raised: #ffffff;
+    --jh-surface-soft: #f6f6f8;
+    --jh-line: #ececef;
+    --jh-line-strong: #d9d9e0;
+    --jh-line-soft: #f2f2f5;
+    --jh-text: #0a0a0b;
+    --jh-muted: #8a8a93;
+    --jh-faint: #b3b3bb;
+    --jh-accent: #5b5bf5;
+    --jh-accent-strong: #4141d8;
+    --jh-accent-soft: #efefff;
+    --jh-accent-ink: #ffffff;
+    --jh-success: #0f9d76;
+    --jh-danger: #d64545;
+    --jh-danger-soft: #fdeeee;
+    --jh-warning: #b4700a;
+    --jh-warning-soft: #fff6e6;
+    --jh-ink: #111114;
+    --jh-ink-text: #ffffff;
+    --jh-shadow: 0 1px 2px rgba(16, 16, 24, 0.05);
+    --jh-shadow-soft: 0 1px 2px rgba(16, 16, 24, 0.04);
+    color-scheme: light;
+}
+
+/* =============================================================================
+ * 4. JWT 工具（--jwt-*）
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"] body.jh-modern.jwt-tool-surface {
+    --jwt-bg: #ffffff;
+    --jwt-surface: #ffffff;
+    --jwt-surface-soft: #f6f6f8;
+    --jwt-input: #f6f6f8;
+    --jwt-line: #ececef;
+    --jwt-line-strong: #d9d9e0;
+    --jwt-text: #0a0a0b;
+    --jwt-muted: #8a8a93;
+    --jwt-faint: #b3b3bb;
+    --jwt-accent: #5b5bf5;
+    --jwt-accent-strong: #4141d8;
+    --jwt-accent-ink: #ffffff;
+    --jwt-focus: rgba(91, 91, 245, 0.3);
+    --jwt-header-ink: #3f3fd0;
+    --jwt-header-bg: #efefff;
+    --jwt-payload-ink: #3f3fd0;
+    --jwt-payload-bg: #efefff;
+    --jwt-sig-ink: #b4700a;
+    --jwt-sig-bg: #fff6e6;
+    --jwt-ok-ink: #0f9d76;
+    --jwt-ok-bg: #e9f8f2;
+    --jwt-warn-ink: #b4700a;
+    --jwt-warn-bg: #fff6e6;
+    --jwt-danger-ink: #d64545;
+    --jwt-danger-bg: #fdeeee;
+    --jwt-radius: 16px;
+    --jwt-control-radius: 10px;
+    --jwt-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --jh-ink: #111114;
+    --jh-ink-text: #ffffff;
+    background: var(--jwt-bg);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jwt-tool-surface.theme-dark {
+    --jwt-bg: #0b0b0d;
+    --jwt-surface: #121215;
+    --jwt-surface-soft: #17171b;
+    --jwt-input: #17171b;
+    --jwt-line: #232328;
+    --jwt-line-strong: #34343c;
+    --jwt-text: #f2f2f5;
+    --jwt-muted: #9a9aa4;
+    --jwt-faint: #6f6f7a;
+    --jwt-accent: #8b8bff;
+    --jwt-accent-strong: #a5a5ff;
+    --jwt-accent-ink: #0b0b0d;
+    --jwt-focus: rgba(139, 139, 255, 0.32);
+    --jwt-header-ink: #a5a5ff;
+    --jwt-header-bg: rgba(139, 139, 255, 0.14);
+    --jwt-payload-ink: #a5a5ff;
+    --jwt-payload-bg: rgba(139, 139, 255, 0.14);
+    --jwt-sig-ink: #e0a662;
+    --jwt-sig-bg: rgba(224, 166, 98, 0.14);
+    --jwt-ok-ink: #3ecf9c;
+    --jwt-ok-bg: rgba(62, 207, 156, 0.13);
+    --jwt-warn-ink: #e0a662;
+    --jwt-warn-bg: rgba(224, 166, 98, 0.13);
+    --jwt-danger-ink: #ef8586;
+    --jwt-danger-bg: rgba(239, 133, 134, 0.14);
+    --jh-ink: #f2f2f5;
+    --jh-ink-text: #0b0b0d;
+    background: var(--jwt-bg);
+}
+
+/* =============================================================================
+ * 5. UUID 工具（--uuid-*）
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"] body.jh-modern.uuid-tool-surface {
+    --uuid-bg: #ffffff;
+    --uuid-surface: #ffffff;
+    --uuid-surface-soft: #f6f6f8;
+    --uuid-surface-strong: #ffffff;
+    --uuid-input: #f6f6f8;
+    --uuid-output: #f6f6f8;
+    --uuid-line: #ececef;
+    --uuid-line-strong: #d9d9e0;
+    --uuid-text: #0a0a0b;
+    --uuid-muted: #8a8a93;
+    --uuid-faint: #b3b3bb;
+    --uuid-accent: #5b5bf5;
+    --uuid-accent-ink: #ffffff;
+    --uuid-focus: rgba(91, 91, 245, 0.3);
+    --uuid-radius: 16px;
+    --uuid-control-radius: 10px;
+    --uuid-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --jh-ink: #111114;
+    --jh-ink-text: #ffffff;
+    background: var(--uuid-bg);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.uuid-tool-surface.theme-dark {
+    --uuid-bg: #0b0b0d;
+    --uuid-surface: #121215;
+    --uuid-surface-soft: #17171b;
+    --uuid-surface-strong: #17171b;
+    --uuid-input: #17171b;
+    --uuid-output: #17171b;
+    --uuid-line: #232328;
+    --uuid-line-strong: #34343c;
+    --uuid-text: #f2f2f5;
+    --uuid-muted: #9a9aa4;
+    --uuid-faint: #6f6f7a;
+    --uuid-accent: #8b8bff;
+    --uuid-accent-ink: #0b0b0d;
+    --uuid-focus: rgba(139, 139, 255, 0.32);
+    --jh-ink: #f2f2f5;
+    --jh-ink-text: #0b0b0d;
+    background: var(--uuid-bg);
+}
+
+/* =============================================================================
+ * 6. 组件校正：把控制台语言落到具体控件
+ *    原设计系统里的这些规则带 !important，所以这里同样需要 !important；
+ *    选择器都带上 html[data-jh-theme] 前缀以取得更高优先级。
+ * ========================================================================== */
+
+/* 6.1 主操作 = 墨黑实心按钮（图示里的「立即订阅 / 续费」） */
+html[data-jh-theme="indigo"] body.jh-modern .btn-primary,
+html[data-jh-theme="indigo"] body.jh-modern .btn-success,
+html[data-jh-theme="indigo"] body.jh-modern .btn-info,
+html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary,
+html[data-jh-theme="indigo"] body.jh-modern #upload,
+html[data-jh-theme="indigo"] body.jh-modern #generate-btn,
+html[data-jh-theme="indigo"] body.jh-modern .x-a-high {
+    border-color: var(--jh-ink) !important;
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+    box-shadow: none !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .btn-primary:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-success:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-info:hover,
+html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary:hover,
+html[data-jh-theme="indigo"] body.jh-modern #upload:hover,
+html[data-jh-theme="indigo"] body.jh-modern #generate-btn:hover {
+    border-color: var(--jh-ink-hover) !important;
+    background: var(--jh-ink-hover) !important;
+}
+
+/* 6.2 次操作 = 白底细描边 */
+html[data-jh-theme="indigo"] body.jh-modern .btn-default,
+html[data-jh-theme="indigo"] body.jh-modern .btn-secondary,
+html[data-jh-theme="indigo"] body.jh-modern .btn-outline,
+html[data-jh-theme="indigo"] body.jh-modern .btn-action,
+html[data-jh-theme="indigo"] body.jh-modern .btn-copy,
+html[data-jh-theme="indigo"] body.jh-modern .quick-btn,
+html[data-jh-theme="indigo"] body.jh-modern .jh-btn:not(.jh-btn-primary) {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .btn-default:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-secondary:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-outline:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-action:hover,
+html[data-jh-theme="indigo"] body.jh-modern .btn-copy:hover,
+html[data-jh-theme="indigo"] body.jh-modern .quick-btn:hover,
+html[data-jh-theme="indigo"] body.jh-modern .jh-btn:not(.jh-btn-primary):hover {
+    border-color: var(--jh-text) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+}
+
+/* 6.3 键盘焦点 = 靛蓝内描边（沿用系统原有做法，只换颜色） */
+@supports selector(:focus-visible) {
+    html[data-jh-theme="indigo"] body.jh-modern button:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .btn:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern [role="button"]:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern input[type="button"]:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern input[type="submit"]:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern input[type="reset"]:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .example-links a:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .x-toolbox a:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .x-other-tools:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .x-switch:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .jh-nav-btn:focus-visible,
+    html[data-jh-theme="indigo"] body.jh-modern .x-xdemo:focus-visible {
+        box-shadow: inset 0 0 0 2px rgba(91, 91, 245, 0.34) !important;
+    }
+}
+
+/* 6.4 表头：无底色 + 虚线分隔（图示的细虚线语言） */
+html[data-jh-theme="indigo"] body.jh-modern .table thead th,
+html[data-jh-theme="indigo"] body.jh-modern table thead th,
+html[data-jh-theme="indigo"] body.jh-modern thead th {
+    border-bottom: 1px dashed var(--jh-line-strong) !important;
+    background: transparent !important;
+    color: var(--jh-muted) !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* 6.5 代码 / 等宽结果面 = 浅灰底 + 细描边（图示的 CLI 命令行块） */
+html[data-jh-theme="indigo"] body.jh-modern pre {
+    border: 1px solid var(--jh-line);
+    background: var(--jh-surface-soft);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern pre,
+html[data-jh-theme="indigo"] body.jh-modern code {
+    border-radius: var(--jh-radius-sm);
+}
+
+/* 6.6 卡片：统一圆角、去投影、去渐变，只靠描边分层 */
+html[data-jh-theme="indigo"] body.jh-modern .panel,
+html[data-jh-theme="indigo"] body.jh-modern .x-panel,
+html[data-jh-theme="indigo"] body.jh-modern .result-panel,
+html[data-jh-theme="indigo"] body.jh-modern .tool-panel,
+html[data-jh-theme="indigo"] body.jh-modern .preview-panel,
+html[data-jh-theme="indigo"] body.jh-modern .chart-container,
+html[data-jh-theme="indigo"] body.jh-modern .app-container,
+html[data-jh-theme="indigo"] body.jh-modern .jh-time-card,
+html[data-jh-theme="indigo"] body.jh-modern .panel-heading,
+html[data-jh-theme="indigo"] body.jh-modern .page-header,
+html[data-jh-theme="indigo"] body.jh-modern .main-navbar,
+html[data-jh-theme="indigo"] body.jh-modern .jh-unified-header {
+    border-radius: var(--jh-radius) !important;
+    background-image: none;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .panel-heading,
+html[data-jh-theme="indigo"] body.jh-modern .page-header,
+html[data-jh-theme="indigo"] body.jh-modern .main-navbar,
+html[data-jh-theme="indigo"] body.jh-modern .jh-unified-header {
+    background: color-mix(in srgb, var(--jh-panel) 96%, transparent) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+/* 6.7 设置页：分区标题与导航用虚线分隔 */
+html[data-jh-theme="indigo"] .settings-section-head {
+    border-bottom: 1px dashed var(--jh-line);
+}
+
+html[data-jh-theme="indigo"] .settings-nav {
+    border-right: 1px dashed var(--jh-line);
+}
+
+/* 6.8 弹窗 / 设置页主按钮同样用墨黑，保持与工具页一致 */
+html[data-jh-theme="indigo"] .jh-popup .btn-primary,
+html[data-jh-theme="indigo"] .jh-popup .btn-success,
+html[data-jh-theme="indigo"] .jh-popup .btn-info,
+html[data-jh-theme="indigo"] .btn-success,
+html[data-jh-theme="indigo"] .btn-info,
+html[data-jh-theme="indigo"] .btn-primary,
+html[data-jh-theme="indigo"] .jh-mode-switch button.active,
+html[data-jh-theme="indigo"] .jh-view-toggle button.active {
+    border-color: var(--jh-ink) !important;
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+/* =============================================================================
+ * 7. 收口经典主题的绿色残留
+ *    各页面有一层更高优先级的「对比度兜底」规则，里面写死了经典主题的
+ *    绿色光晕和深绿文字。这里按主题重新收口一次。
+ * ========================================================================== */
+
+/* 7.1 靛蓝控制台是纯白 / 纯黑底，去掉彩色氛围光晕 */
+html[data-jh-theme="indigo"] .jh-console {
+    background: var(--jh-bg) !important;
+}
+
+html[data-jh-theme="indigo"] .jh-popup {
+    background: var(--jh-popup-bg) !important;
+    box-shadow: 0 10px 30px rgba(16, 16, 24, 0.1) !important;
+}
+
+html[data-jh-theme="indigo"].jh-jf .jh-json-tool,
+html[data-jh-theme="indigo"].jh-jf body.theme-default .jh-json-tool,
+html[data-jh-theme="indigo"].jh-jf body.theme-dark .jh-json-tool {
+    background: var(--jh-bg);
+}
+
+html[data-jh-theme="indigo"].jh-jf body.theme-default .jsonpath-modal {
+    background: rgba(10, 10, 12, 0.42) !important;
+}
+
+/* 7.2 焦点光晕：绿 → 靛蓝 */
+html[data-jh-theme="indigo"] .jh-search:focus-within {
+    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.2) !important;
+}
+
+html[data-jh-theme="indigo"] .uuid-local-state span {
+    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.18);
+}
+
+/* 7.3 少数工具页把经典绿写死在局部样式里，逐个换成主题令牌 */
+html[data-jh-theme="indigo"] body.jh-modern .jh-byte-empty {
+    border-color: var(--jh-line-strong);
+    background: var(--jh-panel);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .jh-byte-empty-mark {
+    color: var(--jh-muted);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .jh-pm-version {
+    border-color: var(--jh-line-strong);
+    background: var(--jh-surface-soft);
+    color: var(--jh-muted);
+}
+
+html[data-jh-theme="indigo"] .compare-mode-switch {
+    border-color: var(--jh-line-strong);
+    background: var(--jh-surface-soft);
+}
+
+html[data-jh-theme="indigo"] .mode-button {
+    color: var(--jh-muted);
+}
+
+html[data-jh-theme="indigo"] .mode-button.active {
+    background: var(--jh-ink);
+    color: var(--jh-ink-text);
+    box-shadow: none;
+}
+
+html[data-jh-theme="indigo"] .diff-action-primary {
+    border-color: var(--jh-ink);
+    background: var(--jh-ink);
+    color: var(--jh-ink-text);
+}
+
+html[data-jh-theme="indigo"] .diff-action-primary:hover,
+html[data-jh-theme="indigo"] .diff-action-primary:focus {
+    border-color: var(--jh-ink-hover);
+    background: var(--jh-ink-hover);
+}
+
+/* 生成结果区保留深色终端面，但换成中性墨色而不是墨绿 */
+html[data-jh-theme="indigo"] body.jh-tool--mock-data .result-content {
+    background: #0f0f12 !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-tool--mock-data .result-content pre {
+    color: #e6e6f0 !important;
+}
+
+/* 7.4 JSON diff 的对比条与动作按钮 */
+html[data-jh-theme="indigo"] .diff-action-button {
+    border-color: var(--jh-line-strong);
+    background: var(--jh-panel);
+    color: var(--jh-text);
+}
+
+html[data-jh-theme="indigo"] .diff-action-button:hover,
+html[data-jh-theme="indigo"] .diff-action-button:focus {
+    border-color: var(--jh-text);
+    background: var(--jh-surface-soft);
+}
+
+/* 7.5 品牌标记跟随主题点缀色，避免绿色标识与靛蓝语言打架 */
+html[data-jh-theme="indigo"].jh-jf .jh-brand-mark {
+    background: linear-gradient(150deg, #6d6dff, #4141d8);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .jh-brand-mark {
+    background: linear-gradient(150deg, #6d6dff, #4141d8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(65, 65, 216, 0.35);
+}
+
+html[data-jh-theme="indigo"] .uuid-brand-mark {
+    background: linear-gradient(150deg, #6d6dff, #4141d8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(65, 65, 216, 0.35);
+}
+
+/* 7.6 卡片选中/悬停只留描边反馈，去掉带绿调的投影 */
+html[data-jh-theme="indigo"] .tools-container .tool-card:hover,
+html[data-jh-theme="indigo"] .tools-container .tool-card.is-active,
+html[data-jh-theme="indigo"] .setting-radio-card.active,
+html[data-jh-theme="indigo"] .setting-toggle-row:hover,
+html[data-jh-theme="indigo"] .jh-tool-row:hover,
+html[data-jh-theme="indigo"] .jh-tool-row.is-active,
+html[data-jh-theme="indigo"] .jh-popup .jh-tool-row:hover,
+html[data-jh-theme="indigo"] .jh-popup .jh-tool-row.is-active,
+html[data-jh-theme="indigo"] .jh-popup.is-lite-mode .jh-tool-row:hover,
+html[data-jh-theme="indigo"] .jh-popup.is-lite-mode .jh-tool-row.is-active {
+    box-shadow: none !important;
+}
+
+/* =============================================================================
+ * 8. 各工具页自身样式表里残留的经典绿
+ *    这些是设计系统统一之前写死在单个工具样式表里的点缀色（#0d9668 /
+ *    #38c98f 一族）。按「主操作=墨黑、点缀=靛蓝、分隔=细描边」重新指定，
+ *    不改动任何布局与交互。
+ * ========================================================================== */
+
+/* 8.1 时间戳/日期计算：标签页下划线、小节标题竖条、时间展示块与快捷按钮 */
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a:hover,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a:focus {
+    border-bottom-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .section-title,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .panel-subtitle {
+    border-left-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .current-time-display,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .db-generate-btn {
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .quick-btn[data-action="now"],
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .converted-value {
+    border-color: var(--jh-primary) !important;
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .quick-buttons .btn:hover,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .panel-section .form-control:focus {
+    border-color: var(--jh-primary) !important;
+    background-color: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+/* 8.2 编解码：编码方式选中态 */
+html[data-jh-theme="indigo"] body.jh-modern .mod-endecode .encode-pill:has(input:checked) span {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+    color: var(--jh-primary-deep) !important;
+    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.12) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .mod-endecode .encode-actions .btn-success {
+    box-shadow: none !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .mod-endecode #rstCode:focus {
+    box-shadow: inset 0 0 0 2px rgba(91, 91, 245, 0.2) !important;
+}
+
+/* 8.3 HTML 转 Markdown：状态提示与视图切换 */
+html[data-jh-theme="indigo"] body.jh-modern .status-notice {
+    border-color: var(--jh-line-strong) !important;
+    color: var(--jh-muted) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .status-view-switch button.active {
+    background: var(--jh-ink) !important;
+    border-color: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .status-view-switch button:not(.active):focus,
+html[data-jh-theme="indigo"] body.jh-modern #pageContainer .jh-tool-header-actions .x-switch:hover {
+    border-color: var(--jh-primary) !important;
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .toolbar-select:focus {
+    box-shadow: 0 0 0 2px rgba(91, 91, 245, 0.12) !important;
+}
+
+/* 8.4 图片转 Base64：上传开关 */
+html[data-jh-theme="indigo"] body.jh-modern .x-switch {
+    border-color: var(--jh-line-strong) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .x-switch:hover {
+    border-color: var(--jh-primary) !important;
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern #upload:hover {
+    background: var(--jh-ink-hover) !important;
+}
+
+/* 8.5 正则表达式：标签、小节标题、结果表与复制按钮 */
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .x-a-high,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-item,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-group {
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .x-a-high:hover,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .tab-btn:hover {
+    color: var(--jh-primary-deep) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .tab-btn.active {
+    color: var(--jh-primary) !important;
+    border-bottom-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-visual-debugger h2,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .panel-subtitle,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-description {
+    border-left-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp thead th,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp th.num {
+    color: var(--jh-muted) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp tr.active {
+    border-color: var(--jh-primary) !important;
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .copy-btn,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-debugger-actions button {
+    border-color: var(--jh-ink) !important;
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-item:hover {
+    background: var(--jh-primary-soft) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .search-box input:focus,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-debugger-form input[type="text"]:focus,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp #visualTestText:focus,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-debugger-form select#visualRegexPreset:focus,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .flag-btn:hover {
+    border-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .flag-btn input[type="checkbox"]:checked,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .active {
+    color: var(--jh-primary) !important;
+    border-color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .loading {
+    border-top-color: var(--jh-primary) !important;
+}
+
+/* 8.6 SVG 转换：上传按钮与进度条 */
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter {
+    --primary-color: #5b5bf5;
+    --hover-color: #4141d8;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter.theme-dark {
+    --primary-color: #8b8bff;
+    --hover-color: #a5a5ff;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .btn-upload,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .progress-fill {
+    background: var(--jh-primary) !important;
+    border-color: var(--jh-primary) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .loading-spinner {
+    border-top-color: var(--jh-primary) !important;
+}
+
+/* 8.7 TOTP 工具是「始终深色」的独立界面，把它的令牌族整体换成靛蓝深色 */
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth {
+    --totp-bg: #0b0b0d;
+    --totp-surface: #121215;
+    --totp-surface-soft: #17171b;
+    --totp-line: #232328;
+    --totp-line-strong: #34343c;
+    --totp-text: #f2f2f5;
+    --totp-muted: #9a9aa4;
+    --totp-accent: #8b8bff;
+    --totp-accent-ink: #0b0b0d;
+    --totp-danger: #ef8586;
+    --totp-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-page {
+    background: var(--totp-bg) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth,
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-page {
+    color: var(--totp-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-primary-button {
+    border-color: var(--jh-ink) !important;
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-field textarea:focus {
+    box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.16) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-code {
+    border-color: var(--totp-line-strong) !important;
+}
+
+/* 8.8 交互态与夜间态的兜底规则里同样写死了经典绿，一并收口 */
+html[data-jh-theme="indigo"] body.jh-modern .form-control:focus,
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .output-textarea:focus {
+    border-color: var(--jh-primary) !important;
+    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.14) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .output-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.18) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary:hover {
+    box-shadow: none !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern .jh-confirm-icon,
+html[data-jh-theme="indigo"] body.jh-modern .jh-stat-icon,
+html[data-jh-theme="indigo"] body.jh-modern .jh-tool-actions > .x-switch {
+    color: var(--jh-primary) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .mod-radios input[type="radio"]:checked + label {
+    border-color: var(--jh-ink) !important;
+    background: var(--jh-ink) !important;
+    color: var(--jh-ink-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .jh-nav-btn {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .jh-nav-btn:hover {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .alert-info {
+    border-color: var(--jh-primary) !important;
+    background: var(--jh-primary-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .CodeMirror-activeline-background {
+    background: rgba(139, 139, 255, 0.12) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark .CodeMirror-selected {
+    background: rgba(139, 139, 255, 0.22) !important;
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark ::selection {
+    background: rgba(139, 139, 255, 0.35);
+}
+
+html[data-jh-theme="indigo"] body.jh-modern.theme-dark #chart-wrapper:empty {
+    background: var(--jh-surface-soft) !important;
+}
+
+/* =============================================================================
+ * 8.9 工具面板工具栏：拆掉「灰底容器 + 白输入框」的双层嵌套
+ *     index.css 的兜底规则同时给 .jh-toolbar 与 .jh-search-box 铺了
+ *     surface-soft，又给内部 input 铺了 surface；父盒子只有横向内边距，
+ *     子输入框又是同高 40px，于是白框四角直接压住灰底圆角，露出生硬的
+ *     双层边。这里回落成一行单层细描边控件。
+ * ========================================================================== */
+
+html[data-jh-theme="indigo"] .jh-toolbar {
+    gap: 12px !important;
+    padding: 0 !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+html[data-jh-theme="indigo"] .jh-search-box {
+    height: 40px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: var(--jh-radius-sm) !important;
+    background: var(--jh-surface) !important;
+}
+
+/* 输入框退成透明，边框与圆角交给外层 .jh-search-box 一处负责 */
+html[data-jh-theme="indigo"] .jh-search-box input {
+    height: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+html[data-jh-theme="indigo"] .jh-search-box:focus-within {
+    border-color: var(--jh-primary) !important;
+    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.14) !important;
+}
+
+html[data-jh-theme="indigo"][dark-mode="on"] .jh-search-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.18) !important;
+}
+
+/* 同一行的下拉、清除按钮、分段控件统一到同一档圆角与同一条细描边 */
+html[data-jh-theme="indigo"] .jh-toolbar .jh-select,
+html[data-jh-theme="indigo"] .jh-toolbar .jh-clear-filter,
+html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle {
+    border-color: var(--jh-line) !important;
+    border-radius: var(--jh-radius-sm) !important;
+}
+
+/* 分段控件的选中块跟着轨道走小圆角，不要做成胶囊 */
+html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle button {
+    border-radius: 7px !important;
+}
+
+html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle button.active {
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+
+
+

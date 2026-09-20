@@ -1,5 +1,5 @@
 /**
- * JsHelper JWT 解码器
+ * XFeHelper JWT 解码器
  * 全部解析与校验在本地完成；不依赖运行时模板编译，兼容扩展 CSP。
  */
 (function () {
@@ -279,7 +279,7 @@
             alg: 'HS256',
             typ: 'JWT'
         }, {
-            iss: 'JsHelper',
+            iss: 'XFeHelper',
             sub: 'user-1001',
             aud: ['demo://api', 'https://api.example.com'],
             name: '前端助手',

@@ -94,7 +94,7 @@ window.TampermonkeyParser = (function () {
 
         lines.push(pad('run-at') + (monkey.mRunAt || 'document-end'));
 
-        // JsHelper 私有扩展字段
+        // XFeHelper 私有扩展字段
         lines.push(pad('jh-id') + monkey.id);
         lines.push(pad('jh-style') + (monkey.mStyle ? 'inline' : ''));
         lines.push(pad('jh-world') + (monkey.mWorld || 'MAIN'));
@@ -108,7 +108,7 @@ window.TampermonkeyParser = (function () {
         lines.push('');
 
         if (monkey.mStyle && monkey.mStyle.trim()) {
-            lines.push('// === JsHelper Inline CSS ===');
+            lines.push('// === XFeHelper Inline CSS ===');
             lines.push('// /* ' + monkey.mStyle.replace(/\*\//g, '*\\/') + ' */');
             lines.push('');
         }
@@ -139,7 +139,7 @@ window.TampermonkeyParser = (function () {
             else if (k === 'updated') monkey.mUpdatedAt = v;
         });
         let cssMatch = text.match(/\/\/\s*\/\*\s*([\s\S]*?)\s*\*\//);
-        if (cssMatch && /=== (?:JsHelper|JsHelper) Inline CSS ===/.test(text)) monkey.mStyle = cssMatch[1];
+        if (cssMatch && /=== (?:XFeHelper|XFeHelper) Inline CSS ===/.test(text)) monkey.mStyle = cssMatch[1];
         return monkey;
     }
 

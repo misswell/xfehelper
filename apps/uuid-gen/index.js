@@ -1,11 +1,105 @@
 /**
- * JsHelper UUID/ID Generator
+ * XFeHelper UUID/ID Generator
  */
 (function () {
     var snowflakeSeq = 0;
     var snowflakeLastTs = -1;
 
     var $ = function (id) { return document.getElementById(id); };
+
+    /**
+     * 记住生成配置：数量、输出格式等下次打开继续沿用。
+     * 与 password / json-format 工具一致，用 localStorage 存本工具的界面偏好；
+     * 同一扩展源下所有工具共用一个 localStorage，所以键统一加 uuidgen: 前缀。
+     */
+    var CONFIG_KEY_PREFIX = 'uuidgen:';
+    var CONFIG_FIELDS = [
+        { id: 'uuidCount', key: 'uuid-count' },
+        { id: 'uuidFormat', key: 'uuid-format' },
+        { id: 'machineId', key: 'machine-id' },
+        { id: 'datacenterId', key: 'datacenter-id' },
+        { id: 'snowflakeCount', key: 'snowflake-count' },
+        { id: 'nanoIdLength', key: 'nano-id-length' },
+        { id: 'nanoIdCount', key: 'nano-id-count' }
+    ];
+
+    function readStoredValue(key) {
+        try {
+            return localStorage.getItem(CONFIG_KEY_PREFIX + key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeStoredValue(key, value) {
+        try {
+            localStorage.setItem(CONFIG_KEY_PREFIX + key, value);
+        } catch (e) {
+            // localStorage 不可用时静默跳过，不影响本次生成
+        }
+    }
+
+    /**
+     * 只接受合法取值：选项必须命中已有的 option，数字必须落在输入框自身的
+     * min/max 区间内，否则返回 null —— 表示保持原样，既不写入也不覆盖。
+     * 这样“删到一半的空值、越界值”不会被记成配置。
+     */
+    function normalizeConfigValue(el, raw) {
+        if (raw === null || raw === undefined) {
+            return null;
+        }
+        if (el.tagName === 'SELECT') {
+            var value = String(raw);
+            for (var i = 0; i < el.options.length; i++) {
+                if (el.options[i].value === value) {
+                    return value;
+                }
+            }
+            return null;
+        }
+        var num = parseInt(raw, 10);
+        if (!isFinite(num)) {
+            return null;
+        }
+        var min = el.min === '' ? -Infinity : parseInt(el.min, 10);
+        var max = el.max === '' ? Infinity : parseInt(el.max, 10);
+        if (num < min || num > max) {
+            return null;
+        }
+        return String(num);
+    }
+
+    function restoreConfig() {
+        CONFIG_FIELDS.forEach(function (field) {
+            var el = $(field.id);
+            if (!el) {
+                return;
+            }
+            var value = normalizeConfigValue(el, readStoredValue(field.key));
+            if (value !== null) {
+                el.value = value;
+            }
+        });
+    }
+
+    function saveConfigField(el, key) {
+        var value = normalizeConfigValue(el, el.value);
+        if (value !== null) {
+            writeStoredValue(key, value);
+        }
+    }
+
+    function bindConfigPersistence() {
+        CONFIG_FIELDS.forEach(function (field) {
+            var el = $(field.id);
+            if (!el) {
+                return;
+            }
+            // input 覆盖边输入边记，change 覆盖下拉选择与失焦提交
+            el.addEventListener('input', function () { saveConfigField(el, field.key); });
+            el.addEventListener('change', function () { saveConfigField(el, field.key); });
+        });
+    }
 
     function generateUUID() {
         if (typeof crypto !== 'undefined' && crypto.randomUUID) {
@@ -154,6 +248,10 @@
     document.querySelectorAll('.x-result').forEach(function (el) {
         el.addEventListener('click', selectAll);
     });
+
+    // 先恢复上次的配置，再跑首次生成，保证打开时看到的就是记住的数量与格式
+    restoreConfig();
+    bindConfigPersistence();
 
     generateUUIDs();
     loadPatchHotfix();

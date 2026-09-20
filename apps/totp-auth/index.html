@@ -1,19 +1,21 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
     <head>
-        <title>2FA 动态口令 - JsHelper</title>
+        <title>2FA 动态口令 - XFeHelper</title>
         <meta charset="UTF-8">
+        <script type="text/javascript" src="../static/js/theme-boot.js"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="shortcut icon" href="../static/img/favicon.ico">
         <link rel="stylesheet" href="../static/css/js-helper.css">
         <link rel="stylesheet" href="index.css">
+        <link rel="stylesheet" href="../static/css/jh-theme.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
     <body class="jh-modern">
         <div id="pageContainer" class="totp-page" v-cloak>
             <header class="totp-header">
                 <a class="totp-brand">
-                    <span>JsHelper</span>
+                    <span>XFeHelper</span>
                 </a>
                 <h1>2FA 动态口令</h1>
                 <button type="button" class="totp-ghost-button" v-if="vaultReady" @click="toggleSecretReveal">{{ revealSecrets ? '隐藏密钥' : '显示密钥' }}</button>

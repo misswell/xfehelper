@@ -241,6 +241,74 @@
         return true;
     }
 
+    /**
+     * MV3 扩展页 CSP 禁止 new Function / eval，不能再靠 JS 引擎求值来兜底解析
+     * JS 对象字面量。这里先把常见的 JS 写法归一化成标准 JSON，再交给 parseWithBigInt。
+     */
+    function normalizeLooseJSValueSource(text) {
+        let fixed = normalizeLooseJSONSource(text);
+
+        // 块注释 / 行注释
+        fixed = replaceOutsideQuotedSegments(fixed, /\/\*[\s\S]*?\*\//g, function () {
+            return '';
+        });
+        fixed = replaceOutsideQuotedSegments(fixed, /(^|[^:"'\\])\/\/[^\n\r]*/g, function (match, prefix) {
+            return prefix;
+        });
+        // 十六进制数字
+        fixed = replaceOutsideQuotedSegments(fixed, /\b0[xX][0-9a-fA-F]+\b/g, function (match) {
+            return String(parseInt(match, 16));
+        });
+        // JS 特有字面量（含 -Infinity / +Infinity）
+        fixed = replaceOutsideQuotedSegments(fixed, /[+-]?\b(?:Infinity|NaN)\b|\bundefined\b/g, function () {
+            return 'null';
+        });
+        // 尾逗号
+        fixed = replaceOutsideQuotedSegments(fixed, /,\s*([}\]])/g, function (match, close) {
+            return close;
+        });
+
+        return fixed;
+    }
+
+    function tryParseOnce(text) {
+        const source = String(text == null ? '' : text).trim();
+        if (!source) {
+            return undefined;
+        }
+        try {
+            return parseWithBigInt(source);
+        } catch (_) {
+            // 继续尝试宽松 JS 字面量
+        }
+        try {
+            return parseWithBigInt(normalizeLooseJSValueSource(source));
+        } catch (_) {
+            // 继续尝试去掉外层成对引号
+        }
+        if (/^(['"])[\s\S]*\1$/.test(source)) {
+            try {
+                return JSON.parse('"' + source.slice(1, -1).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"');
+            } catch (_) {
+                // 忽略
+            }
+        }
+        throw new SyntaxError('无法解析为 JSON 或 JS 对象字面量');
+    }
+
+    function parseLooseJSValue(text) {
+        const parsed = tryParseOnce(text);
+        if (typeof parsed === 'string' && parsed.trim()) {
+            // 原实现允许「JSON 字符串里再包一层 JSON」的写法，这里递归一层
+            try {
+                return tryParseOnce(parsed);
+            } catch (_) {
+                return parsed;
+            }
+        }
+        return parsed;
+    }
+
     function deepParseJSONStrings(obj) {
         if (Array.isArray(obj)) {
             return obj.map((item) => {
@@ -446,24 +514,9 @@
             }
 
             try {
-                jsonObj = parseWithBigInt(candidate);
+                jsonObj = parseLooseJSValue(candidate);
             } catch (_) {
-                try {
-                    jsonObj = new Function('return ' + candidate)();
-                } catch (exx) {
-                    try {
-                        jsonObj = new Function("return '" + candidate + "'")();
-                        if (typeof jsonObj === 'string') {
-                            try {
-                                jsonObj = parseWithBigInt(jsonObj);
-                            } catch (_) {
-                                jsonObj = new Function('return ' + jsonObj)();
-                            }
-                        }
-                    } catch (_) {
-                        continue;
-                    }
-                }
+                continue;
             }
 
             if (options.nestedEscapeParse && typeof jsonObj === 'string') {
@@ -520,7 +573,9 @@
         normalizePreservedKey,
         normalizePreservedJsonPointer,
         parseWithBigInt,
+        parseLooseJSValue,
         normalizeLooseJSONSource,
+        normalizeLooseJSValueSource,
         deepParseJSONStrings,
         unpackTopLevelEscapedJSON,
         safeStringify,

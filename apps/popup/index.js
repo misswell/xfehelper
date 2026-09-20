@@ -1,5 +1,5 @@
 /**
- * JsHelper Popup Menu
+ * XFeHelper Popup Menu
  */
 
 import Awesome from '../background/awesome.js'
@@ -43,19 +43,18 @@ const TOOL_BADGES = {
     'trans-color': 'RGB',
     'crontab': 'CR',
     'loan-rate': '%',
-    'devtools': 'JH',
     'page-monkey': 'PM',
     'screenshot': 'SC',
     'mock-data': 'MO',
     'color-picker': 'CP',
-    'naotu': 'MAP',
     'grid-ruler': 'PX',
     'page-timing': 'WPO',
     'excel2json': 'XLS',
     'chart-maker': 'CH',
     'svg-converter': 'SVG',
     'poster-maker': 'PS',
-    'datetime-calc': 'DT'
+    'datetime-calc': 'DT',
+    'string-stat': 'LEN'
 };
 
 const TOOL_ALIASES = {
@@ -89,7 +88,8 @@ const TOOL_ALIASES = {
     'chart-maker': 'chart data visualization',
     'svg-converter': 'svg png jpg webp',
     'poster-maker': 'poster image design',
-    'datetime-calc': 'datetime date time timezone'
+    'datetime-calc': 'datetime date time timezone',
+    'string-stat': 'string length count 字符串 长度 字数 统计 字符数 字节 utf8 utf16 码点 字素 全角 半角 emoji word count'
 };
 
 function triggerScreenshot() {

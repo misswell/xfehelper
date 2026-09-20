@@ -167,7 +167,7 @@ describe('background context menu wiring', () => {
         expect(toolTitles).toHaveLength(expectedTitles.length);
         expect(toolTitles).not.toContain('J  JSON格式化');
         expect(toolTitles).not.toContain('FMT  代码美化工具');
-        expect(toolTitles).not.toContain('SET  JsHelper设置');
+        expect(toolTitles).not.toContain('SET  XFeHelper设置');
     });
 
     it('groups large menu sets by task family instead of flooding the root menu', async () => {
@@ -337,5 +337,23 @@ describe('background context menu wiring', () => {
         expect(source).toContain("thing: 'request-page-content'");
         expect(source).toContain('applySmartParserInput');
         expect(source).toContain("this.setActiveTab('smart-parser')");
+    });
+
+    it('does not ship the removed mind-map and dev-platform tools', () => {
+        // 脑图工具(naotu) 与 工具开发平台(devtools) 已整体下线，页面与注册项都不应回来
+        ['naotu', 'devtools'].forEach(tool => {
+            expect(toolMap).not.toHaveProperty(tool);
+            expect(fs.existsSync(path.resolve(`apps/${tool}`))).toBe(false);
+        });
+
+        const toolsSource = fs.readFileSync(path.resolve('apps/background/tools.js'), 'utf8');
+        expect(toolsSource).not.toContain('toolMap[\'naotu\']');
+        expect(toolsSource).not.toContain('toolMap[\'devtools\']');
+
+        // 动态安装工具的运行时（_devTool）服务于工具市场，必须保留
+        const menuSource = fs.readFileSync(path.resolve('apps/background/menu.js'), 'utf8');
+        expect(menuSource).toContain("_devTool");
+        expect(menuSource).not.toContain("'devtools'");
+        expect(menuSource).not.toContain("'naotu'");
     });
 });

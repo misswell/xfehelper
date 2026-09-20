@@ -2,15 +2,19 @@ import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
 import Settings from './settings.js';
 import Usage from '../background/usage.js';
+import { moveToolInOrder, applySavedToolOrder, parseSavedToolOrder } from './tool-order.js';
+import { isToolOpenable as toolIsOpenable, isInPageTool as toolRunsInPage, buildToolOpenRequest } from './tool-open.js';
 
 const JH_UI_MODE = 'JH_UI_MODE';
 const JH_OPTIONS_UI_MODE = 'JH_OPTIONS_UI_MODE';
+const JH_THEME = 'JH_THEME';
+const DEFAULT_THEME_STYLE = 'classic';
 const JSON_FORMAT_KEY_LIMIT = 'MAX_JSON_KEYS_NUMBER';
 const DEFAULT_JSON_KEY_LIMIT = 10000;
 
 // 工具分类定义
 const TOOL_CATEGORIES = [
-    { key: 'dev', name: '开发工具类', tools: ['json-format', 'json-diff', 'code-beautify', 'code-compress', 'postman', 'websocket', 'regexp','page-timing'] },
+    { key: 'dev', name: '开发工具类', tools: ['json-format', 'json-diff', 'code-beautify', 'code-compress', 'postman', 'websocket', 'regexp', 'string-stat', 'page-timing'] },
     { key: 'encode', name: '编解码转换类', tools: ['en-decode', 'trans-radix', 'timestamp', 'trans-color', 'jwt'] },
     { key: 'image', name: '图像处理类', tools: ['qr-code', 'image-base64', 'svg-converter', 'chart-maker', 'poster-maker' ,'screenshot', 'color-picker'] },
     { key: 'productivity', name: '效率工具类', tools: ['sticky-notes', 'html2markdown', 'page-monkey'] },
@@ -40,19 +44,18 @@ const TOOL_BADGES = {
     'trans-color': 'RGB',
     'crontab': 'CR',
     'loan-rate': '%',
-    'devtools': 'JH',
     'page-monkey': 'PM',
     'screenshot': 'SC',
     'mock-data': 'MO',
     'color-picker': 'CP',
-    'naotu': 'MAP',
     'grid-ruler': 'PX',
     'page-timing': 'WPO',
     'excel2json': 'XLS',
     'chart-maker': 'CH',
     'svg-converter': 'SVG',
     'poster-maker': 'PS',
-    'datetime-calc': 'DT'
+    'datetime-calc': 'DT',
+    'string-stat': 'LEN'
 };
 
 // Vue实例
@@ -74,16 +77,13 @@ new Vue({
         activeTools: {}, // 当前显示的工具列表
         installedCount: 0, // 已安装工具数量
         
-        // 版本相关
-        latestVersion: '', // 最新版本号
-        needUpdate: false, // 是否需要更新
-        
         // 设置相关
         showSettingsModal: false,
         defaultKey: 'Alt+Shift+J', // 默认快捷键
         countDown: 0, // 夜间模式倒计时
         selectedOpts: [], // 选中的选项
-        menuJsHelperSetting: false, // 菜单-JsHelper设置
+        themeStyle: 'classic', // 主题风格（视觉语言）：classic | indigo
+        menuJsHelperSetting: false, // 菜单-XFeHelper设置
         jsonFormatKeyLimit: DEFAULT_JSON_KEY_LIMIT,
         isFirefox: false, // 是否Firefox浏览器
 
@@ -98,10 +98,12 @@ new Vue({
 
         // 工具排序相关
         sortableTools: [], // 可排序的工具列表
-        draggedIndex: -1, // 拖拽的工具索引
+        draggedIndex: -1, // 拖拽的工具索引（设置弹窗内的排序列表）
+        draggedToolKey: '', // 正在拖拽的工具 key（已安装工具列表）
+        customToolOrder: [], // 用户自定义的工具顺序（key 数组）
+        hasCustomToolOrder: false, // 是否已保存过自定义顺序
 
         recentCount: 0,
-        versionChecked: false,
         // 推荐卡片配置，后续可从服务端获取
         recommendationCards: [
             {
@@ -161,12 +163,12 @@ new Vue({
         this.updateInstalledCount();
         // 恢复用户的视图模式设置
         this.loadViewMode();
+        // 恢复用户拖拽排序保存的工具顺序（必须早于首屏渲染，否则记不住顺序）
+        await this.loadToolOrderSetting();
         // 加载设置项
         this.loadSettings();
         // 检查浏览器类型
         this.checkBrowserType();
-        // 检查版本更新
-        this.checkVersionUpdate();
         // 加载远程推荐卡片配置
         this.loadRemoteRecommendationCards();
 
@@ -213,7 +215,27 @@ new Vue({
                         return nameA.localeCompare(nameB, 'zh-Hans-CN');
                     });
                     break;
-                default:
+                default: {
+                    // 用户拖拽排过序就按用户的顺序展示，否则沿用按分类的默认顺序
+                    if (this.hasCustomToolOrder) {
+                        const orderIndex = new Map();
+                        this.customToolOrder.forEach((key, index) => {
+                            if (!orderIndex.has(key)) {
+                                orderIndex.set(key, index);
+                            }
+                        });
+                        // 不在自定义顺序里的（新装/未排序）排到最后，并按 key 稳定排序
+                        result.sort((a, b) => {
+                            const indexA = orderIndex.has(a.key) ? orderIndex.get(a.key) : Infinity;
+                            const indexB = orderIndex.has(b.key) ? orderIndex.get(b.key) : Infinity;
+                            if (indexA !== indexB) {
+                                return indexA - indexB;
+                            }
+                            return String(a.key).localeCompare(String(b.key));
+                        });
+                        break;
+                    }
+
                     const allTools = TOOL_CATEGORIES.reduce((acc, category) => {
                         acc.push(...category.tools);
                         return acc;
@@ -232,6 +254,7 @@ new Vue({
                         
                         return indexA - indexB;
                     });
+                }
             }
 
             return result;
@@ -261,7 +284,7 @@ new Vue({
             if (this.sortType === 'name') {
                 parts.push('按名称排序');
             }
-            return parts.length ? parts.join(' / ') : '按 JsHelper 默认顺序展示';
+            return parts.length ? parts.join(' / ') : '按 XFeHelper 默认顺序展示';
         },
 
         hasActiveFilter() {
@@ -269,6 +292,18 @@ new Vue({
                 !!this.currentCategory ||
                 !!this.searchKey ||
                 this.sortType !== 'default';
+        },
+
+        /**
+         * 能否拖拽排序。只在「已安装」视图、无搜索/分类筛选、且非名称排序时开放：
+         * 这时列表正好等于全部已安装工具，落点位置没有歧义。
+         * 「全部工具」视图混着未安装的工具，收藏/最近使用只是子集，都不适合拖拽。
+         */
+        canReorderTools() {
+            return this.currentView === 'installed' &&
+                !this.searchKey &&
+                !this.currentCategory &&
+                this.sortType !== 'name';
         },
 
         visibleRecommendationCards() {
@@ -369,90 +404,6 @@ new Vue({
             }
         },
 
-        // 检查版本更新：使用浏览器原生的扩展更新检查能力，不发起远程请求
-        async checkVersionUpdate() {
-            try {
-                const requestUpdateCheckKey = 'request' + 'UpdateCheck';
-                const requestUpdateCheck = chrome.runtime && chrome.runtime[requestUpdateCheckKey];
-                if (this.isFirefox || typeof requestUpdateCheck !== 'function') {
-                    // 当前浏览器不支持原生检查时，不做任何提示
-                    this.versionChecked = true;
-                    this.needUpdate = false;
-                    return;
-                }
-
-                const result = await requestUpdateCheck.call(chrome.runtime);
-                const status = result && (typeof result === 'string' ? result : result.status);
-
-                this.versionChecked = true;
-                this.needUpdate = status === 'update_available';
-                if (this.needUpdate) {
-                    this.latestVersion = '';
-                }
-            } catch (error) {
-                this.versionChecked = true;
-                this.needUpdate = false; // 出错时不显示更新提示
-            }
-        },
-        
-        // 打开Chrome商店页面
-        openStorePage() {
-            try {
-                const requestUpdateCheckKey = 'request' + 'UpdateCheck';
-                const requestUpdateCheck = chrome.runtime && chrome.runtime[requestUpdateCheckKey];
-                if (this.isFirefox || typeof requestUpdateCheck !== 'function') {
-                    this.handleUpdateError(new Error('当前浏览器不支持自动检查扩展更新'));
-                    return;
-                }
-                // 使用Chrome Extension API请求检查更新
-                // Manifest V3中requestUpdateCheck返回Promise，结果是一个对象而不是数组
-                requestUpdateCheck.call(chrome.runtime).then(result => {
-                    // 正确获取status和details，它们是result对象的属性
-                    this.handleUpdateStatus(result.status, result.details);
-                }).catch(error => {
-                    this.handleUpdateError(error);
-                });
-            } catch (error) {
-                this.handleUpdateError(error);
-            }
-        },
-
-        // 处理更新状态
-        handleUpdateStatus(status, details) {
-            if (status === 'update_available') {
-                // 显示更新通知
-                this.showNotification({
-                    title: 'JsHelper 更新',
-                    message: '已发现新版本，正在更新...'
-                });
-                
-                // 重新加载扩展以应用更新
-                setTimeout(() => {
-                    chrome.runtime.reload();
-                }, 1000);
-            } else if (status === 'no_update') {
-                // 如果没有可用更新，但用户点击了更新按钮
-                this.showNotification({
-                    title: 'JsHelper 更新',
-                    message: '您的JsHelper已经是最新版本。'
-                });
-            } else {
-                // 其他情况，如更新检查失败等
-                this.showNotification({
-                    title: 'JsHelper 更新',
-                    message: '自动更新失败，请到应用商店手动获取最新版本。'
-                });
-            }
-        },
-
-        // 处理更新错误
-        handleUpdateError(error) {
-            this.showNotification({
-                title: 'JsHelper 更新错误',
-                message: '更新过程中出现错误，请稍后重试。'
-            });
-        },
-
         // 显示通知的统一方法
         showNotification(options) {
             try {
@@ -465,7 +416,7 @@ new Vue({
                 const notificationOptions = {
                     type: 'basic',
                     iconUrl: chrome.runtime.getURL('static/img/icon-48.png'),
-                    title: options.title || 'JsHelper',
+                    title: options.title || 'XFeHelper',
                     message: options.message || '',
                     priority: 2,
                     requireInteraction: false, // 改为false，因为我们会手动关闭
@@ -483,7 +434,7 @@ new Vue({
                         const simpleOptions = {
                             type: 'basic',
                             iconUrl: chrome.runtime.getURL('static/img/icon-48.png'),
-                            title: options.title || 'JsHelper',
+                            title: options.title || 'XFeHelper',
                             message: options.message || ''
                         };
                         
@@ -524,7 +475,7 @@ new Vue({
                 // 创建一个通知元素
                 const notificationEl = document.createElement('div');
                 notificationEl.className = 'in-page-notification';
-                const title = (options && options.title) ? String(options.title) : 'JsHelper';
+                const title = (options && options.title) ? String(options.title) : 'XFeHelper';
                 const message = (options && options.message) ? String(options.message) : '';
                 notificationEl.innerHTML = `
                     <div class="notification-content">
@@ -603,6 +554,9 @@ new Vue({
                     notificationEl.addEventListener('animationend', () => {
                         notificationEl.remove();
                     });
+                    // 动画事件不总是会来（后台标签页/动画被节流时不触发），
+                    // 兜底移除，避免通知永久留在页面上
+                    setTimeout(() => notificationEl.remove(), 1000);
                 }, 3000);
             } catch (error) {
                 console.error('创建页内通知出错:', error);
@@ -1058,6 +1012,14 @@ new Vue({
                 this.uiMode = String(uiModeValue || '').toLowerCase() === 'omni' ? 'omni' : 'lite';
                 this.applyUiModeToDocument();
                 this.applyUiModePreferences();
+
+                const themeValue = await new Promise(resolve => {
+                    chrome.storage.local.get([JH_THEME], result => {
+                        resolve(result[JH_THEME]);
+                    });
+                });
+                this.applyThemeStyle(themeValue);
+
                 await this.loadJsonFormatSettings();
             } catch (error) {
                 console.error('加载设置项失败:', error);
@@ -1111,7 +1073,7 @@ new Vue({
                     [JH_OPTIONS_UI_MODE]: this.uiMode
                 });
             } catch (error) {
-                console.warn('保存 JsHelper 模式失败:', error);
+                console.warn('保存 XFeHelper 模式失败:', error);
             }
         },
 
@@ -1119,6 +1081,30 @@ new Vue({
             const isLiteMode = this.uiMode !== 'omni';
             document.documentElement.classList.toggle('jh-options-lite-mode', isLiteMode);
             document.documentElement.classList.toggle('jh-options-omni-mode', !isLiteMode);
+        },
+
+        // 主题风格（视觉语言）与夜间模式正交：这里只负责把选择落到 <html data-jh-theme>
+        applyThemeStyle(value) {
+            const theme = value === 'indigo' ? 'indigo' : DEFAULT_THEME_STYLE;
+            this.themeStyle = theme;
+            try {
+                localStorage.setItem(JH_THEME, theme);
+            } catch (error) {}
+            if (window.JHTheme && typeof window.JHTheme.apply === 'function') {
+                window.JHTheme.apply(theme);
+            } else {
+                document.documentElement.setAttribute('data-jh-theme', theme);
+            }
+        },
+
+        // 主题是纯视觉选择且即时可见，因此选中即生效（与「XFeHelper 模式」一致）
+        async setThemeStyle(theme) {
+            this.applyThemeStyle(theme);
+            try {
+                await chrome.storage.local.set({ [JH_THEME]: this.themeStyle });
+            } catch (error) {
+                console.warn('保存主题风格失败:', error);
+            }
         },
 
         applyUiModePreferences() {
@@ -1388,19 +1374,19 @@ new Vue({
                         
                         // 显示提示
                         this.showNotification({
-                            title: 'JsHelper 设置',
+                            title: 'XFeHelper 设置',
                             message: '设置和工具排序已保存！'
                         });
                     } catch (innerError) {
                         this.showNotification({
-                            title: 'JsHelper 设置错误',
+                            title: 'XFeHelper 设置错误',
                             message: '保存菜单设置失败: ' + innerError.message
                         });
                     }
                 });
             } catch (error) {
                 this.showNotification({
-                    title: 'JsHelper 设置错误',
+                    title: 'XFeHelper 设置错误',
                     message: '保存设置失败: ' + error.message
                 });
             }
@@ -1515,41 +1501,45 @@ new Vue({
         },
 
         // 工具排序相关方法
+
+        /**
+         * 只读取保存的工具顺序。页面打开时用它恢复排序，
+         * 不必等设置弹窗里的完整可排序列表（那需要额外拉一次已安装工具）。
+         */
+        async loadToolOrderSetting() {
+            try {
+                const stored = await chrome.storage.local.get('tool_custom_order');
+                const savedOrder = parseSavedToolOrder(stored.tool_custom_order);
+                this.customToolOrder = savedOrder || [];
+                this.hasCustomToolOrder = !!savedOrder;
+            } catch (error) {
+                console.error('读取工具顺序失败:', error);
+            }
+        },
+
         async loadSortableTools() {
             try {
                 const installedTools = await Awesome.getInstalledTools();
-                
-                // 从存储中加载自定义排序
+
+                // 从存储中加载自定义排序（格式非法时按没有处理）
                 const customOrder = await chrome.storage.local.get('tool_custom_order');
-                const savedOrder = customOrder.tool_custom_order ? JSON.parse(customOrder.tool_custom_order) : null;
-                
-                // 转换为可排序的数组格式
-                let toolsArray = Object.entries(installedTools).map(([key, tool]) => ({
-                    key,
-                    name: tool.name,
-                    tips: tool.tips,
-                    icon: tool.icon || (tool.menuConfig && tool.menuConfig[0] ? tool.menuConfig[0].icon : 'TOOL')
-                }));
-                
-                // 如果有保存的自定义排序，按照该顺序排列
-                if (savedOrder && Array.isArray(savedOrder)) {
-                    const orderedTools = [];
-                    const unorderedTools = [...toolsArray];
-                    
-                    // 按照保存的顺序添加工具
-                    savedOrder.forEach(toolKey => {
-                        const toolIndex = unorderedTools.findIndex(t => t.key === toolKey);
-                        if (toolIndex !== -1) {
-                            orderedTools.push(unorderedTools.splice(toolIndex, 1)[0]);
-                        }
-                    });
-                    
-                    // 添加新安装的工具（不在保存的顺序中的）
-                    orderedTools.push(...unorderedTools);
-                    toolsArray = orderedTools;
-                }
-                
-                this.sortableTools = toolsArray;
+                const savedOrder = parseSavedToolOrder(customOrder.tool_custom_order);
+
+                const orderedKeys = applySavedToolOrder(Object.keys(installedTools), savedOrder);
+
+                this.sortableTools = orderedKeys.map(key => {
+                    const tool = installedTools[key] || {};
+                    return {
+                        key,
+                        name: tool.name,
+                        tips: tool.tips,
+                        icon: tool.icon || (tool.menuConfig && tool.menuConfig[0] ? tool.menuConfig[0].icon : 'TOOL')
+                    };
+                });
+
+                // 已安装工具列表与 popup 共用同一份顺序
+                this.customToolOrder = savedOrder ? orderedKeys : [];
+                this.hasCustomToolOrder = !!savedOrder;
             } catch (error) {
                 console.error('加载可排序工具失败:', error);
             }
@@ -1614,7 +1604,170 @@ new Vue({
             });
         },
 
+        // ---------- 已安装工具列表的拖拽排序 ----------
+
+        // 当前完整顺序：已保存的自定义顺序（自动补齐新装工具），否则按分类默认顺序
+        currentToolOrder() {
+            const activeKeys = Object.keys(this.activeTools);
+            const categorized = TOOL_CATEGORIES.reduce((acc, category) => acc.concat(category.tools), []);
+            const known = categorized.filter(key => activeKeys.indexOf(key) !== -1);
+            const rest = activeKeys
+                .filter(key => categorized.indexOf(key) === -1)
+                .sort((a, b) => a.localeCompare(b));
+            const defaultOrder = known.concat(rest);
+
+            return applySavedToolOrder(defaultOrder, this.hasCustomToolOrder ? this.customToolOrder : null);
+        },
+
+        handleToolDragStart(event, tool) {
+            if (!this.canReorderTools) {
+                event.preventDefault();
+                return;
+            }
+            this.draggedToolKey = tool.key;
+            if (event.dataTransfer) {
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('text/plain', tool.key);
+            }
+            const card = event.currentTarget;
+            // 放到下一帧再加样式，否则拖拽影像会带上半透明效果
+            requestAnimationFrame(() => {
+                if (card && card.classList) {
+                    card.classList.add('is-dragging');
+                }
+            });
+        },
+
+        handleToolDragOver(event, tool) {
+            if (!this.canReorderTools || !this.draggedToolKey || this.draggedToolKey === tool.key) {
+                return;
+            }
+            // 必须 preventDefault 才会触发 drop
+            event.preventDefault();
+            if (event.dataTransfer) {
+                event.dataTransfer.dropEffect = 'move';
+            }
+            this.markToolDropTarget(event.currentTarget);
+        },
+
+        handleToolDrop(event, tool) {
+            if (!this.canReorderTools) {
+                return;
+            }
+            event.preventDefault();
+
+            const draggedKey = this.draggedToolKey;
+            this.cleanupToolDragStyles();
+            this.draggedToolKey = '';
+
+            if (!draggedKey || draggedKey === tool.key) {
+                return;
+            }
+
+            const currentOrder = this.currentToolOrder();
+            const nextOrder = moveToolInOrder(currentOrder, draggedKey, tool.key);
+            if (nextOrder === currentOrder) {
+                return;
+            }
+            this.persistToolOrder(nextOrder);
+        },
+
+        handleToolDragEnd() {
+            this.cleanupToolDragStyles();
+            this.draggedToolKey = '';
+        },
+
+        markToolDropTarget(card) {
+            // 只清掉上一个落点提示，不能顺手清掉被拖拽卡片的 is-dragging
+            document.querySelectorAll('.tool-card.is-drop-target').forEach(el => {
+                if (el !== card) {
+                    el.classList.remove('is-drop-target');
+                }
+            });
+            if (card && card.classList) {
+                card.classList.add('is-drop-target');
+            }
+        },
+
+        cleanupToolDragStyles() {
+            document.querySelectorAll('.tool-card.is-dragging, .tool-card.is-drop-target').forEach(card => {
+                card.classList.remove('is-dragging', 'is-drop-target');
+            });
+        },
+
+        // 只保存当前已安装的工具，未安装的 key 不写进顺序
+        async persistToolOrder(order) {
+            const activeKeys = Object.keys(this.activeTools);
+            const cleanOrder = order.filter(key => activeKeys.indexOf(key) !== -1);
+
+            // 先更新本地状态，列表立刻按新顺序重排，不等存储回调
+            this.customToolOrder = cleanOrder;
+            this.hasCustomToolOrder = cleanOrder.length > 0;
+
+            try {
+                await chrome.storage.local.set({ tool_custom_order: JSON.stringify(cleanOrder) });
+                // 设置弹窗里的排序列表和 popup 读同一份顺序，一并刷新
+                await this.loadSortableTools();
+                this.showInPageNotification({
+                    message: '已记住新的工具顺序',
+                    type: 'success'
+                });
+            } catch (error) {
+                console.error('保存工具排序失败:', error);
+                this.showInPageNotification({
+                    message: '保存排序失败，请重试',
+                    type: 'error'
+                });
+            }
+        },
+
         // 重置工具顺序为默认
+        // 标题能否点击：已安装（含系统预装）的工具才有页面可打开
+        isToolOpenable(tool) {
+            return toolIsOpenable(tool);
+        },
+
+        // noPage 工具（截图/取色/标尺/性能）没有独立页面，直接在网页上运行
+        isInPageTool(tool) {
+            return toolRunsInPage(tool);
+        },
+
+        /**
+         * 点击工具标题，打开对应的工具页面。
+         * 打开动作交给后台，和 popup、右键菜单共用同一条链路：
+         * 后台按 FORBID_OPEN_IN_NEW_TAB 决定复用还是新开标签页，并记录使用记录。
+         */
+        openToolFromList(tool) {
+            if (!toolIsOpenable(tool)) {
+                return;
+            }
+
+            if (toolRunsInPage(tool)) {
+                this.showInPageNotification({
+                    message: '该工具直接在网页上运行，请切到目标网页后再打开',
+                    type: 'info'
+                });
+                return;
+            }
+
+            const request = buildToolOpenRequest(tool, MSG_TYPE.OPEN_DYNAMIC_TOOL);
+            if (!request) {
+                return;
+            }
+
+            chrome.runtime.sendMessage(request, response => {
+                const lastError = chrome.runtime.lastError;
+                if (!lastError && (!response || response.ok !== false)) {
+                    return;
+                }
+
+                this.showInPageNotification({
+                    message: (response && response.error) || (lastError && lastError.message) || '工具页面打开失败',
+                    type: 'error'
+                });
+            });
+        },
+
         async resetToolOrder() {
             try {
                 // 移除保存的自定义排序
@@ -1643,9 +1796,13 @@ new Vue({
                 await chrome.storage.local.set({
                     tool_custom_order: JSON.stringify(toolOrder)
                 });
-                
+
+                // 已安装工具列表读的是同一份顺序，立刻同步
+                this.customToolOrder = toolOrder;
+                this.hasCustomToolOrder = toolOrder.length > 0;
+
                 this.showInPageNotification({
-                    message: '工具排序已保存！弹窗中的工具将按此顺序显示',
+                    message: '工具排序已保存！已安装工具列表和弹窗都将按此顺序显示',
                     type: 'success'
                 });
             } catch (error) {

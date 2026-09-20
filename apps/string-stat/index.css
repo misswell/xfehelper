@@ -1,0 +1,380 @@
+@import url("../static/css/bootstrap.min.css");
+
+.jh-str-tool {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+body.jh-modern .main-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.jh-modern .main-navbar .navbar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+body.jh-modern .main-navbar .brand-link {
+    max-width: 100%;
+}
+
+body.jh-modern .main-navbar .jh-tool-actions {
+    flex: 0 0 auto;
+}
+
+body.jh-modern .jh-str-panel {
+    padding: 0;
+}
+
+body.jh-modern .jh-str-panel .jh-page-tip {
+    margin: 0 0 18px;
+}
+
+/* ---------- 布局 ---------- */
+
+body.jh-modern .jh-str-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+body.jh-modern .jh-str-input,
+body.jh-modern .jh-str-summary,
+body.jh-modern .jh-str-group {
+    min-width: 0;
+}
+
+body.jh-modern .jh-str-input,
+body.jh-modern .jh-str-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.jh-modern .jh-str-input {
+    padding: 24px;
+    border: 1px solid var(--jh-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top right, rgba(91, 91, 245, 0.1), transparent 38%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 248, 255, 0.96));
+    box-shadow: 0 22px 46px rgba(31, 42, 68, 0.08);
+}
+
+body.jh-modern .jh-str-summary {
+    min-height: 100%;
+    padding: 24px;
+    border: 1px solid rgba(91, 91, 245, 0.16);
+    border-radius: 20px;
+    background:
+        linear-gradient(160deg, rgba(91, 91, 245, 0.07), rgba(91, 91, 245, 0.03)),
+        #ffffff;
+    box-shadow: 0 18px 40px rgba(91, 91, 245, 0.08);
+}
+
+/* ---------- 区块标题 ---------- */
+
+body.jh-modern .jh-str-section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+body.jh-modern .jh-str-section-head > div:first-child {
+    min-width: 0;
+}
+
+body.jh-modern .jh-str-head-actions {
+    display: flex;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+body.jh-modern .jh-str-section-head h2 {
+    margin: 0 0 6px;
+    color: var(--jh-text);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+body.jh-modern .jh-str-section-head p {
+    margin: 0;
+    color: var(--jh-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ---------- 输入区 ---------- */
+
+body.jh-modern .jh-str-textarea {
+    flex: 1;
+    min-height: 220px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--jh-line-strong);
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--jh-text);
+    font-family: var(--jh-mono);
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+body.jh-modern .jh-str-textarea:focus {
+    border-color: var(--jh-primary);
+    box-shadow: 0 0 0 3px var(--jh-primary-soft);
+    outline: none;
+}
+
+body.jh-modern .jh-str-input-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--jh-muted);
+    font-size: 12px;
+}
+
+body.jh-modern .jh-str-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+}
+
+body.jh-modern .jh-str-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--jh-muted);
+}
+
+body.jh-modern .jh-str-cur strong {
+    color: var(--jh-primary);
+    font-family: var(--jh-mono);
+    font-weight: 800;
+}
+
+/* ---------- 概览指标 ---------- */
+
+body.jh-modern .jh-str-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body.jh-modern .jh-str-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--jh-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+body.jh-modern .jh-str-metric-key {
+    border-color: rgba(91, 91, 245, 0.16);
+    background: linear-gradient(180deg, rgba(91, 91, 245, 0.06), rgba(255, 255, 255, 0.92));
+}
+
+body.jh-modern .jh-str-metric-value {
+    color: var(--jh-primary);
+    font-family: var(--jh-mono);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+    word-break: break-word;
+}
+
+body.jh-modern .jh-str-metric-label {
+    color: var(--jh-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+body.jh-modern .jh-str-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 120px;
+    padding: 20px;
+    border: 1px dashed rgba(91, 91, 245, 0.24);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+body.jh-modern .jh-str-empty strong {
+    margin-bottom: 8px;
+    color: var(--jh-text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+body.jh-modern .jh-str-empty p {
+    margin: 0;
+    color: var(--jh-muted);
+    line-height: 1.6;
+}
+
+body.jh-modern .jh-str-empty-mark {
+    margin-bottom: 12px;
+    color: rgba(91, 91, 245, 0.7);
+    font-family: var(--jh-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+}
+
+/* ---------- 分组卡片 ---------- */
+
+body.jh-modern .jh-str-group {
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid var(--jh-line);
+    border-radius: 18px;
+    background: #fff;
+}
+
+body.jh-modern .jh-str-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+body.jh-modern .jh-str-card {
+    padding: 14px 16px;
+    border: 1px solid var(--jh-line);
+    border-radius: 14px;
+    background: var(--jh-surface-soft);
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.jh-modern .jh-str-card:hover {
+    border-color: rgba(91, 91, 245, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(31, 42, 68, 0.08);
+}
+
+body.jh-modern .jh-str-card-value {
+    color: var(--jh-text);
+    font-family: var(--jh-mono);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+body.jh-modern .jh-str-card-label {
+    margin-top: 6px;
+    color: var(--jh-primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.jh-modern .jh-str-card-hint {
+    margin-top: 4px;
+    color: var(--jh-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1080px) {
+    body.jh-modern .jh-str-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body.jh-modern .jh-str-summary {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    body.jh-modern .main-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.jh-modern .main-navbar .jh-tool-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body.jh-modern .jh-str-input,
+    body.jh-modern .jh-str-summary,
+    body.jh-modern .jh-str-group {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    body.jh-modern .jh-str-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.jh-modern .jh-str-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.jh-modern .jh-str-section-head {
+        flex-direction: column;
+    }
+
+    body.jh-modern .jh-str-head-actions {
+        width: 100%;
+    }
+}
+
+/* ---------- 暗色模式 ---------- */
+
+html body.jh-modern.theme-dark .jh-str-input,
+html body.jh-modern.theme-dark .jh-str-summary,
+html body.jh-modern.theme-dark .jh-str-group,
+html body.jh-modern.theme-dark .jh-str-metric,
+html body.jh-modern.theme-dark .jh-str-metric-key,
+html body.jh-modern.theme-dark .jh-str-empty,
+html body.jh-modern.theme-dark .jh-str-card {
+    border-color: var(--jh-line) !important;
+    background: var(--jh-panel) !important;
+    color: var(--jh-text) !important;
+    box-shadow: var(--jh-shadow) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-textarea {
+    border-color: var(--jh-line-strong) !important;
+    background: var(--jh-surface-soft) !important;
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-metric-value,
+html body.jh-modern.theme-dark .jh-str-card-value {
+    color: var(--jh-text) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-metric-key {
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-metric-key .jh-str-metric-value {
+    color: var(--jh-primary) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-empty {
+    background: var(--jh-surface-soft) !important;
+}
+
+html body.jh-modern.theme-dark .jh-str-empty-mark {
+    color: var(--jh-primary) !important;
+}

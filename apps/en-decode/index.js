@@ -1,5 +1,5 @@
 /**
- * JsHelper 信息编解码
+ * XFeHelper 信息编解码
  */
 import EncodeUtils from './endecode-lib.js';
 

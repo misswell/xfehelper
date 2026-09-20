@@ -3,7 +3,9 @@
     <head>
         <title>JSON 格式化工具</title>
 	        <meta charset="UTF-8">
+	        <script type="text/javascript" src="../static/js/theme-boot.js"></script>
 	        <link rel="stylesheet" href="index.css" />
+	        <link rel="stylesheet" href="../static/css/jh-theme.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
     <body class="theme-dark" data-default-theme="dark">
@@ -13,8 +15,8 @@
                 <div class="jh-header-stack">
                     <div class="jh-brand-block">
                         <a class="jh-brand">
-                            <span class="jh-brand-mark" aria-hidden="true">Js</span>
-                            <span>JsHelper</span>
+                            <span class="jh-brand-mark" aria-hidden="true">XF</span>
+                            <span>XFeHelper</span>
                         </a>
                         <span class="jh-title-divider" aria-hidden="true">｜</span>
                         <h1>JSON格式化</h1>
@@ -95,7 +97,7 @@
                     </section>
 
                     <div class="jh-toolbar-tail" v-if="uiMode === 'lite'">
-                        <div class="jh-mode-switch" role="group" aria-label="JsHelper 模式切换">
+                        <div class="jh-mode-switch" role="group" aria-label="XFeHelper 模式切换">
                             <button type="button" :class="{active: uiMode === 'lite'}" @click="setUiMode('lite')">Lite</button>
                             <button type="button" :class="{active: uiMode === 'omni'}" @click="setUiMode('omni')">Omni</button>
                         </div>
@@ -109,7 +111,7 @@
                         <button type="button" class="jh-link-action" @click="openOptionsPage($event)">工具市场</button>
                     </nav>
                     <div class="jh-header-tail jh-header-tail-omni">
-                        <div class="jh-mode-switch" role="group" aria-label="JsHelper 模式切换">
+                        <div class="jh-mode-switch" role="group" aria-label="XFeHelper 模式切换">
                             <button type="button" :class="{active: uiMode === 'lite'}" @click="setUiMode('lite')">Lite</button>
                             <button type="button" :class="{active: uiMode === 'omni'}" @click="setUiMode('omni')">Omni</button>
                         </div>

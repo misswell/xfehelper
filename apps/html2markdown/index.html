@@ -1,12 +1,14 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
 <head>
-    <title>Markdown编辑器（支持HTML转Markdown） - JsHelper</title>
+    <title>Markdown编辑器（支持HTML转Markdown） - XFeHelper</title>
     <meta charset="UTF-8">
+    <script type="text/javascript" src="../static/js/theme-boot.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="../static/img/favicon.ico">
     <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="../static/css/js-helper.css">
+    <link rel="stylesheet" href="../static/css/jh-theme.css">
     <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
 </head>
 <body class="jh-modern">
@@ -15,7 +17,7 @@
     <div class="panel panel-default" style="margin-bottom: 0px;">
         <div class="panel-heading">
             <h3 class="panel-title">
-                <a class="x-a-high"> JsHelper</a>：{{toolName[codeType]}}
+                <a class="x-a-high"> XFeHelper</a>：{{toolName[codeType]}}
                 <span class="x-xdemo" ref="demoLink1" @click="setDemo">{{codeType}}是什么？</span>
                 <span class="x-xdemo" ref="importLink" @click="importContent">导入{{codeType}}文件</span>
 

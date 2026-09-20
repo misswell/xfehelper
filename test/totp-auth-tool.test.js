@@ -40,7 +40,7 @@ describe('totp-auth tool', () => {
         expect(options).toContain("'uuid-gen', 'totp-auth'");
         expect(popup).toContain("'totp-auth': '2FA'");
         expect(popup).toContain('2fa totp otp authenticator');
-        expect(html).toContain('<title>2FA 动态口令 - JsHelper</title>');
+        expect(html).toContain('<title>2FA 动态口令 - XFeHelper</title>');
         expect(html).toContain('otpauth://totp/Issuer:account?secret=...');
         expect(html).toContain('本地保险箱口令');
         expect(html).toContain('账号密钥使用本地口令加密保存');

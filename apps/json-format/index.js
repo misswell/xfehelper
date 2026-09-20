@@ -1,5 +1,5 @@
 /**
- * JsHelper Json Format Tools
+ * XFeHelper Json Format Tools
  */
 
 import { buildRenderableTableViewData, canBuildTableViewData } from './table-utils.js';
@@ -558,33 +558,22 @@ new Vue({
                 }
                 jsonObj = parseWithBigInt(source);
             } catch (ex) {
-                // 兜底：仅当 BigInt 安全解析失败时，才尝试 eval 系列
+                // 兜底：MV3 扩展页 CSP 禁止 new Function，改用文本归一化的宽松解析
                 try {
-                    jsonObj = new Function("return " + source)();
+                    jsonObj = parseLooseJSValue(source);
                 } catch (exx) {
+                    this.errorMsg = exx.message;
+                    // 常见场景：Windows 路径等包含未转义反斜杠，JSON.parse 会报 Invalid escape / Unexpected token
                     try {
-                        jsonObj = new Function("return '" + source + "'")();
-                        if (typeof jsonObj === 'string') {
-                            try {
-                                jsonObj = parseWithBigInt(jsonObj);
-                            } catch (ie) {
-                                jsonObj = new Function("return " + jsonObj)();
-                            }
+                        const msg = String(this.errorMsg || '');
+                        if (
+                            (msg.includes('Invalid escape') || msg.includes('Unexpected token') || msg.includes('Bad escaped character')) &&
+                            source.includes('\\')
+                        ) {
+                            this.errorMsg +=
+                                '（提示：JSON 字符串中的反斜杠需要写成 \\\\。例如 Windows 路径应写为 "C:\\\\a\\\\b"；请贴出可复制的原始 JSON 文本以便确认）';
                         }
-                } catch (exxx) {
-                        this.errorMsg = exxx.message;
-                        // 常见场景：Windows 路径等包含未转义反斜杠，JSON.parse 会报 Invalid escape / Unexpected token
-                        try {
-                            const msg = String(this.errorMsg || '');
-                            if (
-                                (msg.includes('Invalid escape') || msg.includes('Unexpected token') || msg.includes('Bad escaped character')) &&
-                                source.includes('\\')
-                            ) {
-                                this.errorMsg +=
-                                    '（提示：JSON 字符串中的反斜杠需要写成 \\\\。例如 Windows 路径应写为 "C:\\\\a\\\\b"；请贴出可复制的原始 JSON 文本以便确认）';
-                            }
-                        } catch (_) {}
-                    }
+                    } catch (_) {}
                 }
             }
 
@@ -1476,4 +1465,17 @@ function parseWithBigInt(text) {
         }
         return value;
     });
+}
+
+// 宽松兜底解析：CSP 下不能用 new Function 求值 JS 对象字面量，
+// 统一交给 json-auto-utils 的文本归一化实现。
+function parseLooseJSValue(text) {
+    if (
+        typeof window !== 'undefined' &&
+        window.JHJsonAutoUtils &&
+        typeof window.JHJsonAutoUtils.parseLooseJSValue === 'function'
+    ) {
+        return window.JHJsonAutoUtils.parseLooseJSValue(text);
+    }
+    return parseWithBigInt(text);
 }

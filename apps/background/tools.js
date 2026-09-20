@@ -174,14 +174,6 @@ let toolMap = {
             text: '贷(还)款利率'
         }]
     },
-    'devtools': {
-        name: '工具开发平台',
-        tips: '以开发平台的思想，JsHelper支持用户进行本地开发，将自己的插件功能集成进工具市场',
-        menuConfig: [{
-            icon: 'DEV',
-            text: '工具开发平台'
-        }]
-    },
     'page-monkey': {
         name: '网页油猴工具',
         tips: '自行配置页面匹配规则、编写Hack脚本，实现网页Hack，如页面自动刷新、自动抢票等',
@@ -217,14 +209,6 @@ let toolMap = {
         menuConfig: [{
             icon: 'CLR',
             text: '页面取色工具'
-        }]
-    },
-    'naotu': {
-        name: '便捷思维导图',
-        tips: '轻量便捷，随想随用，支持自动保存、本地数据存储、批量数据导入导出、图片格式下载等',
-        menuConfig: [{
-            icon: 'MAP',
-            text: '便捷思维导图'
         }]
     },
     'grid-ruler': {
@@ -304,6 +288,15 @@ let toolMap = {
             icon: 'JWT',
             text: 'JWT 解码器'
         }]
+    },
+    'string-stat': {
+        name: '字符串长度统计',
+        tips: '统计字符串的多种长度口径（UTF-16、码点、字素、UTF-8/16 字节、显示宽度）与字符构成、段落/句子/行数',
+        menuConfig: [{
+            icon: 'LEN',
+            text: '字符串长度统计',
+            contexts: ['page', 'selection', 'editable']
+        }]
     }
 };
 
@@ -311,11 +304,9 @@ let toolMap = {
 if (navigator.userAgent.indexOf('Firefox') !== -1) {
     delete toolMap['color-picker'];
     delete toolMap['postman'];
-    delete toolMap['devtools'];
     delete toolMap['websocket'];
     delete toolMap['page-timing'];
     delete toolMap['grid-ruler'];
-    delete toolMap['naotu'];
     delete toolMap['screenshot'];
     delete toolMap['page-monkey'];
     delete toolMap['excel2json'];

@@ -1,0 +1,115 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+    <head>
+        <title>字符串长度统计 - XFeHelper</title>
+        <meta charset="UTF-8">
+        <script type="text/javascript" src="../static/js/theme-boot.js"></script>
+        <link rel="shortcut icon" href="../static/img/favicon.ico">
+        <link rel="stylesheet" href="index.css">
+        <link rel="stylesheet" href="../static/css/js-helper.css">
+        <link rel="stylesheet" href="../static/css/jh-theme.css">
+        <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
+    </head>
+    <body class="jh-modern">
+        <div class="wrapper jh-str-tool" id="pageContainer">
+            <div class="main-navbar">
+                <div class="navbar-brand">
+                    <a class="brand-link">
+                        <span class="brand-text">XFeHelper</span>
+                        <span class="brand-subtitle">字符串长度统计</span>
+                    </a>
+                </div>
+                <div class="navbar-actions jh-tool-actions">
+                    <a href="#" @click="openOptionsPage($event)" class="nav-item other-tools-link x-other-tools">
+                        <span>工具市场</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-body jh-str-panel">
+                    <div class="jh-page-tip">
+                        粘贴或输入任意文本，实时统计 <strong>多种长度口径</strong>（UTF-16 / 码点 / 字素 / 字节 / 显示宽度）与
+                        <strong>字符构成、文本结构</strong>，适合接口限长、数据库字段、字数校验等场景。
+                    </div>
+
+                    <div class="jh-str-layout">
+                        <section class="control-panel jh-str-input">
+                            <div class="jh-str-section-head">
+                                <div>
+                                    <h2>待统计内容</h2>
+                                    <p>支持中英混排、Emoji、国旗、组合字符与多行文本。</p>
+                                </div>
+                                <div class="jh-str-head-actions">
+                                    <button type="button" class="btn btn-default btn-sm" @click="fillExample">填入示例</button>
+                                    <button type="button" class="btn btn-default btn-sm" @click="clearAll">清空</button>
+                                </div>
+                            </div>
+                            <textarea
+                                id="strInput"
+                                class="form-control jh-str-textarea"
+                                v-model="inputText"
+                                spellcheck="false"
+                                placeholder="在这里输入或粘贴要统计的字符串……"></textarea>
+                            <div class="jh-str-input-foot">
+                                <span class="jh-str-live">
+                                    <i class="jh-str-dot"></i>
+                                    {{ hasInput ? '实时统计中' : '等待输入' }}
+                                </span>
+                                <span class="jh-str-cur">当前主长度：<strong>{{ stats.graphemes }}</strong> 可见字符 / {{ stats.utf8Bytes }} 字节</span>
+                            </div>
+                        </section>
+
+                        <section class="result-panel jh-str-summary">
+                            <div class="jh-str-section-head">
+                                <div>
+                                    <h2>概览</h2>
+                                    <p>关键指标一览，完整口径见下方分组。</p>
+                                </div>
+                                <button type="button" class="btn btn-default btn-sm" @click="copySummary" :disabled="!hasInput">复制结果</button>
+                            </div>
+                            <div class="jh-str-summary-grid">
+                                <div class="jh-str-metric jh-str-metric-key" v-for="item in summary" :key="item.key">
+                                    <div class="jh-str-metric-value">{{ item.value }}</div>
+                                    <div class="jh-str-metric-label">{{ item.label }}</div>
+                                </div>
+                            </div>
+                            <div v-if="!hasInput" class="jh-str-empty">
+                                <div class="jh-str-empty-mark">STRING STATS</div>
+                                <strong>输入内容后立即查看各类长度</strong>
+                                <p>点击「填入示例」可快速预览统计效果。</p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section
+                        class="tool-panel jh-str-group"
+                        v-for="group in visibleGroups"
+                        :key="group.id">
+                        <div class="jh-str-section-head">
+                            <div>
+                                <h2>{{ group.title }}</h2>
+                                <p>{{ group.desc }}</p>
+                            </div>
+                        </div>
+                        <div class="jh-str-cards">
+                            <div
+                                class="jh-str-card"
+                                v-for="item in group.items"
+                                :key="item.key"
+                                :title="item.hint">
+                                <div class="jh-str-card-value">{{ item.value }}</div>
+                                <div class="jh-str-card-label">{{ item.label }}</div>
+                                <div class="jh-str-card-hint">{{ item.hint }}</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <script src="../static/vendor/jquery/jquery-3.3.1.min.js"></script>
+        <script src="../static/js/utils.js"></script>
+        <script src="../static/js/tool-shell.js"></script>
+        <script type="module" src="index.js"></script>
+    </body>
+</html>

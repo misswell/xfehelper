@@ -40,10 +40,10 @@ describe('json-auto-utils', () => {
     });
 
     it('自动解码得到完整 JSON 时使用解码后的合法 JSON', () => {
-        const source = '%7B%22name%22%3A%22JsHelper%22%7D';
+        const source = '%7B%22name%22%3A%22XFeHelper%22%7D';
         const decoded = decodeURIComponent(source);
 
-        expect(utils.coerceDecodedJSONSource(source, decoded)).toBe('{"name":"JsHelper"}');
+        expect(utils.coerceDecodedJSONSource(source, decoded)).toBe('{"name":"XFeHelper"}');
     });
 
     it('支持顶层转义 JSON 的嵌套解析', () => {
@@ -117,11 +117,11 @@ describe('json-auto-utils', () => {
     });
 
     it('Issue #613: 自动格式化保留数字字符串 key 的输入顺序', () => {
-        const parsed = utils.parseJSONLike('{"2":"b","1":"a","name":"JsHelper"}');
+        const parsed = utils.parseJSONLike('{"2":"b","1":"a","name":"XFeHelper"}');
         const keys = Object.keys(parsed.value).map(utils.normalizePreservedKey);
 
         expect(keys).toEqual(['2', '1', 'name']);
-        expect(utils.safeStringify(parsed.value)).toBe('{"2":"b","1":"a","name":"JsHelper"}');
+        expect(utils.safeStringify(parsed.value)).toBe('{"2":"b","1":"a","name":"XFeHelper"}');
     });
 
     it('Issue #623/#624: JSON Pointer 中的数字字符串 key 前缀会被归一化', () => {
@@ -132,3 +132,37 @@ describe('json-auto-utils', () => {
         expect(utils.normalizePreservedJsonPointer('/' + internalKey + '/name')).toBe('/2/name');
     });
 });
+
+describe('json-auto-utils parseLooseJSValue (CSP 安全的宽松兜底)', () => {
+    it('解析带 JS 特有字面量的对象字面量', () => {
+        expect(utils.parseLooseJSValue('{a: undefined, b: NaN, c: Infinity, d: -Infinity}'))
+            .toEqual({ a: null, b: null, c: null, d: null });
+    });
+
+    it('解析十六进制数字与块注释', () => {
+        expect(utils.parseLooseJSValue('{a: 0x10, /* note */ b: 2}')).toEqual({ a: 16, b: 2 });
+    });
+
+    it('解析尾逗号与单引号 key', () => {
+        expect(utils.parseLooseJSValue("{'a': 1, b: [1, 2, 3,],}")).toEqual({ a: 1, b: [1, 2, 3] });
+    });
+
+    it('仍然优先按标准/宽松 JSON 解析', () => {
+        expect(utils.parseLooseJSValue('{"id":1234567890123456789}').id).toBe(BigInt('1234567890123456789'));
+    });
+
+    it('解析裸字符串字面量', () => {
+        expect(utils.parseLooseJSValue("'hello'")).toBe('hello');
+    });
+
+    it('无法解析时抛出语法错误而不是 CSP 报错', () => {
+        expect(() => utils.parseLooseJSValue('not a value @@ !!')).toThrow(SyntaxError);
+    });
+
+    it('parseJSONLike 使用同一套兜底解析', () => {
+        const parsed = utils.parseJSONLike('{a: undefined, b: 0x2A,}');
+        expect(parsed).not.toBeNull();
+        expect(parsed.value).toEqual({ a: null, b: 42 });
+    });
+});
+

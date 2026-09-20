@@ -1,11 +1,11 @@
 /**
- * JsHelper Page Color Picker Tools
+ * XFeHelper Page Color Picker Tools
  */
 
 window.colorpickerContentScript = function () {
 
 
-    let JsHelper = window.JsHelper || {};
+    let XFeHelper = window.JsHelper || {};
 
     JsHelper.elemTool = {
         elm: function (nodeType, attributes, addchilds, appnedTo) {

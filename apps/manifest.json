@@ -1,9 +1,9 @@
 {
-  "name": "JsHelper 前端开发工具箱",
-  "short_name": "JsHelper",
-  "version": "2026.9.13",
+  "name": "XFeHelper 前端开发工具箱",
+  "short_name": "XFeHelper",
+  "version": "2026.9.20",
   "manifest_version": 3,
-  "description": "30+款前端开发工具：JSON格式化、编解码、JWT、二维码、代码美化、正则、时间戳、UUID、图表、Excel转换等，全部功能默认启用，开箱即用。",
+  "description": "面向前端开发者的本地工具箱：JSON 处理、编码解码、代码美化、页面调试等 30 余款离线工具，开箱即用。",
   "icons": {
     "16": "static/img/icon-16.png",
     "48": "static/img/icon-48.png",
@@ -11,7 +11,7 @@
   },
   "action": {
     "default_icon": "static/img/icon-16.png",
-    "default_title": "JsHelper 前端开发工具箱",
+    "default_title": "XFeHelper 前端开发工具箱",
     "default_popup": "popup/index.html"
   },
   "background": {

@@ -1,5 +1,5 @@
 /**
- * JsHelper 工具页外壳
+ * XFeHelper 工具页外壳
  *
  * 为所有工具页面提供统一的外壳行为：
  *  1. 工具标识：body[data-tool] 与 jh-tool--<slug>，供设计系统做按工具的布局微调；
@@ -325,18 +325,18 @@
     function getFallbackTitle() {
         let title = (document.title || '').trim();
         return title
-            .replace(/^JsHelper\s*[-|｜:：]\s*/i, '')
-            .replace(/\s*[-|｜:：]\s*JsHelper$/i, '')
-            .replace(/^JsHelper/i, '')
+            .replace(/^XFeHelper\s*[-|｜:：]\s*/i, '')
+            .replace(/\s*[-|｜:：]\s*XFeHelper$/i, '')
+            .replace(/^XFeHelper/i, '')
             .trim();
     }
 
     /**
-     * 品牌位重建：统一为 JsHelper 字标，点击进入工具市场。
+     * 品牌位重建：统一为 XFeHelper 字标，点击进入工具市场。
      */
     function renderBrand(brandLink) {
         brandLink.classList.add('jh-brand');
-        brandLink.setAttribute('aria-label', 'JsHelper 工具市场');
+        brandLink.setAttribute('aria-label', 'XFeHelper 工具市场');
         if (!brandLink.getAttribute('href')) {
             brandLink.setAttribute('href', '../options/index.html');
         }
@@ -344,11 +344,11 @@
         const mark = document.createElement('span');
         mark.className = 'jh-brand-mark';
         mark.setAttribute('aria-hidden', 'true');
-        mark.textContent = 'Js';
+        mark.textContent = 'XF';
 
         const name = document.createElement('span');
         name.className = 'jh-brand-name';
-        name.textContent = 'JsHelper';
+        name.textContent = 'XFeHelper';
 
         while (brandLink.firstChild) {
             brandLink.removeChild(brandLink.firstChild);

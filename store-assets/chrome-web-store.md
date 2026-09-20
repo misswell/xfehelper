@@ -1,24 +1,67 @@
-# JsHelper Chrome Web Store 发布资料
+# XFeHelper Chrome Web Store 发布资料
 
-这份资料对应当前构建包 `output-chrome/xjshelper.zip`。在 Chrome Web Store 开发者信息中心创建或编辑商品后，切换到“隐私权规范”标签页，逐项粘贴下面的说明，最后点击“保存草稿”。
+这份资料对应当前构建包 `output-chrome/xfehelper.zip`。在 Chrome Web Store 开发者信息中心创建或编辑商品后，切换到“隐私权规范”标签页，逐项粘贴下面的说明，最后点击“保存草稿”。
 
 ## 商品信息
 
-- 名称：`JsHelper`
+- 名称：`XFeHelper`
 - 语言：`简体中文`
 - 类别：`开发者工具`
 - 图标：[../apps/static/img/fe-128.png](../apps/static/img/fe-128.png)
 - 截图：
-  - [screenshots/xjshelper-console-omni.png](screenshots/xjshelper-console-omni.png)
-  - [screenshots/xjshelper-json-format.png](screenshots/xjshelper-json-format.png)
+  - [screenshots/xfehelper-console-omni.png](screenshots/xfehelper-console-omni.png)
+  - [screenshots/xfehelper-json-format.png](screenshots/xfehelper-json-format.png)
 
-详细说明：
+详细说明（简体中文，商品主语言）：
 
-> JsHelper 是面向前端开发者的本地工具箱，提供 JSON 格式化与对比、编码解码、二维码、代码美化、正则、时间戳、UUID、图表、Excel 转换、网页调试和自定义工具等功能。所有内置工具随扩展提供，默认启用，离线即可使用。
+> XFeHelper 是一款面向前端开发者的浏览器工具箱。所有功能随扩展内置并在本地运行，安装后离线即可使用，帮你把日常开发里反复出现的琐事一次解决。
+>
+> 主要功能：
+> • 数据格式化：JSON 查看、编辑、排序与对比
+> • 编码与解码：Base64、URL、Unicode 及常见哈希
+> • 生成与转换：二维码、UUID、时间戳、Excel 转 JSON、Mock 数据
+> • 代码助手：HTML/CSS/JS/SQL 美化与压缩、正则表达式测试
+> • 解析工具：JWT 解码、图表制作、图片转 Base64
+> • 网页与页面：取色器、油猴脚本、页面调试、便签
+>
+> 特点：
+> • 全部功能默认启用，开箱即用
+> • 输入内容只在浏览器本地处理，不上传任何数据
+> • 支持导入或编写自定义工具，按自己的习惯扩展
+
+简短说明（简体中文，132 字符以内）：
+
+> 面向前端开发者的本地工具箱：JSON 处理、编码解码、代码美化、页面调试等 30 余款离线工具，开箱即用。
+
+详细说明（English，如商店添加了英文语言）：
+
+> XFeHelper is a browser toolbox for front-end developers. Every feature ships with the extension and runs locally, so you can use it offline and keep your data in your own browser.
+>
+> Highlights:
+> • JSON: view, edit, sort and diff
+> • Encode and decode: Base64, URL, Unicode and common hashes
+> • Generate and convert: QR code, UUID, timestamp, Excel to JSON, mock data
+> • Code: beautify or minify HTML/CSS/JS/SQL, test regular expressions
+> • Inspect: JWT decoder, chart maker, image to Base64
+> • Pages: color picker, user scripts, sticky notes
+>
+> All features are enabled out of the box, and you can import or write your own tools to extend it.
+
+简短说明（English，132 字符以内）：
+
+> A local toolbox for front-end developers: JSON, encoding, code and page utilities — 30+ offline features, ready out of the box.
 
 单一用途说明：
 
-> JsHelper 是一款面向前端开发者的离线工具箱，用于在浏览器中完成 JSON、编码解码、二维码、代码处理、页面调试和开发效率工具操作。所有内置工具服务于前端开发与网页调试这一单一用途，不用于广告、跟踪或收集用户浏览数据。
+> XFeHelper 的单一用途是帮助开发者和测试人员在浏览器中完成日常开发辅助任务：查看与转换数据格式、处理代码、调试页面。所有内置功能都围绕这一用途设计，不用于广告、跟踪或收集用户浏览数据。
+
+### 2026-09-16 被拒原因与本次修改（Yellow Argon：产品说明关键词过多）
+
+上一次草稿的说明形如“>5 tools = JSON formatting, …, JSON formatting and comparison, …”，同一批关键词被罗列两遍，被判定为关键词堆砌。本次已整体重写，注意：
+
+- 不要再用“>N tools = 关键词1, 关键词2, …”这类逗号罗列格式。
+- 每个功能词在整段说明里只出现一次，中英文两个语言版本各自独立，不叠加。
+- 说明保持自然语句加少量分组列表，不出现与产品无关的热词（如 best、top、热门等）。
 
 ## 权限说明
 
@@ -81,7 +124,7 @@
 
 ## 发布前检查
 
-1. 上传 `output-chrome/xjshelper.zip`，不要上传源码目录。
+1. 上传 `output-chrome/xfehelper.zip`，不要上传源码目录。
 2. 确认商品图标使用 128×128 的 `apps/static/img/fe-128.png`。
 3. 上传至少一张 1280×800 截图；当前资料已准备两张。
 4. 选择简体中文和“开发者工具”。

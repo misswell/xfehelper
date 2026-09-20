@@ -1,4 +1,4 @@
-/* JsHelper tool surface baseline. Scoped by body.jh-modern. */
+/* XFeHelper tool surface baseline. Scoped by body.jh-modern. */
 body.jh-modern {
     --jh-page-pad: 8px;
     --jh-page-gap: 6px;
@@ -1607,7 +1607,7 @@ body.jh-modern img[alt="loading"] {
 }
 
 /*
- * JsHelper visual system v2
+ * XFeHelper visual system v2
  * Shared by every jh-modern tool page. The UUID workbench established the
  * language; this layer brings the same ink-and-volt system to legacy tools
  * without changing their DOM contracts or behaviour.
@@ -3730,36 +3730,13 @@ html body.jh-tool--loan-rate #containerPayback thead th {
     color: var(--jh-text) !important;
 }
 
-/* Mind-map archive and notes are document managers; give their empty states
- * a clear reading column and make the navigation rail feel intentional. */
-html body.jh-tool--naotu .naotu-shell,
+/* Notes is a document manager; give its empty state a clear reading column and
+ * make the navigation rail feel intentional. */
 html body.jh-tool--sticky-notes .x-wrapper {
     border-color: var(--jh-line) !important;
     border-radius: 20px !important;
     background: var(--jh-panel) !important;
     box-shadow: var(--jh-shadow) !important;
-}
-
-html body.jh-tool--naotu .naotu-shell {
-    padding: 18px !important;
-}
-
-html body.jh-tool--naotu .naotu-hero {
-    padding: 18px !important;
-    border-radius: 16px !important;
-    background: var(--jh-surface-soft) !important;
-}
-
-html body.jh-tool--naotu .my-naotu-list .mm-tips {
-    border-color: var(--jh-line) !important;
-    background: var(--jh-surface-soft) !important;
-    color: var(--jh-text) !important;
-}
-
-html body.jh-tool--naotu .my-naotu-list table {
-    overflow: hidden;
-    border-color: var(--jh-line) !important;
-    border-radius: 14px;
 }
 
 html body.jh-tool--sticky-notes .x-wrapper {

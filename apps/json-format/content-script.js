@@ -1,5 +1,5 @@
 /**
- * Json Page Automatic Format Via JsHelper
+ * Json Page Automatic Format Via XFeHelper
  */
 
 // Popup wakeup may re-inject this script into an already formatted page.
@@ -689,7 +689,7 @@ window.JsonAutoFormat = (() => {
             '<div id="jfToolbar" class="x-toolbar jh-json-viewbar" style="display:none">' +
             '    <div class="jh-viewbar-brand">' +
             '        <a class="x-a-title jh-viewbar-logo">' +
-            '            <img src="' + chrome.runtime.getURL('static/img/icon-16.png') + '" alt="JsHelper"/><span>JsHelper</span></a>' +
+            '            <img src="' + chrome.runtime.getURL('static/img/icon-16.png') + '" alt="XFeHelper"/><span>XFeHelper</span></a>' +
             '        <span class="jh-viewbar-title-divider" aria-hidden="true">｜</span>' +
             '        <span class="x-b-title jh-viewbar-title">JSON 格式化</span>' +
             '    </div>' +
@@ -1382,7 +1382,7 @@ window.JsonAutoFormat = (() => {
             if (formatOptions['MAX_JSON_KEYS_NUMBER']) {
                 let keysCount = _getAllKeysCount(jsonObj);
                 if (keysCount > formatOptions['MAX_JSON_KEYS_NUMBER']) {
-                    let msg = '当前JSON共 <b style="color:red">' + keysCount + '</b> 个Key，大于预设值' + formatOptions['MAX_JSON_KEYS_NUMBER'] + '，已取消自动格式化；可在JsHelper设置页的「JSON 自动格式化 Key 数上限」中调整此配置！';
+                    let msg = '当前JSON共 <b style="color:red">' + keysCount + '</b> 个Key，大于预设值' + formatOptions['MAX_JSON_KEYS_NUMBER'] + '，已取消自动格式化；可在XFeHelper设置页的「JSON 自动格式化 Key 数上限」中调整此配置！';
                     return toast(msg);
                 }
             }

@@ -1185,9 +1185,21 @@ var RegExpTools = (function () {
     var TAG_NOT_MATCHED = 'i';
     var TR_ID_PREFIX = 'tr_' + ID_PREFIX;
 
+    // MV3 扩展页 CSP 禁止 new Function，这里按正则字面量直接构造 RegExp。
     var _getRegExp = function (regTxt) {
+        var text = String(regTxt == null ? '' : regTxt).trim();
+        if (!text) {
+            return null;
+        }
         try {
-            return new Function('return ' + regTxt)();
+            var lastSlash = text.lastIndexOf('/');
+            if (text.charAt(0) === '/' && lastSlash > 0) {
+                var flags = text.slice(lastSlash + 1);
+                if (/^[dgimsuvy]*$/.test(flags)) {
+                    return new RegExp(text.slice(1, lastSlash), flags);
+                }
+            }
+            return new RegExp(text);
         } catch (e) {
             return null;
         }
@@ -1895,9 +1907,21 @@ var RegExpTools = (function () {
     var TAG_NOT_MATCHED = 'i';
     var TR_ID_PREFIX = 'tr_' + ID_PREFIX;
 
+    // MV3 扩展页 CSP 禁止 new Function，这里按正则字面量直接构造 RegExp。
     var _getRegExp = function (regTxt) {
+        var text = String(regTxt == null ? '' : regTxt).trim();
+        if (!text) {
+            return null;
+        }
         try {
-            return new Function('return ' + regTxt)();
+            var lastSlash = text.lastIndexOf('/');
+            if (text.charAt(0) === '/' && lastSlash > 0) {
+                var flags = text.slice(lastSlash + 1);
+                if (/^[dgimsuvy]*$/.test(flags)) {
+                    return new RegExp(text.slice(1, lastSlash), flags);
+                }
+            }
+            return new RegExp(text);
         } catch (e) {
             return null;
         }

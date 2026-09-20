@@ -45,7 +45,7 @@ describe('jwt tool registration', () => {
         expect(popup).toContain('jwt json web token bearer');
         expect(options).toContain("'jwt': 'JWT'");
         expect(options).toContain("'trans-color', 'jwt']");
-        expect(html).toContain('<title>JWT 解码器 - JsHelper</title>');
+        expect(html).toContain('<title>JWT 解码器 - XFeHelper</title>');
         expect(html).toContain('<script src="jwt-core.js"></script>');
         expect(html).toContain('data-default-theme="dark"');
         expect(js).toContain('window.JHJwtCore');

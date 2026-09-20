@@ -18,6 +18,7 @@ describe('json-format settings regression guards', () => {
         expect(source).toContain('JSON_FORMAT_COMPACT_MODE: true');
         expect(source).toContain("JH_UI_MODE: 'lite'");
         expect(source).toContain("JSON_FORMAT_UI_MODE: 'lite'");
+        expect(source).toContain("JH_THEME: 'classic'");
         expect(source).toContain("JSON_FORMAT_EXCLUDED_ORIGINS: ''");
         expect(source).toContain("const migrated = String(result.JH_JSONFORMAT_DEFAULTS_MIGRATED) === 'true';");
         expect(source).toContain('if (Array.isArray(params)) {');
@@ -26,7 +27,7 @@ describe('json-format settings regression guards', () => {
         expect(source).toContain("storageQuery = ['JH_JSONFORMAT_DEFAULTS_MIGRATED', 'JH_JSONFORMAT_FIX_ENCODING_RESTORED', params];");
         expect(source).toContain('JH_JSONFORMAT_FIX_ENCODING_RESTORED: false');
         expect(source).toContain("storageQuery[key] = defaultOptions.hasOwnProperty(key) ? defaultOptions[key] : params[key];");
-        expect(source).toContain("const stringOptions = ['JH_UI_MODE', 'JSON_FORMAT_UI_MODE'];");
+        expect(source).toContain("const stringOptions = ['JH_UI_MODE', 'JSON_FORMAT_UI_MODE', 'JH_THEME'];");
         expect(source).toContain("const rawStringOptions = ['JSON_FORMAT_EXCLUDED_ORIGINS'];");
         expect(source).toContain("} else if (rawStringOptions.includes(key)) {");
         expect(source).toContain("const fixEncodingRestored = String(result.JH_JSONFORMAT_FIX_ENCODING_RESTORED) === 'true';");
@@ -397,7 +398,7 @@ describe('json-format settings regression guards', () => {
         const optionsHtml = readSource('apps/options/index.html');
         const optionsSource = readSource('apps/options/index.js');
 
-        expect(popupHtml).toContain('JsHelper 模式切换');
+        expect(popupHtml).toContain('XFeHelper 模式切换');
         expect(popupHtml).toContain("@click=\"setUiMode('lite')\"");
         expect(popupHtml).toContain("@click=\"setUiMode('omni')\"");
         expect(popupHtml).toContain("v-if=\"uiMode !== 'lite'\" class=\"jh-search\"");
@@ -411,7 +412,7 @@ describe('json-format settings regression guards', () => {
         expect(jsonSource).toContain("let JSON_FORMAT_UI_MODE = 'JSON_FORMAT_UI_MODE';");
         expect(jsonSource).toContain("chrome.storage.local.get([JSON_FORMAT_UI_MODE, JH_UI_MODE]");
         expect(jsonSource).toContain("[JSON_FORMAT_UI_MODE]: this.uiMode");
-        expect(optionsHtml).toContain('JsHelper 模式');
+        expect(optionsHtml).toContain('XFeHelper 模式');
         expect(optionsHtml).toContain("id=\"JH_UI_MODE_LITE\"");
         expect(optionsHtml).toContain("id=\"JH_UI_MODE_OMNI\"");
         expect(optionsSource).toContain("const JH_OPTIONS_UI_MODE = 'JH_OPTIONS_UI_MODE';");

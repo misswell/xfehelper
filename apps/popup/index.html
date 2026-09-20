@@ -1,10 +1,12 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
     <head>
-        <title>JsHelper</title>
+        <title>XFeHelper</title>
         <meta charset="utf-8">
+        <script type="text/javascript" src="../static/js/theme-boot.js"></script>
         <script type="text/javascript" src="theme-boot.js"></script>
         <link rel="stylesheet" href="index.css" />
+        <link rel="stylesheet" href="../static/css/jh-theme.css">
         <script type="text/javascript" src="../static/vendor/vue/vue.js"></script>
     </head>
     <body data-default-theme="dark">
@@ -13,12 +15,12 @@
                 <div class="jh-brand">
                     <img class="jh-brand-mark" src="../static/img/icon-48.png" alt="" aria-hidden="true" />
                     <div class="jh-brand-copy">
-                        <strong>JsHelper</strong>
+                        <strong>XFeHelper</strong>
                         <span>v{{ manifest.version || '-' }}</span>
                     </div>
                 </div>
                 <div class="jh-header-meta">
-                    <div class="jh-mode-switch" role="group" aria-label="JsHelper 模式切换">
+                    <div class="jh-mode-switch" role="group" aria-label="XFeHelper 模式切换">
                         <button type="button" class="jh-mode-pill" :class="{ 'is-active': uiMode === 'lite' }" @click="setUiMode('lite')">Lite</button>
                         <button type="button" class="jh-mode-pill" :class="{ 'is-active': uiMode === 'omni' }" @click="setUiMode('omni')">Omni</button>
                     </div>
@@ -35,7 +37,7 @@
                     placeholder="搜索工具、命令或用途"
                     autocomplete="off"
                     spellcheck="false"
-                    aria-label="搜索 JsHelper 工具"
+                    aria-label="搜索 XFeHelper 工具"
                     @input="syncActiveTool"
                 />
                 <kbd>/</kbd>
@@ -55,7 +57,7 @@
                 <button type="button" class="jh-primary-button" @click="openOptionsPage">打开工具库</button>
             </div>
 
-            <main v-else class="jh-command-list" role="listbox" aria-label="JsHelper工具列表">
+            <main v-else class="jh-command-list" role="listbox" aria-label="XFeHelper工具列表">
                 <div v-if="flatVisibleTools.length === 0" class="jh-empty -compact">
                     <strong>没有匹配的工具</strong>
                     <p>换一个关键词，或者去工具库查看完整列表。</p>
@@ -93,7 +95,7 @@
 
             <footer class="jh-footer">
                 <span>{{ uiMode === 'lite' ? 'Enter 打开' : '↑↓ 选择 · Enter 打开' }}</span>
-                <nav aria-label="JsHelper快捷操作">
+                <nav aria-label="XFeHelper快捷操作">
                     <button type="button" @click="openOptionsPage">{{ uiMode === 'lite' ? '更多' : '工具库' }}</button>
                     <button type="button" @click="openOptionsPage">设置</button>
                     <a href="https://github.com/misswell/xfehelper/issues" @click="openUrl($event)" target="_blank">反馈</a>

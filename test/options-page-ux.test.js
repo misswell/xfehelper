@@ -44,7 +44,7 @@ describe('options page UX policy', () => {
         const optionsCss = readSource('apps/options/index.css');
         const optionsSource = readSource('apps/options/index.js');
 
-        expect(optionsHtml).toContain('<title>JsHelper 控制台</title>');
+        expect(optionsHtml).toContain('<title>XFeHelper 控制台</title>');
         expect(optionsHtml).toContain("{{ uiMode === 'lite' ? 'Lite 控制台' : '开发者工具控制台' }}");
         expect(optionsHtml).toContain("['jh-workspace-grid', uiMode === 'lite' ? 'is-lite' : 'is-omni']");
         expect(optionsHtml).toContain('class="jh-context-rail" v-if="uiMode === \'omni\'"');
@@ -188,6 +188,21 @@ describe('options page UX policy', () => {
         expect(optionsSource).toContain("thing: 'save-jsonformat-options'");
         expect(optionsSource).toContain('await this.saveJsonFormatSettings();');
         expect(optionsCss).toContain('.setting-number-control');
-        expect(contentScript).toContain('JsHelper设置页的「JSON 自动格式化 Key 数上限」');
+        expect(contentScript).toContain('XFeHelper设置页的「JSON 自动格式化 Key 数上限」');
+    });
+
+    it('never gives layout rows a control fill, which clipped text at the rounded corners', () => {
+        const optionsCss = readSource('apps/options/index.css');
+        // 找到铺「控件底色」的那组选择器：同时含 .jh-toolbar 与 .jh-search-box
+        const group = sourceBetween(optionsCss, '.jh-toolbar,\n.jh-search-box', '}');
+
+        expect(group).toContain('.jh-select');
+        expect(group).toContain('background: var(--jh-surface-soft) !important;');
+
+        // 这三个是纯布局行：基础样式里本就没有底色和边框。套上圆角底色后，
+        // 标题行的文字会被 13px 圆角切掉，数字控件会和内部白底输入框叠成双层。
+        ['.jh-section-head', '.setting-number-control', '.setting-action-row'].forEach(selector => {
+            expect(group, selector).not.toContain(selector);
+        });
     });
 });

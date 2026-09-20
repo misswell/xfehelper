@@ -1,5 +1,5 @@
 /**
- * JsHelper 后台 Service Worker
+ * XFeHelper 后台 Service Worker
  */
 
 
@@ -120,7 +120,7 @@ let BgPageInstance = (function () {
 
     let _notifyToolOpenFailure = function (tool, error) {
         let message = `打开「${tool || '工具'}」失败：${(error && error.message) || error || '请重新点击插件图标后再试'}`;
-        console.error('[JsHelper] DynamicToolRunner failed:', message, error);
+        console.error('[XFeHelper] DynamicToolRunner failed:', message, error);
         notifyText({
             title: '工具打开失败',
             message,
@@ -194,7 +194,7 @@ let BgPageInstance = (function () {
                     });
                 }
             });
-            // 其他开发者自定义工具脚本注入（工具开发平台）
+            // 从工具市场动态安装的 _devTool 工具脚本注入
             let list = Object.keys(tools).filter(tool => tools[tool]._devTool);
 
             // 注入js脚本
@@ -457,7 +457,7 @@ let BgPageInstance = (function () {
             let actionTxt;
             switch (action) {
                 case 'install':
-                    actionTxt = '工具已「安装」成功，并已添加到弹出下拉列表，点击JsHelper图标可正常使用！';
+                    actionTxt = '工具已「安装」成功，并已添加到弹出下拉列表，点击XFeHelper图标可正常使用！';
                     break;
                 case 'offload':
                     actionTxt = '工具已「卸载」成功，并已从弹出下拉列表中移除！';
@@ -821,7 +821,7 @@ let BgPageInstance = (function () {
 
     let _notifyExtensionUpdateDeferred = function () {
         notifyText({
-            title: 'JsHelper 更新',
+            title: 'XFeHelper 更新',
             message: '已发现新版本。为避免关闭正在使用的工具页，请到插件设置页手动点击“立即更新”。',
             autoClose: 8000
         });
@@ -829,7 +829,7 @@ let BgPageInstance = (function () {
 
     let _applyExtensionUpdate = function () {
         notifyText({
-            title: 'JsHelper 更新',
+            title: 'XFeHelper 更新',
             message: '已发现新版本，正在应用更新...',
             autoClose: 3000
         });
@@ -994,6 +994,7 @@ let BgPageInstance = (function () {
             JSON_FORMAT_COMPACT_MODE: true,
             JH_UI_MODE: 'lite',
             JSON_FORMAT_UI_MODE: 'lite',
+            JH_THEME: 'classic',
             JSON_FORMAT_EXCLUDED_ORIGINS: '',
             MAX_JSON_KEYS_NUMBER: 10000,
             JSON_FORMAT_THEME: 0,
@@ -1001,7 +1002,7 @@ let BgPageInstance = (function () {
             ALWAYS_DARK_MODE: false
         };
         const numberOptions = ['MAX_JSON_KEYS_NUMBER', 'JSON_FORMAT_THEME'];
-        const stringOptions = ['JH_UI_MODE', 'JSON_FORMAT_UI_MODE'];
+        const stringOptions = ['JH_UI_MODE', 'JSON_FORMAT_UI_MODE', 'JH_THEME'];
         const rawStringOptions = ['JSON_FORMAT_EXCLUDED_ORIGINS'];
 
         let storageQuery;

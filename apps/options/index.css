@@ -254,7 +254,6 @@ html.dark-mode .jh-sidebar {
     font-size: 12px;
 }
 
-.jh-version-card,
 .jh-side-section,
 .jh-recommendations,
 .jh-tools-panel,
@@ -265,12 +264,10 @@ html.dark-mode .jh-sidebar {
     box-shadow: 0 10px 30px rgba(32, 48, 79, 0.06);
 }
 
-html[dark-mode="on"] .jh-version-card,
 html[dark-mode="on"] .jh-side-section,
 html[dark-mode="on"] .jh-recommendations,
 html[dark-mode="on"] .jh-tools-panel,
 html[dark-mode="on"] .settings-dialog,
-html.dark-mode .jh-version-card,
 html.dark-mode .jh-side-section,
 html.dark-mode .jh-recommendations,
 html.dark-mode .jh-tools-panel,
@@ -278,14 +275,6 @@ html.dark-mode .settings-dialog {
     box-shadow: 0 10px 30px rgba(2, 8, 23, 0.18);
 }
 
-.jh-version-card {
-    display: grid;
-    gap: 12px;
-    padding: 14px;
-}
-
-.jh-version-top,
-.jh-version-state,
 .jh-section-head,
 .jh-table-head,
 .tool-meta,
@@ -300,46 +289,11 @@ html.dark-mode .settings-dialog {
     gap: 12px;
 }
 
-.jh-version-top span,
-.jh-version-state,
 .jh-side-section h2,
 .jh-table-head span,
 .tool-meta,
 .jh-page-footer {
     font-size: 12px;
-}
-
-.jh-version-top strong {
-    color: var(--jh-accent-dark);
-    font-size: 16px;
-}
-
-.jh-version-state {
-    justify-content: flex-start;
-    min-height: 28px;
-    color: var(--jh-muted);
-}
-
-.jh-version-state button {
-    height: 28px;
-    padding: 0 10px;
-    border-radius: var(--jh-radius);
-    color: #ffffff;
-    background: var(--jh-accent);
-    cursor: pointer;
-}
-
-.jh-state-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--jh-green);
-    box-shadow: 0 0 0 4px var(--jh-green-soft);
-}
-
-.jh-state-dot.-muted {
-    background: var(--jh-subtle);
-    box-shadow: 0 0 0 4px var(--jh-line-soft);
 }
 
 .jh-side-actions {
@@ -823,14 +777,50 @@ html.dark-mode .jh-side-actions .jh-side-action {
     min-width: 0;
 }
 
+/* 标题行自己不开 overflow，交给下面的两种形态各自截断：
+   这样可点击态的 focus 光环不会被裁掉 */
 .tool-info h3 {
     margin: 0 0 7px;
-    overflow: hidden;
     color: var(--jh-text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
     font-size: 16px;
     line-height: 22px;
+}
+
+/* 未安装工具：纯文本标题 */
+.tool-info h3 .tool-title-plain {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 工具标题 = 打开该工具（已安装的工具才有页面可打开） */
+.tool-info h3 .tool-title-button {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--jh-motion);
+    cursor: pointer;
+}
+
+.tool-info h3 .tool-title-button:hover {
+    color: var(--jh-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.tool-info h3 .tool-title-button:active {
+    color: var(--jh-accent-dark);
 }
 
 .tool-desc {
@@ -1370,6 +1360,27 @@ html.dark-mode .jh-side-actions .jh-side-action {
     font-weight: 760;
 }
 
+/* 主题选择只有两个选项，避免第三列留白 */
+.setting-radio-group--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 主题色板预览：底色 / 强调色 / 主按钮 */
+.theme-preview {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.theme-preview i {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
 .setting-radio-card {
     position: relative;
     min-height: 98px;
@@ -1553,6 +1564,7 @@ html.dark-mode .jh-side-actions .jh-side-action {
 .close-btn:focus-visible,
 .a-btn:focus-visible,
 .jh-clear-filter:focus-visible,
+.tool-title-button:focus-visible,
 .jh-empty-state button:focus-visible,
 .setting-info-row:focus-within {
     outline: 0;
@@ -1859,7 +1871,6 @@ html[dark-mode="on"] .jh-console {
     color: #172315 !important;
 }
 
-.jh-version-card,
 .jh-side-action,
 .jh-side-section,
 .jh-tools-panel,
@@ -1876,7 +1887,6 @@ html[dark-mode="on"] .jh-console {
     color: var(--jh-text) !important;
 }
 
-.jh-version-card,
 .jh-side-action,
 .jh-side-section,
 .jh-tools-panel,
@@ -1886,7 +1896,6 @@ html[dark-mode="on"] .jh-console {
     padding: 16px !important;
 }
 
-.jh-version-state,
 .jh-action-copy small,
 .jh-action-meta,
 .jh-side-section button,
@@ -1931,13 +1940,14 @@ html[dark-mode="on"] .jh-console {
     gap: 20px !important;
 }
 
+/* 只给真正的控件铺底色。.jh-section-head / .setting-number-control /
+ * .setting-action-row 在各自的基础样式里都是纯布局行（无底色、无边框），
+ * 被并进这一组后会凭空多出一层圆角底色：标题行没有内边距，13px 圆角
+ * 直接把文字切掉；数字控件的底色又和内部白底输入框叠成双层。 */
 .jh-toolbar,
 .jh-search-box,
 .jh-select,
-.setting-number-control,
-.setting-action-row,
-.setting-permission-summary,
-.jh-section-head {
+.setting-permission-summary {
     border-color: var(--jh-line) !important;
     border-radius: 13px !important;
     background: var(--jh-surface-soft) !important;
@@ -1950,7 +1960,7 @@ html[dark-mode="on"] .jh-console {
 
 .jh-search-box:focus-within,
 .jh-select:focus,
-.setting-number-control:focus-within {
+.setting-number-control input:focus {
     border-color: var(--jh-accent) !important;
     box-shadow: 0 0 0 3px var(--jh-accent-soft) !important;
 }
@@ -2128,5 +2138,63 @@ html.dark-mode body {
     .jh-console *::after {
         animation-duration: 1ms !important;
         transition-duration: 1ms !important;
+    }
+}
+
+/* ============================================================================
+ * 已安装工具：拖拽排序
+ * 只在「已安装」视图、无搜索/分类筛选、且非名称排序时开放（见 canReorderTools），
+ * 此时列表正好等于全部已安装工具，落点位置没有歧义。
+ * ========================================================================== */
+.tool-card.is-reorderable {
+    position: relative;
+    padding-left: 32px;
+    cursor: grab;
+}
+
+.tool-card.is-reorderable:active {
+    cursor: grabbing;
+}
+
+/* 抓手用点阵画，避免额外图标字体；平时低透明度做提示，hover 才满色 */
+.tool-drag-handle {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    width: 12px;
+    height: 18px;
+    transform: translateY(-50%);
+    background-image: radial-gradient(circle, var(--jh-subtle) 1.4px, transparent 1.5px);
+    background-size: 6px 6px;
+    opacity: 0.55;
+    transition: opacity var(--jh-motion);
+}
+
+.tool-card.is-reorderable:hover .tool-drag-handle,
+.tool-card.is-reorderable:focus-within .tool-drag-handle {
+    opacity: 1;
+}
+
+.tool-card.is-dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+}
+
+/* 落点提示画在卡片左侧的空隙里：既有 hover 高亮用了 !important，
+ * 用插入条就不会和它互相覆盖。 */
+.tools-container .tool-card.is-drop-target::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: -5px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--jh-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-drag-handle {
+        transition: none;
     }
 }

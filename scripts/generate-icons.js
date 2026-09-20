@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate JsHelper brand icons without external dependencies.
+ * Generate XFeHelper brand icons without external dependencies.
  * Design: dark rounded tile + emerald terminal prompt glyph (">_"),
  * rendered with signed-distance fields and 4x supersampling.
  */

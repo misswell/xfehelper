@@ -1,5 +1,5 @@
 /**
- * JsHelper 贷款计算器工具
+ * XFeHelper 贷款计算器工具
  */
 new Vue({
     el: '#pageContainer',

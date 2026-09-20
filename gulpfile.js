@@ -1,5 +1,5 @@
 /**
- * JsHelper 扩展构建脚本（Chrome / Edge / Firefox）
+ * XFeHelper 扩展构建脚本（Chrome / Edge / Firefox）
  */
 
 const gulp = require('gulp');
@@ -22,12 +22,13 @@ const imagemin = require('gulp-imagemin');
 const imageminGifsicle = require('imagemin-gifsicle');
 const imageminMozjpeg = require('imagemin-mozjpeg');
 const imageminSvgo = require('imagemin-svgo');
+const vuePrecompile = require('./scripts/vue-precompile');
 
 let isSilentDetect = false; // <-- 添加全局标志位
 
 const FIREFOX_REMOVE_TOOLS = [
-    'color-picker', 'postman', 'devtools', 'websocket', 'page-timing',
-    'grid-ruler', 'naotu', 'screenshot', 'page-monkey', 'excel2json'
+    'color-picker', 'postman', 'websocket', 'page-timing',
+    'grid-ruler', 'screenshot', 'page-monkey', 'excel2json'
 ];
 const FIREFOX_REQUEST_UPDATE_CHECK_KEY = 'String.fromCharCode(114,101,113,117,101,115,116,85,112,100,97,116,101,67,104,101,99,107)';
 
@@ -141,7 +142,6 @@ function processJs(outputDir = 'output-chrome/apps') {
         const relativePath = path.relative(path.join(process.cwd(), 'apps'), file.path);
         return relativePath === 'chart-maker/lib/xlsx.full.min.js'
             || relativePath === 'chart-maker/lib/xlsx.mini.min.js'
-            || relativePath === 'static/vendor/evalCore.min.js' 
             || relativePath === 'code-compress/htmlminifier.min.js'
             || relativePath === 'code-compress/htmlminifier-lite.js'
             || relativePath === 'static/vendor/jsqr/jsqr.min.js'
@@ -194,15 +194,33 @@ function compressImages(outputDir = 'output-chrome/apps') {
         .pipe(gulp.dest(outputDir));
 }
 
+// Vue 模板预编译：MV3 扩展页 CSP 禁止 new Function，Vue 运行时模板编译器
+// 因此不可用。这里在打包阶段把各工具页的挂载模板编译成 render 函数，写入
+// vue-render.js 并注入 vue-csp.js，运行时不再需要 eval。
+function precompileVueTemplates(outputAppsDir) {
+    return function vuePrecompileTask(cb) {
+        try {
+            const result = vuePrecompile.precompile('apps', outputAppsDir);
+            console.log(
+                `Vue 模板预编译完成：${result.pages} 个页面` +
+                (result.skipped.length ? `，跳过 ${result.skipped.join('、')}` : '')
+            );
+            cb();
+        } catch (error) {
+            cb(error);
+        }
+    };
+}
+
 // 清理冗余文件，并且打包成zip，发布到chrome webstore
 function zipPackage(outputRoot = 'output-chrome', cb) {
     let pathOfMF = path.join(outputRoot, 'apps/manifest.json');
     let manifest = JSON.parse(fs.readFileSync(pathOfMF, 'utf-8'));
     manifest.name = manifest.name.replace('-Dev', '');
     fs.writeFileSync(pathOfMF, JSON.stringify(manifest));
-    let pkgName = 'jshelper.zip';
+    let pkgName = 'xfehelper.zip';
     if (outputRoot === 'output-firefox') {
-        pkgName = 'jshelper.xpi';
+        pkgName = 'xfehelper.xpi';
     }
     // -9 maximizes deflate compression; -X removes platform metadata and -D
     // omits empty directory entries. Chrome resolves files by their paths, so
@@ -464,6 +482,7 @@ gulp.task('default',
         cleanChrome,
         copyChrome,
         gulp.parallel(cssChrome, jsChrome, htmlChrome, jsonChrome),
+        precompileVueTemplates('output-chrome/apps'),
         chromePreprocess,
         setSilentDetect,
         detectChrome,
@@ -489,6 +508,7 @@ gulp.task('edge',
         cleanEdge,
         copyEdge,
         gulp.parallel(cssEdge, jsEdge, htmlEdge, jsonEdge),
+        precompileVueTemplates('output-edge/apps'),
         edgePreprocess,
         setSilentDetect,
         detectEdge,
@@ -512,6 +532,7 @@ gulp.task('firefox',
         cleanFirefox,
         copyFirefox,
         gulp.parallel(cssFirefox, jsFirefox, htmlFirefox, jsonFirefox),
+        precompileVueTemplates('output-firefox/apps'),
         firefoxPreprocess,
         setSilentDetect,
         detectFirefox,
