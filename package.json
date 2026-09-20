@@ -36,6 +36,7 @@
   "scripts": {
     "watch": "gulp watch",
     "build": "gulp",
+    "analyze:size": "node scripts/analyze-size.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"

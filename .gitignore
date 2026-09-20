@@ -13,3 +13,6 @@ promo-video/
 .pw-userdata-fehelper/
 .pw-userdata-fehelper-warm/
 .pw-userdata-fehelper-headless/
+
+# 体积基线快照（npm run analyze:size -- --json 生成）
+.size-report.json
