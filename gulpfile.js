@@ -225,7 +225,9 @@ function zipPackage(outputRoot = 'output-chrome', cb) {
     // -9 maximizes deflate compression; -X removes platform metadata and -D
     // omits empty directory entries. Chrome resolves files by their paths, so
     // these ZIP-level changes do not alter the extension runtime.
-    shell.exec(`cd ${outputRoot}/apps && rm -f ../${pkgName} && zip -9 -X -D -r ../${pkgName} ./* > /dev/null && cd ../../`);
+    // Finder drops .DS_Store into any folder that gets browsed, and `-r` sweeps
+    // those dotfiles in even though the top-level glob skips them.
+    shell.exec(`cd ${outputRoot}/apps && rm -f ../${pkgName} && zip -9 -X -D -r ../${pkgName} ./* -x "*.DS_Store" > /dev/null && cd ../../`);
     let size = fs.statSync(`${outputRoot}/${pkgName}`).size;
     size = pretty(size);
     console.log('\n\n================================================================================');
