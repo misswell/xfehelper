@@ -55,6 +55,11 @@ describe('extension update safety', () => {
 
         // postman 的宽松解析兜底改为复用 json-format 的 CSP 安全实现
         expect(readSource('apps/postman/index.js')).toContain('parseLooseJSValue(source)');
-        expect(readSource('apps/postman/index.html')).toContain('../json-format/json-auto-utils.js');
+        const postmanHtml = readSource('apps/postman/index.html');
+        // 经典脚本必须先于 index.js 加载，否则兜底会静默退化成严格的 JSON.parse
+        expect(postmanHtml.indexOf('../json-format/json-auto-utils.js'))
+            .toBeGreaterThan(-1);
+        expect(postmanHtml.indexOf('../json-format/json-auto-utils.js'))
+            .toBeLessThan(postmanHtml.indexOf('src="index.js"'));
     });
 });
