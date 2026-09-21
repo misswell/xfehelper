@@ -113,8 +113,10 @@ body.jh-modern .jh-str-section-head p {
 /* ---------- 输入区 ---------- */
 
 body.jh-modern .jh-str-textarea {
-    flex: 1;
-    min-height: 220px;
+    flex: 0 0 auto;
+    height: 340px;
+    min-height: 140px;
+    max-height: 70vh;
     padding: 16px 18px;
     border-radius: 14px;
     border: 1px solid var(--jh-line-strong);
@@ -124,6 +126,7 @@ body.jh-modern .jh-str-textarea {
     font-size: 15px;
     line-height: 1.7;
     resize: vertical;
+    overflow: auto;
 }
 
 body.jh-modern .jh-str-textarea:focus {
