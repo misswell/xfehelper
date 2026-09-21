@@ -404,13 +404,15 @@ html[data-jh-theme="indigo"] body.jh-modern .btn-success,
 html[data-jh-theme="indigo"] body.jh-modern .btn-info,
 html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary,
 html[data-jh-theme="indigo"] body.jh-modern #upload,
-html[data-jh-theme="indigo"] body.jh-modern #generate-btn,
-html[data-jh-theme="indigo"] body.jh-modern .x-a-high {
+html[data-jh-theme="indigo"] body.jh-modern #generate-btn {
     border-color: var(--jh-ink) !important;
     background: var(--jh-ink) !important;
     color: var(--jh-ink-text) !important;
     box-shadow: none !important;
 }
+
+/* .x-a-high 是旧版页头的品牌字，不是主操作按钮；
+   给它上墨黑会把「XFeHelper」染成黑底白字，和新页头的 .brand-link 不一致。 */
 
 html[data-jh-theme="indigo"] body.jh-modern .btn-primary:hover,
 html[data-jh-theme="indigo"] body.jh-modern .btn-success:hover,
@@ -476,13 +478,15 @@ html[data-jh-theme="indigo"] body.jh-modern thead th {
     letter-spacing: 0.02em;
 }
 
-/* 6.5 代码 / 等宽结果面 = 浅灰底 + 细描边（图示的 CLI 命令行块） */
-html[data-jh-theme="indigo"] body.jh-modern pre {
+/* 6.5 代码 / 等宽结果面 = 浅灰底 + 细描边（图示的 CLI 命令行块）
+   CodeMirror 把每一行和空行提示都渲染成 <pre>，不排除它们的话，
+   编辑器里每一行都会变成一个带描边的胶囊，提示文字也会被底色盖住。 */
+html[data-jh-theme="indigo"] body.jh-modern pre:not(.CodeMirror-line):not(.CodeMirror-placeholder) {
     border: 1px solid var(--jh-line);
     background: var(--jh-surface-soft);
 }
 
-html[data-jh-theme="indigo"] body.jh-modern pre,
+html[data-jh-theme="indigo"] body.jh-modern pre:not(.CodeMirror-line):not(.CodeMirror-placeholder),
 html[data-jh-theme="indigo"] body.jh-modern code {
     border-radius: var(--jh-radius-sm);
 }

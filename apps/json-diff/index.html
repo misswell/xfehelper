@@ -12,13 +12,17 @@
     </head>
     <body class="jh-modern">
         <div class="wrapper wp-json" id="pageContainer">
-            <div class="panel panel-default" style="margin-bottom: 0px;">
-                <div class="panel-heading">
-                    <h3 class="panel-title">
-                        <a class="x-a-high"> XFeHelper</a>：文本/JSON Diff
-                            
-                        <a class="x-other-tools" @click="openOptionsPage($event)"><i class="icon-plus-circle"></i> 工具市场</a>
-                    </h3>
+            <div class="main-navbar">
+                <div class="navbar-brand">
+                    <a class="brand-link">
+                        <span class="brand-text">XFeHelper</span>
+                        <span class="brand-subtitle">文本/JSON Diff</span>
+                    </a>
+                </div>
+                <div class="navbar-actions jh-tool-actions">
+                    <a href="#" @click="openOptionsPage($event)" class="nav-item other-tools-link x-other-tools">
+                        <span>工具市场</span>
+                    </a>
                 </div>
             </div>
 

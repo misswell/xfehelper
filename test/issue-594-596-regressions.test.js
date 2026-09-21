@@ -39,12 +39,19 @@ describe('issue #594-#596 regressions', () => {
 
     it('json-diff toolbar stays compact instead of growing over the editors', () => {
         const css = readSource('apps/json-diff/index.css');
+        const shell = readSource('apps/static/css/js-helper.css');
 
         expect(css).toContain('.json-examples');
         expect(css).toContain('height: 44px;');
         expect(css).toContain('flex-wrap: nowrap;');
         expect(css).toContain('overflow-x: auto;');
-        expect(css).toContain('height: calc(100% - 58px);');
+        // 页头高度由共享 shell 统一控制，页面里再写死 58px 会在编辑器上方留出空白
+        expect(css).not.toContain('calc(100% - 58px)');
+        expect(css).not.toMatch(/\.wp-json \.mod-json\s*\{[^}]*position:\s*absolute/);
+        // CodeMirror 可视区靠 .CodeMirror-scroll 的 height:100% 撑开，改成 auto 会塌成一行
+        expect(shell).toMatch(
+            /\.box-wrapper-left \.CodeMirror-scroll[^{]*\{[^}]*height:\s*100% !important/
+        );
     });
 
     it('json-diff uses explicit format and compare actions instead of auto comparing on every edit', () => {

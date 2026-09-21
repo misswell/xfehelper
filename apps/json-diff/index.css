@@ -4,28 +4,10 @@
 .wp-json {
     width:auto;
 }
-.wp-json .mod-json {
-    position: absolute;
-    top: 40px;
-    bottom: 0;
-    right:0;
-    left:0;
-    overflow: hidden;
-}
-body[browser-extension] .wp-json .mod-json {
-    top: 60px;
-}
-.wp-json .mod-json .panel-txt {
-    position: absolute;
-    width: 500px;
-    top: 15px;
-    bottom: 0;
-}
+
+/* 页头高度由 jh-theme/js-helper 统一控制，这里不再用绝对定位去猜它有多高。 */
 .wp-json .panel-body {
     padding:15px 0;
-}
-.wp-json .CodeMirror-scroll {
-    min-height: 550px;
 }
 
 .json-examples {
@@ -290,16 +272,13 @@ body[browser-extension] .wp-json .mod-json {
 }
 
 .box-wrapper-left {
-    height: calc(100% - 58px);
     padding:0 5px 0 0;
 }
 .box-wrapper-right {
-    height: calc(100% - 58px);
     padding:0 0 0 5px;
 }
 
 #jsonSourceLeft, #jsonSourceRight, .CodeMirror {
-    height: calc(100%);
     font-size: 14px;
 }
 .x-error {

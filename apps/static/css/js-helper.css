@@ -618,9 +618,18 @@ body.jh-modern .jh-tool-actions {
     margin-left: auto;
 }
 
+/* 页头必须是横向的：.jh-unified-header 由 tool-shell 运行时补上，
+   但 Vue 重新渲染页头时会把它抹掉，所以布局不能依赖那个类。 */
+body.jh-modern .main-navbar,
 body.jh-modern .jh-unified-header {
     display: flex !important;
     align-items: center !important;
+    gap: 12px;
+}
+
+body.jh-modern .main-navbar .navbar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 body.jh-modern .jh-tool-layout-ready {
@@ -2063,7 +2072,9 @@ body.jh-modern thead th {
     color: var(--jh-text) !important;
 }
 
-body.jh-modern pre,
+/* 代码块的浅底样式只给真正的 <pre>；CodeMirror 把每一行和空行提示也渲染成
+   <pre>，给它们加上不透明底色会盖住行背景（diff 高亮）和 placeholder 提示。 */
+body.jh-modern pre:not(.CodeMirror-line):not(.CodeMirror-placeholder),
 body.jh-modern code,
 body.jh-modern kbd,
 body.jh-modern .x-code,
@@ -2633,19 +2644,22 @@ html body.jh-tool--json-diff .box-wrapper-left::before { content: "INPUT A"; }
 html body.jh-tool--json-diff .box-wrapper-right::before { content: "INPUT B"; }
 
 html body.jh-tool--json-diff .box-wrapper-left .CodeMirror,
-html body.jh-tool--json-diff .box-wrapper-right .CodeMirror,
-html body.jh-tool--json-diff .box-wrapper-left .CodeMirror-scroll,
-html body.jh-tool--json-diff .box-wrapper-right .CodeMirror-scroll {
+html body.jh-tool--json-diff .box-wrapper-right .CodeMirror {
     flex: 1 1 auto;
     min-height: 0;
     height: auto !important;
     border: 0 !important;
     border-radius: 0 !important;
+    background: var(--jh-surface-soft) !important;
 }
 
-html body.jh-tool--json-diff .box-wrapper-left .CodeMirror,
-html body.jh-tool--json-diff .box-wrapper-right .CodeMirror {
-    background: var(--jh-surface-soft) !important;
+/* .CodeMirror-scroll 靠 CodeMirror 自己的 height:100% 撑满编辑框；
+   把它改成 auto 会让可见区域塌成一行，剩下的全是空白。 */
+html body.jh-tool--json-diff .box-wrapper-left .CodeMirror-scroll,
+html body.jh-tool--json-diff .box-wrapper-right .CodeMirror-scroll {
+    height: 100% !important;
+    min-height: 0;
+    border: 0 !important;
 }
 
 /* Encoding is a command deck: source and output occupy the main lane,
