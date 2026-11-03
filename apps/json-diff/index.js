@@ -265,6 +265,7 @@ window.vueApp = new Vue({
         leftContentLength: 0,
         rightContentLength: 0,
         diffSummary: [],
+        diffRows: [],
         lineHighlights: {
             left: [],
             right: []
@@ -510,6 +511,7 @@ window.vueApp = new Vue({
             jsonBox.right.getAllMarks().forEach(function(marker) {
                 marker.clear();
             });
+            this.clearDiffRows();
             this.clearLineHighlights('left');
             this.clearLineHighlights('right');
         },
@@ -546,18 +548,22 @@ window.vueApp = new Vue({
         },
 
         highlightRemoval: function(editor, diff) {
-            this._highlight(editor, diff, '#DD4444');
+            this._highlight(editor, diff, 'remove');
         },
 
         highlightAddition: function(editor, diff) {
-            this._highlight(editor, diff, '#4ba2ff');
+            this._highlight(editor, diff, 'add');
         },
 
         highlightChange: function(editor, diff) {
-            this._highlight(editor, diff, '#E5E833');
+            this._highlight(editor, diff, 'change');
         },
 
-        _highlight: function(editor, diff, color) {
+        /* 高亮只加类名，不写内联样式：
+           1. 内联 background-color 会盖住明暗两套配色，浅色底上的黄块 +
+              浅绿文字就是从这里来的；
+           2. 类名让行级底色和字级底色分开定义，换主题不用改 JS。 */
+        _highlight: function(editor, diff, kind) {
             try {
                 const textValue = editor.getValue();
                 const result = jsonSourceMap.parse(textValue);
@@ -579,11 +585,31 @@ window.vueApp = new Vue({
                 };
 
                 editor.markText(start, end, {
-                    css: 'background-color: ' + color
+                    className: 'jh-diff-mark jh-diff-mark--' + kind
                 });
+
+                this._markDiffRows(editor, start.line, end.line, kind);
             } catch (e) {
                 console.error('高亮过程出错:', e);
             }
+        },
+
+        _markDiffRows: function(editor, fromLine, toLine, kind) {
+            const side = jsonBox && editor === jsonBox.right ? 'right' : 'left';
+            for (let line = fromLine; line <= toLine; line += 1) {
+                editor.addLineClass(line, 'background', 'jh-diff-row');
+                editor.addLineClass(line, 'background', 'jh-diff-row--' + kind);
+                this.diffRows.push({ side: side, line: line, className: 'jh-diff-row' });
+                this.diffRows.push({ side: side, line: line, className: 'jh-diff-row--' + kind });
+            }
+        },
+
+        clearDiffRows: function() {
+            if (!jsonBox || !this.diffRows.length) return;
+            this.diffRows.forEach((item) => {
+                jsonBox[item.side].removeLineClass(item.line, 'background', item.className);
+            });
+            this.diffRows = [];
         },
 
         resetFeedback: function() {

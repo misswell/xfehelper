@@ -187,6 +187,46 @@
     white-space: nowrap;
 }
 
+/* 深色模式下浮层原本还是白卡片，和整套暗色界面打架，这里补一套暗色值 */
+body.jh-modern.theme-dark .json-diff-summary {
+    border-color: #2d372d;
+    background: rgba(22, 28, 22, 0.96);
+    color: #dbe4db;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+body.jh-modern.theme-dark .json-diff-summary-heading span,
+body.jh-modern.theme-dark .json-diff-from {
+    color: #93a393;
+}
+
+body.jh-modern.theme-dark .json-diff-summary-close {
+    border-color: #33402f;
+    background: #202a20;
+    color: #b9c6b9;
+}
+
+body.jh-modern.theme-dark .json-diff-summary-close:hover,
+body.jh-modern.theme-dark .json-diff-summary-close:focus {
+    border-color: #4caf87;
+    background: #24322a;
+    color: #7fe0b6;
+}
+
+body.jh-modern.theme-dark .json-diff-summary-item {
+    border-color: #2a332a;
+    background: #1a211a;
+}
+
+body.jh-modern.theme-dark .json-diff-summary-item code {
+    color: #dbe9db;
+    background: #223022;
+}
+
+body.jh-modern.theme-dark .json-diff-value {
+    color: #aab7aa;
+}
+
 .compare-mode-switch {
     display: inline-flex;
     align-items: center;
@@ -263,12 +303,157 @@
     background: #0a7a55;
 }
 
+/* =============================================================================
+ * 差异高亮
+ *
+ * 旧实现把 #DD4444 / #4ba2ff / #E5E833 直接写成内联 background-color，
+ * 文字颜色沿用编辑器的浅色语法色，结果就是「黄底 + 浅绿字」。
+ * 这里改成类名方案：
+ *   - .jh-diff-row--*  行底色（CodeMirror 的 line background 层），负责扫读；
+ *   - .jh-diff-mark--* 字级底色（markText 包住改动值），负责定位；
+ * 两个层级都用低透明度色 + 左侧实色标记，深浅色下都不压字。
+ * ========================================================================== */
+
+.jh-diff-row--remove {
+    background-color: rgba(214, 69, 69, 0.10);
+    box-shadow: inset 3px 0 0 #d64545;
+}
+
+.jh-diff-row--add {
+    background-color: rgba(37, 99, 235, 0.09);
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.jh-diff-row--change {
+    background-color: rgba(217, 154, 0, 0.13);
+    box-shadow: inset 3px 0 0 #d99a00;
+}
+
+.jh-diff-mark {
+    border-radius: 3px;
+}
+
+/* JSON 里属性名和字符串值在 JS 模式下都会带 cm-string，
+   两条规则同权重时后者（值）会盖掉前者（键），这里按键名单独提权。 */
+html body.jh-modern.jh-tool--json-diff .cm-property {
+    color: #0550ae !important;
+}
+
+html body.jh-modern.jh-tool--json-diff.theme-dark .cm-property {
+    color: #7cc4ff !important;
+}
+
+.jh-diff-mark--remove {
+    background-color: rgba(214, 69, 69, 0.20);
+}
+
+.jh-diff-mark--add {
+    background-color: rgba(37, 99, 235, 0.17);
+}
+
+.jh-diff-mark--change {
+    background-color: rgba(217, 154, 0, 0.28);
+}
+
+/* 深色下把同样的色相压成暗底亮边，文字仍用主题的亮色语法色 */
+body.jh-modern.theme-dark .jh-diff-row--remove {
+    background-color: rgba(214, 69, 69, 0.24);
+    box-shadow: inset 3px 0 0 #ff8f8a;
+}
+
+body.jh-modern.theme-dark .jh-diff-row--add {
+    background-color: rgba(75, 162, 255, 0.22);
+    box-shadow: inset 3px 0 0 #7cbcff;
+}
+
+body.jh-modern.theme-dark .jh-diff-row--change {
+    background-color: rgba(226, 182, 109, 0.26);
+    box-shadow: inset 3px 0 0 #f0c987;
+}
+
+body.jh-modern.theme-dark .jh-diff-mark--remove {
+    background-color: rgba(214, 69, 69, 0.40);
+}
+
+body.jh-modern.theme-dark .jh-diff-mark--add {
+    background-color: rgba(75, 162, 255, 0.36);
+}
+
+body.jh-modern.theme-dark .jh-diff-mark--change {
+    background-color: rgba(226, 182, 109, 0.38);
+}
+
+/* 「任意文本」模式按行高亮，与 JSON 模式共用同一套色相 */
 .CodeMirror-linebackground.jh-diff-line-left {
-    background: rgba(221, 68, 68, 0.16);
+    background-color: rgba(214, 69, 69, 0.10) !important;
+    box-shadow: inset 3px 0 0 #d64545;
 }
 
 .CodeMirror-linebackground.jh-diff-line-right {
-    background: rgba(75, 162, 255, 0.16);
+    background-color: rgba(37, 99, 235, 0.09) !important;
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+
+body.jh-modern.theme-dark .CodeMirror-linebackground.jh-diff-line-left {
+    background-color: rgba(214, 69, 69, 0.20) !important;
+    box-shadow: inset 3px 0 0 #ff8f8a;
+}
+
+body.jh-modern.theme-dark .CodeMirror-linebackground.jh-diff-line-right {
+    background-color: rgba(75, 162, 255, 0.18) !important;
+    box-shadow: inset 3px 0 0 #7cbcff;
+}
+
+/* =============================================================================
+ * 选中态
+ *
+ * CodeMirror 隐藏了浏览器原生选区，只画 .CodeMirror-selected 这一层背景。
+ * 共享层给的是 --jh-primary-soft（#e6f7f0 级别），叠在浅色编辑面上几乎不可见，
+ * 表现就是「拖了半天像没选中，也就不敢去复制」。这里换成对比度足够的半透明实色。
+ * ========================================================================== */
+
+html body.jh-tool--json-diff .CodeMirror-selected {
+    background: rgba(13, 150, 104, 0.36) !important;
+}
+
+html body.jh-tool--json-diff .CodeMirror-focused .CodeMirror-selected {
+    background: rgba(13, 150, 104, 0.46) !important;
+}
+
+html body.jh-tool--json-diff.theme-dark .CodeMirror-selected {
+    background: rgba(56, 201, 143, 0.36) !important;
+}
+
+html body.jh-tool--json-diff.theme-dark .CodeMirror-focused .CodeMirror-selected {
+    background: rgba(56, 201, 143, 0.46) !important;
+}
+
+html body.jh-tool--json-diff .CodeMirror-line::selection,
+html body.jh-tool--json-diff .CodeMirror-line > span::selection,
+html body.jh-tool--json-diff .CodeMirror-line > span > span::selection {
+    background: rgba(13, 150, 104, 0.30);
+    color: inherit;
+}
+
+html body.jh-tool--json-diff .CodeMirror-line::-moz-selection,
+html body.jh-tool--json-diff .CodeMirror-line > span::-moz-selection,
+html body.jh-tool--json-diff .CodeMirror-line > span > span::-moz-selection {
+    background: rgba(13, 150, 104, 0.30);
+    color: inherit;
+}
+
+/* 编辑区必须可选中、可复制：主题层里有整块面板、徽标用了 user-select:none，
+   这里把编辑器子树显式拉回来，避免被上层规则连带关掉。 */
+html body.jh-tool--json-diff .CodeMirror,
+html body.jh-tool--json-diff .CodeMirror-scroll,
+html body.jh-tool--json-diff .CodeMirror-lines,
+html body.jh-tool--json-diff .CodeMirror-code,
+html body.jh-tool--json-diff .CodeMirror-line,
+html body.jh-tool--json-diff .CodeMirror-line span,
+html body.jh-tool--json-diff .json-diff-summary,
+html body.jh-tool--json-diff .json-diff-summary * {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 .box-wrapper-left {
