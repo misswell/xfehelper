@@ -2097,16 +2097,30 @@ body.jh-modern .CodeMirror-cursor {
     border-left-color: var(--jh-primary) !important;
 }
 
-body.jh-modern .CodeMirror-selected,
+/* CodeMirror 只画自己的选区层，浏览器原生 ::selection 被透明化处理，
+   所以选中态的可见性完全取决于这条背景色。--jh-primary-soft 是浅色底
+   （#e6f7f0 级别），叠在浅色编辑面上等于没有，必须用带透明度的实色。 */
+body.jh-modern .CodeMirror-selected {
+    background: rgba(13, 150, 104, 0.28) !important;
+}
+
+body.jh-modern .CodeMirror-focused .CodeMirror-selected {
+    background: rgba(13, 150, 104, 0.36) !important;
+}
+
 body.jh-modern .CodeMirror-activeline-background {
     background: var(--jh-primary-soft) !important;
 }
 
-body.jh-modern .cm-keyword,
-body.jh-modern .cm-property { color: #8bd35e !important; }
-body.jh-modern .cm-string { color: #d6e86d !important; }
-body.jh-modern .cm-number { color: #e2b66d !important; }
+/* 语法高亮在浅色底上要压深，原来的 #8bd35e / #d6e86d 是给深色底准备的，
+   放到浅色编辑面上对比度只有 1.2:1 左右，等同于看不见。
+   注意属性名在 JS 模式里同时带 cm-string，.cm-property 必须排在最后才生效。 */
+body.jh-modern .cm-keyword { color: #0550ae !important; }
+body.jh-modern .cm-string { color: #0a7d31 !important; }
+body.jh-modern .cm-number { color: #a04100 !important; }
+body.jh-modern .cm-atom { color: #6f42c1 !important; }
 body.jh-modern .cm-comment { color: var(--jh-faint) !important; }
+body.jh-modern .cm-property { color: #0550ae !important; }
 
 body.jh-modern a,
 body.jh-modern .reg_link {
