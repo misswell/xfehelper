@@ -106,7 +106,9 @@ describe('options page UX policy', () => {
         expect(popupSource).not.toContain('aiRouter');
         expect(popupSource).not.toContain('POPUP_AI_ROUTER_ENABLED');
         expect(popupSource).not.toContain('navigator.clipboard');
-        expect(manifest.permissions).not.toContain('clipboardRead');
+        // 剪贴板读取只为 JWT 的显式「粘贴」按钮声明，popup 与其余页面不得使用
+        expect(manifest.permissions).toContain('clipboardRead');
+        expect(popupSource).not.toContain('readText');
         expect(optionsHtml).not.toContain('id="POPUP_AI_ROUTER_ENABLED"');
         expect(optionsHtml).not.toContain('在 popup 显示智能识别');
         expect(settingsSource).not.toContain("'POPUP_AI_ROUTER_ENABLED'");
@@ -161,10 +163,12 @@ describe('options page UX policy', () => {
         expect(optionsHtml).toContain('当前版本实际权限');
         expect(optionsHtml).toContain('不会申请的敏感权限');
         expect(optionsHtml).toContain('no history');
-        expect(optionsHtml).toContain('no clipboardRead');
+        expect(optionsHtml).toContain('clipboard on demand');
+        expect(optionsHtml).toContain('只有你在 JWT 解码器里点击「粘贴」时才会读取一次当前剪贴板');
         expect(optionsCss).toContain('.setting-permission-tags');
         expect(optionsCss).toContain('.setting-copy code');
-        expect(privacyPolicy).toContain('当前源码未声明 <code>history</code> 或 <code>clipboardRead</code>');
+        expect(privacyPolicy).toContain('未声明 <code>history</code>');
+        expect(privacyPolicy).toContain('只在你点击时读取一次当前剪贴板');
         expect(privacyPolicy).toContain('<code>tabs</code>');
         expect(privacyPolicy).toContain('<code>webNavigation</code>');
     });

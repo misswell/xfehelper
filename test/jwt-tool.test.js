@@ -286,3 +286,62 @@ describe('jwt-core helpers', () => {
         expect(Core.formatDateTime(1780000000000)).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
     });
 });
+
+describe('jwt workbench clear action', () => {
+    const html = readSource('apps/jwt/index.html');
+    const js = readSource('apps/jwt/index.js');
+    const css = readSource('apps/jwt/index.css');
+
+    it('renders a clear button in the header actions, disabled until there is input', () => {
+        expect(html).toContain('id="btnClear"');
+        expect(html).toMatch(/id="btnClear"[^>]*disabled>/);
+    });
+
+    it('clears the token and key, cancels pending work, then rerenders and refocuses', () => {
+        const body = js.slice(js.indexOf('function clearWorkbench() {'), js.indexOf('function bindEvents() {'));
+
+        expect(body).toContain('clearTimeout(renderTimerId)');
+        expect(body).toContain('clearTimeout(verifyTimerId)');
+        expect(body).toContain("tokenInput.value = ''");
+        expect(body).toContain("keyInput.value = ''");
+        expect(body).toContain('currentParse = null');
+        expect(body).toContain('render();');
+        expect(body).toContain('tokenInput.focus()');
+    });
+
+    it('keeps the clear button available whenever either field has content', () => {
+        const body = js.slice(js.indexOf('function updateClearButton() {'), js.indexOf('function clearWorkbench() {'));
+
+        expect(body).toContain('tokenInput.value.trim()');
+        expect(body).toContain('keyInput.value.trim()');
+        expect(js).toContain("$('btnClear').addEventListener('click', clearWorkbench)");
+        expect(css).toContain('.jwt-ghost-button:disabled');
+    });
+});
+
+describe('jwt workbench paste action', () => {
+    const html = readSource('apps/jwt/index.html');
+    const js = readSource('apps/jwt/index.js');
+    const manifest = JSON.parse(readSource('apps/manifest.json'));
+
+    it('renders a paste button labelled 粘贴 and declares the clipboard permission', () => {
+        expect(html).toContain('id="btnPaste"');
+        expect(html).toMatch(/id="btnPaste"[^>]*>粘贴</);
+        expect(manifest.permissions).toContain('clipboardRead');
+    });
+
+    it('reads the clipboard only on click and overwrites the token input', () => {
+        const body = js.slice(js.indexOf('function pasteToken() {'), js.indexOf('function bindEvents() {'));
+
+        expect(body).toContain('navigator.clipboard.readText()');
+        expect(body).toContain("tokenInput.value = value");
+        expect(body).toContain('render();');
+        expect(body).toContain('updateClearButton();');
+        expect(body).toContain('tokenInput.focus()');
+        expect(body).toContain("flashButton(button, '剪贴板为空')");
+        expect(body).toContain("flashButton(button, '读取失败')");
+
+        expect(js).toContain("$('btnPaste').addEventListener('click', pasteToken)");
+        expect(js.match(/navigator\.clipboard\.readText\(\)/g)).toHaveLength(1);
+    });
+});

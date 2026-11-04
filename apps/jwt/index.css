@@ -211,6 +211,19 @@ a:focus-visible {
     background: var(--jwt-header-bg);
 }
 
+.jwt-ghost-button:disabled {
+    border-color: var(--jwt-line);
+    background: transparent;
+    color: var(--jwt-faint);
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.jwt-ghost-button:disabled:hover {
+    border-color: var(--jwt-line);
+    background: transparent;
+}
+
 /* ------------------------------------------------------------------ main */
 
 .jwt-main {

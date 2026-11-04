@@ -307,10 +307,49 @@
         tokenInput.focus();
     }
 
+    function updateClearButton() {
+        $('btnClear').disabled = !(tokenInput.value.trim() || keyInput.value.trim());
+    }
+
+    function clearWorkbench() {
+        clearTimeout(renderTimerId);
+        clearTimeout(verifyTimerId);
+        tokenInput.value = '';
+        keyInput.value = '';
+        currentParse = null;
+        render();
+        updateClearButton();
+        tokenInput.focus();
+    }
+
+    // 只在用户点「粘贴」时读一次剪贴板，覆盖当前 Token；不监听、不保存。
+    function pasteToken() {
+        const button = $('btnPaste');
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+            flashButton(button, '请手动粘贴');
+            return;
+        }
+
+        navigator.clipboard.readText().then(text => {
+            const value = String(text || '').trim();
+            if (!value) {
+                flashButton(button, '剪贴板为空');
+                return;
+            }
+            tokenInput.value = value;
+            render();
+            updateClearButton();
+            tokenInput.focus();
+        }).catch(() => {
+            flashButton(button, '读取失败');
+        });
+    }
+
     function bindEvents() {
         tokenInput.addEventListener('input', () => {
             clearTimeout(renderTimerId);
             renderTimerId = setTimeout(render, TOKEN_RENDER_DELAY);
+            updateClearButton();
         });
 
         tokenInput.addEventListener('scroll', () => {
@@ -320,10 +359,13 @@
             }
         });
 
+        $('btnPaste').addEventListener('click', pasteToken);
         $('btnSample').addEventListener('click', loadSample);
+        $('btnClear').addEventListener('click', clearWorkbench);
         $('btnVerify').addEventListener('click', runVerify);
 
         keyInput.addEventListener('input', () => {
+            updateClearButton();
             if (currentParse && currentParse.ok) {
                 scheduleVerify(VERIFY_RENDER_DELAY);
             }
@@ -353,6 +395,7 @@
             currentParseSampleToken = '';
         }
         render();
+        updateClearButton();
     }
 
     init();

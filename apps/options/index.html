@@ -381,7 +381,7 @@
                             <div class="setting-info-row setting-permission-summary">
                                 <div class="setting-copy">
                                     <strong>当前版本实际权限</strong>
-                                    <small>Manifest 主要使用 <code>tabs</code>、<code>activeTab</code>、<code>storage</code>、<code>notifications</code>、<code>webNavigation</code> 和页面访问权限，用于读取当前页面内容、保存本地设置、监听页面切换并运行页面工具。</small>
+                                    <small>Manifest 主要使用 <code>tabs</code>、<code>activeTab</code>、<code>storage</code>、<code>notifications</code>、<code>webNavigation</code> 和页面访问权限，用于读取当前页面内容、保存本地设置、监听页面切换并运行页面工具；<code>clipboardRead</code> 仅用于 JWT 解码器的「粘贴」按钮，且只在你点击时读取当前剪贴板。</small>
                                 </div>
                                 <div class="setting-permission-tags" aria-label="当前版本权限列表">
                                     <span>tabs</span>
@@ -389,17 +389,18 @@
                                     <span>storage</span>
                                     <span>notifications</span>
                                     <span>webNavigation</span>
+                                    <span>clipboardRead（按需）</span>
                                 </div>
                             </div>
 
                             <div class="setting-info-row setting-permission-summary">
                                 <div class="setting-copy">
                                     <strong>不会申请的敏感权限</strong>
-                                    <small>当前源码未声明 <code>history</code> 或 <code>clipboardRead</code>。XFeHelper 不会主动读取浏览器历史记录，也不会静默读取你的剪贴板内容。</small>
+                                    <small>未声明 <code>history</code>。XFeHelper 不会读取浏览器历史记录；<code>clipboardRead</code> 也不会静默触发，只有你在 JWT 解码器里点击「粘贴」时才会读取一次当前剪贴板，且不会保存。</small>
                                 </div>
                                 <div class="setting-permission-tags is-safe" aria-label="未申请的敏感权限">
                                     <span>no history</span>
-                                    <span>no clipboardRead</span>
+                                    <span>clipboard on demand</span>
                                 </div>
                             </div>
 

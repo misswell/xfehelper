@@ -58,7 +58,7 @@
                     <h2>3. 权限说明</h2>
                     <ul>
                         <li>当前版本主要使用 <code>tabs</code>、<code>activeTab</code>、<code>storage</code>、<code>notifications</code>、<code>webNavigation</code> 与页面访问权限，用于读取当前页面内容、保存本地设置、监听页面切换和运行页面工具。</li>
-                        <li>当前源码未声明 <code>history</code> 或 <code>clipboardRead</code>。XFeHelper 不会主动读取浏览器历史记录，也不会静默读取你的剪贴板内容。</li>
+                        <li>未声明 <code>history</code>，XFeHelper 不会读取浏览器历史记录。<code>clipboardRead</code> 仅用于 JWT 解码器的「粘贴」按钮，只在你点击时读取一次当前剪贴板，不会静默读取，也不会保存剪贴板内容。</li>
                         <li>所有权限申请均严格遵循Chrome、Firefox、Edge等主流浏览器的扩展安全规范。</li>
                         <li>用户可在浏览器扩展管理页面随时查看和管理已授权权限。</li>
                     </ul>
