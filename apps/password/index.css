@@ -10,7 +10,7 @@
 .row .checkbox {
     margin:0 15px;
     padding: 15px 0;
-    border-bottom: 1px dashed #ccc;
+    border-bottom: 1px dashed var(--jh-border-control);
     user-select: none;
 }
 .row .checkbox.no-border {
@@ -33,7 +33,7 @@
 
 /* 密码生成工具美化样式 */
 .password-card {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 16px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
     padding: 32px 24px 24px 24px;
@@ -46,14 +46,14 @@
     font-size: 16px;
     padding-left: 0;
     margin-left: 0;
-    border-bottom: 1px dashed #ccc;
+    border-bottom: 1px dashed var(--jh-border-control);
     margin-left: 20px;
 }
 .password-card .checkbox.no-border {
     border: none;
 }
 .password-card .checkbox input[type=checkbox] {
-    accent-color: #0d9668;
+    accent-color: var(--jh-accent-text);
     width: 18px;
     height: 18px;
     margin-right: 8px;
@@ -106,7 +106,7 @@
     padding: 0 12px;
     border: 1px solid #d6dbe6;
     border-radius: 8px;
-    background: #fff;
+    background: var(--jh-surface-input);
     color: #1f2937;
     font-weight: 600;
 }
@@ -119,7 +119,7 @@
 
 .password-card .special-char-help {
     margin: 0;
-    color: #6b7280;
+    color: var(--jh-text-2);
     font-size: 12px;
 }
 
@@ -127,7 +127,7 @@
     width: 80px;
     margin-left: 8px;
     border-radius: 6px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--jh-border-divider);
     padding: 4px 8px;
     font-size: 15px;
 }
@@ -157,7 +157,7 @@
     border: none;
 }
 .password-card .btn-success.main-btn {
-    background: linear-gradient(90deg, #0d9668 0%, #00c6fb 100%);
+    background: linear-gradient(90deg, var(--jh-accent) 0%, #00c6fb 100%);
     color: #fff;
     border: none;
 }
@@ -176,7 +176,7 @@
     width: 100%;
     min-height: 60px;
     font-size: 20px;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     background: transparent;
     border: none;
     resize: none;

@@ -238,6 +238,7 @@ new Vue({
                 if (typeof DarkModeMgr !== 'undefined' && DarkModeMgr.watchAutoDarkMode) {
                     DarkModeMgr.watchAutoDarkMode(enabled => {
                         document.documentElement.setAttribute('dark-mode', enabled ? 'on' : 'off');
+                        document.documentElement.setAttribute('data-theme', enabled ? 'dark' : 'light');
                     }, {applyFilter: false});
                 } else if (typeof DarkModeMgr !== 'undefined') {
                     DarkModeMgr.turnLightAuto();

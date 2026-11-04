@@ -47,7 +47,7 @@ body.jh-modern .mod-endecode .encode-card-head {
     min-height: 56px;
     padding: 12px 14px;
     border-bottom: 1px solid var(--jh-line);
-    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
 }
 
 body.jh-modern .mod-endecode .encode-card-head h4 {
@@ -95,7 +95,7 @@ body.jh-modern .mod-endecode #rstCode {
     margin: 0;
     border: 0;
     border-radius: 0 0 var(--jh-radius) var(--jh-radius);
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-family: var(--jh-mono);
     font-size: 13px;
@@ -196,13 +196,13 @@ body.jh-modern .mod-endecode .encode-pill span em {
 body.jh-modern .mod-endecode .encode-pill:hover span,
 body.jh-modern .mod-endecode .encode-pill:focus-within span {
     border-color: #bfd9cc;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 body.jh-modern .mod-endecode .encode-pill:has(input:checked) span {
     border-color: rgba(13, 150, 104, 0.5);
-    background: #e6f7f0;
-    color: #0a7a55;
+    background: var(--jh-success-bg);
+    color: var(--jh-accent-text);
     box-shadow: 0 0 0 3px rgba(13, 150, 104, 0.12);
 }
 
@@ -223,7 +223,7 @@ body.jh-modern .mod-endecode .encode-actions {
     gap: 8px;
     padding: 12px;
     border-top: 1px solid var(--jh-line);
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 body.jh-modern .mod-endecode .encode-actions .btn {
@@ -243,7 +243,7 @@ body.jh-modern .mod-endecode .encode-actions .btn:hover {
 }
 
 body.jh-modern .mod-endecode .encode-actions .btn-success {
-    border-color: var(--jh-primary);
+    border-color: var(--jh-accent-text);
     background: var(--jh-primary);
     color: #ffffff;
     box-shadow: 0 10px 22px rgba(13, 150, 104, 0.18);
@@ -309,7 +309,7 @@ body.jh-modern .mod-endecode .x-url-infos table {
     border: 1px solid var(--jh-line);
     border-radius: 8px;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 body.jh-modern .mod-endecode .x-url-infos th,

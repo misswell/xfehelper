@@ -21,34 +21,68 @@
 
 html[data-jh-theme="indigo"] body.jh-modern {
     --jh-page-gap: 14px;
-    --jh-bg: #ffffff;
-    --jh-panel: #ffffff;
-    --jh-panel-solid: #ffffff;
+    --jh-text-1: #0a0a0b;
+    --jh-text-2: #4a4f58;
+    --jh-text-3: #555a63;
+    --jh-text-placeholder: #626b76;
+    --jh-text-disabled: #8a8a93;
+    --jh-text-on-accent: #ffffff;
+    --jh-text-on-ink: #ffffff;
+
+    --jh-surface-page: #ffffff;
+    --jh-surface-card: #ffffff;
     --jh-surface-soft: #f6f6f8;
-    --jh-subtle: #f6f6f8;
-    --jh-line: #ececef;
-    --jh-line-soft: #f2f2f5;
-    --jh-line-strong: #d9d9e0;
-    --jh-text: #0a0a0b;
-    --jh-muted: #8a8a93;
-    --jh-faint: #b3b3bb;
-    --jh-primary: #5b5bf5;
-    --jh-primary-deep: #4141d8;
-    --jh-primary-soft: #efefff;
-    --jh-primary-ink: #ffffff;
-    --jh-success: #0f9d76;
-    --jh-success-soft: #e9f8f2;
-    --jh-warning: #b4700a;
-    --jh-warning-soft: #fff6e6;
-    --jh-danger: #d64545;
-    --jh-danger-soft: #fdeeee;
+    --jh-surface-input: #ffffff;
+    --jh-surface-inverse: #111114;
+
+    --jh-border-divider: #ececef;
+    --jh-border-control: #6d7889;
+    --jh-border-focus: #5b5bf5;
+    --jh-ring: rgba(91, 91, 245, 0.32);
+    --jh-selection-bg: rgba(91, 91, 245, 0.18);
+    --jh-selection-bg-focus: rgba(91, 91, 245, 0.24);
+
+    --jh-accent: #5b5bf5;
+    --jh-accent-hover: #4141d8;
+    --jh-accent-text: #4141d8;
+    --jh-accent-soft: #efefff;
+    --jh-accent-on: #ffffff;
+
+    --jh-success: #087a58;
+    --jh-success-bg: #e9f8f2;
+    --jh-success-on: #ffffff;
+    --jh-warning: #8a4b00;
+    --jh-warning-bg: #fff6e6;
+    --jh-warning-on: #ffffff;
+    --jh-danger: #b42318;
+    --jh-danger-bg: #fdeeee;
+    --jh-danger-on: #ffffff;
     --jh-ink: #111114;
     --jh-ink-hover: #26262e;
     --jh-ink-text: #ffffff;
-    --primary: #5b5bf5;
-    --primary-deep: #4141d8;
-    --tag-bg: #efefff;
-    --tag-color: #3f3fd0;
+
+    /* 历史令牌名 → 语义令牌。工具页不必逐页重写即可继承上面的取值。 */
+    --jh-bg: var(--jh-surface-page);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-solid: var(--jh-surface-card);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-primary: var(--jh-accent);
+    --jh-primary-deep: var(--jh-accent-text);
+    --jh-primary-soft: var(--jh-accent-soft);
+    --jh-primary-ink: var(--jh-accent-on);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
+    --primary: var(--jh-accent);
+    --primary-deep: var(--jh-accent-text);
+    --tag-bg: var(--jh-accent-soft);
+    --tag-color: var(--jh-accent-text);
     --bg-grad-1: rgba(91, 91, 245, 0.06);
     --bg-grad-2: rgba(91, 91, 245, 0.03);
     --jh-radius: 16px;
@@ -61,34 +95,67 @@ html[data-jh-theme="indigo"] body.jh-modern {
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.theme-dark {
-    --jh-bg: #0b0b0d;
-    --jh-panel: #121215;
-    --jh-panel-solid: #121215;
+    --jh-text-1: #f2f2f5;
+    --jh-text-2: #c9cad2;
+    --jh-text-3: #b6b7c1;
+    --jh-text-placeholder: #a1a1aa;
+    --jh-text-disabled: #6f6f7a;
+    --jh-text-on-accent: #0b0b0d;
+    --jh-text-on-ink: #0b0b0d;
+
+    --jh-surface-page: #0b0b0d;
+    --jh-surface-card: #121215;
     --jh-surface-soft: #17171b;
-    --jh-subtle: #17171b;
-    --jh-line: #232328;
-    --jh-line-soft: #1b1b20;
-    --jh-line-strong: #34343c;
-    --jh-text: #f2f2f5;
-    --jh-muted: #9a9aa4;
-    --jh-faint: #6f6f7a;
-    --jh-primary: #8b8bff;
-    --jh-primary-deep: #a5a5ff;
-    --jh-primary-soft: rgba(139, 139, 255, 0.14);
-    --jh-primary-ink: #0b0b0d;
+    --jh-surface-input: #17171b;
+    --jh-surface-inverse: #f2f2f5;
+
+    --jh-border-divider: #232328;
+    --jh-border-control: #6f7a88;
+    --jh-border-focus: #8b8bff;
+    --jh-ring: rgba(139, 139, 255, 0.32);
+    --jh-selection-bg: rgba(139, 139, 255, 0.24);
+    --jh-selection-bg-focus: rgba(139, 139, 255, 0.32);
+
+    --jh-accent: #8b8bff;
+    --jh-accent-hover: #a5a5ff;
+    --jh-accent-text: #a5a5ff;
+    --jh-accent-soft: rgba(139, 139, 255, 0.14);
+    --jh-accent-on: #0b0b0d;
+
     --jh-success: #3ecf9c;
-    --jh-success-soft: rgba(62, 207, 156, 0.13);
+    --jh-success-bg: rgba(62, 207, 156, 0.13);
+    --jh-success-on: #0b0b0d;
     --jh-warning: #e0a662;
-    --jh-warning-soft: rgba(224, 166, 98, 0.14);
+    --jh-warning-bg: rgba(224, 166, 98, 0.14);
+    --jh-warning-on: #0b0b0d;
     --jh-danger: #ef8586;
-    --jh-danger-soft: rgba(239, 133, 134, 0.14);
+    --jh-danger-bg: rgba(239, 133, 134, 0.14);
+    --jh-danger-on: #0b0b0d;
     --jh-ink: #f2f2f5;
     --jh-ink-hover: #ffffff;
     --jh-ink-text: #0b0b0d;
-    --primary: #8b8bff;
-    --primary-deep: #a5a5ff;
-    --tag-bg: rgba(139, 139, 255, 0.14);
-    --tag-color: #a5a5ff;
+
+    --jh-bg: var(--jh-surface-page);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-solid: var(--jh-surface-card);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-primary: var(--jh-accent);
+    --jh-primary-deep: var(--jh-accent-text);
+    --jh-primary-soft: var(--jh-accent-soft);
+    --jh-primary-ink: var(--jh-accent-on);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
+    --primary: var(--jh-accent);
+    --primary-deep: var(--jh-accent-text);
+    --tag-bg: var(--jh-accent-soft);
+    --tag-color: var(--jh-accent-text);
     --bg-grad-1: rgba(139, 139, 255, 0.05);
     --bg-grad-2: rgba(139, 139, 255, 0.02);
     --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -97,150 +164,217 @@ html[data-jh-theme="indigo"] body.jh-modern.theme-dark {
 }
 
 /* =============================================================================
- * 2. 设置页 / 弹窗（:root 令牌集；这两个界面的 body 没有 jh-modern）
+ * 2. 设置页 / 弹窗（body 没有 jh-modern，令牌挂在 html 上）
+ *    明暗钩子统一到 data-theme，同时保留历史 dark-mode / .dark-mode 两条。
  * ========================================================================== */
 
-html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not(.dark-mode),
-html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not(.dark-mode) body:not(.jh-modern) {
-    --jh-bg: #ffffff;
-    --jh-surface: #ffffff;
+html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not([data-theme="dark"]):not(.dark-mode) {
+    --jh-text-1: #0a0a0b;
+    --jh-text-2: #4a4f58;
+    --jh-text-3: #555a63;
+    --jh-text-placeholder: #626b76;
+    --jh-text-disabled: #8a8a93;
+    --jh-text-on-accent: #ffffff;
+    --jh-text-on-ink: #ffffff;
+    --jh-surface-page: #ffffff;
+    --jh-surface-card: #ffffff;
     --jh-surface-soft: #f6f6f8;
-    --jh-surface-raised: #ffffff;
-    --jh-panel: #ffffff;
-    --jh-panel-soft: #f6f6f8;
-    --jh-text: #0a0a0b;
-    --jh-muted: #8a8a93;
-    --jh-subtle: #b3b3bb;
-    --jh-line: #ececef;
-    --jh-line-soft: #f2f2f5;
-    --jh-line-strong: #d9d9e0;
+    --jh-surface-input: #ffffff;
+    --jh-surface-inverse: #111114;
+    --jh-border-divider: #ececef;
+    --jh-border-control: #6d7889;
+    --jh-border-focus: #5b5bf5;
+    --jh-ring: rgba(91, 91, 245, 0.32);
+    --jh-selection-bg: rgba(91, 91, 245, 0.18);
+    --jh-selection-bg-focus: rgba(91, 91, 245, 0.24);
     --jh-accent: #5b5bf5;
-    --jh-accent-dark: #4141d8;
+    --jh-accent-hover: #4141d8;
+    --jh-accent-text: #4141d8;
     --jh-accent-soft: #efefff;
-    --jh-green: #0f9d76;
-    --jh-green-soft: #e9f8f2;
-    --jh-red: #d64545;
-    --jh-red-soft: #fdeeee;
-    --jh-amber: #b4700a;
-    --jh-amber-soft: #fff6e6;
+    --jh-accent-on: #ffffff;
+    --jh-success: #087a58;
+    --jh-success-bg: #e9f8f2;
+    --jh-success-on: #ffffff;
+    --jh-warning: #8a4b00;
+    --jh-warning-bg: #fff6e6;
+    --jh-warning-on: #ffffff;
+    --jh-danger: #b42318;
+    --jh-danger-bg: #fdeeee;
+    --jh-danger-on: #ffffff;
+    --jh-ink: #111114;
+    --jh-ink-hover: #26262e;
+    --jh-ink-text: #ffffff;
+
+    /* 历史令牌名 → 语义令牌 */
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-surface-raised: var(--jh-surface-card);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-soft: var(--jh-surface-soft);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-accent-dark: var(--jh-accent-hover);
+    --jh-green: var(--jh-success);
+    --jh-green-soft: var(--jh-success-bg);
+    --jh-red: var(--jh-danger);
+    --jh-red-soft: var(--jh-danger-bg);
+    --jh-amber: var(--jh-warning);
+    --jh-amber-soft: var(--jh-warning-bg);
+    --jh-popup-bg: var(--jh-surface-page);
+    --jh-popup-panel: var(--jh-surface-card);
+    --jh-popup-soft: var(--jh-surface-soft);
+    --jh-popup-line: var(--jh-border-divider);
+    --jh-popup-line-strong: var(--jh-border-control);
+    --jh-popup-text: var(--jh-text-1);
+    --jh-popup-muted: var(--jh-text-2);
+    --jh-popup-faint: var(--jh-text-3);
+    --jh-popup-accent: var(--jh-accent);
+    --jh-popup-accent-deep: var(--jh-accent-hover);
+    --jh-popup-accent-ink: var(--jh-accent-on);
     --jh-radius: 16px;
     --jh-radius-sm: 10px;
     --jh-shadow: 0 1px 2px rgba(16, 16, 24, 0.05);
-    --jh-ink: #111114;
-    --jh-ink-text: #ffffff;
-    --jh-popup-bg: #ffffff;
-    --jh-popup-panel: #ffffff;
-    --jh-popup-soft: #f6f6f8;
-    --jh-popup-line: #ececef;
-    --jh-popup-line-strong: #d9d9e0;
-    --jh-popup-text: #0a0a0b;
-    --jh-popup-muted: #8a8a93;
-    --jh-popup-faint: #b3b3bb;
-    --jh-popup-accent: #5b5bf5;
-    --jh-popup-accent-deep: #4141d8;
-    --jh-popup-accent-ink: #ffffff;
+    --jh-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 }
 
 html[data-jh-theme="indigo"]:not(.jh-jf)[dark-mode="on"],
-html[data-jh-theme="indigo"]:not(.jh-jf)[dark-mode="on"] body:not(.jh-modern),
-html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode,
-html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode body:not(.jh-modern) {
-    --jh-bg: #0b0b0d;
-    --jh-surface: #121215;
+html[data-jh-theme="indigo"]:not(.jh-jf)[data-theme="dark"],
+html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode {
+    --jh-text-1: #f2f2f5;
+    --jh-text-2: #c9cad2;
+    --jh-text-3: #b6b7c1;
+    --jh-text-placeholder: #a1a1aa;
+    --jh-text-disabled: #6f6f7a;
+    --jh-text-on-accent: #0b0b0d;
+    --jh-text-on-ink: #0b0b0d;
+    --jh-surface-page: #0b0b0d;
+    --jh-surface-card: #121215;
     --jh-surface-soft: #17171b;
-    --jh-surface-raised: #17171b;
-    --jh-panel: #121215;
-    --jh-panel-soft: #17171b;
-    --jh-text: #f2f2f5;
-    --jh-muted: #9a9aa4;
-    --jh-subtle: #6f6f7a;
-    --jh-line: #232328;
-    --jh-line-soft: #1b1b20;
-    --jh-line-strong: #34343c;
+    --jh-surface-input: #17171b;
+    --jh-surface-inverse: #f2f2f5;
+    --jh-border-divider: #232328;
+    --jh-border-control: #6f7a88;
+    --jh-border-focus: #8b8bff;
+    --jh-ring: rgba(139, 139, 255, 0.32);
+    --jh-selection-bg: rgba(139, 139, 255, 0.24);
+    --jh-selection-bg-focus: rgba(139, 139, 255, 0.32);
     --jh-accent: #8b8bff;
-    --jh-accent-dark: #a5a5ff;
+    --jh-accent-hover: #a5a5ff;
+    --jh-accent-text: #a5a5ff;
     --jh-accent-soft: rgba(139, 139, 255, 0.14);
-    --jh-green: #3ecf9c;
-    --jh-green-soft: rgba(62, 207, 156, 0.13);
-    --jh-red: #ef8586;
-    --jh-red-soft: rgba(239, 133, 134, 0.14);
-    --jh-amber: #e0a662;
-    --jh-amber-soft: rgba(224, 166, 98, 0.14);
+    --jh-accent-on: #0b0b0d;
+    --jh-success: #3ecf9c;
+    --jh-success-bg: rgba(62, 207, 156, 0.13);
+    --jh-success-on: #0b0b0d;
+    --jh-warning: #e0a662;
+    --jh-warning-bg: rgba(224, 166, 98, 0.14);
+    --jh-warning-on: #0b0b0d;
+    --jh-danger: #ef8586;
+    --jh-danger-bg: rgba(239, 133, 134, 0.14);
+    --jh-danger-on: #0b0b0d;
+    --jh-ink: #f2f2f5;
+    --jh-ink-hover: #ffffff;
+    --jh-ink-text: #0b0b0d;
+
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-surface-raised: var(--jh-surface-soft);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-soft: var(--jh-surface-soft);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-accent-dark: var(--jh-accent-hover);
+    --jh-green: var(--jh-success);
+    --jh-green-soft: var(--jh-success-bg);
+    --jh-red: var(--jh-danger);
+    --jh-red-soft: var(--jh-danger-bg);
+    --jh-amber: var(--jh-warning);
+    --jh-amber-soft: var(--jh-warning-bg);
+    --jh-popup-bg: var(--jh-surface-page);
+    --jh-popup-panel: var(--jh-surface-card);
+    --jh-popup-soft: var(--jh-surface-soft);
+    --jh-popup-line: var(--jh-border-divider);
+    --jh-popup-line-strong: var(--jh-border-control);
+    --jh-popup-text: var(--jh-text-1);
+    --jh-popup-muted: var(--jh-text-2);
+    --jh-popup-faint: var(--jh-text-3);
+    --jh-popup-accent: var(--jh-accent);
+    --jh-popup-accent-deep: var(--jh-accent-hover);
+    --jh-popup-accent-ink: var(--jh-accent-on);
     --jh-radius: 16px;
     --jh-radius-sm: 10px;
     --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --jh-ink: #f2f2f5;
-    --jh-ink-text: #0b0b0d;
-    --jh-popup-bg: #0b0b0d;
-    --jh-popup-panel: #121215;
-    --jh-popup-soft: #17171b;
-    --jh-popup-line: #232328;
-    --jh-popup-line-strong: #34343c;
-    --jh-popup-text: #f2f2f5;
-    --jh-popup-muted: #9a9aa4;
-    --jh-popup-faint: #6f6f7a;
-    --jh-popup-accent: #8b8bff;
-    --jh-popup-accent-deep: #a5a5ff;
-    --jh-popup-accent-ink: #0b0b0d;
+    --jh-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
     color-scheme: dark;
 }
 
-/* popup 把令牌定义在 .jh-popup 自身，需要显式覆盖 */
-html[data-jh-theme="indigo"]:not([dark-mode="on"]) .jh-popup {
-    --jh-popup-bg: #ffffff;
-    --jh-popup-panel: #ffffff;
-    --jh-popup-soft: #f6f6f8;
-    --jh-popup-line: #ececef;
-    --jh-popup-line-strong: #d9d9e0;
-    --jh-popup-text: #0a0a0b;
-    --jh-popup-muted: #8a8a93;
-    --jh-popup-faint: #b3b3bb;
-    --jh-popup-accent: #5b5bf5;
-    --jh-popup-accent-deep: #4141d8;
-    --jh-popup-accent-ink: #ffffff;
-}
-
-html[data-jh-theme="indigo"][dark-mode="on"] .jh-popup {
-    --jh-popup-bg: #0b0b0d;
-    --jh-popup-panel: #121215;
-    --jh-popup-soft: #17171b;
-    --jh-popup-line: #232328;
-    --jh-popup-line-strong: #34343c;
-    --jh-popup-text: #f2f2f5;
-    --jh-popup-muted: #9a9aa4;
-    --jh-popup-faint: #6f6f7a;
-    --jh-popup-accent: #8b8bff;
-    --jh-popup-accent-deep: #a5a5ff;
-    --jh-popup-accent-ink: #0b0b0d;
-}
-
 /* =============================================================================
- * 3. JSON 格式化页（html.jh-jf）
+ * 3. JSON 格式化页（html.jh-jf，明暗挂在 body.theme-dark / body.theme-default）
+ *    该页自身样式表把令牌声明在 body 层，所以这里同样落在 body 层：
+ *    语义令牌与别名必须同层声明，var() 才能按当前明暗解析。
  * ========================================================================== */
 
-html[data-jh-theme="indigo"].jh-jf,
 html[data-jh-theme="indigo"].jh-jf body.theme-dark {
-    --jh-bg: #0b0b0d;
-    --jh-surface: #121215;
+    --jh-text-1: #f2f2f5;
+    --jh-text-2: #c9cad2;
+    --jh-text-3: #b6b7c1;
+    --jh-text-placeholder: #a1a1aa;
+    --jh-text-disabled: #6f6f7a;
+    --jh-text-on-accent: #0b0b0d;
+    --jh-text-on-ink: #0b0b0d;
+    --jh-surface-page: #0b0b0d;
+    --jh-surface-card: #121215;
     --jh-surface-raised: #17171b;
     --jh-surface-soft: #17171b;
-    --jh-line: #232328;
-    --jh-line-strong: #34343c;
-    --jh-line-soft: #1b1b20;
-    --jh-text: #f2f2f5;
-    --jh-muted: #9a9aa4;
-    --jh-faint: #6f6f7a;
+    --jh-surface-input: #17171b;
+    --jh-surface-inverse: #f2f2f5;
+    --jh-border-divider: #232328;
+    --jh-border-control: #6f7a88;
+    --jh-border-focus: #8b8bff;
+    --jh-ring: rgba(139, 139, 255, 0.32);
+    --jh-selection-bg: rgba(139, 139, 255, 0.24);
+    --jh-selection-bg-focus: rgba(139, 139, 255, 0.32);
     --jh-accent: #8b8bff;
-    --jh-accent-strong: #a5a5ff;
+    --jh-accent-hover: #a5a5ff;
+    --jh-accent-text: #a5a5ff;
     --jh-accent-soft: rgba(139, 139, 255, 0.14);
-    --jh-accent-ink: #0b0b0d;
+    --jh-accent-on: #0b0b0d;
     --jh-success: #3ecf9c;
-    --jh-danger: #ef8586;
-    --jh-danger-soft: rgba(239, 133, 134, 0.13);
+    --jh-success-bg: rgba(62, 207, 156, 0.13);
     --jh-warning: #e0a662;
-    --jh-warning-soft: rgba(224, 166, 98, 0.13);
+    --jh-warning-bg: rgba(224, 166, 98, 0.14);
+    --jh-danger: #ef8586;
+    --jh-danger-bg: rgba(239, 133, 134, 0.14);
     --jh-ink: #f2f2f5;
+    --jh-ink-hover: #ffffff;
     --jh-ink-text: #0b0b0d;
+
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-accent-strong: var(--jh-accent-hover);
+    --jh-accent-ink: var(--jh-accent-on);
+    --jh-green: var(--jh-success);
+    --jh-red: var(--jh-danger);
+    --jh-amber: var(--jh-warning);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
     --jh-radius: 16px;
     --jh-radius-sm: 10px;
     --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -250,193 +384,119 @@ html[data-jh-theme="indigo"].jh-jf body.theme-dark {
 }
 
 html[data-jh-theme="indigo"].jh-jf body.theme-default {
-    --jh-bg: #ffffff;
-    --jh-surface: #ffffff;
+    --jh-text-1: #0a0a0b;
+    --jh-text-2: #4a4f58;
+    --jh-text-3: #555a63;
+    --jh-text-placeholder: #626b76;
+    --jh-text-disabled: #8a8a93;
+    --jh-text-on-accent: #ffffff;
+    --jh-text-on-ink: #ffffff;
+    --jh-surface-page: #ffffff;
+    --jh-surface-card: #ffffff;
     --jh-surface-raised: #ffffff;
     --jh-surface-soft: #f6f6f8;
-    --jh-line: #ececef;
-    --jh-line-strong: #d9d9e0;
-    --jh-line-soft: #f2f2f5;
-    --jh-text: #0a0a0b;
-    --jh-muted: #8a8a93;
-    --jh-faint: #b3b3bb;
+    --jh-surface-input: #ffffff;
+    --jh-surface-inverse: #111114;
+    --jh-border-divider: #ececef;
+    --jh-border-control: #6d7889;
+    --jh-border-focus: #5b5bf5;
+    --jh-ring: rgba(91, 91, 245, 0.32);
+    --jh-selection-bg: rgba(91, 91, 245, 0.18);
+    --jh-selection-bg-focus: rgba(91, 91, 245, 0.24);
     --jh-accent: #5b5bf5;
-    --jh-accent-strong: #4141d8;
+    --jh-accent-hover: #4141d8;
+    --jh-accent-text: #4141d8;
     --jh-accent-soft: #efefff;
-    --jh-accent-ink: #ffffff;
-    --jh-success: #0f9d76;
-    --jh-danger: #d64545;
-    --jh-danger-soft: #fdeeee;
-    --jh-warning: #b4700a;
-    --jh-warning-soft: #fff6e6;
+    --jh-accent-on: #ffffff;
+    --jh-success: #087a58;
+    --jh-success-bg: #e9f8f2;
+    --jh-warning: #8a4b00;
+    --jh-warning-bg: #fff6e6;
+    --jh-danger: #b42318;
+    --jh-danger-bg: #fdeeee;
     --jh-ink: #111114;
+    --jh-ink-hover: #26262e;
     --jh-ink-text: #ffffff;
+
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-accent-strong: var(--jh-accent-hover);
+    --jh-accent-ink: var(--jh-accent-on);
+    --jh-green: var(--jh-success);
+    --jh-red: var(--jh-danger);
+    --jh-amber: var(--jh-warning);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
+    --jh-radius: 16px;
+    --jh-radius-sm: 10px;
     --jh-shadow: 0 1px 2px rgba(16, 16, 24, 0.05);
     --jh-shadow-soft: 0 1px 2px rgba(16, 16, 24, 0.04);
+    --jh-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     color-scheme: light;
 }
 
 /* =============================================================================
- * 4. JWT 工具（--jwt-*）
+ * 4. JWT 工具 —— 页面适配
+ *    结构色（背景 / 文字 / 描边 / 强调）已由 apps/jwt/index.css 以别名方式
+ *    引用语义令牌，靛蓝主题不需要重述一遍；这里只换掉经典绿的氛围底与三段业务色。
  * ========================================================================== */
 
 html[data-jh-theme="indigo"] body.jh-modern.jwt-tool-surface {
-    --jwt-bg: #ffffff;
-    --jwt-surface: #ffffff;
-    --jwt-surface-soft: #f6f6f8;
-    --jwt-input: #f6f6f8;
-    --jwt-line: #ececef;
-    --jwt-line-strong: #d9d9e0;
-    --jwt-text: #0a0a0b;
-    --jwt-muted: #8a8a93;
-    --jwt-faint: #b3b3bb;
-    --jwt-accent: #5b5bf5;
-    --jwt-accent-strong: #4141d8;
-    --jwt-accent-ink: #ffffff;
-    --jwt-focus: rgba(91, 91, 245, 0.3);
-    --jwt-header-ink: #3f3fd0;
-    --jwt-header-bg: #efefff;
-    --jwt-payload-ink: #3f3fd0;
-    --jwt-payload-bg: #efefff;
-    --jwt-sig-ink: #b4700a;
-    --jwt-sig-bg: #fff6e6;
-    --jwt-ok-ink: #0f9d76;
-    --jwt-ok-bg: #e9f8f2;
-    --jwt-warn-ink: #b4700a;
-    --jwt-warn-bg: #fff6e6;
-    --jwt-danger-ink: #d64545;
-    --jwt-danger-bg: #fdeeee;
-    --jwt-radius: 16px;
-    --jwt-control-radius: 10px;
+    --jwt-header-ink: var(--jh-accent-text);
+    --jwt-header-bg: var(--jh-accent-soft);
+    --jwt-payload-ink: var(--jh-text-2);
+    --jwt-payload-bg: var(--jh-surface-soft);
+    --jwt-sig-ink: var(--jh-warning);
+    --jwt-sig-bg: var(--jh-warning-bg);
+    --jwt-ok-ink: var(--jh-success);
+    --jwt-ok-bg: var(--jh-success-bg);
+    --jwt-warn-ink: var(--jh-warning);
+    --jwt-warn-bg: var(--jh-warning-bg);
+    --jwt-danger-ink: var(--jh-danger);
+    --jwt-danger-bg: var(--jh-danger-bg);
     --jwt-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    --jh-ink: #111114;
-    --jh-ink-text: #ffffff;
-    background: var(--jwt-bg);
+    background: var(--jh-surface-page);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jwt-tool-surface.theme-dark {
-    --jwt-bg: #0b0b0d;
-    --jwt-surface: #121215;
-    --jwt-surface-soft: #17171b;
-    --jwt-input: #17171b;
-    --jwt-line: #232328;
-    --jwt-line-strong: #34343c;
-    --jwt-text: #f2f2f5;
-    --jwt-muted: #9a9aa4;
-    --jwt-faint: #6f6f7a;
-    --jwt-accent: #8b8bff;
-    --jwt-accent-strong: #a5a5ff;
-    --jwt-accent-ink: #0b0b0d;
-    --jwt-focus: rgba(139, 139, 255, 0.32);
-    --jwt-header-ink: #a5a5ff;
-    --jwt-header-bg: rgba(139, 139, 255, 0.14);
-    --jwt-payload-ink: #a5a5ff;
-    --jwt-payload-bg: rgba(139, 139, 255, 0.14);
-    --jwt-sig-ink: #e0a662;
-    --jwt-sig-bg: rgba(224, 166, 98, 0.14);
-    --jwt-ok-ink: #3ecf9c;
-    --jwt-ok-bg: rgba(62, 207, 156, 0.13);
-    --jwt-warn-ink: #e0a662;
-    --jwt-warn-bg: rgba(224, 166, 98, 0.13);
-    --jwt-danger-ink: #ef8586;
-    --jwt-danger-bg: rgba(239, 133, 134, 0.14);
-    --jh-ink: #f2f2f5;
-    --jh-ink-text: #0b0b0d;
-    background: var(--jwt-bg);
+    background: var(--jh-surface-page);
 }
 
 /* =============================================================================
- * 5. UUID 工具（--uuid-*）
+ * 5. UUID 工具 —— 页面适配
  * ========================================================================== */
 
 html[data-jh-theme="indigo"] body.jh-modern.uuid-tool-surface {
-    --uuid-bg: #ffffff;
-    --uuid-surface: #ffffff;
-    --uuid-surface-soft: #f6f6f8;
-    --uuid-surface-strong: #ffffff;
-    --uuid-input: #f6f6f8;
-    --uuid-output: #f6f6f8;
-    --uuid-line: #ececef;
-    --uuid-line-strong: #d9d9e0;
-    --uuid-text: #0a0a0b;
-    --uuid-muted: #8a8a93;
-    --uuid-faint: #b3b3bb;
-    --uuid-accent: #5b5bf5;
-    --uuid-accent-ink: #ffffff;
-    --uuid-focus: rgba(91, 91, 245, 0.3);
     --uuid-radius: 16px;
-    --uuid-control-radius: 10px;
     --uuid-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    --jh-ink: #111114;
-    --jh-ink-text: #ffffff;
-    background: var(--uuid-bg);
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.uuid-tool-surface.theme-dark {
-    --uuid-bg: #0b0b0d;
-    --uuid-surface: #121215;
-    --uuid-surface-soft: #17171b;
-    --uuid-surface-strong: #17171b;
-    --uuid-input: #17171b;
-    --uuid-output: #17171b;
-    --uuid-line: #232328;
-    --uuid-line-strong: #34343c;
-    --uuid-text: #f2f2f5;
-    --uuid-muted: #9a9aa4;
-    --uuid-faint: #6f6f7a;
-    --uuid-accent: #8b8bff;
-    --uuid-accent-ink: #0b0b0d;
-    --uuid-focus: rgba(139, 139, 255, 0.32);
-    --jh-ink: #f2f2f5;
-    --jh-ink-text: #0b0b0d;
-    background: var(--uuid-bg);
+    background: var(--jh-surface-page);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 /* =============================================================================
  * 6. 组件校正：把控制台语言落到具体控件
- *    原设计系统里的这些规则带 !important，所以这里同样需要 !important；
- *    选择器都带上 html[data-jh-theme] 前缀以取得更高优先级。
+ *    组件层的颜色已经由「角色令牌」间接取值，所以主题层只改令牌的指向，
+ *    不必再抄一遍带 !important 的规则：消费方读取的是本元素上算好的值。
  * ========================================================================== */
 
-/* 6.1 主操作 = 墨黑实心按钮（图示里的「立即订阅 / 续费」） */
-html[data-jh-theme="indigo"] body.jh-modern .btn-primary,
-html[data-jh-theme="indigo"] body.jh-modern .btn-success,
-html[data-jh-theme="indigo"] body.jh-modern .btn-info,
-html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary,
-html[data-jh-theme="indigo"] body.jh-modern #upload,
-html[data-jh-theme="indigo"] body.jh-modern #generate-btn {
-    border-color: var(--jh-ink) !important;
-    background: var(--jh-ink) !important;
-    color: var(--jh-ink-text) !important;
-    box-shadow: none !important;
+/* 6.1 主操作 = 墨黑实心（图示里的「立即订阅 / 续费」）已经由 base 层的角色令牌
+   统一负责，两套主题共用，这里只保留靛蓝真正不同的那一项：次操作是白底细描边。 */
+html[data-jh-theme="indigo"] body.jh-modern {
+    --jh-btn-secondary-bg: var(--jh-surface-card);
 }
 
 /* .x-a-high 是旧版页头的品牌字，不是主操作按钮；
    给它上墨黑会把「XFeHelper」染成黑底白字，和新页头的 .brand-link 不一致。 */
 
-html[data-jh-theme="indigo"] body.jh-modern .btn-primary:hover,
-html[data-jh-theme="indigo"] body.jh-modern .btn-success:hover,
-html[data-jh-theme="indigo"] body.jh-modern .btn-info:hover,
-html[data-jh-theme="indigo"] body.jh-modern .jh-btn.jh-btn-primary:hover,
-html[data-jh-theme="indigo"] body.jh-modern #upload:hover,
-html[data-jh-theme="indigo"] body.jh-modern #generate-btn:hover {
-    border-color: var(--jh-ink-hover) !important;
-    background: var(--jh-ink-hover) !important;
-}
-
-/* 6.2 次操作 = 白底细描边 */
-html[data-jh-theme="indigo"] body.jh-modern .btn-default,
-html[data-jh-theme="indigo"] body.jh-modern .btn-secondary,
-html[data-jh-theme="indigo"] body.jh-modern .btn-outline,
-html[data-jh-theme="indigo"] body.jh-modern .btn-action,
-html[data-jh-theme="indigo"] body.jh-modern .btn-copy,
-html[data-jh-theme="indigo"] body.jh-modern .quick-btn,
-html[data-jh-theme="indigo"] body.jh-modern .jh-btn:not(.jh-btn-primary) {
-    border-color: var(--jh-line-strong) !important;
-    background: var(--jh-panel) !important;
-    color: var(--jh-text) !important;
-}
-
+/* 6.2 次操作悬停只把描边抬到正文色，底色不动（图示的「描边反馈」语言）。 */
 html[data-jh-theme="indigo"] body.jh-modern .btn-default:hover,
 html[data-jh-theme="indigo"] body.jh-modern .btn-secondary:hover,
 html[data-jh-theme="indigo"] body.jh-modern .btn-outline:hover,
@@ -444,30 +504,10 @@ html[data-jh-theme="indigo"] body.jh-modern .btn-action:hover,
 html[data-jh-theme="indigo"] body.jh-modern .btn-copy:hover,
 html[data-jh-theme="indigo"] body.jh-modern .quick-btn:hover,
 html[data-jh-theme="indigo"] body.jh-modern .jh-btn:not(.jh-btn-primary):hover {
-    border-color: var(--jh-text) !important;
-    background: var(--jh-panel) !important;
-    color: var(--jh-text) !important;
+    border-color: var(--jh-text-1) !important;
 }
 
-/* 6.3 键盘焦点 = 靛蓝内描边（沿用系统原有做法，只换颜色） */
-@supports selector(:focus-visible) {
-    html[data-jh-theme="indigo"] body.jh-modern button:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .btn:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern [role="button"]:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern input[type="button"]:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern input[type="submit"]:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern input[type="reset"]:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .example-links a:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .x-toolbox a:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .x-other-tools:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .x-switch:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .jh-nav-btn:focus-visible,
-    html[data-jh-theme="indigo"] body.jh-modern .x-xdemo:focus-visible {
-        box-shadow: inset 0 0 0 2px rgba(91, 91, 245, 0.34) !important;
-    }
-}
-
-/* 6.4 表头：无底色 + 虚线分隔（图示的细虚线语言） */
+/* 6.3 表头：无底色 + 虚线分隔（图示的细虚线语言） */
 html[data-jh-theme="indigo"] body.jh-modern .table thead th,
 html[data-jh-theme="indigo"] body.jh-modern table thead th,
 html[data-jh-theme="indigo"] body.jh-modern thead th {
@@ -679,12 +719,12 @@ html[data-jh-theme="indigo"] .jh-popup.is-lite-mode .jh-tool-row.is-active {
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a:hover,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .nav-tabs > li.active > a:focus {
-    border-bottom-color: var(--jh-primary) !important;
+    border-bottom-color: var(--jh-border-focus) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .section-title,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .panel-subtitle {
-    border-left-color: var(--jh-primary) !important;
+    border-left-color: var(--jh-accent-text) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .current-time-display,
@@ -695,20 +735,20 @@ html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .db-generate-
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .quick-btn[data-action="now"],
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .converted-value {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     color: var(--jh-primary) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .quick-buttons .btn:hover,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--datetime-calc .panel-section .form-control:focus {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     background-color: var(--jh-ink) !important;
     color: var(--jh-ink-text) !important;
 }
 
 /* 8.2 编解码：编码方式选中态 */
 html[data-jh-theme="indigo"] body.jh-modern .mod-endecode .encode-pill:has(input:checked) span {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
     color: var(--jh-primary-deep) !important;
     box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.12) !important;
@@ -736,7 +776,7 @@ html[data-jh-theme="indigo"] body.jh-modern .status-view-switch button.active {
 
 html[data-jh-theme="indigo"] body.jh-modern .status-view-switch button:not(.active):focus,
 html[data-jh-theme="indigo"] body.jh-modern #pageContainer .jh-tool-header-actions .x-switch:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     color: var(--jh-primary) !important;
 }
 
@@ -752,7 +792,7 @@ html[data-jh-theme="indigo"] body.jh-modern .x-switch {
 }
 
 html[data-jh-theme="indigo"] body.jh-modern .x-switch:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     color: var(--jh-primary) !important;
 }
 
@@ -774,13 +814,13 @@ html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .tab-btn:hover {
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .tab-btn.active {
     color: var(--jh-primary) !important;
-    border-bottom-color: var(--jh-primary) !important;
+    border-bottom-color: var(--jh-accent-text) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-visual-debugger h2,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .panel-subtitle,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .regex-description {
-    border-left-color: var(--jh-primary) !important;
+    border-left-color: var(--jh-accent-text) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp thead th,
@@ -789,7 +829,7 @@ html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp th.num {
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp tr.active {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     color: var(--jh-primary) !important;
 }
 
@@ -809,17 +849,17 @@ html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-debugger-for
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp #visualTestText:focus,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .visual-debugger-form select#visualRegexPreset:focus,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .flag-btn:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .flag-btn input[type="checkbox"]:checked,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .active {
     color: var(--jh-primary) !important;
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--regexp .loading {
-    border-top-color: var(--jh-primary) !important;
+    border-top-color: var(--jh-accent-text) !important;
 }
 
 /* 8.6 SVG 转换：上传按钮与进度条 */
@@ -836,57 +876,31 @@ html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter.theme-dark {
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .btn-upload,
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .progress-fill {
     background: var(--jh-primary) !important;
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     color: var(--jh-ink-text) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.jh-tool--svg-converter .loading-spinner {
-    border-top-color: var(--jh-primary) !important;
+    border-top-color: var(--jh-accent-text) !important;
 }
 
-/* 8.7 TOTP 工具是「始终深色」的独立界面，把它的令牌族整体换成靛蓝深色 */
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth {
-    --totp-bg: #0b0b0d;
-    --totp-surface: #121215;
-    --totp-surface-soft: #17171b;
-    --totp-line: #232328;
-    --totp-line-strong: #34343c;
-    --totp-text: #f2f2f5;
-    --totp-muted: #9a9aa4;
-    --totp-accent: #8b8bff;
-    --totp-accent-ink: #0b0b0d;
-    --totp-danger: #ef8586;
-    --totp-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+/* 8.7 TOTP：整族 --totp-* 已经是语义令牌别名，明暗与主题都自动跟随，
+       靛蓝在这里只剩一件事——把主操作从强调色换成墨黑。 */
+html[data-jh-theme="indigo"] body.jh-modern .totp-primary-button {
+    border-color: var(--jh-ink);
+    background: var(--jh-ink);
+    color: var(--jh-ink-text);
 }
 
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth,
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-page {
-    background: var(--totp-bg) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth,
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-page {
-    color: var(--totp-text) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-primary-button {
-    border-color: var(--jh-ink) !important;
-    background: var(--jh-ink) !important;
-    color: var(--jh-ink-text) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-field textarea:focus {
-    box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.16) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.jh-tool--totp-auth .totp-code {
-    border-color: var(--totp-line-strong) !important;
+html[data-jh-theme="indigo"] body.jh-modern .totp-primary-button:hover {
+    border-color: var(--jh-ink-hover);
+    background: var(--jh-ink-hover);
 }
 
 /* 8.8 交互态与夜间态的兜底规则里同样写死了经典绿，一并收口 */
 html[data-jh-theme="indigo"] body.jh-modern .form-control:focus,
 html[data-jh-theme="indigo"] body.jh-modern.theme-dark .output-textarea:focus {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.14) !important;
 }
 
@@ -917,26 +931,14 @@ html[data-jh-theme="indigo"] body.jh-modern.theme-dark .jh-nav-btn {
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.theme-dark .jh-nav-btn:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.theme-dark .alert-info {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
     color: var(--jh-text) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.theme-dark .CodeMirror-activeline-background {
-    background: rgba(139, 139, 255, 0.12) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.theme-dark .CodeMirror-selected {
-    background: rgba(139, 139, 255, 0.22) !important;
-}
-
-html[data-jh-theme="indigo"] body.jh-modern.theme-dark ::selection {
-    background: rgba(139, 139, 255, 0.35);
 }
 
 html[data-jh-theme="indigo"] body.jh-modern.theme-dark #chart-wrapper:empty {
@@ -962,7 +964,7 @@ html[data-jh-theme="indigo"] .jh-toolbar {
 html[data-jh-theme="indigo"] .jh-search-box {
     height: 40px !important;
     padding: 0 14px !important;
-    border: 1px solid var(--jh-line) !important;
+    border: 1px solid var(--jh-border-control) !important;
     border-radius: var(--jh-radius-sm) !important;
     background: var(--jh-surface) !important;
 }
@@ -977,7 +979,7 @@ html[data-jh-theme="indigo"] .jh-search-box input {
 }
 
 html[data-jh-theme="indigo"] .jh-search-box:focus-within {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.14) !important;
 }
 
@@ -985,11 +987,13 @@ html[data-jh-theme="indigo"][dark-mode="on"] .jh-search-box:focus-within {
     box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.18) !important;
 }
 
-/* 同一行的下拉、清除按钮、分段控件统一到同一档圆角与同一条细描边 */
+/* 同一行的下拉、清除按钮、分段控件统一到同一档圆角与同一条描边。
+   它们是控件不是分隔线，所以按 -control 档取值：分隔线档压在卡片上只有 1.2:1，
+   下拉框看起来像没有边界。 */
 html[data-jh-theme="indigo"] .jh-toolbar .jh-select,
 html[data-jh-theme="indigo"] .jh-toolbar .jh-clear-filter,
 html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle {
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     border-radius: var(--jh-radius-sm) !important;
 }
 

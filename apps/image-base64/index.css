@@ -4,8 +4,8 @@ html {
 	font-size: 14px;
 }
 body{
-	color:#666;
-	background: #f5f7fa;
+	color: var(--jh-text-2);
+	background: var(--jh-bg);
 }
 
 #pageContainer {
@@ -18,7 +18,7 @@ body{
 }
 
 .tips{
-	color:#aaa;
+	color: var(--jh-text-2);
 	margin: 10px 0;
     font-size: 12px;
 }
@@ -33,14 +33,14 @@ td {
 }
 td .x-panel {
     height:460px;
-    background: #fff;
-    border:4px dashed #ddd;
+    background: var(--jh-surface-input);
+    border: 4px dashed var(--jh-border-divider);
     position: relative;
     text-align: center;
     margin-right: 10px;
 }
 td .x-panel .x-tips {
-    color:#aaa;
+    color: var(--jh-text-2);
     text-align: center;
     position: absolute;
     bottom: 30px;
@@ -56,7 +56,7 @@ td .x-panel .x-tips {
     line-height: 44px;
     height: 45px;
     padding: 0 30px;
-    color: #fff;
+    color: var(--jh-text-on-accent);
     display: inline-block;
     margin: 5px auto 15px;
     cursor: pointer;
@@ -64,7 +64,7 @@ td .x-panel .x-tips {
     text-decoration: none;
 }
 #upload:hover {
-    background: #0d9668;
+    background: var(--jh-accent);
 }
 #preview {max-width: 260px;max-height: 260px;margin-top:50px;}
 form {display: none}
@@ -73,8 +73,8 @@ form {display: none}
     padding:4px;
     margin:0;
     resize:none;outline:none;
-    background: #fcfcfc;
-    border:1px solid #ddd;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-divider);
 }
 .x-result-actions {
     margin-top: 8px;
@@ -89,7 +89,7 @@ form {display: none}
 	display:none;
 }
 .x-result-info .x-title{
-    color: #aaa;
+    color: var(--jh-text-2);
     font-size: 12px;
 }
 #sizeOri,#sizeBase {
@@ -100,7 +100,7 @@ form {display: none}
     margin-left: 40px;
 }
 #base64Input{
-    background:#fff;
+    background: var(--jh-surface-input);
 }
 .x-xdemo {
     margin-left: 30px;
@@ -118,7 +118,7 @@ form {display: none}
 .x-switch {
     font-size: 14px;
     font-weight: 500;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     cursor: pointer;
     text-decoration: none;
     border: none;
@@ -127,7 +127,7 @@ form {display: none}
     margin-right: auto;
     padding: 8px 16px;
     border-radius: 20px;
-    background-color: #e6f7f0;
+    background-color: var(--jh-success-bg);
     transition: all 0.2s ease;
     position: relative;
     display: inline-flex;
@@ -149,7 +149,7 @@ form {display: none}
 
 .x-switch:hover {
     background-color: #d5f2e6;
-    color: #0a7a55;
+    color: var(--jh-accent-text);
     text-decoration: none;
     box-shadow: 0 2px 4px rgba(13, 150, 104, 0.15);
     transform: translateY(-1px);
@@ -167,15 +167,15 @@ form {display: none}
 
 /* 面板和标题栏样式 */
 .panel {
-    background: #fff;
-    border: 1px solid #ddd;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
 .panel-heading {
-    background: #fff;
-    border-bottom: 1px solid #ddd;
+    background: var(--jh-surface-input);
+    border-bottom: 1px solid var(--jh-border-divider);
     padding: 10px 15px;
 }
 
@@ -194,7 +194,7 @@ form {display: none}
 }
 
 .panel-title .x-a-high {
-    color: #333;
+    color: var(--jh-text-1);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -202,7 +202,7 @@ form {display: none}
 }
 
 .panel-title .x-a-high:hover {
-    color: #666;
+    color: var(--jh-text-2);
     text-decoration: none;
 }
 
@@ -216,7 +216,7 @@ form {display: none}
 .title-text-wrapper-text {
     margin-left: 5px;
     font-size: 14px;
-    color: #333;
+    color: var(--jh-text-1);
 }
 
 .x-switch {
@@ -255,7 +255,7 @@ form {display: none}
 
 .section-title {
     font-size: 16px;
-    color: #333;
+    color: var(--jh-text-1);
     margin-bottom: 15px;
     font-weight: 500;
 }
@@ -263,8 +263,8 @@ form {display: none}
 /* 上传区域样式 */
 .x-panel {
     height: 460px;
-    background: #fff;
-    border:4px dashed #ddd;
+    background: var(--jh-surface-input);
+    border: 4px dashed var(--jh-border-divider);
     position: relative;
     text-align: center;
     border-radius: 4px;
@@ -291,7 +291,7 @@ form {display: none}
     background:
         linear-gradient(#64748b, #64748b) center / 2px 22px no-repeat,
         linear-gradient(#64748b, #64748b) center / 22px 2px no-repeat,
-        #f8fafc;
+        var(--jh-surface-input);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 26px rgba(15, 23, 42, 0.06);
 }
 
@@ -306,7 +306,7 @@ form {display: none}
 .drag-drop-text {
     display: block;
     margin-top: 10px;
-    color: #999;
+    color: var(--jh-text-2);
 }
 
 #upload {
@@ -316,7 +316,7 @@ form {display: none}
     line-height: 40px;
     height: 40px;
     padding: 0 25px;
-    color: #fff;
+    color: var(--jh-text-on-accent);
     display: inline-block;
     margin: 5px auto;
     cursor: pointer;
@@ -327,7 +327,7 @@ form {display: none}
 }
 
 #upload:hover {
-    background: #0d9668;
+    background: var(--jh-accent);
     box-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 
@@ -344,8 +344,8 @@ form {display: none}
     margin: 0;
     resize: none;
     outline: none;
-    background: #fcfcfc;
-    border: 1px solid #ddd;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     font-family: monospace;
     font-size: 13px;
@@ -360,7 +360,7 @@ form {display: none}
 }
 
 .x-result-info .x-title {
-    color: #666;
+    color: var(--jh-text-2);
     font-size: 13px;
 }
 
@@ -371,7 +371,7 @@ form {display: none}
 
 /* 提示文本样式 */
 .tips {
-    color: #999;
+    color: var(--jh-text-2);
     margin: 10px 0;
     font-size: 13px;
     line-height: 1.6;

@@ -45,7 +45,7 @@
     display: inline-block;
     text-align: center;
     text-decoration: none !important;
-    color: #2c3540 !important;
+    color: var(--jh-text-1) !important;
     width: 24px;
     height: 24px;
     margin: 2px;
@@ -55,7 +55,7 @@
 }
 
 .editor-toolbar a:hover, .editor-toolbar a.active {
-    background: #fcfcfc;
+    background: var(--jh-surface-input);
     border-color: #95a5a6;
 }
 
@@ -66,7 +66,7 @@
 .editor-toolbar i.separator {
     display: inline-block;
     width: 0;
-    border-left: 1px solid #d9d9d9;
+    border-left: 1px solid var(--jh-border-divider);
     border-right: 1px solid white;
     color: transparent;
     text-indent: -10px;
@@ -482,7 +482,7 @@ you can use the generic selector below, but it's slower:
 }
 
 .markdown-body .bg-white {
-    background-color: #fff !important
+    background-color: var(--jh-surface-input) !important
 }
 
 .markdown-body .bg-gray-light {
@@ -743,7 +743,7 @@ you can use the generic selector below, but it's slower:
 }
 
 .markdown-body hr {
-    border-bottom-color: #eee
+    border-bottom-color: var(--jh-border-divider)
 }
 
 .markdown-body kbd {
@@ -899,7 +899,7 @@ you can use the generic selector below, but it's slower:
 }
 
 .markdown-body table tr {
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
     border-top: 1px solid #c6cbd1
 }
 
@@ -910,7 +910,7 @@ you can use the generic selector below, but it's slower:
 .markdown-body img {
     max-width: 100%;
     box-sizing: initial;
-    background-color: #fff
+    background-color: var(--jh-surface-input)
 }
 
 .markdown-body img[align=right] {
@@ -1126,7 +1126,7 @@ you can use the generic selector below, but it's slower:
 }
 
 .markdown-body pre .comment, .item-content pre .comment, .markdown-body pre .annotation, .item-content pre .annotation, .markdown-body pre .template_comment, .item-content pre .template_comment, .markdown-body pre .diff .header, .item-content pre .diff .header, .markdown-body pre .chunk, .item-content pre .chunk, .markdown-body pre .markdown .blockquote, .item-content pre .markdown .blockquote {
-    color: #888
+    color: var(--jh-text-2)
 }
 
 .markdown-body pre .number, .item-content pre .number, .markdown-body pre .date, .item-content pre .date, .markdown-body pre .regexp, .item-content pre .regexp, .markdown-body pre .literal, .item-content pre .literal, .markdown-body pre .smalltalk .symbol, .item-content pre .smalltalk .symbol, .markdown-body pre .smalltalk .char, .item-content pre .smalltalk .char, .markdown-body pre .go .constant, .item-content pre .go .constant, .markdown-body pre .change, .item-content pre .change, .markdown-body pre .markdown .bullet, .item-content pre .markdown .bullet, .markdown-body pre .markdown .link_url, .item-content pre .markdown .link_url {

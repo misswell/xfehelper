@@ -1,78 +1,10 @@
-/* XFeHelper tool surface baseline. Scoped by body.jh-modern. */
+/* XFeHelper 通用组件层。作用域一律挂在 body.jh-modern 上。
+ * 颜色 / 圆角 / 字体这些取值不在这里，它们属于 static/css/jh-tokens.css；
+ * 本层只把它们映射到具体控件上。 */
 body.jh-modern {
-    --jh-page-pad: 8px;
-    --jh-page-gap: 6px;
-    --jh-header-height: 42px;
-    --jh-bg: #f4f6f8;
-    --jh-panel: rgba(255, 255, 255, 0.94);
-    --jh-panel-solid: #ffffff;
-    --jh-surface-soft: #f7f9fa;
-    --jh-line: #e0e5ea;
-    --jh-line-strong: #c8cfd8;
-    --jh-text: #22272e;
-    --jh-muted: #626b76;
-    --jh-faint: #868f9a;
-    --jh-subtle: #f7f9fa;
-    --jh-primary: #0d9668;
-    --jh-primary-soft: #e6f7f0;
-    --jh-success: #0f8a5f;
-    --jh-success-soft: #ecfaf3;
-    --jh-warning: #b45309;
-    --jh-warning-soft: #fff7ed;
-    --jh-danger: #b42318;
-    --jh-danger-soft: #fff1f2;
-    --primary: #0d9668;
-    --primary-deep: #0a7a55;
-    --tag-bg: #e6f7f0;
-    --tag-color: #0a7a55;
-    --bg-grad-1: #ecf7f2;
-    --bg-grad-2: #f2f6f4;
-    --jh-radius: 10px;
-    --jh-radius-sm: 8px;
-    --jh-shadow: 0 1px 2px rgba(23, 30, 39, 0.05), 0 10px 32px rgba(23, 30, 39, 0.07);
-    --jh-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
     margin: 0;
     min-height: 100dvh;
-    background:
-        radial-gradient(1200px 300px at 18% -80px, rgba(13, 150, 104, 0.07), rgba(255, 255, 255, 0) 70%),
-        linear-gradient(180deg, #f7f9fa 0%, #f1f4f6 100%);
-    color: var(--jh-text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    font-size: 13px;
-    letter-spacing: 0;
-}
-
-body.jh-modern.theme-dark {
-    --jh-bg: #11151c;
-    --jh-panel: rgba(23, 28, 37, 0.94);
-    --jh-panel-solid: #171c25;
-    --jh-surface-soft: #1d232e;
-    --jh-line: #2b3341;
-    --jh-line-strong: #3d4759;
-    --jh-text: #e6eaf0;
-    --jh-muted: #99a2b0;
-    --jh-faint: #78828f;
-    --jh-subtle: #171d26;
-    --jh-primary: #38c98f;
-    --jh-primary-soft: rgba(56, 201, 143, 0.15);
-    --jh-success: #4ed39c;
-    --jh-success-soft: rgba(78, 211, 156, 0.13);
-    --jh-warning: #f6b35f;
-    --jh-warning-soft: rgba(246, 179, 95, 0.14);
-    --jh-danger: #ff7884;
-    --jh-danger-soft: rgba(255, 120, 132, 0.14);
-    --primary: #38c98f;
-    --primary-deep: #6fdfae;
-    --tag-bg: rgba(56, 201, 143, 0.15);
-    --tag-color: #6fdfae;
-    --bg-grad-1: rgba(56, 201, 143, 0.08);
-    --bg-grad-2: rgba(56, 201, 143, 0.04);
-    --jh-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 36px rgba(0, 0, 0, 0.26);
-    color-scheme: dark;
-    background:
-        radial-gradient(1200px 300px at 18% -80px, rgba(56, 201, 143, 0.06), rgba(17, 21, 28, 0) 70%),
-        var(--jh-bg) !important;
-    color: var(--jh-text) !important;
 }
 
 body.jh-modern.theme-dark .wrapper,
@@ -158,16 +90,18 @@ body.jh-modern.theme-dark thead th,
 body.jh-modern.theme-dark .table thead th,
 body.jh-modern.theme-dark table thead th {
     border-color: var(--jh-line) !important;
-    background: linear-gradient(180deg, #232a34, #1d242e) !important;
+    background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
 
-body.jh-modern.theme-dark h1,
-body.jh-modern.theme-dark h2,
-body.jh-modern.theme-dark h3,
-body.jh-modern.theme-dark h4,
-body.jh-modern.theme-dark h5,
-body.jh-modern.theme-dark label,
+/* 裸元素选择器要留出 .jh-content-surface 的口子：海报 / 图表模板的 h1、label
+   不写行内颜色，白字是从容器继承来的，主题规则一命中就切断继承链。 */
+body.jh-modern.theme-dark h1:not(.jh-content-surface *),
+body.jh-modern.theme-dark h2:not(.jh-content-surface *),
+body.jh-modern.theme-dark h3:not(.jh-content-surface *),
+body.jh-modern.theme-dark h4:not(.jh-content-surface *),
+body.jh-modern.theme-dark h5:not(.jh-content-surface *),
+body.jh-modern.theme-dark label:not(.jh-content-surface *),
 body.jh-modern.theme-dark .radio label,
 body.jh-modern.theme-dark .panel-subtitle,
 body.jh-modern.theme-dark .x-panel-title,
@@ -222,8 +156,10 @@ body.jh-modern.theme-dark .output-textarea,
 body.jh-modern.theme-dark .mod-textarea,
 body.jh-modern.theme-dark .time-item .time-display,
 body.jh-modern.theme-dark .CodeMirror {
-    border-color: var(--jh-line) !important;
-    background: #191f27 !important;
+    /* 控件边界用 -control 档，不用分隔线档：#334234 这类分隔线压在输入面上只有
+       1.4:1，输入框看起来像没有边框。背景也回到令牌，避免再长出一块第 5 种底色。 */
+    border-color: var(--jh-border-control) !important;
+    background: var(--jh-surface-input) !important;
     color: var(--jh-text) !important;
     box-shadow: none;
 }
@@ -231,7 +167,7 @@ body.jh-modern.theme-dark .CodeMirror {
 body.jh-modern.theme-dark textarea::placeholder,
 body.jh-modern.theme-dark input::placeholder,
 body.jh-modern.theme-dark .form-control::placeholder {
-    color: #7e899a;
+    color: var(--jh-text-placeholder);
 }
 
 body.jh-modern.theme-dark textarea:focus,
@@ -249,9 +185,9 @@ body.jh-modern.theme-dark .jh-textarea:focus,
 body.jh-modern.theme-dark .jh-select:focus,
 body.jh-modern.theme-dark .input-textarea:focus,
 body.jh-modern.theme-dark .output-textarea:focus {
-    border-color: rgba(56, 201, 143, 0.62) !important;
-    background: #1a212b !important;
-    box-shadow: 0 0 0 3px rgba(56, 201, 143, 0.18) !important;
+    border-color: var(--jh-border-focus) !important;
+    background: var(--jh-surface-soft) !important;
+    box-shadow: 0 0 0 3px var(--jh-ring) !important;
 }
 
 body.jh-modern.theme-dark input[readonly],
@@ -259,7 +195,7 @@ body.jh-modern.theme-dark textarea[readonly],
 body.jh-modern.theme-dark input[disabled],
 body.jh-modern.theme-dark textarea[disabled],
 body.jh-modern.theme-dark select[disabled] {
-    background: #1b222b !important;
+    background: var(--jh-surface-soft) !important;
     color: var(--jh-muted) !important;
 }
 
@@ -280,7 +216,7 @@ body.jh-modern.theme-dark .nav-tabs > li > a,
 body.jh-modern.theme-dark .example-links a,
 body.jh-modern.theme-dark .x-toolbox a {
     border-color: var(--jh-line) !important;
-    background: #222934 !important;
+    background: var(--jh-surface-card) !important;
     color: var(--jh-text) !important;
 }
 
@@ -302,23 +238,23 @@ body.jh-modern.theme-dark .nav-tabs > li.active > a:hover,
 body.jh-modern.theme-dark .nav-tabs > li.active > a:focus,
 body.jh-modern.theme-dark .nav-tabs > li > a:hover,
 body.jh-modern.theme-dark .mod-radios input[type="radio"]:checked + label {
-    border-color: #38c98f !important;
-    background: #38c98f !important;
-    color: #ffffff !important;
-    box-shadow: 0 10px 24px rgba(32, 80, 170, 0.32);
+    border-color: var(--jh-border-focus) !important;
+    background: var(--jh-success) !important;
+    color: var(--jh-success-on) !important;
+    box-shadow: var(--jh-shadow);
 }
 
 body.jh-modern.theme-dark .btn-warning {
-    border-color: rgba(246, 179, 95, 0.42) !important;
+    border-color: var(--jh-warning) !important;
     background: var(--jh-warning-soft) !important;
-    color: #ffd39a !important;
+    color: var(--jh-warning) !important;
 }
 
 body.jh-modern.theme-dark .btn-danger,
 body.jh-modern.theme-dark .alert-danger {
-    border-color: rgba(255, 120, 132, 0.42) !important;
+    border-color: var(--jh-danger) !important;
     background: var(--jh-danger-soft) !important;
-    color: #ffb6bd !important;
+    color: var(--jh-danger) !important;
 }
 
 body.jh-modern.theme-dark .x-other-tools,
@@ -326,9 +262,9 @@ body.jh-modern.theme-dark .panel-title > .x-switch,
 body.jh-modern.theme-dark .page-header > .x-switch,
 body.jh-modern.theme-dark .jh-tool-actions > .x-switch,
 body.jh-modern.theme-dark .jh-nav-btn {
-    border-color: rgba(56, 201, 143, 0.42) !important;
-    background: rgba(56, 201, 143, 0.16) !important;
-    color: #6fdfae !important;
+    border-color: var(--jh-accent-text) !important;
+    background: var(--jh-accent-soft) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 body.jh-modern.theme-dark .x-other-tools:hover,
@@ -336,9 +272,9 @@ body.jh-modern.theme-dark .panel-title > .x-switch:hover,
 body.jh-modern.theme-dark .page-header > .x-switch:hover,
 body.jh-modern.theme-dark .jh-tool-actions > .x-switch:hover,
 body.jh-modern.theme-dark .jh-nav-btn:hover {
-    border-color: rgba(138, 176, 255, 0.64) !important;
-    background: rgba(56, 201, 143, 0.24) !important;
-    color: #c9e9da !important;
+    border-color: var(--jh-accent-text) !important;
+    background: var(--jh-accent-soft) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 body.jh-modern.theme-dark .table,
@@ -379,48 +315,40 @@ body.jh-modern.theme-dark .well,
 body.jh-modern.theme-dark .tips-panel,
 body.jh-modern.theme-dark .jh-page-tip {
     border-color: var(--jh-line) !important;
-    background: #1b222b !important;
+    background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
 
 body.jh-modern.theme-dark .alert-info {
-    border-color: rgba(56, 201, 143, 0.42) !important;
-    background: rgba(56, 201, 143, 0.16) !important;
-    color: #c9e9da !important;
+    border-color: var(--jh-accent-text) !important;
+    background: var(--jh-success-bg) !important;
+    color: var(--jh-text-1) !important;
 }
 
 body.jh-modern.theme-dark .CodeMirror-scroll,
 body.jh-modern.theme-dark .CodeMirror-gutters {
-    background: #191f27 !important;
+    background: var(--jh-surface-input) !important;
     border-color: var(--jh-line) !important;
 }
 
-body.jh-modern.theme-dark .CodeMirror-linenumber {
+/* 行号槽的颜色由共享层一次性负责：vendor 的 codemirror.css 把行号写死成 #999
+   （浅底 2.3:1），而这里过去只收口了深色态，浅色态就一直漏在页面各自的字面量里。
+   --jh-faint 本身是模式感知的，所以深浅两态共用这一条。 */
+body.jh-modern .CodeMirror-linenumber {
     color: var(--jh-faint) !important;
 }
 
 body.jh-modern.theme-dark .CodeMirror-cursor {
-    border-left-color: var(--jh-primary) !important;
+    border-left-color: var(--jh-accent-text) !important;
 }
 
 body.jh-modern.theme-dark .CodeMirror-activeline-background {
-    background: rgba(56, 201, 143, 0.12) !important;
+    background: var(--jh-accent-soft) !important;
 }
 
-body.jh-modern.theme-dark .CodeMirror-selected {
-    background: rgba(56, 201, 143, 0.22) !important;
-}
-
-body.jh-modern.theme-dark .cm-keyword { color: #c084fc !important; }
-body.jh-modern.theme-dark .cm-string { color: #86efac !important; }
-body.jh-modern.theme-dark .cm-number { color: #fbbf24 !important; }
-body.jh-modern.theme-dark .cm-comment { color: #7e899a !important; }
-body.jh-modern.theme-dark .cm-variable,
-body.jh-modern.theme-dark .cm-variable-2 { color: var(--jh-text) !important; }
-body.jh-modern.theme-dark .cm-property { color: #7ddcb4 !important; }
-body.jh-modern.theme-dark .cm-def { color: #fcd34d !important; }
-body.jh-modern.theme-dark .cm-operator { color: #f87171 !important; }
-body.jh-modern.theme-dark .cm-atom { color: #f472b6 !important; }
+/* 语法色与选区色都由令牌负责，深浅两态共用一组声明：--jh-code-* 本身是
+ * 模式感知的，所以这里不再需要 .theme-dark 平行的一份。原先深色态的
+ * .CodeMirror-selected 写得比令牌规则更具体，一直在盖掉 --jh-selection-bg。 */
 
 body.jh-modern.theme-dark pre,
 body.jh-modern.theme-dark code,
@@ -430,7 +358,7 @@ body.jh-modern.theme-dark .rst-code,
 body.jh-modern.theme-dark .result-code,
 body.jh-modern.theme-dark .output-code {
     border-color: var(--jh-line) !important;
-    background: #191f27 !important;
+    background: var(--jh-surface-input) !important;
     color: var(--jh-text) !important;
 }
 
@@ -445,7 +373,7 @@ body.jh-modern.theme-dark .panel-content,
 body.jh-modern.theme-dark .result-container,
 body.jh-modern.theme-dark .chart-placeholder {
     border-color: var(--jh-line) !important;
-    background: #191f27 !important;
+    background: var(--jh-surface-input) !important;
     color: var(--jh-text) !important;
 }
 
@@ -454,21 +382,17 @@ body.jh-modern.theme-dark .the-tabs,
 body.jh-modern.theme-dark .ui-widget-header,
 body.jh-modern.theme-dark .ui-widget-content {
     border-color: var(--jh-line) !important;
-    background: #191f27 !important;
+    background: var(--jh-surface-card) !important;
     color: var(--jh-text) !important;
     box-shadow: none !important;
 }
 
 body.jh-modern.theme-dark #chart-wrapper:empty {
     background-image:
-        linear-gradient(135deg, rgba(56, 201, 143, 0.12), rgba(91, 214, 159, 0.07)),
-        linear-gradient(180deg, #1d242e, #191f27) !important;
+        linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2)),
+        var(--jh-surface-card) !important;
 }
 
-body.jh-modern.theme-dark ::selection {
-    background: rgba(56, 201, 143, 0.35);
-    color: #ffffff;
-}
 
 body.jh-modern *,
 body.jh-modern *::before,
@@ -940,10 +864,10 @@ body.jh-modern .jh-tool-actions > .x-switch {
 body.jh-modern .jh-page-tip {
     margin: 0 0 12px;
     padding: 11px 14px;
-    border: 1px solid #b9e8d4;
+    border: 1px solid var(--jh-border-control);
     border-radius: var(--jh-radius);
     background: var(--jh-primary-soft);
-    color: #0c6b4b;
+    color: var(--jh-accent-text);
     font-size: 13px;
     font-weight: 800;
     line-height: 1.55;
@@ -953,15 +877,15 @@ body.jh-modern .x-other-tools,
 body.jh-modern .panel-title > .x-switch,
 body.jh-modern .page-header > .x-switch,
 body.jh-modern .jh-tool-actions > .x-switch {
-    border-color: #b9e8d4;
+    border-color: var(--jh-border-control);
     background: var(--jh-primary-soft);
-    color: #0a7a55;
+    color: var(--jh-accent-text);
 }
 
 body.jh-modern .x-other-tools:hover {
-    border-color: #7ddcb4;
-    background: #d5f2e6;
-    color: #0c6b4b;
+    border-color: var(--jh-accent-text);
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
     box-shadow: none;
     transform: translateY(-1px);
 }
@@ -969,9 +893,9 @@ body.jh-modern .x-other-tools:hover {
 body.jh-modern .panel-title > .x-switch:hover,
 body.jh-modern .page-header > .x-switch:hover,
 body.jh-modern .jh-tool-actions > .x-switch:hover {
-    border-color: #7ddcb4;
-    background: #d5f2e6;
-    color: #0c6b4b;
+    border-color: var(--jh-accent-text);
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
     box-shadow: none;
     text-decoration: none;
     transform: translateY(-1px);
@@ -990,8 +914,8 @@ body.jh-modern .nav-icon {
     height: 17px;
     margin-right: 4px;
     border-radius: 999px;
-    background: #d1fae5;
-    color: #047857;
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
     font-size: 10px;
     font-style: normal;
     font-weight: 900;
@@ -1124,11 +1048,11 @@ body.jh-modern [class*="col-"] {
     min-width: 0;
 }
 
-body.jh-modern h1,
-body.jh-modern h2,
-body.jh-modern h3,
-body.jh-modern h4,
-body.jh-modern h5,
+body.jh-modern h1:not(.jh-content-surface *),
+body.jh-modern h2:not(.jh-content-surface *),
+body.jh-modern h3:not(.jh-content-surface *),
+body.jh-modern h4:not(.jh-content-surface *),
+body.jh-modern h5:not(.jh-content-surface *),
 body.jh-modern .panel-subtitle,
 body.jh-modern .x-panel-title {
     color: var(--jh-text);
@@ -1138,12 +1062,12 @@ body.jh-modern .x-panel-title {
 body.jh-modern h4.x-wd,
 body.jh-modern .panel-subtitle,
 body.jh-modern .x-panel-title,
-body.jh-modern .input-panel h2,
-body.jh-modern .output-panel h2,
-body.jh-modern .control-panel h2,
-body.jh-modern .result-panel h2,
-body.jh-modern .tool-panel h2,
-body.jh-modern .preview-panel h2,
+body.jh-modern .input-panel h2:not(.jh-content-surface *),
+body.jh-modern .output-panel h2:not(.jh-content-surface *),
+body.jh-modern .control-panel h2:not(.jh-content-surface *),
+body.jh-modern .result-panel h2:not(.jh-content-surface *),
+body.jh-modern .tool-panel h2:not(.jh-content-surface *),
+body.jh-modern .preview-panel h2:not(.jh-content-surface *),
 body.jh-modern .option-group h3,
 body.jh-modern .settings-section h4 {
     display: flex;
@@ -1207,8 +1131,8 @@ body.jh-modern input[type="password"]:focus,
 body.jh-modern input[type="search"]:focus,
 body.jh-modern select:focus,
 body.jh-modern .form-control:focus {
-    border-color: var(--jh-primary);
-    box-shadow: 0 0 0 3px rgba(13, 150, 104, 0.12);
+    border-color: var(--jh-border-focus);
+    box-shadow: 0 0 0 3px var(--jh-ring);
 }
 
 body.jh-modern input[readonly],
@@ -1216,7 +1140,7 @@ body.jh-modern textarea[readonly],
 body.jh-modern input[disabled],
 body.jh-modern textarea[disabled] {
     background: var(--jh-subtle);
-    color: #334155;
+    color: var(--jh-muted);
 }
 
 body.jh-modern .btn,
@@ -1288,17 +1212,29 @@ body.jh-modern input[type="reset"]:focus {
     body.jh-modern .x-switch:focus-visible,
     body.jh-modern .jh-nav-btn:focus-visible,
     body.jh-modern .x-xdemo:focus-visible {
-        box-shadow: inset 0 0 0 2px rgba(13, 150, 104, 0.32) !important;
+        /* 焦点环用实心焦点色，不用带透明度的光晕：
+           主操作按钮在靛蓝主题是墨黑底，半透明绿描边在黑底上只有 1.8:1，看不清。 */
+        box-shadow: inset 0 0 0 2px var(--jh-border-focus) !important;
         text-decoration: none;
     }
 }
 
-body.jh-modern .btn-primary,
-body.jh-modern .btn-success,
+body.jh-modern .btn-primary {
+    border-color: var(--jh-btn-primary-bg);
+    background: var(--jh-btn-primary-bg);
+    color: var(--jh-btn-primary-ink);
+}
+
+body.jh-modern .btn-success {
+    border-color: var(--jh-btn-success-bg);
+    background: var(--jh-btn-success-bg);
+    color: var(--jh-btn-success-ink);
+}
+
 body.jh-modern .btn-info {
-    border-color: var(--jh-primary);
-    background: var(--jh-primary);
-    color: #fff;
+    border-color: var(--jh-btn-line);
+    background: var(--jh-btn-info-bg);
+    color: var(--jh-btn-info-ink);
 }
 
 body.jh-modern .btn-warning {
@@ -1316,9 +1252,9 @@ body.jh-modern .btn-danger {
 body.jh-modern .btn-default,
 body.jh-modern .btn-secondary,
 body.jh-modern .btn-outline {
-    border-color: var(--jh-line-strong);
-    background: #fff;
-    color: #334155;
+    border-color: var(--jh-btn-line);
+    background: var(--jh-btn-secondary-bg);
+    color: var(--jh-btn-secondary-ink);
 }
 
 body.jh-modern table {
@@ -1344,8 +1280,8 @@ body.jh-modern .chart-type-scroller::-webkit-scrollbar-thumb {
 
 body.jh-modern .btn-primary:hover,
 body.jh-modern .jh-btn.jh-btn-primary:hover {
-    background: var(--jh-primary);
-    box-shadow: 0 8px 18px rgba(13, 150, 104, 0.18);
+    background: var(--jh-btn-primary-bg-hover);
+    box-shadow: none;
 }
 
 body.jh-modern #generate-btn {
@@ -1353,25 +1289,25 @@ body.jh-modern #generate-btn {
 }
 
 body.jh-modern .jh-pm-version {
-    border: 1px solid #b9e8d4;
-    background: #e6f7f0;
-    color: #0a7a55;
+    border: 1px solid var(--jh-border-control);
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
 }
 
 body.jh-modern .jh-stat-icon {
-    background: #e6f7f0;
-    color: #0a7a55;
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
     font-size: 15px;
     font-weight: 900;
 }
 
 body.jh-modern .jh-tag.tag-frame {
-    background: #f0fdf4;
-    color: #047857;
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
 }
 
 body.jh-modern .jh-card.jh-selected {
-    box-shadow: 0 0 0 3px rgba(13, 150, 104, 0.14), var(--shadow);
+    box-shadow: 0 0 0 3px var(--jh-ring), var(--shadow);
 }
 
 body.jh-modern .jh-confirm::before {
@@ -1379,8 +1315,8 @@ body.jh-modern .jh-confirm::before {
 }
 
 body.jh-modern .jh-confirm-icon {
-    background: #e6f7f0;
-    color: #0a7a55;
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
 }
 
 /* Tool-specific containment for older standalone pages. */
@@ -1502,7 +1438,7 @@ body.jh-modern .table td {
 body.jh-modern .table thead th,
 body.jh-modern table thead th {
     background: var(--jh-subtle);
-    color: #475569;
+    color: var(--jh-text-2);
     font-weight: 900;
 }
 
@@ -1510,24 +1446,24 @@ body.jh-modern .alert {
     border-radius: 8px;
     border-color: var(--jh-line);
     background: var(--jh-subtle);
-    color: #334155;
+    color: var(--jh-text-2);
 }
 
 body.jh-modern .alert-info {
-    border-color: #b9e8d4;
+    border-color: var(--jh-border-control);
     background: var(--jh-primary-soft);
-    color: #0c6b4b;
+    color: var(--jh-accent-text);
 }
 
 body.jh-modern .alert-danger {
-    border-color: #fecdd3;
+    border-color: var(--jh-danger);
     background: var(--jh-danger-soft);
     color: var(--jh-danger);
 }
 
 body.jh-modern .radio label,
 body.jh-modern label {
-    color: #334155;
+    color: var(--jh-text-1);
 }
 
 body.jh-modern .x-xdemo,
@@ -1542,7 +1478,7 @@ body.jh-modern .x-xdemo {
     min-height: 28px;
     margin: 4px 4px 0 0;
     padding: 0 9px;
-    border: 1px solid #b9e8d4;
+    border: 1px solid var(--jh-border-control);
     border-radius: 999px;
     background: var(--jh-primary-soft);
     font-size: 12px;
@@ -1616,47 +1552,13 @@ body.jh-modern img[alt="loading"] {
 }
 
 /*
- * XFeHelper visual system v2
- * Shared by every jh-modern tool page. The UUID workbench established the
- * language; this layer brings the same ink-and-volt system to legacy tools
- * without changing their DOM contracts or behaviour.
+ * XFeHelper visual system v2 —— 通用组件层
+ * 语义令牌的取值在 static/css/jh-tokens.css（每个界面的第一张样式表）；
+ * 这里只保留基础层自己的页面底色、正文色与字体，以及跨工具页的组件规则。
  */
 body.jh-modern {
-    --jh-page-pad: clamp(14px, 2.4vw, 30px);
-    --jh-page-gap: 16px;
-    --jh-header-height: 64px;
-    --jh-bg: #edf2ec;
-    --jh-panel: #f7faf5;
-    --jh-panel-solid: #f7faf5;
-    --jh-surface-soft: #e3ebe1;
-    --jh-line: #c9d5c5;
-    --jh-line-strong: #9dad98;
-    --jh-text: #162218;
-    --jh-muted: #5d6d61;
-    --jh-faint: #7f8e80;
-    --jh-subtle: #e8eee5;
-    --jh-primary: #4edd9d;
-    --jh-primary-deep: #9cc94f;
-    --jh-primary-soft: rgba(78, 211, 156, 0.22);
-    --jh-success: #79b848;
-    --jh-success-soft: rgba(121, 184, 72, 0.16);
-    --jh-warning: #bd7d36;
-    --jh-warning-soft: rgba(189, 125, 54, 0.15);
-    --jh-danger: #c65d61;
-    --jh-danger-soft: rgba(198, 93, 97, 0.14);
-    --jh-primary-ink: #172315;
-    --primary: #4edd9d;
-    --primary-deep: #9cc94f;
-    --tag-bg: rgba(78, 211, 156, 0.22);
-    --tag-color: #36541d;
-    --bg-grad-1: rgba(78, 211, 156, 0.24);
-    --bg-grad-2: rgba(132, 183, 128, 0.08);
-    --jh-radius: 18px;
-    --jh-shadow: 0 18px 42px rgba(39, 58, 39, 0.07);
-    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    color-scheme: light;
     background:
-        radial-gradient(circle at 88% -6%, rgba(78, 211, 156, 0.28), transparent 31%),
+        radial-gradient(circle at 88% -6%, var(--bg-grad-1), transparent 31%),
         var(--jh-bg);
     color: var(--jh-text);
     font-family: "Avenir Next", "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -1664,36 +1566,8 @@ body.jh-modern {
 }
 
 body.jh-modern.theme-dark {
-    --jh-bg: #101611;
-    --jh-panel: #182019;
-    --jh-panel-solid: #182019;
-    --jh-surface-soft: #202b20;
-    --jh-line: #334234;
-    --jh-line-strong: #536552;
-    --jh-text: #eff4e9;
-    --jh-muted: #a2afa0;
-    --jh-faint: #758374;
-    --jh-subtle: #1d281e;
-    --jh-primary: #6fdfae;
-    --jh-primary-deep: #3ecf95;
-    --jh-primary-soft: rgba(56, 201, 143, 0.15);
-    --jh-success: #38c98f;
-    --jh-success-soft: rgba(164, 217, 101, 0.15);
-    --jh-warning: #e0a662;
-    --jh-warning-soft: rgba(224, 166, 98, 0.14);
-    --jh-danger: #ef8586;
-    --jh-danger-soft: rgba(239, 133, 134, 0.14);
-    --jh-primary-ink: #172315;
-    --primary: #6fdfae;
-    --primary-deep: #3ecf95;
-    --tag-bg: rgba(56, 201, 143, 0.15);
-    --tag-color: #6fdfae;
-    --bg-grad-1: rgba(56, 201, 143, 0.12);
-    --bg-grad-2: rgba(100, 150, 100, 0.08);
-    --jh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
-    color-scheme: dark;
     background:
-        radial-gradient(circle at 88% -6%, rgba(56, 201, 143, 0.13), transparent 30%),
+        radial-gradient(circle at 88% -6%, var(--bg-grad-1), transparent 30%),
         var(--jh-bg) !important;
     color: var(--jh-text) !important;
 }
@@ -1842,12 +1716,12 @@ body.jh-modern .info-card {
     padding: 22px !important;
 }
 
-body.jh-modern h1,
-body.jh-modern h2,
-body.jh-modern h3,
-body.jh-modern h4,
-body.jh-modern h5,
-body.jh-modern label,
+/* 标题与标签的正文色由共享层负责，但 .jh-content-surface 里面不算：
+   那一类容器装的是用户自己的作品（海报模板、图表画布），颜色是它内联样式里
+   选好的，模板的白字压到玫红底上是设计的一部分。!important 一旦越过这条边界，
+   就把用户选的白刷成主题的近白，实测只剩 2.67:1 —— 这里留出逃生的口子。 */
+body.jh-modern :is(h1, h2, h3, h4, h5):not(.jh-content-surface *),
+body.jh-modern label:not(.jh-content-surface *),
 body.jh-modern .panel-subtitle,
 body.jh-modern .x-panel-title,
 body.jh-modern .category-title,
@@ -1935,7 +1809,7 @@ body.jh-modern .x-input:focus,
 body.jh-modern .jh-input:focus,
 body.jh-modern .jh-textarea:focus,
 body.jh-modern .jh-select:focus {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
 }
 
@@ -1957,15 +1831,29 @@ body.jh-modern button {
     transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
+/* 兜底按「角色」取值，不按「强调色」取值：主操作、状态、信息、次要是四颗不同的
+   按钮，Hover 也必须落在同一角色的加深值上，否则深字色配深墨色会糊成一片。 */
 body.jh-modern .btn-primary,
-body.jh-modern .btn-success,
-body.jh-modern .btn-info,
 body.jh-modern .jh-btn.jh-btn-primary,
 body.jh-modern #upload,
 body.jh-modern #generate-btn {
-    border-color: var(--jh-primary) !important;
-    background: var(--jh-primary) !important;
-    color: var(--jh-primary-ink) !important;
+    border-color: var(--jh-btn-primary-bg) !important;
+    background: var(--jh-btn-primary-bg) !important;
+    color: var(--jh-btn-primary-ink) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern .btn-success {
+    border-color: var(--jh-btn-success-bg) !important;
+    background: var(--jh-btn-success-bg) !important;
+    color: var(--jh-btn-success-ink) !important;
+    box-shadow: none !important;
+}
+
+body.jh-modern .btn-info {
+    border-color: var(--jh-btn-line) !important;
+    background: var(--jh-btn-info-bg) !important;
+    color: var(--jh-btn-info-ink) !important;
     box-shadow: none !important;
 }
 
@@ -1976,9 +1864,9 @@ body.jh-modern .btn-action,
 body.jh-modern .btn-copy,
 body.jh-modern .quick-btn,
 body.jh-modern .jh-btn:not(.jh-btn-primary) {
-    border-color: var(--jh-line-strong) !important;
-    background: var(--jh-surface-soft) !important;
-    color: var(--jh-text) !important;
+    border-color: var(--jh-btn-line) !important;
+    background: var(--jh-btn-secondary-bg) !important;
+    color: var(--jh-btn-secondary-ink) !important;
     box-shadow: none !important;
 }
 
@@ -2002,13 +1890,12 @@ body.jh-modern button:hover {
 }
 
 body.jh-modern .btn-primary:hover,
-body.jh-modern .btn-success:hover,
-body.jh-modern .btn-info:hover,
 body.jh-modern .jh-btn.jh-btn-primary:hover,
 body.jh-modern #upload:hover,
 body.jh-modern #generate-btn:hover {
-    border-color: var(--jh-primary-deep) !important;
-    background: var(--jh-primary-deep) !important;
+    border-color: var(--jh-btn-primary-bg-hover) !important;
+    background: var(--jh-btn-primary-bg-hover) !important;
+    color: var(--jh-btn-primary-ink) !important;
 }
 
 body.jh-modern .x-other-tools,
@@ -2031,7 +1918,7 @@ body.jh-modern .page-header > .x-switch:hover,
 body.jh-modern .jh-tool-actions > .x-switch:hover,
 body.jh-modern .jh-nav-btn:hover,
 body.jh-modern .x-xdemo:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -2094,33 +1981,38 @@ body.jh-modern .CodeMirror {
 }
 
 body.jh-modern .CodeMirror-cursor {
-    border-left-color: var(--jh-primary) !important;
+    border-left-color: var(--jh-accent-text) !important;
 }
 
 /* CodeMirror 只画自己的选区层，浏览器原生 ::selection 被透明化处理，
    所以选中态的可见性完全取决于这条背景色。--jh-primary-soft 是浅色底
-   （#e6f7f0 级别），叠在浅色编辑面上等于没有，必须用带透明度的实色。 */
+   （#e6f7f0 级别），叠在浅色编辑面上等于没有，必须用带透明度的实色。
+   取值来自 jh-tokens.css 的 --jh-selection-bg*，主题层只换令牌指向。 */
 body.jh-modern .CodeMirror-selected {
-    background: rgba(13, 150, 104, 0.28) !important;
+    background: var(--jh-selection-bg) !important;
 }
 
 body.jh-modern .CodeMirror-focused .CodeMirror-selected {
-    background: rgba(13, 150, 104, 0.36) !important;
+    background: var(--jh-selection-bg-focus) !important;
 }
 
 body.jh-modern .CodeMirror-activeline-background {
     background: var(--jh-primary-soft) !important;
 }
 
-/* 语法高亮在浅色底上要压深，原来的 #8bd35e / #d6e86d 是给深色底准备的，
-   放到浅色编辑面上对比度只有 1.2:1 左右，等同于看不见。
+/* 语法高亮。取色一律来自 --jh-code-*（两套主题四种编辑器底都验过 ≥4.5:1），
+   这一层只负责「哪个 token class 用哪个语义色」，不再各模式写一份字面量。
    注意属性名在 JS 模式里同时带 cm-string，.cm-property 必须排在最后才生效。 */
-body.jh-modern .cm-keyword { color: #0550ae !important; }
-body.jh-modern .cm-string { color: #0a7d31 !important; }
-body.jh-modern .cm-number { color: #a04100 !important; }
-body.jh-modern .cm-atom { color: #6f42c1 !important; }
-body.jh-modern .cm-comment { color: var(--jh-faint) !important; }
-body.jh-modern .cm-property { color: #0550ae !important; }
+body.jh-modern .cm-keyword { color: var(--jh-code-keyword) !important; }
+body.jh-modern .cm-string { color: var(--jh-code-string) !important; }
+body.jh-modern .cm-number { color: var(--jh-code-number) !important; }
+body.jh-modern .cm-atom { color: var(--jh-code-atom) !important; }
+body.jh-modern .cm-comment { color: var(--jh-code-comment) !important; }
+body.jh-modern .cm-def { color: var(--jh-code-def, var(--jh-code-number)) !important; }
+body.jh-modern .cm-operator { color: var(--jh-code-operator, var(--jh-code-atom)) !important; }
+body.jh-modern .cm-variable,
+body.jh-modern .cm-variable-2 { color: var(--jh-code-variable) !important; }
+body.jh-modern .cm-property { color: var(--jh-code-property) !important; }
 
 body.jh-modern a,
 body.jh-modern .reg_link {
@@ -2132,13 +2024,17 @@ body.jh-modern .reg_link:hover {
     color: var(--jh-primary-deep);
 }
 
+/* 选区不写 color：文字保持本页原本的颜色，选中时不会突然读不出来。
+   之前是「实心强调色 + 强调色墨」，遇到任何自带颜色的文字（链接、状态标签）
+   就会被选区的墨色盖掉，或者反过来在强调底上掉到 2:1。 */
 body.jh-modern ::selection {
-    background: var(--jh-primary);
-    color: var(--jh-primary-ink);
+    background: var(--jh-selection-bg);
 }
 
+/* 焦点环必须用实心焦点色：--jh-primary-soft 是 1.1:1 级别的淡底，
+   键盘用户看不见焦点在哪。 */
 body.jh-modern :focus-visible {
-    outline: 3px solid var(--jh-primary-soft) !important;
+    outline: 3px solid var(--jh-border-focus) !important;
     outline-offset: 2px;
 }
 
@@ -2228,7 +2124,7 @@ body.jh-modern .x-select {
 body.jh-modern.theme-dark .qr-card .x-select,
 body.jh-modern.theme-dark .qr-header-actions .x-switch,
 body.jh-modern.theme-dark .x-other-tools {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background-color: var(--jh-surface-soft) !important;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
@@ -2236,7 +2132,7 @@ body.jh-modern.theme-dark .x-other-tools {
 
 body.jh-modern.theme-dark .qr-header-actions .x-switch:hover,
 body.jh-modern.theme-dark .x-other-tools:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -2247,7 +2143,7 @@ body.jh-modern #opt_width:focus,
 body.jh-modern #opt_fc:focus,
 body.jh-modern .x-select:focus,
 body.jh-modern .upload-panel:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
 }
 
@@ -2268,13 +2164,13 @@ body.jh-modern .qr-card .x-icons label {
 body.jh-modern .qr-card .btn-action:hover,
 body.jh-modern .qr-card .qr-recipe-row button:hover,
 body.jh-modern .qr-card .x-icons label:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
 }
 
 body.jh-modern #confirm_button,
 body.jh-modern #upload {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
     box-shadow: none !important;
@@ -2342,7 +2238,7 @@ html body.jh-modern.theme-dark .jh-textarea:focus,
 html body.jh-modern.theme-dark .jh-select:focus,
 html body.jh-modern.theme-dark .input-textarea:focus,
 html body.jh-modern.theme-dark .output-textarea:focus {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-surface-raised) !important;
     box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
 }
@@ -2402,7 +2298,7 @@ html body.jh-modern.theme-dark .nav-tabs > li.active > a:hover,
 html body.jh-modern.theme-dark .nav-tabs > li.active > a:focus,
 html body.jh-modern.theme-dark .nav-tabs > li > a:hover,
 html body.jh-modern.theme-dark .mod-radios input[type="radio"]:checked + label {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
     box-shadow: none !important;
@@ -2423,7 +2319,7 @@ html body.jh-modern.theme-dark .panel-title > .x-switch:hover,
 html body.jh-modern.theme-dark .page-header > .x-switch:hover,
 html body.jh-modern.theme-dark .jh-tool-actions > .x-switch:hover,
 html body.jh-modern.theme-dark .jh-nav-btn:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -2465,18 +2361,17 @@ html body.jh-modern.theme-dark .jh-byte-table tbody > tr > td:last-child {
     color: var(--jh-primary) !important;
 }
 
+/* 浅色态的收口组。这里原本把「标题分隔线」和「输入框描边」塞进同一条规则，
+   于是所有控件的边框都借用了 --jh-line（分隔线，约 1.1:1）——审计里那条
+   「控件边界看不见」就是它。现在拆开：分隔线继续用 -divider，控件边界用
+   -control（≥3:1），输入面用 -surface-input，按钮按角色取值。 */
 html body.jh-modern:not(.theme-dark) .panel-heading,
 html body.jh-modern:not(.theme-dark) .page-header,
 html body.jh-modern:not(.theme-dark) .main-navbar,
-html body.jh-modern:not(.theme-dark) .section-title,
-html body.jh-modern:not(.theme-dark) textarea,
-html body.jh-modern:not(.theme-dark) input,
-html body.jh-modern:not(.theme-dark) select,
-html body.jh-modern:not(.theme-dark) .form-control,
-html body.jh-modern:not(.theme-dark) .CodeMirror {
-    border-color: var(--jh-line) !important;
-    background: var(--jh-panel) !important;
-    color: var(--jh-text) !important;
+html body.jh-modern:not(.theme-dark) .section-title {
+    border-color: var(--jh-border-divider) !important;
+    background: var(--jh-surface-card) !important;
+    color: var(--jh-text-1) !important;
 }
 
 html body.jh-modern:not(.theme-dark) textarea,
@@ -2484,17 +2379,29 @@ html body.jh-modern:not(.theme-dark) input,
 html body.jh-modern:not(.theme-dark) select,
 html body.jh-modern:not(.theme-dark) .form-control,
 html body.jh-modern:not(.theme-dark) .CodeMirror {
-    background: var(--jh-surface-soft) !important;
+    border-color: var(--jh-border-control) !important;
+    background: var(--jh-surface-input) !important;
+    color: var(--jh-text-1) !important;
 }
 
 html body.jh-modern:not(.theme-dark) .btn-primary,
-html body.jh-modern:not(.theme-dark) .btn-success,
-html body.jh-modern:not(.theme-dark) .btn-info,
 html body.jh-modern:not(.theme-dark) #upload,
 html body.jh-modern:not(.theme-dark) #generate-btn {
-    border-color: var(--jh-primary) !important;
-    background: var(--jh-primary) !important;
-    color: var(--jh-primary-ink) !important;
+    border-color: var(--jh-btn-primary-bg) !important;
+    background: var(--jh-btn-primary-bg) !important;
+    color: var(--jh-btn-primary-ink) !important;
+}
+
+html body.jh-modern:not(.theme-dark) .btn-success {
+    border-color: var(--jh-btn-success-bg) !important;
+    background: var(--jh-btn-success-bg) !important;
+    color: var(--jh-btn-success-ink) !important;
+}
+
+html body.jh-modern:not(.theme-dark) .btn-info {
+    border-color: var(--jh-btn-line) !important;
+    background: var(--jh-btn-info-bg) !important;
+    color: var(--jh-btn-info-ink) !important;
 }
 
 /* -------------------------------------------------------------------------
@@ -2507,8 +2414,8 @@ html body.jh-modern:not(.theme-dark) #generate-btn {
 html body.jh-tool-surface:not(.uuid-tool-surface) {
     min-height: 100dvh;
     background:
-        radial-gradient(circle at 92% -10%, rgba(56, 201, 143, 0.16), transparent 28%),
-        radial-gradient(circle at -8% 18%, rgba(88, 127, 91, 0.12), transparent 26%),
+        radial-gradient(circle at 92% -10%, var(--bg-grad-1), transparent 28%),
+        radial-gradient(circle at -8% 18%, var(--bg-grad-2), transparent 26%),
         var(--jh-bg);
 }
 
@@ -2537,7 +2444,7 @@ html body.jh-tool-surface:not(.uuid-tool-surface) .jh-unified-header {
     margin-bottom: 16px !important;
     border-radius: 20px !important;
     background:
-        linear-gradient(110deg, rgba(56, 201, 143, 0.05), transparent 42%),
+        linear-gradient(110deg, color-mix(in srgb, var(--jh-accent) 5%, transparent), transparent 42%),
         color-mix(in srgb, var(--jh-panel) 96%, transparent) !important;
 }
 
@@ -3064,7 +2971,7 @@ html body.jh-tool--regexp .category-title {
     top: 84px;
     margin: 0;
     padding: 10px 0 0 14px;
-    border-left: 2px solid var(--jh-primary);
+    border-left: 2px solid var(--jh-accent-text);
     color: var(--jh-text);
     font-size: 16px;
 }
@@ -3301,7 +3208,7 @@ html body.jh-modern.jh-tool-surface input:focus-visible,
 html body.jh-modern.jh-tool-surface select:focus-visible,
 html body.jh-modern.jh-tool-surface textarea:focus-visible {
     outline: 0;
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px var(--jh-primary-soft) !important;
 }
 
@@ -3397,7 +3304,7 @@ html body.jh-tool--mock-data .data-tab {
 }
 
 html body.jh-tool--mock-data .data-tab.active {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
 }
@@ -3519,7 +3426,7 @@ html body.jh-tool--page-monkey .jh-search input {
 }
 
 html body.jh-tool--page-monkey .jh-filter-tab.active {
-    border: 1px solid var(--jh-primary);
+    border: 1px solid var(--jh-accent-text);
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
     box-shadow: none;
@@ -3530,7 +3437,7 @@ html body.jh-tool--page-monkey .jh-card {
 }
 
 html body.jh-tool--page-monkey .jh-card:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     transform: translateY(-2px);
 }
 
@@ -3647,7 +3554,7 @@ html body.jh-tool--svg-converter .action-buttons {
 
 html body.jh-tool--svg-converter .btn-convert,
 html body.jh-tool--svg-converter .download-btn .btn {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
 }
@@ -3864,7 +3771,7 @@ html body.jh-tool--chart-maker .chart-type-item {
 
 html body.jh-tool--chart-maker .chart-type-item.active,
 html body.jh-tool--chart-maker .chart-type-item:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary-soft) !important;
 }
 
@@ -3893,7 +3800,7 @@ html body.jh-tool--poster-maker .preview-header {
 }
 
 html body.jh-tool--poster-maker .panel-tab.active {
-    border-bottom-color: var(--jh-primary) !important;
+    border-bottom-color: var(--jh-accent-text) !important;
     color: var(--jh-primary) !important;
 }
 
@@ -3908,7 +3815,7 @@ html body.jh-tool--poster-maker .form-control {
 
 html body.jh-tool--poster-maker .category-btn.active,
 html body.jh-tool--poster-maker .zoom-btn:hover {
-    border-color: var(--jh-primary) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-primary) !important;
     color: var(--jh-primary-ink) !important;
 }

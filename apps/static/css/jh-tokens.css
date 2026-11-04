@@ -1,0 +1,235 @@
+/* =============================================================================
+ * XFeHelper 全局语义令牌
+ *
+ * 这一层只回答「某个语义在该主题 / 该明暗下是什么颜色」，不含任何组件规则。
+ * 它是每个界面的第一张样式表 —— 工具页、设置页、popup、JWT、UUID、JSON 格式化
+ * 都必须在自己的样式之前加载它；否则页面里的 var(--jh-*) 取到空值，整页配色会
+ * 塌成浏览器默认色（JWT / UUID 此前正是栽在这一点上：它们不加载 js-helper.css，
+ * 却把 --jwt-* / --uuid-* 全部转发给了只有 js-helper.css 才定义的令牌）。
+ *
+ * 五个维度各成一族，不给组件或页面留「顺手写死一个色号」的余地：
+ *   文字  --jh-text-1 / -2 / -3 / -placeholder / -disabled / -on-accent / -on-ink
+ *   表面  --jh-surface-page / -card / -soft / -input / -inverse
+ *   边框  --jh-border-divider（分隔线，可以弱）/ -control（控件边界，≥3:1）/ -focus
+ *   强调  --jh-accent（填充）/ -hover / -text（作为文字）/ -soft（tint 底）/ -on（填充上的字）
+ *   状态  --jh-success / -warning / -danger，各配 -bg（tint 底）与 -on（实心上的字）
+ *
+ * 经典绿是本文件的缺省取值；靛蓝控制台在 jh-theme.css 里覆盖同名的语义令牌。
+ * 页面只转发这些语义，不自带第二套配色。
+ *
+ * 用法约束：本文件只放自定义属性。任何带选择器的规则都属于组件层（js-helper.css）
+ * 或页面层（apps/<tool>/index.css），否则这张表迟早变成第二个 js-helper.css。
+ * ========================================================================== */
+
+/* 1. 经典主题 · 浅色（缺省态）
+   挂在 :root 而不是 body.jh-modern：设置页、popup、JSON 格式化面板与注入到网页
+   的面板都没有 jh-modern 这个类。挂到根上，它们才能继承到同一套令牌，不必各自
+   抄一份（抄的那份永远跟不上这里改的值）。 */
+:root {
+    --jh-page-pad: clamp(14px, 2.4vw, 30px);
+    --jh-page-gap: 16px;
+    --jh-header-height: 64px;
+    --jh-radius: 18px;
+    --jh-radius-sm: 8px;
+    /* 文字：四档可读 + 一档禁用。
+       层次由字重与字号承担，不由「压到 AA 以下」承担；
+       只有禁用态允许低于 4.5:1。 */
+    --jh-text-1: #162218;
+    --jh-text-2: #4f5d53;
+    --jh-text-3: #55645a;
+    --jh-text-placeholder: #5d6d61;
+    --jh-text-disabled: #7f8e80;
+    --jh-text-on-accent: #172315;
+    --jh-text-on-ink: #ffffff;
+    --jh-surface-page: #edf2ec;
+    --jh-surface-card: #f7faf5;
+    --jh-surface-soft: #e3ebe1;
+    --jh-surface-input: #ffffff;
+    --jh-surface-raised: #ffffff;
+    --jh-surface-inverse: #172315;
+    /* 边框分两类：分隔线保持低对比，控件边界必须可辨（≥3:1）。 */
+    --jh-border-divider: #dbe4d8;
+    --jh-border-control: #6f7f70;
+    --jh-border-focus: #087150;
+    --jh-ring: rgba(78, 211, 156, 0.35);
+    /* 选区用「带透明度的薄层」而不是实色填充：不写 ::selection 的 color，
+       文字就保持本页原本的颜色，选中时不会突然看不清。 */
+    --jh-selection-bg: rgba(8, 113, 80, 0.24);
+    --jh-selection-bg-focus: rgba(8, 113, 80, 0.32);
+    /* 强调色的「填充」与「作为文字」是两个值：亮绿上放白字只有 1.73:1。 */
+    --jh-accent: #4edd9d;
+    --jh-accent-hover: #3ecf95;
+    --jh-accent-text: #087150;
+    --jh-accent-soft: rgba(78, 211, 156, 0.22);
+    --jh-accent-on: #172315;
+    /* 状态色成对定义：文字色 + tint 背景 + 实心填充上的文字。 */
+    --jh-success: #0a7f5c;
+    --jh-success-bg: #e8f7ef;
+    --jh-success-on: #ffffff;
+    --jh-warning: #8a5a00;
+    --jh-warning-bg: #fdf3e2;
+    --jh-warning-on: #ffffff;
+    --jh-danger: #b42318;
+    --jh-danger-bg: #fdeeee;
+    --jh-danger-on: #ffffff;
+    /* 代码编辑器语法色。可读性优先于「换一套主题味」：这些取值是在两套主题、
+       四种编辑器底（#e3ebe1/#f6f6f8/#ffffff 与 #191f27/#202b20/#17171b/#1a1a1d）
+       上逐一验过 ≥4.5:1 才定下来的，所以经典与靛蓝共用同一组，不再各写一份。 */
+    --jh-code-keyword: #0550ae;
+    --jh-code-string: #08692a;
+    --jh-code-number: #a04100;
+    --jh-code-atom: #6f42c1;
+    --jh-code-property: #0550ae;
+    --jh-code-comment: var(--jh-text-3);
+    --jh-code-variable: var(--jh-text-1);
+    --jh-ink: #172315;
+    --jh-ink-hover: #24331f;
+    --jh-ink-text: #ffffff;
+    /* 兼容别名：各工具页仍在消费的历史令牌名。 */
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-solid: var(--jh-surface-card);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-accent-strong: var(--jh-accent-hover);
+    --jh-accent-ink: var(--jh-accent-on);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-primary: var(--jh-accent);
+    --jh-primary-deep: var(--jh-accent-text);
+    --jh-primary-soft: var(--jh-accent-soft);
+    --jh-primary-ink: var(--jh-accent-on);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
+    --primary: var(--jh-accent);
+    --primary-deep: var(--jh-accent-text);
+    --tag-bg: var(--jh-accent-soft);
+    --tag-color: var(--jh-accent-text);
+    --bg-grad-1: rgba(78, 211, 156, 0.24);
+    --bg-grad-2: rgba(132, 183, 128, 0.08);
+    --jh-shadow: 0 18px 42px rgba(39, 58, 39, 0.07);
+    --jh-shadow-soft: 0 10px 26px rgba(39, 58, 39, 0.06);
+    --jh-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    color-scheme: light;
+}
+
+
+/* 2. 经典主题 · 深色
+   每个入口的明暗钩子不一样（工具页写 body.theme-dark + html[dark-mode]，设置页
+   与 popup 还额外挂 body.dark-mode / html.dark-mode），所以这里把它们全部收下。
+   注入到网页的面板不走这条路，它自带一份取值相同的副本，见
+   json-format/content-script.css。 */
+:root[dark-mode="on"],
+:root[data-theme="dark"],
+:root.dark-mode,
+body.theme-dark,
+body.dark-mode {
+    --jh-text-1: #eff4e9;
+    --jh-text-2: #c3cec2;
+    --jh-text-3: #b3bfb2;
+    --jh-text-placeholder: #a2afa0;
+    --jh-text-disabled: #758374;
+    --jh-text-on-accent: #101611;
+    --jh-text-on-ink: #101611;
+    --jh-surface-page: #101611;
+    --jh-surface-card: #182019;
+    --jh-surface-soft: #202b20;
+    --jh-surface-input: #202b20;
+    --jh-surface-raised: #242f25;
+    --jh-surface-inverse: #eff4e9;
+    --jh-border-divider: #334234;
+    --jh-border-control: #66786a;
+    --jh-border-focus: #6fdfae;
+    --jh-ring: rgba(111, 223, 174, 0.32);
+    --jh-selection-bg: rgba(111, 223, 174, 0.28);
+    --jh-selection-bg-focus: rgba(111, 223, 174, 0.36);
+    --jh-accent: #6fdfae;
+    --jh-accent-hover: #3ecf95;
+    --jh-accent-text: #6fdfae;
+    --jh-accent-soft: rgba(56, 201, 143, 0.15);
+    --jh-accent-on: #101611;
+    --jh-success: #38c98f;
+    --jh-success-bg: rgba(56, 201, 143, 0.15);
+    --jh-success-on: #101611;
+    --jh-warning: #e0a662;
+    --jh-warning-bg: rgba(224, 166, 98, 0.14);
+    --jh-warning-on: #101611;
+    --jh-danger: #ef8586;
+    --jh-danger-bg: rgba(239, 133, 134, 0.14);
+    --jh-danger-on: #101611;
+    /* 深色态的语法色：注释原先是 #7e899a，在 #202b20 上只有 4.15:1，抬到 #8b98ab。 */
+    --jh-code-keyword: #c084fc;
+    --jh-code-string: #86efac;
+    --jh-code-number: #fbbf24;
+    --jh-code-atom: #f472b6;
+    --jh-code-property: #7ddcb4;
+    --jh-code-comment: #8b98ab;
+    --jh-code-def: #fcd34d;
+    --jh-code-operator: #f87171;
+    --jh-code-variable: var(--jh-text-1);
+    --jh-ink: #eff4e9;
+    --jh-ink-hover: #ffffff;
+    --jh-ink-text: #101611;
+    --jh-bg: var(--jh-surface-page);
+    --jh-surface: var(--jh-surface-card);
+    --jh-panel: var(--jh-surface-card);
+    --jh-panel-solid: var(--jh-surface-card);
+    --jh-subtle: var(--jh-surface-soft);
+    --jh-accent-strong: var(--jh-accent-hover);
+    --jh-accent-ink: var(--jh-accent-on);
+    --jh-text: var(--jh-text-1);
+    --jh-muted: var(--jh-text-2);
+    --jh-faint: var(--jh-text-3);
+    --jh-line: var(--jh-border-divider);
+    --jh-line-soft: var(--jh-border-divider);
+    --jh-line-strong: var(--jh-border-control);
+    --jh-primary: var(--jh-accent);
+    --jh-primary-deep: var(--jh-accent-text);
+    --jh-primary-soft: var(--jh-accent-soft);
+    --jh-primary-ink: var(--jh-accent-on);
+    --jh-success-soft: var(--jh-success-bg);
+    --jh-warning-soft: var(--jh-warning-bg);
+    --jh-danger-soft: var(--jh-danger-bg);
+    --primary: var(--jh-accent);
+    --primary-deep: var(--jh-accent-text);
+    --tag-bg: var(--jh-accent-soft);
+    --tag-color: var(--jh-accent-text);
+    --bg-grad-1: rgba(56, 201, 143, 0.12);
+    --bg-grad-2: rgba(100, 150, 100, 0.08);
+    --jh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+    --jh-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.16);
+    color-scheme: dark;
+}
+
+
+/* =============================================================================
+ * 3. 组件角色令牌
+ *
+ * 组件层只回答「这个角色用哪一族颜色」，取值全部指向语义令牌；主题层要换按钮
+ * 语言时只改这几个值，不必再抄一遍带 !important 的规则。
+ * 主要 / 状态 / 信息 / 次要 是四个不同角色，不再压成同一颗实心按钮。
+ * 同样挂 :root：角色是「这套界面里主操作长什么样」，属于令牌层，不属于某个
+ * 带 jh-modern 的页面；取值指向语义令牌，所以主题与明暗切换会自动跟随。
+ * ========================================================================== */
+:root {
+    /* 主操作按「墨黑档」取值，不按强调色取值：经典浅色下强调色是薄荷绿，
+       压在浅绿页面上只有 1.07:1，按钮和页面糊成一片；墨黑档在四种主题状态
+       里都与页面底拉开 ≥3:1，强调色留给焦点环、选中态与链接。 */
+    --jh-btn-primary-bg: var(--jh-ink);
+    --jh-btn-primary-bg-hover: var(--jh-ink-hover);
+    --jh-btn-primary-ink: var(--jh-ink-text);
+    --jh-btn-success-bg: var(--jh-success);
+    --jh-btn-success-ink: var(--jh-success-on);
+    --jh-btn-info-bg: var(--jh-accent-soft);
+    --jh-btn-info-ink: var(--jh-accent-text);
+    --jh-btn-secondary-bg: var(--jh-surface-soft);
+    --jh-btn-secondary-ink: var(--jh-text-1);
+    --jh-btn-line: var(--jh-border-control);
+}
+

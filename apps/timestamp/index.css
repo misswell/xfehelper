@@ -4,7 +4,7 @@
     width:950px;
     margin:20px auto 0;
     padding:5px 15px;
-    background:#fff;
+    background: var(--jh-surface-input);
     border:1px solid #bbb
 }
 .mod-timestamp .x-input div{
@@ -14,12 +14,12 @@
     width:300px;
 }
 #txtNowDate,#txtNow,#txtDesStamp,#txtDesDate{
-    color:#666;
+    color: var(--jh-text-2);
     font-weight:500
 }
 #txtNowS,#txtNowMs {
     width:140px;
-    color:#666;
+    color: var(--jh-text-2);
     font-weight: 500;
 }
 #txtSrcYear,#txtSrcMonth,#txtSrcDay,#txtSrcHour,#txtSrcMinute,#txtSrcSecond{
@@ -35,17 +35,17 @@
 }
 .x-wd {
     margin-top: 0px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--jh-border-divider);
     padding-bottom: 5px;
     font-size: 16px;
-    color: #0d9668;
+    color: var(--jh-accent-text);
 }
 .x-cnt {
     padding:0 15px 30px;
 }
 thead th {
     text-align: center;
-    background: #f9f9f9;
+    background: var(--jh-surface-card);
 }
 .x-gmt-setting {
     display: inline-block;

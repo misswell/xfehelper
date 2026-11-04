@@ -16,14 +16,14 @@ select.x-select {
 .radix-tips {
     margin-left: 160px;
     font-size: 12px;
-    color: #bbb;
+    color: var(--jh-text-2);
     font-style: italic;
 }
 
 #containerPayback table th {
     vertical-align: middle;
     text-align: center;
-    background-color: #f9f9f9;
+    background-color: var(--jh-surface-card);
 }
 #containerPayback table td {
     font-weight: normal;
@@ -33,20 +33,23 @@ select.x-select {
     text-align: center;
 }
 #containerPayback table td.x-bill {
-    color: #000;
+    color: var(--jh-text-1);
 }
 #containerPayback table td.x-left {
-     color: #aaa;
+     color: var(--jh-text-2);
 }
+/* 合计行是「强调」而不是「状态」，所以底用中性抬升面，字用业务红。
+   旧的 #ffffe4 + #f00 组合在白底只有 3.94:1。 */
 #containerPayback table tr.x-all,
 #containerPayback table tr.x-last td.x-total {
-    background-color: #ffffe4;
+    background-color: var(--jh-surface-soft);
 }
 #containerPayback table tr.x-all td.x-name ,
 #containerPayback table tr.x-all td.x-bill ,
 #containerPayback table tr.x-all td.x-amount ,
 #containerPayback table tr.x-all td.x-interest  {
-    color: #f00;
+    color: var(--jh-danger);
+    font-weight: 600;
 }
 .mod-inputs {
     font-size: 14px;
@@ -63,7 +66,7 @@ select.x-select {
     margin-left: 50px;
 }
 .mod-inputs span {
-    color: #aaa;
+    color: var(--jh-text-2);
 }
 #containerPayback .x-tips {
     margin: 10px 0 20px 0;
@@ -74,24 +77,24 @@ select.x-select {
 #containerPayback .x-exchange {
     float: right;
     font-size: 12px;
-    color: #48b;
+    color: var(--jh-accent-text);
     text-decoration: underline;
 }
 #containerPayback .x-exchange:hover {
     cursor: pointer;
-    color: #f00;
+    color: var(--jh-danger);
 }
 .x-calc-title {
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--jh-border-divider);
     padding-bottom: 5px;
     margin-bottom: 15px;
 }
 .x-revrate {
-    color: #f00;
+    color: var(--jh-danger);
 }
 .row.x-tips {
     font-size: 14px;
-    color: #aaa;
+    color: var(--jh-text-2);
     font-style: italic;
     margin-bottom: 40px;
 }

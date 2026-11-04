@@ -94,9 +94,8 @@ body.jh-modern .jh-byte-summary {
     padding: 24px;
     border: 1px solid rgba(13, 150, 104, 0.14);
     border-radius: 20px;
-    background:
-        linear-gradient(160deg, rgba(13, 150, 104, 0.07), rgba(15, 138, 95, 0.04)),
-        #ffffff;
+    background: linear-gradient(160deg, rgba(13, 150, 104, 0.07), rgba(15, 138, 95, 0.04)),
+        var(--jh-surface-input);
     box-shadow: 0 18px 40px rgba(13, 150, 104, 0.08);
 }
 
@@ -247,7 +246,7 @@ body.jh-modern .jh-byte-table {
     margin-bottom: 0;
     border-radius: 14px;
     overflow: hidden;
-    background: #fff;
+    background: var(--jh-surface-input);
 }
 
 body.jh-modern .jh-byte-table thead > tr > th {

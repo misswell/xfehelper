@@ -87,9 +87,9 @@ describe('已安装工具拖拽排序', () => {
         expect(reorderable).toContain('position: relative');
 
         // 颜色必须走主题 token，classic/indigo 与深浅色才能都正确
-        expect(sourceBetween(optionsCss, '.tool-drag-handle {', '}')).toContain('var(--jh-subtle)');
+        expect(sourceBetween(optionsCss, '.tool-drag-handle {', '}')).toContain('var(--jh-muted)');
         expect(sourceBetween(optionsCss, '.tools-container .tool-card.is-drop-target::after', '}'))
-            .toContain('var(--jh-accent)');
+            .toContain('var(--jh-accent-text)');
     });
 
     it('clears drag styles at the end of a drag and after a drop', () => {

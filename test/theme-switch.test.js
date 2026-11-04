@@ -142,6 +142,10 @@ describe('主题切换（JH_THEME）', () => {
                 html.lastIndexOf('rel="stylesheet"', themeLink - 1)
             );
 
+            // 全局令牌层必须是第一张样式表：晚于页面样式加载就盖不住页面自己的值
+            const hrefs = [...html.matchAll(/<link[^>]*?href=["']([^"']+\.css)["']/gi)].map(m => m[1]);
+            expect(hrefs[0], `${file} 的第一张样式表应当是全局令牌层`).toMatch(/jh-tokens\.css$/);
+
             // 引导脚本必须在 </head> 之前，保证首帧就带上主题
             expect(bootScript, file).toBeLessThan(html.indexOf('</head>'));
         });
@@ -250,8 +254,30 @@ describe('主题切换（JH_THEME）', () => {
     });
 
     it('主题令牌覆盖了每个界面的变量族', () => {
-        ['--jh-primary', '--jh-line', '--jh-popup-accent', '--jwt-accent', '--uuid-accent', '--jh-accent'].forEach(token => {
+        ['--jh-primary', '--jh-line', '--jh-popup-accent', '--jh-accent'].forEach(token => {
             expect(THEME_CSS).toContain(token + ':');
         });
+    });
+
+    it('界面专属令牌族只转发语义令牌，不自带第二套配色', () => {
+        // 结构色（页面底、卡片、描边、文字、强调）必须由 --jh-* 供给，这样切换主题
+        // 与明暗时不需要在主题层重复声明一遍；业务语义色（JWT 的三段、状态 tint）
+        // 才允许页面自己写值。这里检查的是「结构色有没有漏成第二套方言」。
+        const structural = {
+            'apps/jwt/index.css': ['--jwt-bg', '--jwt-surface', '--jwt-surface-soft', '--jwt-input', '--jwt-line', '--jwt-line-strong', '--jwt-text', '--jwt-muted', '--jwt-faint', '--jwt-accent', '--jwt-accent-strong', '--jwt-accent-ink', '--jwt-focus'],
+            'apps/uuid-gen/index.css': ['--uuid-bg', '--uuid-surface', '--uuid-surface-soft', '--uuid-input', '--uuid-line', '--uuid-line-strong', '--uuid-text', '--uuid-muted', '--uuid-faint', '--uuid-accent', '--uuid-accent-ink', '--uuid-focus'],
+            'apps/qr-code/index.css': ['--qr-bg', '--qr-card', '--qr-card-soft', '--qr-input', '--qr-line', '--qr-line-strong', '--qr-text', '--qr-muted', '--qr-faint', '--qr-primary', '--qr-primary-strong', '--qr-primary-ink', '--qr-primary-soft', '--qr-ring', '--qr-focus'],
+            'apps/totp-auth/index.css': ['--totp-bg', '--totp-surface', '--totp-surface-soft', '--totp-input', '--totp-line', '--totp-line-strong', '--totp-text', '--totp-muted', '--totp-faint', '--totp-accent', '--totp-accent-text', '--totp-accent-ink', '--totp-danger', '--totp-ring'],
+            'apps/popup/index.css': ['--jh-popup-bg', '--jh-popup-panel', '--jh-popup-soft', '--jh-popup-line', '--jh-popup-line-strong', '--jh-popup-text', '--jh-popup-muted', '--jh-popup-faint', '--jh-popup-accent', '--jh-popup-accent-deep', '--jh-popup-accent-ink']
+        };
+        for (const [file, names] of Object.entries(structural)) {
+            const source = fs.readFileSync(path.resolve(file), 'utf8');
+            names.forEach(name => {
+                const matcher = new RegExp(`${name.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}:\\s*([^;]+);`);
+                const found = source.match(matcher);
+                expect(found, `${file} 缺少 ${name}`).not.toBeNull();
+                expect(found[1].trim(), `${file} 的 ${name} 应引用 --jh-* 语义令牌`).toMatch(/^var\(--jh-/);
+            });
+        }
     });
 });

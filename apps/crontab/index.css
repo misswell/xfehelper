@@ -5,12 +5,13 @@
 *::after {
     box-sizing: border-box;
 }
-::-moz-selection {
-    background-color: rgba(255, 255, 128, 0.2);
-}
-::selection {
-    background-color: rgba(255, 255, 128, 0.2);
-}
+/*
+ * Crontab 工具页样式。
+ * 这一页原先自带一套「深色控制台」配色（#333 面板、gold 标题、#fff 说明、
+ * darkred + #ff0 状态块、选中文字 #f00），它假设页面永远是暗的，
+ * 于是浅色模式下直接白底白字。现在结构色一律向 jh-tokens.css 的语义令牌取值，
+ * 明暗由令牌层切换；本页只保留版式和 cron 自己的状态语义。
+ */
 
 .mod-crontab {
     text-align: center;
@@ -18,22 +19,22 @@
 .mod-crontab a,
 .mod-crontab a:visited,
 .mod-crontab a.active {
-    color: #cccccc;
+    color: var(--jh-accent-text);
 }
 .mod-crontab h1,
 .mod-crontab .text-highlight {
-    color: gold;
-    font-size: 75%;
+    color: var(--jh-text-1);
+    font-size: 15px;
     margin-bottom: 10px;
     margin-top: 25px;
 }
 .mod-crontab .text-highlight a {
-    color: gold;
+    color: var(--jh-accent-text);
 }
 .mod-crontab .monitoring {
-    font-size: 75%;
+    font-size: 12px;
     line-height: 1.25em;
-    color: #a8a8a8;
+    color: var(--jh-text-2);
     margin-bottom: 25px;
 }
 .mod-crontab div.select {
@@ -52,15 +53,15 @@
     margin-left: auto;
     margin-right: auto;
     border-collapse: collapse;
-    border-top: 1px solid #333333;
-    border-bottom: 1px solid #333333;
+    border-top: 1px solid var(--jh-border-divider);
+    border-bottom: 1px solid var(--jh-border-divider);
     width: 100%;
     max-width: 400px;
 }
 .mod-crontab table th,
 .mod-crontab table td {
-    border-top: 1px solid #333333;
-    border-bottom: 1px solid #333333;
+    border-top: 1px solid var(--jh-border-divider);
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 .mod-crontab table th {
     width: 13em;
@@ -72,54 +73,45 @@
     padding: 0.2em 0 0.2em 1em;
 }
 .mod-crontab .blurb {
-    font-size: 75%;
-    color: #fff !important;
+    font-size: 12px;
+    color: var(--jh-text-2);
 }
 .mod-crontab .blurb a {
-    color: #fff;
+    color: var(--jh-accent-text);
 }
 #contabContentBox {
     min-height: 500px;
 }
 .mod-crontab div.warning {
-    color: saddlebrown;
-    font-size: 75%;
+    color: var(--jh-warning);
+    font-size: 12px;
 }
 .mod-crontab .text-editor input {
     font-family: "Courier New", Courier, monospace;
     text-align: center;
     font-size: 250%;
     width: 100%;
-    background-color: #333333;
-    border: 1px solid #cccccc;
+    background-color: var(--jh-surface-input);
+    /* 表达式输入框是这一页的主控件，描边取「控件边界」而非分隔线；
+       原来那圈 0 0 20px #888 的辉光既不表示状态也无益于阅读，去掉。 */
+    border: 1px solid var(--jh-border-control);
     border-radius: 0.6em;
-    color: #ffffff;
+    color: var(--jh-text-1);
     padding-top: 0.075rem;
-    box-shadow: 0 0 20px #888;
 }
 .mod-crontab .text-editor {
     margin-bottom: 10px;
 }
 .mod-crontab .text-editor input.invalid {
-    border: 1px solid darkred;
+    border-color: var(--jh-danger);
 }
 .mod-crontab .text-editor input.warning {
-    border: 1px solid saddlebrown;
+    border-color: var(--jh-warning);
 }
-.mod-crontab .text-editor input:focus {
-    outline: none;
-}
+/* 焦点样式交给通用层的 :focus-visible 实心环，这里不再 outline:none */
 .mod-crontab .text-editor input::-ms-clear {
     width: 0;
     height: 0;
-}
-.mod-crontab .text-editor input::-moz-selection {
-    color: #f00;
-    background-color: rgba(255, 255, 128, 0.2);
-}
-.mod-crontab .text-editor input::selection {
-    color: #f00;
-    background-color: rgba(255, 255, 128, 0.2);
 }
 .mod-crontab .clickable {
     text-decoration: underline;
@@ -130,11 +122,12 @@
     user-select: none;
 }
 .mod-crontab .clickable:hover {
-    color:#b00;
+    color: var(--jh-accent-text);
 }
 .mod-crontab .part-explanation {
-    font-size: 75%;
-    color: #888;
+    /* 原来 75% 字号（约 10.5px）配 #888，两个主题下都读不动 */
+    font-size: 12px;
+    color: var(--jh-text-2);
     height: 24em;
 }
 .mod-crontab .part-explanation div {
@@ -143,14 +136,16 @@
     margin: 0 1em 0 0;
 }
 .mod-crontab .part-explanation .active {
-    color: #f00;
+    color: var(--jh-accent-text);
+    font-weight: 600;
 }
 .mod-crontab .part-explanation .invalid {
-    background-color: darkred;
-    color: #ff0;
+    background-color: var(--jh-danger-bg);
+    color: var(--jh-danger);
 }
 .mod-crontab .part-explanation .warning {
-    background-color: saddlebrown;
+    background-color: var(--jh-warning-bg);
+    color: var(--jh-warning);
 }
 .mod-crontab .part-explanation .clickable {
     border-radius: 1em;
@@ -174,30 +169,32 @@
     margin-top: 1.25em;
 }
 .mod-crontab .human-readable .active {
-    color: #f00;
+    color: var(--jh-accent-text);
 }
 .mod-crontab .next-date {
-    font-size: 75%;
+    font-size: 12px;
     margin-left: 0.5em;
+    color: var(--jh-text-2);
 }
 .mod-crontab .example {
     text-align: right;
-    font-size: 75%;
+    font-size: 12px;
     margin-top: -1em;
     margin-bottom: 3px;
+    color: var(--jh-text-2);
 }
 .mod-crontab .monitor {
-    border: 1px dotted #666666;
-    border-radius: 0.2em;
+    border: 1px solid var(--jh-border-divider);
+    border-radius: 0.4em;
     margin: 3em 0;
-    padding: 0.2em 0;
+    padding: 0.6em 0;
     min-height: 10em;
-    color: #666666;
+    color: var(--jh-text-2);
 }
 .mod-crontab .monitor a,
 .mod-crontab .monitor a:visited,
 .mod-crontab .monitor a:active {
-    color: #666666;
+    color: var(--jh-accent-text);
 }
 .mod-crontab .monitor .input-copy {
     display: -ms-flexbox;
@@ -209,11 +206,11 @@
     flex: 1 1 auto;
     margin: 0 0;
     border: none;
-    color: inherit;
+    color: var(--jh-text-1);
     font-family: inherit;
     font-size: inherit;
     padding: 0.2em 0.5em;
-    background-color: #262626;
+    background-color: var(--jh-surface-input);
 }
 .mod-crontab .monitor .input-copy button {
     -ms-flex: 0 1 auto;
@@ -222,15 +219,15 @@
     margin: 0;
     font-family: inherit;
     font-size: inherit;
-    background-color: #333333;
-    border-color: #666666;
-    border-width: 1px;
+    background-color: var(--jh-btn-secondary-bg);
+    color: var(--jh-btn-secondary-ink);
+    border: 1px solid var(--jh-btn-line);
 }
 .mod-crontab .monitor .input-copy .copy {
-    fill: #666666;
+    fill: currentColor;
     color: inherit;
 }
 .mod-crontab .monitor .info {
-    font-size: 75%;
+    font-size: 12px;
     margin-top: 2em;
 }

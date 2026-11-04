@@ -3,7 +3,7 @@
 /* 整体布局样式 */
 .wrapper {
     min-height: 100vh;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
 }
 
 
@@ -17,14 +17,14 @@
 
 /* 标签页导航样式 */
 .nav-tabs {
-    background: #f8f9fa;
-    border-bottom: 2px solid #e9ecef;
+    background: var(--jh-surface-card);
+    border-bottom: 2px solid var(--jh-border-divider);
     margin: 0;
     padding: 10px 15px 0;
 }
 
 .nav-tabs > li > a {
-    color: #6c757d;
+    color: var(--jh-text-2);
     font-weight: 500;
     border: none;
     border-radius: 8px 8px 0 0;
@@ -38,14 +38,14 @@
 .nav-tabs > li.active > a:hover,
 .nav-tabs > li.active > a:focus {
     background: white;
-    color: #495057;
+    color: var(--jh-text-2);
     border: none;
-    border-bottom: 3px solid #0d9668;
+    border-bottom: 3px solid var(--jh-border-focus);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .nav-tabs > li > a:hover {
-    background: #e9ecef;
+    background: var(--jh-surface-soft);
     border: none;
 }
 
@@ -60,16 +60,16 @@
 }
 
 .section-title {
-    color: #343a40;
+    color: var(--jh-text-1);
     font-size: 24px;
     font-weight: 600;
     margin-bottom: 10px;
-    border-left: 4px solid #0d9668;
+    border-left: 4px solid var(--jh-accent-text);
     padding-left: 15px;
 }
 
 .section-desc {
-    color: #6c757d;
+    color: var(--jh-text-2);
     margin-bottom: 25px;
     font-size: 14px;
     line-height: 1.5;
@@ -82,8 +82,8 @@
 
 /* 实时时间显示样式 */
 .current-time-display {
-    background: linear-gradient(135deg, #38c98f 0%, #0a7a55 100%);
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
@@ -102,7 +102,7 @@
 .time-display {
     background: rgba(255,255,255,0.9);
     border: 2px solid rgba(255,255,255,0.5);
-    color: #2d3748;
+    color: var(--jh-text-1);
     font-weight: 700;
     cursor: pointer;
     font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
@@ -121,7 +121,7 @@
 .time-display:focus {
     background: white;
     border-color: rgba(255,255,255,0.8);
-    color: #2d3748;
+    color: var(--jh-text-1);
     box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
     outline: none;
 }
@@ -136,7 +136,7 @@
 .timezone-current-row label {
     flex: 0 0 auto;
     margin: 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-weight: 600;
 }
 
@@ -147,9 +147,9 @@
 /* 操作面板样式 */
 .actions-panel {
     padding: 20px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 8px;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--jh-border-divider);
     height: 100%;
 }
 
@@ -158,7 +158,7 @@
 }
 
 .time-control label {
-    color: #495057;
+    color: var(--jh-text-2);
     font-weight: 600;
     margin-bottom: 10px;
     display: block;
@@ -180,7 +180,7 @@
 }
 
 .quick-actions label {
-    color: #495057;
+    color: var(--jh-text-2);
     font-weight: 600;
     margin-bottom: 10px;
     display: block;
@@ -209,9 +209,9 @@
 .quick-buttons .btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    background-color: #0d9668;
-    color: white;
-    border-color: #0d9668;
+    background-color: var(--jh-accent);
+    color: var(--jh-accent-on);
+    border-color: var(--jh-accent-text);
 }
 
 /* 通用标签样式 */
@@ -220,7 +220,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 600;
-    color: #2d3748;
+    color: var(--jh-text-1);
     margin-bottom: 15px;
     font-size: 16px;
     border-bottom: 2px solid #e2e8f0;
@@ -232,16 +232,16 @@
 }
 
 .input-section, .results-section {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 25px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .results-section {
-    background: #ffffff;
-    border: 2px solid #e9ecef;
+    background: var(--jh-surface-input);
+    border: 2px solid var(--jh-border-divider);
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
@@ -272,7 +272,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 600;
-    color: #2d3748;
+    color: var(--jh-text-1);
     margin-bottom: 15px;
     font-size: 16px;
     border-bottom: 2px solid #e2e8f0;
@@ -281,10 +281,10 @@
 
 /* 快捷操作模块 */
 .quick-actions-module {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 12px;
     padding: 20px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .quick-buttons-grid {
@@ -314,7 +314,7 @@
 .quick-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
 }
 
 .quick-btn:active {
@@ -324,71 +324,71 @@
 
 /* 不同颜色的快捷按钮 */
 .quick-btn[data-action="now"] {
-    border-color: #0d9668;
-    color: #0d9668;
+    border-color: var(--jh-accent-text);
+    color: var(--jh-accent-text);
 }
 
 .quick-btn[data-action="now"]:hover {
-    background: #e6f7f0;
-    border-color: #0a7a55;
+    background: var(--jh-success-bg);
+    border-color: var(--jh-accent-text);
 }
 
 .quick-btn[data-action="today"] {
     border-color: #28a745;
-    color: #28a745;
+    color: var(--jh-success);
 }
 
 .quick-btn[data-action="today"]:hover {
-    background: #e8f5e8;
+    background: var(--jh-success-bg);
     border-color: #1e7e34;
 }
 
 .quick-btn[data-action="yesterday"] {
     border-color: #17a2b8;
-    color: #17a2b8;
+    color: var(--jh-accent-text);
 }
 
 .quick-btn[data-action="yesterday"]:hover {
-    background: #e1f7fa;
+    background: var(--jh-accent-soft);
     border-color: #117a8b;
 }
 
 .quick-btn[data-action="week_start"] {
     border-color: #ffc107;
-    color: #856404;
+    color: var(--jh-warning);
 }
 
 .quick-btn[data-action="week_start"]:hover {
-    background: #fff3cd;
+    background: var(--jh-warning-bg);
     border-color: #d39e00;
 }
 
 .quick-btn[data-action="month_start"] {
     border-color: #6c757d;
-    color: #6c757d;
+    color: var(--jh-text-2);
 }
 
 .quick-btn[data-action="month_start"]:hover {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-color: #545b62;
 }
 
 .quick-btn[data-action="clear"] {
     border-color: #dc3545;
-    color: #dc3545;
+    color: var(--jh-danger);
 }
 
 .quick-btn[data-action="clear"]:hover {
-    background: #f8d7da;
+    background: var(--jh-danger-bg);
     border-color: #bd2130;
 }
 
 /* 输入时间模块 */
 .input-time-module {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 12px;
     padding: 20px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     flex: 1;
 }
 
@@ -428,10 +428,10 @@
 
 /* 当前时间模块 */
 .current-time-module {
-    background: #ffffff;
+    background: var(--jh-surface-input);
     border-radius: 12px;
     padding: 20px;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--jh-border-divider);
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
@@ -453,7 +453,7 @@
 
 .time-item label {
     font-weight: 500;
-    color: #4a5568;
+    color: var(--jh-text-2);
     font-size: 12px;
     text-align: center;
     margin-bottom: 8px;
@@ -462,9 +462,9 @@
 .time-item .time-display {
     font-family: 'Monaco', 'Consolas', monospace;
     font-size: 13px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
     border: 2px solid #e2e8f0;
-    color: #2d3748;
+    color: var(--jh-text-1);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -474,15 +474,15 @@
 
 .time-item .time-display:hover {
     border-color: #4299e1;
-    background: #eaf6f0;
+    background: var(--jh-accent-soft);
 }
 
 /* 解析结果模块 */
 .parse-results-module {
-    background: #ffffff;
+    background: var(--jh-surface-input);
     border-radius: 12px;
     padding: 20px;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--jh-border-divider);
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     flex: 1;
 }
@@ -493,7 +493,7 @@
 
 .format-hints .badge {
     background: #48bb78;
-    color: white;
+    color: var(--jh-text-on-ink);
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -523,7 +523,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     padding: 12px;
     border-left: 4px solid #4299e1;
@@ -531,7 +531,7 @@
 
 .result-item label {
     font-weight: 500;
-    color: #4a5568;
+    color: var(--jh-text-2);
     font-size: 12px;
     text-align: center;
     margin-bottom: 8px;
@@ -542,7 +542,7 @@
     font-size: 13px;
     background: white;
     border: 2px solid #e2e8f0;
-    color: #2d3748;
+    color: var(--jh-text-1);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -554,7 +554,7 @@
 
 .result-item .result-value:hover {
     border-color: #4299e1;
-    background: #eaf6f0;
+    background: var(--jh-accent-soft);
 }
 
 /* ISO 8601 结果项特殊样式 */
@@ -619,12 +619,12 @@
     border: 2px solid #e2e8f0;
     border-radius: 12px;
     padding: 20px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
 }
 
 .code-block {
     margin-bottom: 25px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     overflow: hidden;
@@ -681,13 +681,13 @@
 }
 
 .input-prefix {
-    color: #4a5568;
+    color: var(--jh-text-2);
     font-weight: 500;
     min-width: 30px;
 }
 
 .calc-separator {
-    color: #4a5568;
+    color: var(--jh-text-2);
     font-weight: 600;
     padding: 0 10px;
 }
@@ -813,7 +813,7 @@
 .timezone-selectors .form-label {
     font-size: 14px;
     font-weight: 600;
-    color: #495057;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
 }
 
@@ -838,7 +838,7 @@
 .panel-section .form-label {
     font-size: 14px;
     font-weight: 600;
-    color: #495057;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
     display: block;
 }
@@ -866,8 +866,8 @@
     font-weight: 600;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(135deg, #0d9668, #0a7a55);
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 3px 12px rgba(0, 123, 255, 0.25);
@@ -878,7 +878,7 @@
 .generate-btn:hover,
 .timezone-convert-btn:hover,
 .db-generate-btn:hover {
-    background: linear-gradient(135deg, #0a7a55, #004085);
+    background: linear-gradient(135deg, var(--jh-accent), #004085);
     box-shadow: 0 5px 16px rgba(0, 123, 255, 0.35);
     transform: translateY(-2px);
 }
@@ -886,11 +886,11 @@
 /* 表单控件统一样式 */
 .panel-section .form-control {
     padding: 12px 16px;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--jh-border-divider);
     border-radius: 8px;
     font-size: 15px;
     transition: all 0.3s ease;
-    background-color: #ffffff;
+    background-color: var(--jh-surface-input);
     width: 100%;
     box-sizing: border-box;
     min-height: 50px;
@@ -911,7 +911,7 @@
 }
 
 .panel-section .form-control:focus {
-    border-color: #0d9668;
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
     outline: none;
 }
@@ -922,7 +922,7 @@
 .input-label {
     font-size: 16px;
     font-weight: 700;
-    color: #343a40;
+    color: var(--jh-text-1);
     margin-bottom: 15px;
     display: flex;
     align-items: center;
@@ -982,8 +982,8 @@
     font-weight: 600;
     border-radius: 8px;
     border: none;
-    background: linear-gradient(135deg, #28a745, #20c997);
-    color: white;
+    background: linear-gradient(135deg, var(--jh-success), #20c997);
+    color: var(--jh-text-on-ink);
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
@@ -1016,7 +1016,7 @@
 
 .calc-results, .add-subtract-results {
     padding: 15px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     border: 2px solid #e2e8f0;
     min-height: 60px;
@@ -1026,15 +1026,15 @@
 
 .code-block {
     margin-bottom: 20px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .code-header {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     padding: 10px 15px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1042,7 +1042,7 @@
 
 .code-lang {
     font-weight: 600;
-    color: #495057;
+    color: var(--jh-text-2);
 }
 
 .code-content {
@@ -1061,24 +1061,24 @@
 /* 时间计算器样式 */
 .calc-section {
     background: white;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
 }
 
 .calc-section h5 {
-    color: #495057;
+    color: var(--jh-text-2);
     font-weight: 600;
     margin-bottom: 15px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 
 .result-display {
     margin-top: 20px;
     padding: 15px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 6px;
 }
 
@@ -1087,7 +1087,7 @@
     padding: 10px;
     background: white;
     border-left: 4px solid #28a745;
-    color: #495057;
+    color: var(--jh-text-2);
 }
 
 /* 批量转换器样式 */
@@ -1101,13 +1101,13 @@
 }
 
 .batch-results {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     padding: 15px;
 }
 
 .result-stats {
-    color: #495057;
+    color: var(--jh-text-2);
 }
 
 .result-stats .badge {
@@ -1135,11 +1135,11 @@
 
 .converted-value {
     cursor: pointer;
-    color: #0d9668;
+    color: var(--jh-accent-text);
 }
 
 .converted-value:hover {
-    background: #e6f7f0;
+    background: var(--jh-success-bg);
 }
 
 /* 时区专家样式 */
@@ -1150,7 +1150,7 @@
 .timezone-result {
     margin-top: 20px;
     padding: 15px;
-    background: #e8f5e8;
+    background: var(--jh-success-bg);
     border-radius: 6px;
 }
 
@@ -1160,7 +1160,7 @@
 
 .clock-item {
     background: white;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     padding: 15px;
     text-align: center;
@@ -1175,20 +1175,20 @@
 
 .clock-city {
     font-weight: 600;
-    color: #495057;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
 }
 
 .clock-time {
     font-size: 18px;
     font-weight: 700;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     margin-bottom: 5px;
 }
 
 .clock-timezone {
     font-size: 12px;
-    color: #6c757d;
+    color: var(--jh-text-2);
 }
 
 /* 数据库工具样式 */
@@ -1205,15 +1205,15 @@
 
 .sql-example {
     margin-bottom: 20px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .sql-header {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     padding: 10px 15px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1235,17 +1235,17 @@
 /* 底部面板样式 */
 .bottom-panel {
     background: white;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--jh-border-divider);
     padding: 20px 30px;
     margin-top: 30px;
 }
 
 .bottom-panel h5 {
-    color: #495057;
+    color: var(--jh-text-2);
     font-weight: 600;
     margin-bottom: 15px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 
 /* 历史记录样式 */
@@ -1254,7 +1254,7 @@
 
 .history-item {
     padding: 8px 12px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     margin-bottom: 5px;
     cursor: pointer;
@@ -1263,23 +1263,23 @@
 }
 
 .history-item:hover {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
 }
 
 .history-time {
-    color: #6c757d;
+    color: var(--jh-text-2);
     font-size: 11px;
     margin-right: 10px;
 }
 
 .history-action {
-    color: #0d9668;
+    color: var(--jh-accent-text);
     font-weight: 500;
     margin-right: 10px;
 }
 
 .history-value {
-    color: #495057;
+    color: var(--jh-text-2);
 }
 
 /* 快捷操作样式 */
@@ -1391,19 +1391,19 @@
 
 /* 表单增强样式 */
 .form-control:focus {
-    border-color: #0d9668;
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #0d9668 0%, #0a7a55 100%);
+    background: var(--jh-accent);
     border: none;
     font-weight: 500;
     transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #0a7a55 0%, #004085 100%);
+    background: linear-gradient(135deg, var(--jh-accent) 0%, #004085 100%);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0,123,255,0.3);
 }
@@ -1415,7 +1415,7 @@
     left: 0;
     right: 0;
     z-index: 1000000;
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    background: linear-gradient(135deg, var(--jh-success) 0%, #20c997 100%);
     display: inline-block;
     color: #fff;
     text-align: center;
@@ -1503,12 +1503,12 @@
 .timezone-selectors .form-label {
     font-size: 14px;
     font-weight: 600;
-    color: #495057;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
 }
 
 .timezone-arrow {
-    color: #4a5568;
+    color: var(--jh-text-2);
     font-size: 16px;
     padding: 0 5px;
 }
@@ -1528,7 +1528,7 @@
 
 .timezone-results {
     padding: 15px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     border: 2px solid #e2e8f0;
     min-height: 60px;
@@ -1578,5 +1578,5 @@
     border: 2px solid #e2e8f0;
     border-radius: 8px;
     padding: 15px;
-    background: #f7fafc;
+    background: var(--jh-surface-card);
 }

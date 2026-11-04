@@ -5,7 +5,7 @@ body {
     width: 316px;
     min-width: 316px;
     min-height: 420px;
-    background: #f5f7fb;
+    background: var(--jh-bg);
 }
 
 html.jh-popup-lite-mode,
@@ -18,7 +18,7 @@ html.jh-popup-lite-mode body {
 
 html[data-jh-theme-pending="true"],
 html[data-jh-theme-pending="true"] body {
-    background: #111827;
+    background: var(--jh-bg);
 }
 
 html[data-jh-theme-pending="true"] body {
@@ -36,7 +36,7 @@ html[dark-mode="on"] body::before {
     inset: 0;
     z-index: 2147483647;
     pointer-events: none;
-    box-shadow: inset 0 0 0 1px #2b3548;
+    box-shadow: inset 0 0 0 1px var(--jh-border-control);
 }
 
 * {
@@ -58,22 +58,10 @@ button {
     border: 0;
 }
 
-:root {
-    --jh-bg: #f5f7fb;
-    --jh-panel: #ffffff;
-    --jh-panel-soft: #f9fbff;
-    --jh-text: #1a2028;
-    --jh-muted: #697386;
-    --jh-subtle: #8b95a7;
-    --jh-line: #dfe5ef;
-    --jh-line-soft: #edf1f7;
-    --jh-accent: #2f6fed;
-    --jh-accent-dark: #245bc6;
-    --jh-accent-soft: #edf4ff;
-    --jh-shadow: 0 18px 42px rgba(32, 48, 79, 0.12);
-    --jh-radius: 8px;
-    --jh-motion: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* 弹窗的经典主题令牌：语义令牌 + 历史名别名，与设置页 / 工具页同一套维度。
+ * 靛蓝主题只在 static/css/jh-theme.css 里替换语义令牌取值，不重复声明别名。 */
+/* 颜色取自 static/css/jh-tokens.css：这里原先抄了一份完整副本，副本只认经典配色，
+ * 靛蓝主题与明暗切换都追不上，所以整块删除，只留下面的 --jh-popup-* 别名转发。 */
 
 .jh-popup {
     width: 100%;
@@ -86,9 +74,8 @@ button {
     user-select: none;
     color: var(--jh-text);
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(249, 251, 255, 0.96)),
-        var(--jh-bg);
-    border: 1px solid rgba(223, 229, 239, 0.96);
+        var(--jh-surface-card);
+    border: 1px solid var(--jh-border-divider);
     box-shadow: var(--jh-shadow);
 }
 
@@ -98,7 +85,7 @@ button {
     justify-content: space-between;
     gap: 12px;
     padding: 12px 14px 10px;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+    background: var(--jh-surface-input);
     border-bottom: 1px solid var(--jh-line-soft);
 }
 
@@ -124,7 +111,7 @@ button {
     height: 32px;
     border-radius: var(--jh-radius);
     object-fit: contain;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.72),
         0 1px 2px rgba(32, 48, 79, 0.08);
@@ -137,7 +124,7 @@ button {
     height: 32px;
     border-radius: var(--jh-radius);
     object-fit: contain;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.72),
         0 1px 2px rgba(32, 48, 79, 0.08);
@@ -161,7 +148,7 @@ button {
 }
 
 .jh-brand-copy span {
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
     font-size: 10px;
     line-height: 12px;
 }
@@ -178,7 +165,7 @@ button {
     align-items: center;
     gap: 2px;
     padding: 2px;
-    border: 1px solid var(--jh-line);
+    border: 1px solid var(--jh-border-control);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.88);
 }
@@ -195,7 +182,7 @@ button {
 }
 
 .jh-mode-pill.is-active {
-    color: #ffffff;
+    color: var(--jh-accent-on);
     background: var(--jh-accent);
 }
 
@@ -211,7 +198,7 @@ button {
 .jh-popup.is-lite-mode .jh-header {
     gap: 6px;
     padding: 7px 7px 5px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 .jh-popup.is-lite-mode .jh-brand {
@@ -243,7 +230,7 @@ button {
     display: block;
     font-size: 9px;
     line-height: 11px;
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
 }
 
 .jh-popup.is-lite-mode .jh-header-meta {
@@ -254,7 +241,7 @@ button {
 .jh-popup.is-lite-mode .jh-mode-switch {
     padding: 1px;
     gap: 1px;
-    background: #f7f9fd;
+    background: var(--jh-surface-card);
     box-shadow: inset 0 0 0 1px rgba(223, 229, 239, 0.92);
 }
 
@@ -353,9 +340,9 @@ button {
     font-size: 8px;
     border-radius: 4px;
     border-color: rgba(214, 222, 236, 0.94);
-    background: #fafbfe;
+    background: var(--jh-surface-soft);
     box-shadow: none;
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
 }
 
 .jh-popup.is-lite-mode .jh-empty,
@@ -374,7 +361,7 @@ button {
 }
 
 .jh-popup.is-lite-mode .jh-section-title span:last-child {
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
 }
 
 .jh-popup.is-lite-mode .jh-footer {
@@ -412,7 +399,7 @@ html[dark-mode="on"] .jh-popup.is-lite-mode .jh-footer {
 html[dark-mode="on"] .jh-popup.is-lite-mode .jh-mode-switch,
 html[dark-mode="on"] .jh-popup.is-lite-mode .jh-tool-row,
 html[dark-mode="on"] .jh-popup.is-lite-mode .jh-search {
-    background: #1a2028;
+    background: var(--jh-surface-card);
 }
 
 .jh-search {
@@ -433,7 +420,7 @@ html[dark-mode="on"] .jh-popup.is-lite-mode .jh-search {
 .jh-search:focus-within {
     border-color: rgba(47, 111, 237, 0.48);
     box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 .jh-search-icon {
@@ -470,7 +457,7 @@ html[dark-mode="on"] .jh-popup.is-lite-mode .jh-search {
 }
 
 .jh-search-input::placeholder {
-    color: #a2abb9;
+    color: var(--jh-text-3);
 }
 
 kbd {
@@ -481,10 +468,10 @@ kbd {
     align-items: center;
     justify-content: center;
     border: 1px solid var(--jh-line);
-    border-bottom-color: #cfd7e6;
+    border-bottom-color: var(--jh-border-divider);
     border-radius: 6px;
     color: var(--jh-muted);
-    background: #f7f9fd;
+    background: var(--jh-surface-card);
     box-shadow: inset 0 -1px 0 rgba(32, 48, 79, 0.05);
     font-size: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -532,7 +519,7 @@ kbd {
     align-items: center;
     height: 26px;
     padding: 0 4px;
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0;
@@ -629,7 +616,7 @@ kbd {
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
 }
 
 .jh-favorite-label {
@@ -655,7 +642,7 @@ kbd {
     position: relative;
     overflow: hidden;
     border-radius: var(--jh-radius);
-    background: #e9eef6;
+    background: var(--jh-surface-soft);
 }
 
 .jh-skeleton::after {
@@ -722,14 +709,14 @@ kbd {
     height: 32px;
     padding: 0 12px;
     border-radius: var(--jh-radius);
-    color: #ffffff;
-    background: var(--jh-accent);
+    color: var(--jh-btn-primary-ink);
+    background: var(--jh-btn-primary-bg);
     cursor: pointer;
     transition: background var(--jh-motion), transform var(--jh-motion);
 }
 
 .jh-primary-button:hover {
-    background: var(--jh-accent-dark);
+    background: var(--jh-btn-primary-bg-hover);
 }
 
 .jh-primary-button:active {
@@ -742,7 +729,7 @@ kbd {
     min-height: 46px;
     padding: 8px 12px;
     border-top: 1px solid var(--jh-line-soft);
-    color: var(--jh-subtle);
+    color: var(--jh-faint);
     background: rgba(255, 255, 255, 0.72);
     font-size: 11px;
 }
@@ -793,41 +780,28 @@ kbd {
 html[dark-mode="on"],
 html[dark-mode="on"] body {
     color-scheme: dark;
-    background: #0f1726;
+    background: var(--jh-bg);
 }
 
 html[dark-mode="on"] .jh-popup {
-    --jh-bg: #111827;
-    --jh-panel: #1a2028;
-    --jh-panel-soft: #1d283b;
-    --jh-text: #eef2f7;
-    --jh-muted: #a9b3c3;
-    --jh-subtle: #7f8da1;
-    --jh-line: #2b3548;
-    --jh-line-soft: #243044;
-    --jh-accent: #75a7ff;
-    --jh-accent-dark: #a8c6ff;
-    --jh-accent-soft: rgba(117, 167, 255, 0.12);
-    --jh-shadow: 0 18px 42px rgba(2, 8, 23, 0.38);
-    background:
-        linear-gradient(180deg, rgba(23, 32, 51, 0.96), rgba(17, 24, 39, 0.98)),
-        var(--jh-bg);
+        background:
+        var(--jh-surface-card);
     border-color: transparent;
     box-shadow:
-        inset 0 0 0 1px #243044,
-        0 18px 42px rgba(2, 8, 23, 0.38);
+        inset 0 0 0 1px var(--jh-border-control),
+        var(--jh-shadow);
 }
 
 html[dark-mode="on"] .jh-header,
 html[dark-mode="on"] .jh-footer {
-    background: rgba(23, 32, 51, 0.82);
+    background: var(--jh-surface-card);
 }
 
 html[dark-mode="on"] .jh-search,
 html[dark-mode="on"] kbd,
 html[dark-mode="on"] .jh-header-meta > span,
 html[dark-mode="on"] .jh-icon-button {
-    background: #1a2028;
+    background: var(--jh-surface-card);
 }
 
 html[dark-mode="on"] .jh-search-input {
@@ -836,16 +810,16 @@ html[dark-mode="on"] .jh-search-input {
 
 html[dark-mode="on"] .jh-tool-row:hover,
 html[dark-mode="on"] .jh-tool-row.is-active {
-    background: #1a2028;
-    box-shadow: 0 8px 18px rgba(2, 8, 23, 0.22);
+    background: var(--jh-surface-card);
+    box-shadow: var(--jh-shadow-soft);
 }
 
 html[dark-mode="on"] .jh-skeleton {
-    background: #243044;
+    background: var(--jh-surface-soft);
 }
 
 html[dark-mode="on"] .jh-skeleton::after {
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    background: linear-gradient(90deg, transparent, var(--jh-accent-soft), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -858,19 +832,20 @@ html[dark-mode="on"] .jh-skeleton::after {
     }
 }
 
-/* Shared Ink + Volt surface for the extension popup. */
+/* Shared Ink + Volt surface for the extension popup.
+ * --jh-popup-* 全部按别名引用语义令牌，明暗与主题切换都由令牌层负责。 */
 :root {
-    --jh-popup-bg: #edf2ec;
-    --jh-popup-panel: #f7faf5;
-    --jh-popup-soft: #e3ebe1;
-    --jh-popup-line: #c9d5c5;
-    --jh-popup-line-strong: #9dad98;
-    --jh-popup-text: #162218;
-    --jh-popup-muted: #5d6d61;
-    --jh-popup-faint: #7f8e80;
-    --jh-popup-accent: #4edd9d;
-    --jh-popup-accent-deep: #9cc94f;
-    --jh-popup-accent-ink: #172315;
+    --jh-popup-bg: var(--jh-surface-page);
+    --jh-popup-panel: var(--jh-surface-card);
+    --jh-popup-soft: var(--jh-surface-soft);
+    --jh-popup-line: var(--jh-border-divider);
+    --jh-popup-line-strong: var(--jh-border-control);
+    --jh-popup-text: var(--jh-text-1);
+    --jh-popup-muted: var(--jh-text-2);
+    --jh-popup-faint: var(--jh-text-3);
+    --jh-popup-accent: var(--jh-accent);
+    --jh-popup-accent-deep: var(--jh-accent-text);
+    --jh-popup-accent-ink: var(--jh-accent-on);
 }
 
 html,
@@ -879,20 +854,6 @@ html body {
     color: var(--jh-popup-text) !important;
 }
 
-html[dark-mode="on"] {
-    --jh-popup-bg: #101611;
-    --jh-popup-panel: #182019;
-    --jh-popup-soft: #202b20;
-    --jh-popup-line: #334234;
-    --jh-popup-line-strong: #536552;
-    --jh-popup-text: #eff4e9;
-    --jh-popup-muted: #a2afa0;
-    --jh-popup-faint: #758374;
-    --jh-popup-accent: #6fdfae;
-    --jh-popup-accent-deep: #3ecf95;
-    --jh-popup-accent-ink: #172315;
-    color-scheme: dark;
-}
 
 .jh-popup {
     color: var(--jh-popup-text) !important;
@@ -968,7 +929,7 @@ html[dark-mode="on"] .jh-popup {
 }
 
 .jh-search:focus-within {
-    border-color: var(--jh-popup-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px rgba(78, 211, 156, 0.2) !important;
 }
 
@@ -1003,7 +964,7 @@ html[dark-mode="on"] .jh-popup {
 }
 
 .jh-tool-row.is-active .jh-tool-badge {
-    border-color: var(--jh-popup-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-popup-accent) !important;
     color: var(--jh-popup-accent-ink) !important;
 }
@@ -1018,7 +979,7 @@ kbd {
 }
 
 .jh-primary-button {
-    border: 1px solid var(--jh-popup-accent) !important;
+    border: 1px solid var(--jh-accent-text) !important;
     border-radius: 11px !important;
     background: var(--jh-popup-accent) !important;
     color: var(--jh-popup-accent-ink) !important;

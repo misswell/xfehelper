@@ -15,20 +15,24 @@
 }
 
 body.jh-modern.uuid-tool-surface {
-    --uuid-bg: #edf1eb;
-    --uuid-surface: #f8faf6;
-    --uuid-surface-soft: #e5ebe2;
-    --uuid-surface-strong: #fbfdf9;
-    --uuid-input: #f3f6f0;
-    --uuid-output: #e8eee5;
-    --uuid-line: #ccd6c8;
-    --uuid-line-strong: #aebdab;
-    --uuid-text: #182219;
-    --uuid-muted: #607063;
-    --uuid-faint: #879388;
-    --uuid-accent: #4edd9d;
-    --uuid-accent-ink: #172315;
-    --uuid-focus: rgba(119, 174, 50, 0.35);
+    /* 结构色引用语义令牌：切换靛蓝主题时由 static/css/jh-theme.css 换值，页面不再自带一份。 */
+    --uuid-bg: var(--jh-bg);
+    --uuid-surface: var(--jh-panel);
+    --uuid-surface-soft: var(--jh-subtle);
+    --uuid-surface-strong: var(--jh-panel);
+    --uuid-input: var(--jh-surface-input);
+    --uuid-output: var(--jh-subtle);
+    --uuid-line: var(--jh-line);
+    --uuid-line-strong: var(--jh-line-strong);
+    /* 输入框 / 下拉 / 描边按钮的边界取「控件边界」档（≥3:1），不取分隔线档：
+       分隔线压在输入面上只有 1.1~1.4:1，看起来像没有边框。 */
+    --uuid-control-line: var(--jh-border-control);
+    --uuid-text: var(--jh-text);
+    --uuid-muted: var(--jh-muted);
+    --uuid-faint: var(--jh-faint);
+    --uuid-accent: var(--jh-accent);
+    --uuid-accent-ink: var(--jh-accent-on);
+    --uuid-focus: var(--jh-ring);
     --uuid-radius: 18px;
     --uuid-control-radius: 10px;
     --uuid-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
@@ -45,20 +49,6 @@ body.jh-modern.uuid-tool-surface {
 }
 
 body.jh-modern.uuid-tool-surface.theme-dark {
-    --uuid-bg: #111612;
-    --uuid-surface: #182019;
-    --uuid-surface-soft: #202b20;
-    --uuid-surface-strong: #222e22;
-    --uuid-input: #141c15;
-    --uuid-output: #121a13;
-    --uuid-line: #334234;
-    --uuid-line-strong: #536552;
-    --uuid-text: #eff4e9;
-    --uuid-muted: #a2afa0;
-    --uuid-faint: #758374;
-    --uuid-accent: #6fdfae;
-    --uuid-accent-ink: #172315;
-    --uuid-focus: rgba(56, 201, 143, 0.32);
     color-scheme: dark;
     background:
         radial-gradient(circle at 88% -6%, rgba(56, 201, 143, 0.13), transparent 30%),
@@ -208,7 +198,7 @@ a:focus-visible {
 .uuid-market-link {
     padding: 7px 0;
     border: 0;
-    border-bottom: 1px solid var(--uuid-line-strong);
+    border-bottom: 1px solid var(--uuid-control-line);
     background: transparent;
     color: var(--uuid-text);
     font-size: 13px;
@@ -259,7 +249,7 @@ a:focus-visible {
     align-self: end;
     min-width: 205px;
     padding: 14px 16px;
-    border-left: 3px solid var(--uuid-accent);
+    border-left: 3px solid var(--jh-accent-text);
     background: var(--uuid-surface-soft);
 }
 
@@ -411,7 +401,7 @@ a:focus-visible {
     height: 44px;
     min-width: 0;
     padding: 0 12px;
-    border: 1px solid var(--uuid-line-strong);
+    border: 1px solid var(--uuid-control-line);
     border-radius: var(--uuid-control-radius);
     outline: 0;
     background: var(--uuid-input);
@@ -425,7 +415,7 @@ a:focus-visible {
 }
 
 .uuid-input:focus {
-    border-color: var(--uuid-accent);
+    border-color: var(--jh-border-focus);
     background: var(--uuid-surface-strong);
     box-shadow: 0 0 0 3px var(--uuid-focus);
 }
@@ -445,7 +435,7 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     padding: 0 15px;
-    border: 1px solid var(--uuid-accent);
+    border: 1px solid var(--jh-accent-text);
     border-radius: var(--uuid-control-radius);
     background: var(--uuid-accent);
     color: var(--uuid-accent-ink);
@@ -457,8 +447,8 @@ a:focus-visible {
 }
 
 .uuid-button:hover {
-    border-color: #3ecf95;
-    background: #3ecf95;
+    border-color: var(--jh-accent-text);
+    background: var(--jh-accent);
     transform: translateY(-1px);
 }
 
@@ -472,7 +462,7 @@ a:focus-visible {
 }
 
 .uuid-button--outline {
-    border-color: var(--uuid-line-strong);
+    border-color: var(--uuid-control-line);
     background: transparent;
     color: var(--uuid-text);
 }
@@ -510,7 +500,7 @@ a:focus-visible {
     margin: 0;
     padding: 15px;
     resize: vertical;
-    border: 1px solid var(--uuid-line);
+    border: 1px solid var(--uuid-control-line);
     border-radius: var(--uuid-control-radius);
     outline: 0;
     background: var(--uuid-output);
@@ -527,7 +517,7 @@ a:focus-visible {
 }
 
 .uuid-result:focus {
-    border-color: var(--uuid-accent);
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px var(--uuid-focus);
 }
 

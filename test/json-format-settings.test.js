@@ -381,7 +381,11 @@ describe('json-format settings regression guards', () => {
         expect(cssSource).not.toContain('setting-donate-link');
         expect(pageCss).toContain('text-underline-offset: 3px;');
         expect(cssSource).not.toContain('请作者喝咖啡');
-        expect(cssSource).toContain('--jh-surface: #1d2430;');
+        // 注入面板必须自带一份深色令牌（宿主页面上没有全局令牌层），但这份副本的取值
+        // 由 jh-tokens.css 负责，逐值一致性在 test/color-contrast.test.js 里把关；
+        // 原先这里锁的是页面自带的蓝灰档 #1d2430，那正是本次整改要收掉的第二套配色。
+        expect(cssSource).toContain('--jh-surface: var(--jh-surface-card);');
+        expect(cssSource).toContain('--jh-surface-card: #182019;');
         expect(cssSource).toContain('html.jh-jf body.theme-dark .x-toolbar.jh-json-viewbar .mod-setting-panel');
         expect(cssSource).toContain('html.jh-jf body.theme-dark .mod-setting-panel label');
         expect(cssSource).toContain('html.jh-jf body.theme-dark #statusBar');

@@ -1,9 +1,13 @@
 @import url("../static/vendor/codemirror/codemirror.css");
 
+/* 本页自带一套 light/dark 成对的令牌（跟随 documentElement 上的 data-theme 翻面）。
+   与全局别名同名的那几个（--primary / --tag-bg / --bg-grad-*）统一改成本页前缀：
+   它们的定义排在 jh-tokens.css 之后，会把共享组件在这一页的取色一并劫持 ——
+   顶栏的页面底纹会跟着本页的粉色走，而不是跟着主题走。 */
 :root {
     --bg: #f5f7fb;
-    --bg-grad-1: #e6f7f0;
-    --bg-grad-2: #fdf2f8;
+    --pm-bg-grad-1: #e6f7f0;
+    --pm-bg-grad-2: #fdf2f8;
     --surface: rgba(255, 255, 255, 0.72);
     --surface-strong: rgba(255, 255, 255, 0.92);
     --border: rgba(15, 23, 42, 0.08);
@@ -11,8 +15,8 @@
     --text: #1e293b;
     --text-mute: #64748b;
     --text-soft: #94a3b8;
-    --primary: #10a56f;
-    --primary-deep: #0d9668;
+    --pm-primary: #10a56f;
+    --pm-primary-deep: #0d9668;
     --success: #10b981;
     --warn: #f59e0b;
     --danger: #ef4444;
@@ -23,16 +27,16 @@
     --radius: 14px;
     --radius-sm: 8px;
     --radius-lg: 20px;
-    --tag-bg: rgba(99, 102, 241, 0.1);
-    --tag-color: #0d9668;
+    --pm-tag-bg: rgba(99, 102, 241, 0.1);
+    --pm-tag-color: var(--jh-accent-text);
     --code-bg: #fafafa;
     --code-bg-stripe: #f4f4f5;
 }
 
 [data-theme="dark"] {
     --bg: #0f172a;
-    --bg-grad-1: #1e1b4b;
-    --bg-grad-2: #831843;
+    --pm-bg-grad-1: #1e1b4b;
+    --pm-bg-grad-2: #831843;
     --surface: rgba(30, 41, 59, 0.72);
     --surface-strong: rgba(30, 41, 59, 0.92);
     --border: rgba(255, 255, 255, 0.08);
@@ -40,10 +44,10 @@
     --text: #f1f5f9;
     --text-mute: #cbd5e1;
     --text-soft: #94a3b8;
-    --primary: #4bbd8f;
-    --primary-deep: #10a56f;
-    --tag-bg: rgba(129, 140, 248, 0.18);
-    --tag-color: #c9e9da;
+    --pm-primary: #4bbd8f;
+    --pm-primary-deep: #10a56f;
+    --pm-tag-bg: rgba(129, 140, 248, 0.18);
+    --pm-tag-color: #c9e9da;
     --code-bg: #1e293b;
     --code-bg-stripe: #273449;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -61,14 +65,14 @@ html, body {
     line-height: 1.5;
     background: var(--bg);
     background-image:
-        radial-gradient(at 0% 0%, var(--bg-grad-1) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, var(--bg-grad-2) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, var(--pm-bg-grad-1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, var(--pm-bg-grad-2) 0px, transparent 50%);
     background-attachment: fixed;
     min-height: 100vh;
     transition: background 0.4s ease, color 0.3s ease;
 }
 
-a { color: var(--primary); text-decoration: none; }
+a { color: var(--pm-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 [v-cloak] { display: none; }
@@ -80,8 +84,8 @@ a:hover { text-decoration: underline; }
     padding: 0;
     background: transparent !important;
 }
-.jh-app a { color: var(--primary); }
-.jh-app a:hover { color: var(--primary-deep); }
+.jh-app a { color: var(--pm-primary); }
+.jh-app a:hover { color: var(--pm-primary-deep); }
 .jh-app h3 { margin: 0; line-height: 1.4; }
 
 /* 让顶栏紧贴页面顶部、占满宽度，与 json-format 等一致 */
@@ -89,8 +93,8 @@ a:hover { text-decoration: underline; }
 .jh-app .panel-no-margin-bottom { margin-bottom: 0 !important; }
 .jh-app .panel-heading {
     padding: 5px 15px;
-    background-color: #f5f5f5;
-    border-bottom: 1px solid #ddd;
+    background-color: var(--jh-surface-card);
+    border-bottom: 1px solid var(--jh-border-divider);
     border-radius: 0;
     min-height: 44px;
     display: flex; align-items: center;
@@ -98,13 +102,14 @@ a:hover { text-decoration: underline; }
 .jh-app .panel-title {
     width: 100%;
     display: flex; align-items: center;
-    color: #333;
+    color: var(--jh-text-1);
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
 }
 .jh-app .panel-title > .x-a-high {
-    color: #0d9668 !important;
+    /* 品牌链接是通用组件，颜色由令牌负责；#0d9668 在白底只有 3.76:1。 */
+    color: var(--jh-accent-text) !important;
     text-decoration: none;
     display: inline-flex; align-items: center; gap: 6px;
     font-weight: 600;
@@ -185,9 +190,9 @@ a:hover { text-decoration: underline; }
     transition: all 0.18s ease;
     backdrop-filter: blur(8px);
 }
-.jh-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); border-color: var(--primary); color: var(--primary); }
+.jh-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); border-color: var(--jh-accent-text); color: var(--pm-primary); }
 .jh-btn:active { transform: translateY(0); }
-.jh-btn.jh-btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-deep)); color: #fff; border-color: transparent; }
+.jh-btn.jh-btn-primary { background: linear-gradient(135deg, var(--pm-primary), var(--pm-primary-deep)); color: #fff; border-color: transparent; }
 .jh-btn.jh-btn-primary:hover { color: #fff; box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); }
 .jh-btn.jh-btn-success { background: var(--success); color: #fff; border-color: transparent; }
 .jh-btn.jh-btn-success:hover { color: #fff; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); }
@@ -196,7 +201,7 @@ a:hover { text-decoration: underline; }
 .jh-btn.jh-btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
 .jh-btn.jh-btn-danger:hover { color: #fff; }
 .jh-btn.jh-btn-ghost { background: transparent; border-color: transparent; color: var(--text-mute); }
-.jh-btn.jh-btn-ghost:hover { background: var(--tag-bg); color: var(--primary); border-color: transparent; }
+.jh-btn.jh-btn-ghost:hover { background: var(--pm-tag-bg); color: var(--pm-primary); border-color: transparent; }
 .jh-btn.jh-btn-sm { padding: 4px 10px; font-size: 12px; }
 .jh-btn.jh-btn-icon { width: 34px; height: 34px; padding: 0; justify-content: center; }
 .jh-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
@@ -250,7 +255,7 @@ a:hover { text-decoration: underline; }
     padding: 7px 12px;
     transition: border-color 0.2s;
 }
-.jh-search:focus-within { border-color: var(--primary); }
+.jh-search:focus-within { border-color: var(--jh-border-focus); }
 .jh-search input {
     flex: 1; border: 0; outline: 0; background: transparent;
     color: var(--text); font-size: 13px;
@@ -259,8 +264,8 @@ a:hover { text-decoration: underline; }
 
 .jh-filter-tabs { display: flex; gap: 4px; background: var(--bg); border-radius: var(--radius-sm); padding: 3px; }
 .jh-filter-tab { padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--text-mute); transition: all 0.15s; }
-.jh-filter-tab:hover { color: var(--primary); }
-.jh-filter-tab.active { background: var(--surface-strong); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-sm); }
+.jh-filter-tab:hover { color: var(--pm-primary); }
+.jh-filter-tab.active { background: var(--surface-strong); color: var(--pm-primary); font-weight: 600; box-shadow: var(--shadow-sm); }
 
 /* ============ 卡片列表 ============ */
 .jh-empty {
@@ -291,15 +296,15 @@ a:hover { text-decoration: underline; }
     display: flex; flex-direction: column;
 }
 .jh-card:active { cursor: grabbing; }
-.jh-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--primary); }
+.jh-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--jh-accent-text); }
 .jh-card.jh-disabled { opacity: 0.6; }
-.jh-card.jh-selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), var(--shadow); }
+.jh-card.jh-selected { border-color: var(--jh-accent-text); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), var(--shadow); }
 .jh-card.jh-dragging { opacity: 0.4; transform: scale(0.97); }
 .jh-card.jh-drop-target { border-color: var(--success); border-style: dashed; }
 
 .jh-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .jh-card-checkbox { flex-shrink: 0; }
-.jh-card-checkbox input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.jh-card-checkbox input { width: 16px; height: 16px; accent-color: var(--pm-primary); cursor: pointer; }
 .jh-card-name { flex: 1; font-weight: 600; font-size: 15px; line-height: 1.3; word-break: break-all; }
 .jh-status-dot {
     flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%;
@@ -312,15 +317,15 @@ a:hover { text-decoration: underline; }
 .jh-tag {
     display: inline-flex; align-items: center;
     padding: 2px 8px;
-    background: var(--tag-bg);
-    color: var(--tag-color);
+    background: var(--pm-tag-bg);
+    color: var(--pm-tag-color);
     border-radius: 6px;
     font-size: 11px;
     font-weight: 500;
 }
 .jh-tag.tag-runat { background: rgba(245, 158, 11, 0.12); color: #b45309; }
 [data-theme="dark"] .jh-tag.tag-runat { color: #fbbf24; }
-.jh-tag.tag-world { background: rgba(59, 130, 246, 0.12); color: #0a7a55; }
+.jh-tag.tag-world { background: rgba(59, 130, 246, 0.12); color: var(--jh-accent-text); }
 [data-theme="dark"] .jh-tag.tag-world { color: #7ddcb4; }
 .jh-tag.tag-frame { background: rgba(236, 72, 153, 0.12); color: #be185d; }
 [data-theme="dark"] .jh-tag.tag-frame { color: #f9a8d4; }
@@ -387,8 +392,8 @@ a:hover { text-decoration: underline; }
     transition: all 0.15s;
     display: flex; align-items: center; gap: 6px;
 }
-.jh-editor-tab:hover { color: var(--primary); }
-.jh-editor-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.jh-editor-tab:hover { color: var(--pm-primary); }
+.jh-editor-tab.active { color: var(--pm-primary); border-bottom-color: var(--jh-accent-text); }
 .jh-editor-tab .jh-badge { background: var(--danger); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 8px; min-width: 16px; text-align: center; }
 
 .jh-editor-body { padding: 20px; }
@@ -416,7 +421,7 @@ a:hover { text-decoration: underline; }
 }
 .jh-input:focus, .jh-textarea:focus, .jh-select:focus {
     outline: 0;
-    border-color: var(--primary);
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 .jh-textarea { resize: vertical; min-height: 80px; font-family: 'SF Mono', Menlo, Consolas, monospace; }
@@ -441,7 +446,7 @@ a:hover { text-decoration: underline; }
 .jh-test-url {
     margin-top: 8px;
     background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(236,72,153,0.05));
-    border: 1px dashed var(--primary);
+    border: 1px dashed var(--jh-accent-text);
     border-radius: var(--radius-sm);
     padding: 10px 12px;
 }
@@ -465,20 +470,11 @@ a:hover { text-decoration: underline; }
 }
 .jh-code-wrap .CodeMirror-scroll { min-height: 360px; }
 .jh-code-wrap .CodeMirror-gutters { background: var(--code-bg-stripe) !important; border-right: 1px solid var(--border) !important; }
-.jh-code-wrap .CodeMirror-linenumber { color: var(--text-soft) !important; }
-.jh-code-wrap .CodeMirror-cursor { border-left-color: var(--primary) !important; }
-.jh-code-wrap .CodeMirror-activeline-background { background: rgba(99, 102, 241, 0.06) !important; }
-[data-theme="dark"] .jh-code-wrap .CodeMirror-activeline-background { background: rgba(129, 140, 248, 0.12) !important; }
-.jh-code-wrap .CodeMirror-selected { background: rgba(99, 102, 241, 0.18) !important; }
-[data-theme="dark"] .cm-keyword { color: #c084fc !important; }
-[data-theme="dark"] .cm-string { color: #86efac !important; }
-[data-theme="dark"] .cm-number { color: #fbbf24 !important; }
-[data-theme="dark"] .cm-comment { color: #6b7280 !important; font-style: italic; }
-[data-theme="dark"] .cm-variable, [data-theme="dark"] .cm-variable-2 { color: #e5e7eb !important; }
-[data-theme="dark"] .cm-property { color: #7ddcb4 !important; }
-[data-theme="dark"] .cm-def { color: #fcd34d !important; }
-[data-theme="dark"] .cm-operator { color: #f87171 !important; }
-[data-theme="dark"] .cm-atom { color: #f472b6 !important; }
+.jh-code-wrap .CodeMirror-cursor { border-left-color: var(--jh-accent-text) !important; }
+/* 行号、选区、语法色一律由共享层的 --jh-faint / --jh-selection-bg / --jh-code-*
+   负责。这里原先自带一套深色语法调色板，注释 #6b7280 在编辑器底上只有 3.0:1，
+   而且比共享层写得更具体，会把令牌值整个盖掉。斜体是本页的排版选择，保留。 */
+.jh-code-wrap .cm-comment { font-style: italic; }
 
 /* GM 复选组 */
 .jh-grant-group {
@@ -497,8 +493,8 @@ a:hover { text-decoration: underline; }
     user-select: none;
     transition: all 0.15s;
 }
-.jh-grant-chip:hover { border-color: var(--primary); }
-.jh-grant-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.jh-grant-chip:hover { border-color: var(--jh-accent-text); }
+.jh-grant-chip.active { background: var(--pm-primary); color: #fff; border-color: var(--jh-accent-text); }
 .jh-grant-chip input { display: none; }
 
 /* 切换组 (run-at / world / allFrames) */
@@ -519,8 +515,8 @@ a:hover { text-decoration: underline; }
     transition: all 0.15s;
     user-select: none;
 }
-.jh-segment-item:hover { color: var(--primary); }
-.jh-segment-item.active { background: var(--primary); color: #fff; }
+.jh-segment-item:hover { color: var(--pm-primary); }
+.jh-segment-item.active { background: var(--pm-primary); color: #fff; }
 
 /* 日志 */
 .jh-log-list { max-height: 480px; overflow: auto; background: var(--code-bg); border-radius: var(--radius-sm); padding: 8px; font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; }
@@ -532,7 +528,7 @@ a:hover { text-decoration: underline; }
 .jh-log-row .log-level { flex-shrink: 0; min-width: 56px; font-weight: 600; }
 .jh-log-row.error .log-level { color: var(--danger); }
 .jh-log-row.info .log-level { color: var(--info); }
-.jh-log-row .log-name { color: var(--primary); flex-shrink: 0; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jh-log-row .log-name { color: var(--pm-primary); flex-shrink: 0; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jh-log-row .log-msg { flex: 1; word-break: break-all; white-space: pre-wrap; color: var(--text); }
 
 /* Confirm 对话框 */
@@ -559,7 +555,7 @@ a:hover { text-decoration: underline; }
     content: '';
     position: absolute;
     left: 0; top: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--primary), #ec4899);
+    background: linear-gradient(90deg, var(--pm-primary), #ec4899);
 }
 .jh-confirm.is-danger::before { background: linear-gradient(90deg, var(--danger), #f97316); }
 .jh-confirm.is-warning::before { background: linear-gradient(90deg, var(--warn), #f97316); }
@@ -660,7 +656,7 @@ a:hover { text-decoration: underline; }
     cursor: pointer;
     transition: all 0.15s;
 }
-.jh-tpl-item:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.jh-tpl-item:hover { border-color: var(--jh-accent-text); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .jh-tpl-item-name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
 .jh-tpl-item-desc { font-size: 11px; color: var(--text-mute); }
 
@@ -669,7 +665,7 @@ a:hover { text-decoration: underline; }
     position: sticky;
     top: 90px;
     z-index: 50;
-    background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+    background: linear-gradient(135deg, var(--pm-primary), var(--pm-primary-deep));
     color: #fff;
     border-radius: var(--radius);
     padding: 12px 16px;
@@ -694,7 +690,7 @@ a:hover { text-decoration: underline; }
     font-size: 14px;
     transition: all 0.15s;
 }
-.jh-iconbtn:hover { background: var(--tag-bg); color: var(--primary); }
+.jh-iconbtn:hover { background: var(--pm-tag-bg); color: var(--pm-primary); }
 .jh-iconbtn.danger:hover { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
 .jh-iconbtn.warn:hover { background: rgba(245, 158, 11, 0.12); color: var(--warn); }
 .jh-iconbtn.success:hover { background: rgba(16, 185, 129, 0.12); color: var(--success); }
@@ -725,7 +721,7 @@ a:hover { text-decoration: underline; }
     width: 1px;
     background: var(--border);
 }
-.jh-textbtn:hover { background: var(--tag-bg); color: var(--primary); }
+.jh-textbtn:hover { background: var(--pm-tag-bg); color: var(--pm-primary); }
 .jh-textbtn:hover::before, .jh-textbtn:hover + .jh-textbtn::before { opacity: 0; }
 .jh-textbtn.danger { color: #b91c1c; }
 [data-theme="dark"] .jh-textbtn.danger { color: #fca5a5; }
@@ -759,7 +755,7 @@ a:hover { text-decoration: underline; }
 }
 .jh-editor-header-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 .jh-back-btn { font-size: 14px; cursor: pointer; padding: 6px 10px; border-radius: 6px; color: var(--text-mute); transition: all 0.15s; }
-.jh-back-btn:hover { background: var(--bg); color: var(--primary); }
+.jh-back-btn:hover { background: var(--bg); color: var(--pm-primary); }
 .jh-editor-name {
     font-size: 16px; font-weight: 600;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

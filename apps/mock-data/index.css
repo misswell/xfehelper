@@ -2,7 +2,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f5f7fa;
+    background-color: var(--jh-bg);
 }
 
 .wrapper {
@@ -11,8 +11,8 @@ body {
 
 /* 现代化导航栏样式 */
 .main-navbar {
-    background: linear-gradient(135deg, #38c98f 0%, #0a7a55 100%);
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     padding: 12px 20px;
     display: flex;
     justify-content: space-between;
@@ -275,9 +275,9 @@ body {
 }
 
 .result-panel {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 8px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -349,7 +349,7 @@ body {
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: #6c757d;
+    color: var(--jh-text-2);
     text-align: center;
     padding: 40px 20px;
 }
@@ -362,14 +362,14 @@ body {
 
 .empty-text h5 {
     margin: 0 0 10px 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-size: 18px;
     font-weight: 600;
 }
 
 .empty-text p {
     margin: 0;
-    color: #6c757d;
+    color: var(--jh-text-2);
     font-size: 14px;
 }
 
@@ -380,7 +380,7 @@ body {
 
 .data-type-section h4 {
     margin: 0 0 10px 0;
-    color: #333;
+    color: var(--jh-text-1);
     font-size: 15px;
     font-weight: 600;
 }
@@ -398,7 +398,7 @@ body {
     padding: 8px 12px;
     border: none;
     background: transparent;
-    color: #666;
+    color: var(--jh-text-2);
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -408,12 +408,12 @@ body {
 
 .data-tab:hover {
     background: rgba(102, 126, 234, 0.1);
-    color: #38c98f;
+    color: var(--jh-accent-text);
 }
 
 .data-tab.active {
-    background: #38c98f;
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
@@ -424,10 +424,10 @@ body {
 
 .field-group h5 {
     margin: 0 0 10px 0;
-    color: #444;
+    color: var(--jh-text-1);
     font-size: 13px;
     font-weight: 600;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
     padding-bottom: 6px;
 }
 
@@ -443,13 +443,13 @@ body {
     align-items: center;
     cursor: pointer;
     font-size: 13px;
-    color: #555;
+    color: var(--jh-text-2);
     min-width: 110px;
     transition: color 0.3s ease;
 }
 
 .field-row label:hover {
-    color: #38c98f;
+    color: var(--jh-accent-text);
 }
 
 .field-row input[type="checkbox"] {
@@ -470,7 +470,7 @@ body {
 .custom-input label {
     min-width: 80px;
     font-size: 13px;
-    color: #555;
+    color: var(--jh-text-2);
     font-weight: 500;
 }
 
@@ -478,7 +478,7 @@ body {
 .custom-input select {
     flex: 1;
     padding: 6px 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     font-size: 13px;
     transition: border-color 0.3s ease;
@@ -487,14 +487,14 @@ body {
 .custom-input input:focus,
 .custom-input select:focus {
     outline: none;
-    border-color: #38c98f;
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
 }
 
 .custom-fields-list {
     margin-top: 15px;
     padding: 12px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 6px;
 }
 
@@ -503,7 +503,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 6px 0;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
     font-size: 13px;
 }
 
@@ -512,8 +512,8 @@ body {
 }
 
 .btn-remove {
-    background: #dc3545;
-    color: white;
+    background: var(--jh-danger);
+    color: var(--jh-text-on-ink);
     border: none;
     padding: 4px 8px;
     border-radius: 3px;
@@ -530,9 +530,9 @@ body {
 .generate-config {
     margin-bottom: 20px;
     padding: 12px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 6px;
-    border-left: 4px solid #38c98f;
+    border-left: 4px solid var(--jh-accent-text);
 }
 
 .generate-config .config-row {
@@ -568,12 +568,12 @@ body {
     padding-top: 0;
     border-top: none;
     padding-bottom: 12px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 
 .template-section.template-top h4 {
     margin: 0 0 10px 0;
-    color: #333;
+    color: var(--jh-text-1);
     font-size: 15px;
     font-weight: 600;
 }
@@ -582,7 +582,7 @@ body {
 .action-buttons-top {
     margin-bottom: 15px;
     padding-bottom: 15px;
-    border-bottom: 2px solid #e9ecef;
+    border-bottom: 2px solid var(--jh-border-divider);
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -599,7 +599,7 @@ body {
 }
 
 .action-buttons-top .btn-success {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    background: linear-gradient(135deg, var(--jh-success) 0%, #20c997 100%);
     box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
 }
 
@@ -609,7 +609,7 @@ body {
 }
 
 .action-buttons-top .btn-info {
-    background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);
+    background: linear-gradient(135deg, var(--jh-accent-text) 0%, #6f42c1 100%);
     box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
 }
 
@@ -644,7 +644,7 @@ body {
 /* 基础配置样式 - 紧凑调整 */
 .config-row label {
     font-size: 13px;
-    color: #555;
+    color: var(--jh-text-2);
     font-weight: 500;
     min-width: 70px;
 }
@@ -652,7 +652,7 @@ body {
 .config-row input,
 .config-row select {
     padding: 5px 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     font-size: 13px;
     flex: 1;
@@ -684,8 +684,8 @@ body {
 }
 
 .btn-success {
-    background: #28a745;
-    color: white;
+    background: var(--jh-success);
+    color: var(--jh-text-on-ink);
 }
 
 .btn-success:hover:not(:disabled) {
@@ -695,8 +695,8 @@ body {
 }
 
 .btn-info {
-    background: #17a2b8;
-    color: white;
+    background: var(--jh-accent-text);
+    color: var(--jh-text-on-ink);
 }
 
 .btn-info:hover:not(:disabled) {
@@ -707,7 +707,7 @@ body {
 
 .btn-warning {
     background: #ffc107;
-    color: #212529;
+    color: var(--jh-text-1);
 }
 
 .btn-warning:hover:not(:disabled) {
@@ -717,8 +717,8 @@ body {
 }
 
 .btn-primary {
-    background: #38c98f;
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -729,7 +729,7 @@ body {
 
 .btn-secondary {
     background: #6c757d;
-    color: white;
+    color: var(--jh-text-on-ink);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -739,15 +739,15 @@ body {
 }
 
 .btn-template {
-    background: #e9ecef;
-    color: #495057;
-    border: 1px solid #ced4da;
+    background: var(--jh-surface-soft);
+    color: var(--jh-text-2);
+    border: 1px solid var(--jh-border-control);
 }
 
 .btn-template:hover {
-    background: #38c98f;
-    color: white;
-    border-color: #38c98f;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
+    border-color: var(--jh-accent-text);
     transform: translateY(-1px);
 }
 
@@ -884,181 +884,178 @@ body {
 
 /* 成功提示 */
 .success-message {
-    background: #d4edda;
+    background: var(--jh-success-bg);
     color: #155724;
     padding: 10px 15px;
     border-radius: 4px;
     margin-bottom: 15px;
-    border: 1px solid #c3e6cb;
+    border: 1px solid var(--jh-border-divider);
 }
 
 /* 错误提示 */
 .error-message {
-    background: #f8d7da;
-    color: #721c24;
+    background: var(--jh-danger-bg);
+    color: var(--jh-danger);
     padding: 10px 15px;
     border-radius: 4px;
     margin-bottom: 15px;
-    border: 1px solid #f5c6cb;
+    border: 1px solid var(--jh-border-divider);
 }
 
 /* 暗色模式支持 */
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #1a1a1a;
-        color: #e0e0e0;
-    }
-    
-    .main-navbar {
-        background: linear-gradient(135deg, #434190 0%, #5a4b9d 100%);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-    
-    .panel {
-        background: #2d2d2d;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-    }
-    
-    .panel-body {
-        background: #2d2d2d;
-    }
-    
-    .field-row label {
-        color: #ccc;
-    }
-    
-    .custom-input input,
-    .custom-input select,
-    .config-row input,
-    .config-row select {
-        background: #3d3d3d;
-        border-color: #555;
-        color: #e0e0e0;
-    }
-    
-    .generate-config,
-    .custom-fields-list {
-        background: #3d3d3d;
-    }
-    
-    .result-content pre {
-        background: #1e1e1e;
-        color: #d4d4d4;
-    }
-    
-    .data-type-tabs {
-        background: #3d3d3d;
-    }
-    
-    .data-tab {
-        color: #ccc;
-    }
-    
-    .data-tab:hover {
-        background: rgba(102, 126, 234, 0.3);
-        color: #38c98f;
-    }
-    
-    .data-tab.active {
-        background: #38c98f;
-        color: white;
-    }
-    
-    .field-group h5 {
-        color: #e0e0e0;
-        border-bottom-color: #555;
-    }
-    
-    .data-type-section h4,
-    .template-section h4 {
-        color: #e0e0e0;
-    }
-    
-    .result-header {
-        background: #3d3d3d;
-        border-bottom-color: #555;
-        color: #e0e0e0;
-    }
-    
-    .result-header h4 {
-        color: #e0e0e0;
-    }
-    
-    .custom-field-item {
-        border-bottom-color: #555;
-        color: #ccc;
-    }
-    
-    .btn-template {
-        background: #3d3d3d;
-        color: #ccc;
-        border-color: #555;
-    }
-    
-    .btn-template:hover {
-        background: #38c98f;
-        color: white;
-        border-color: #38c98f;
-    }
-    
-    .config-section::-webkit-scrollbar-track {
-        background: #3d3d3d;
-    }
-    
-    .config-section::-webkit-scrollbar-thumb {
-        background: #666;
-    }
-    
-    .config-section::-webkit-scrollbar-thumb:hover {
-        background: #777;
-    }
-    
-    .result-panel {
-        background: #2d2d2d;
-        border-color: #555;
-    }
-    
-    .result-header {
-        background: linear-gradient(135deg, #5a619d 0%, #6f5aab 100%);
-    }
-    
-    .empty-result {
-        color: #ccc;
-    }
-    
-    .empty-text h5 {
-        color: #e0e0e0;
-    }
-    
-    .empty-text p {
-        color: #aaa;
-    }
-    
-    .config-row label {
-        color: #ccc;
-    }
-    
-    .template-section.template-top h4 {
-        color: #e0e0e0;
-    }
-    
-    .template-section.template-top {
-        border-bottom-color: #555;
-    }
-    
-    .action-buttons-top {
-        border-bottom-color: #555;
-    }
-    
-    .action-buttons-top .btn-success {
-        background: linear-gradient(135deg, #1e7e34 0%, #17a2b8 100%);
-    }
-    
-    .action-buttons-top .btn-info {
-        background: linear-gradient(135deg, #138496 0%, #5a6fd8 100%);
-    }
-    
-    .action-buttons-top .btn-warning {
-        background: linear-gradient(135deg, #e0a800 0%, #dc3545 100%);
-    }
+/* 深色态跟随应用内的主题开关（body.theme-dark），不再跟随系统 prefers-color-scheme。
+   原先这一整块按系统偏好生效：系统深色 + 应用浅色时，只有本页被刷成深色，
+   顶栏与设置页仍是浅色，同一款扩展裂成两套外观；而它自带的 #2d2d2d / #ccc 又是
+   第三套调色方言。现在作用域换成主题开关，取值全部回到语义令牌，
+   顶栏与页面底色的深色归属交给共享层 js-helper.css。 */
+
+body.theme-dark .panel {
+    background: var(--jh-surface-card);
+    box-shadow: var(--jh-shadow-soft);
+}
+
+body.theme-dark .panel-body {
+    background: var(--jh-surface-card);
+}
+
+body.theme-dark .field-row label {
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .custom-input input,
+body.theme-dark .custom-input select,
+body.theme-dark .config-row input,
+body.theme-dark .config-row select {
+    background: var(--jh-surface-soft);
+    border-color: var(--jh-border-control);
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .generate-config,
+body.theme-dark .custom-fields-list {
+    background: var(--jh-surface-soft);
+}
+
+body.theme-dark .result-content pre {
+    background: var(--jh-surface-input);
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .data-type-tabs {
+    background: var(--jh-surface-soft);
+}
+
+body.theme-dark .data-tab {
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .data-tab:hover {
+    background: var(--jh-accent-soft);
+    color: var(--jh-accent-text);
+}
+
+body.theme-dark .data-tab.active {
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
+}
+
+body.theme-dark .field-group h5 {
+    color: var(--jh-text-1);
+    border-bottom-color: var(--jh-border-divider);
+}
+
+body.theme-dark .data-type-section h4,
+body.theme-dark .template-section h4 {
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .result-header {
+    background: var(--jh-surface-soft);
+    border-bottom-color: var(--jh-border-divider);
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .result-header h4 {
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .custom-field-item {
+    border-bottom-color: var(--jh-border-divider);
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .btn-template {
+    background: var(--jh-btn-secondary-bg);
+    color: var(--jh-btn-secondary-ink);
+    border-color: var(--jh-border-control);
+}
+
+body.theme-dark .btn-template:hover {
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
+    border-color: var(--jh-accent-text);
+}
+
+body.theme-dark .config-section::-webkit-scrollbar-track {
+    background: var(--jh-surface-soft);
+}
+
+body.theme-dark .config-section::-webkit-scrollbar-thumb {
+    background: var(--jh-border-control);
+}
+
+body.theme-dark .config-section::-webkit-scrollbar-thumb:hover {
+    background: var(--jh-text-3);
+}
+
+body.theme-dark .result-panel {
+    background: var(--jh-surface-card);
+    border-color: var(--jh-border-control);
+}
+
+body.theme-dark .result-header {
+    background: var(--jh-surface-soft);
+}
+
+body.theme-dark .empty-result {
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .empty-text h5 {
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .empty-text p {
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .config-row label {
+    color: var(--jh-text-2);
+}
+
+body.theme-dark .template-section.template-top h4 {
+    color: var(--jh-text-1);
+}
+
+body.theme-dark .template-section.template-top {
+    border-bottom-color: var(--jh-border-divider);
+}
+
+body.theme-dark .action-buttons-top {
+    border-bottom-color: var(--jh-border-divider);
+}
+
+body.theme-dark .action-buttons-top .btn-success {
+    background: var(--jh-btn-success-bg);
+    color: var(--jh-btn-success-ink);
+}
+
+body.theme-dark .action-buttons-top .btn-info {
+    background: var(--jh-btn-info-bg);
+    color: var(--jh-btn-info-ink);
+}
+
+body.theme-dark .action-buttons-top .btn-warning {
+    background: var(--jh-warning);
+    color: var(--jh-warning-on);
 }

@@ -48,7 +48,10 @@
     }
 
     function applyTheme(settings) {
-        root.setAttribute('dark-mode', shouldEnableDarkMode(settings) ? 'on' : 'off');
+        var enabled = shouldEnableDarkMode(settings);
+        root.setAttribute('dark-mode', enabled ? 'on' : 'off');
+        // 与 options/tool 页保持同一套明暗钩子，主题层只需读 data-theme 一份
+        root.setAttribute('data-theme', enabled ? 'dark' : 'light');
     }
 
     function finish(settings) {

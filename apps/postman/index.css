@@ -29,12 +29,12 @@ textarea.form-control.f-param {
     margin: 30px 0 0;
     padding: 0 0 1px;
     list-style: none;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--jh-border-control);
 }
 .the-tabs li a {
     display: block;
     padding: 8px 14px;
-    color: #555;
+    color: var(--jh-text-2);
     text-decoration: none;
     border-bottom: 2px solid transparent;
 }
@@ -55,9 +55,9 @@ textarea.form-control.f-param {
 }
 .mod-inputs {
     padding: 20px;
-    background-color: #f5f5f5;
+    background-color: var(--jh-surface-card);
     border-radius: 6px;
-    border: 1px solid #eee;
+    border: 1px solid var(--jh-border-divider);
 }
 
 #jfContent_pre {
@@ -79,27 +79,27 @@ textarea.form-control.f-param {
 .the-tabs {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--jh-surface-input);
     z-index: 10000;
 }
 .x-xdemo,a.x-xdemo {
     margin-left: 15px;
     font-size: 12px;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     cursor: pointer;
     text-decoration: underline;
     user-select: none;
     padding: 2px 8px;
     border-radius: 3px;
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--jh-surface-card);
+    border: 1px solid var(--jh-border-divider);
     transition: all 0.2s ease;
 }
 .x-xdemo:hover {
     text-decoration: none;
-    background-color: #e9ecef;
-    border-color: #0d9668;
-    color: #0a7a55;
+    background-color: var(--jh-surface-soft);
+    border-color: var(--jh-accent-text);
+    color: var(--jh-accent-text);
 }
 .x-toolbar {
     margin:0;

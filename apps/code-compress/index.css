@@ -49,12 +49,12 @@
 
 .example-links a {
     margin-right: 15px;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     text-decoration: none;
     font-size: 14px;
 }
 
 .example-links a:hover {
-    color: #0a7a55;
+    color: var(--jh-accent-text);
     text-decoration: underline;
 }

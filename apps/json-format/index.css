@@ -2,26 +2,8 @@
 @import url("../static/css/bootstrap.min.css");
 @import url("content-script.css");
 
-html.jh-jf {
-    --jh-bg: #f4f6fb;
-    --jh-surface: #ffffff;
-    --jh-surface-soft: #f8fafc;
-    --jh-line: #d8deea;
-    --jh-line-soft: #e7ebf2;
-    --jh-text: #182134;
-    --jh-muted: #68748a;
-    --jh-faint: #8b96a8;
-    --jh-accent: #0d9668;
-    --jh-accent-strong: #0a7a55;
-    --jh-accent-soft: #e7f6f0;
-    --jh-green: #0f8a5f;
-    --jh-red: #c83a42;
-    --jh-amber: #b7791f;
-    --jh-radius: 8px;
-    --jh-shadow: 0 18px 42px rgba(31, 42, 68, 0.08);
-    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    --jh-sans: "Satoshi", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
+/* 经典主题的令牌统一定义在文件末尾的「Ink + Volt 工作台」一节；
+ * 这里原有的一份蓝灰色遗留值同名且被后者完全覆盖，删掉以免误导。 */
 
 html.jh-jf,
 html.jh-jf body {
@@ -95,7 +77,7 @@ html.jh-jf input[type="reset"]:focus {
     html.jh-jf input[type="reset"]:focus-visible,
     html.jh-jf .jh-link-action:focus-visible,
     html.jh-jf .jh-brand:focus-visible {
-        box-shadow: inset 0 0 0 2px rgba(13, 150, 104, 0.32) !important;
+        box-shadow: inset 0 0 0 2px var(--jh-border-focus) !important;
         text-decoration: none;
     }
 }
@@ -178,7 +160,7 @@ html.jh-jf input[type="reset"]:focus {
 .jh-window-note-trigger,
 .jh-window-note-chip {
     height: 28px;
-    border: 1px solid var(--jh-line-soft);
+    border: 1px solid var(--jh-border-control);
     border-radius: 8px;
     background: rgba(248, 250, 252, 0.72);
     color: var(--jh-muted);
@@ -467,7 +449,7 @@ html.jh-jf .jh-brand-mark {
     align-items: center;
     gap: 2px;
     padding: 2px;
-    border: 1px solid var(--jh-line);
+    border: 1px solid var(--jh-border-control);
     border-radius: 12px;
     background: #f3f6fb;
 }
@@ -589,7 +571,7 @@ html.jh-jf .x-toolbar.jh-command-bar:has(.jh-lite-sort-menu) {
 }
 
 .jh-command-primary {
-    background: #f3f8f5;
+    background: var(--jh-accent-soft);
     border-color: #d9ecdf;
 }
 
@@ -626,14 +608,14 @@ html.jh-jf #btnLeftRight:hover,
 html.jh-jf #btnUpDown:hover,
 html.jh-jf .jh-segmented > button:hover {
     color: var(--jh-text);
-    border-color: var(--jh-line);
+    border-color: var(--jh-border-control);
     background: var(--jh-surface);
 }
 
 html.jh-jf .jh-btn-primary {
     min-width: 62px;
     color: #ffffff;
-    border-color: var(--jh-accent);
+    border-color: var(--jh-accent-text);
     background: var(--jh-accent);
 }
 
@@ -663,7 +645,7 @@ html.jh-jf #btnUpDown.selected,
 html.jh-jf .jh-segmented > button.selected,
 .jh-radio-pill input:checked + span {
     color: #ffffff;
-    border-color: var(--jh-accent);
+    border-color: var(--jh-accent-text);
     background: var(--jh-accent);
 }
 
@@ -713,7 +695,7 @@ html.jh-jf .jh-command-bar .jh-radio-pill input {
     height: 8px;
     display: block;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     box-shadow: 0 1px 3px rgba(20, 32, 54, 0.22);
     transform: translateX(0);
     transition: transform 0.2s ease;
@@ -783,9 +765,9 @@ html.jh-jf .jh-pane-actions > .jh-pane-tool-action,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn {
     height: 30px;
     padding: 0 16px;
-    border-color: var(--jh-line-soft) !important;
+    border-color: var(--jh-border-control) !important;
     border-radius: 999px;
-    background: #ffffff !important;
+    background: var(--jh-surface-input) !important;
     color: #536176 !important;
     font-size: 13px;
     font-weight: 760;
@@ -795,7 +777,7 @@ html.jh-jf .jh-pane-actions > .jh-pane-tool-action:hover,
 html.jh-jf .jh-pane-actions > .jh-pane-tool-action:focus,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:hover,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:focus {
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -1139,7 +1121,7 @@ html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:focus {
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--jh-line-soft);
-    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
 }
 
 .jh-pane-header > div:first-child {
@@ -1184,7 +1166,7 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action {
     justify-content: center;
     border: 1px solid rgba(13, 150, 104, 0.16) !important;
     border-radius: 999px;
-    background: #ffffff !important;
+    background: var(--jh-surface-input) !important;
     color: #315078 !important;
     font-size: 13px;
     font-weight: 760;
@@ -1196,8 +1178,8 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action {
 html.jh-jf .jh-json-error-actions .jh-error-tool-action:hover,
 html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     border-color: rgba(13, 150, 104, 0.3) !important;
-    background: #f3f8f5 !important;
-    color: #0a7a55 !important;
+    background: var(--jh-accent-soft) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 .jh-node-edit-banner {
@@ -1210,7 +1192,7 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     padding: 7px 10px;
     border: 1px solid rgba(13, 150, 104, 0.18);
     border-radius: 8px;
-    background: #e6f7f0;
+    background: var(--jh-success-bg);
     color: #0a5940;
     font-size: 12px;
     font-weight: 700;
@@ -1222,8 +1204,8 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     padding: 0 12px;
     border: 1px solid rgba(13, 150, 104, 0.24) !important;
     border-radius: 999px;
-    background: #ffffff !important;
-    color: #0a7a55 !important;
+    background: var(--jh-surface-input) !important;
+    color: var(--jh-accent-text) !important;
     font-size: 12px;
     font-weight: 760;
     line-height: 1;
@@ -1242,7 +1224,7 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     margin: 12px;
     border: 1px solid rgba(214, 222, 236, 0.96);
     border-radius: 8px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     overflow: hidden;
     box-shadow: none;
@@ -1282,7 +1264,7 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     overflow: auto;
     white-space: pre-wrap;
     word-break: break-word;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-family: var(--jh-mono);
     font-size: 12px;
@@ -1332,16 +1314,15 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
 }
 
 .jh-input-pane .CodeMirror-gutters {
-    border-right: 1px solid var(--jh-line-soft);
+    border-right: 1px solid var(--jh-border-control);
     background: #f3f6fb;
 }
 
-.jh-input-pane .CodeMirror-linenumber {
-    color: #98a2b4;
-}
+/* 行号颜色由共享层 js-helper.css 统一负责（--jh-faint，两态都过 AA）。
+   这里曾是 #98a2b4，在白底只有 2.6:1。 */
 
 .jh-input-pane .CodeMirror-cursor {
-    border-left-color: var(--jh-accent);
+    border-left-color: var(--jh-accent-text);
 }
 
 .jh-result-pane .rst-item {
@@ -1351,7 +1332,7 @@ html.jh-jf .jh-json-error-actions .jh-error-tool-action:focus {
     margin: 0;
     padding: 16px 18px 22px;
     overflow: auto;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 #jfContent {
@@ -1411,7 +1392,7 @@ html.jh-jf .mod-json .callback-name {
     height: 14px;
     display: inline-block;
     border: 2px solid #c9d4e5;
-    border-top-color: var(--jh-accent);
+    border-top-color: var(--jh-accent-text);
     border-radius: 50%;
     animation: jh-json-spin 0.8s linear infinite;
 }
@@ -1435,7 +1416,7 @@ html.jh-jf .mod-json .callback-name {
     padding: 34px 28px;
     border: 1px dashed #c9d4e5;
     border-radius: var(--jh-radius);
-    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
 }
 
 .jh-empty-mark {
@@ -1475,7 +1456,7 @@ html.jh-jf .mod-json .callback-name {
     max-width: 100%;
     border: 1px solid var(--jh-line-soft);
     border-radius: var(--jh-radius);
-    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
     box-shadow: 0 10px 24px rgba(31, 42, 68, 0.05);
     overflow: hidden;
 }
@@ -1581,7 +1562,7 @@ html.jh-jf .mod-json .callback-name {
     padding: 4px;
     border: 1px solid var(--jh-line);
     border-radius: var(--jh-radius);
-    background: #fff;
+    background: var(--jh-surface-input);
     box-shadow: 0 10px 28px rgba(22, 30, 46, 0.18);
     pointer-events: none;
 }
@@ -1623,7 +1604,7 @@ html.jh-jf .mod-json .callback-name {
     justify-content: space-between;
     gap: 18px;
     border-bottom: 1px solid var(--jh-line-soft);
-    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
 }
 
 .jsonpath-modal-header h3 {
@@ -1640,7 +1621,7 @@ html.jh-jf .mod-json .callback-name {
     padding: 0;
     border: 1px solid var(--jh-line);
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-muted);
     font-size: 20px;
     line-height: 1;
@@ -1658,7 +1639,7 @@ html.jh-jf .mod-json .callback-name {
     min-height: 0;
     padding: 18px;
     overflow-y: auto;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 .jsonpath-query-panel {
@@ -1688,9 +1669,9 @@ html.jh-jf .mod-json .callback-name {
     width: 100%;
     height: 34px;
     padding: 0 11px !important;
-    border: 1px solid var(--jh-line) !important;
+    border: 1px solid var(--jh-border-control) !important;
     border-radius: 999px !important;
-    background: #ffffff !important;
+    background: var(--jh-surface-input) !important;
     color: var(--jh-text) !important;
     font-family: var(--jh-mono);
     font-size: 12px !important;
@@ -1717,7 +1698,7 @@ html.jh-jf .mod-json .callback-name {
     gap: 12px;
     border: 1px solid var(--jh-line-soft);
     border-radius: var(--jh-radius);
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-muted);
 }
 
@@ -1750,9 +1731,9 @@ html.jh-jf .mod-json .callback-name {
 .jsonpath-result-actions > .xjf-btn {
     min-height: 30px;
     padding: 0 13px;
-    border: 1px solid var(--jh-line) !important;
+    border: 1px solid var(--jh-border-control) !important;
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-size: 12px;
     font-weight: 720;
@@ -1761,7 +1742,7 @@ html.jh-jf .mod-json .callback-name {
 
 .jsonpath-result-actions > .xjf-btn:first-child {
     border-color: rgba(13, 150, 104, 0.44) !important;
-    background: #e6f7f0;
+    background: var(--jh-success-bg);
     color: var(--jh-accent-strong);
 }
 
@@ -1805,7 +1786,7 @@ html.jh-jf .mod-json .callback-name {
     margin-bottom: 12px;
     border: 1px solid var(--jh-line-soft);
     border-radius: var(--jh-radius);
-    background: #ffffff;
+    background: var(--jh-surface-input);
     overflow: hidden;
 }
 
@@ -1817,7 +1798,7 @@ html.jh-jf .mod-json .callback-name {
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--jh-line-soft);
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-muted);
     font-size: 12px;
     font-weight: 720;
@@ -1828,7 +1809,7 @@ html.jh-jf .mod-json .callback-name {
     margin: 0;
     padding: 12px;
     overflow: auto;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-family: var(--jh-mono);
     font-size: 12px;
@@ -1841,7 +1822,7 @@ html.jh-jf .mod-json .callback-name {
     border: 1px solid var(--jh-line-soft);
     border-radius: var(--jh-radius);
     overflow: auto;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 .jsonpath-result-row {
@@ -1862,7 +1843,7 @@ html.jh-jf .mod-json .callback-name {
     z-index: 1;
     min-height: 34px;
     align-items: center;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-muted);
     font-size: 12px;
     font-weight: 760;
@@ -1910,7 +1891,7 @@ html.jh-jf .mod-json .callback-name {
     overflow: auto;
     border: 0;
     border-radius: 0;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-family: var(--jh-mono);
     font-size: 12px;
@@ -1923,15 +1904,15 @@ html.jh-jf .mod-json .callback-name {
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 6px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
 }
 
 .jsonpath-result-row-actions .xjf-btn {
     min-height: 28px;
     padding: 0 10px;
-    border: 1px solid var(--jh-line-soft) !important;
+    border: 1px solid var(--jh-border-control) !important;
     border-radius: 999px;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-muted);
     font-size: 12px;
     font-weight: 720;
@@ -1965,7 +1946,7 @@ html.jh-jf .mod-json .callback-name {
     padding: 12px;
     border: 1px solid var(--jh-line-soft);
     border-radius: var(--jh-radius);
-    background: #ffffff;
+    background: var(--jh-surface-input);
     cursor: pointer;
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
@@ -2012,7 +1993,7 @@ html.jh-jf .mod-json .callback-name {
     padding: 2px 6px;
     border: 1px solid var(--jh-line-soft);
     border-radius: 999px;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-family: var(--jh-mono);
 }
@@ -2027,7 +2008,7 @@ html.jh-jf .mod-json .callback-name {
 .jh-tableview-table {
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--jh-surface-input);
 }
 
 .jh-tableview-table th,
@@ -2051,7 +2032,7 @@ html.jh-jf .mod-json .callback-name {
     position: sticky;
     top: 0;
     z-index: 1;
-    background: #f8fafc;
+    background: var(--jh-surface-input);
     color: var(--jh-text);
     font-weight: 800;
 }
@@ -2062,22 +2043,7 @@ html.jh-jf .mod-json .callback-name {
     font-weight: 720;
 }
 
-body.theme-dark {
-    --jh-bg: #151922;
-    --jh-surface: #1d2430;
-    --jh-surface-soft: #232a35;
-    --jh-line: #354052;
-    --jh-line-soft: #2e3642;
-    --jh-text: #e7ebf2;
-    --jh-muted: #a7b0c0;
-    --jh-faint: #7d8797;
-    --jh-accent: #38c98f;
-    --jh-accent-strong: #6fdfae;
-    --jh-accent-soft: rgba(56, 201, 143, 0.16);
-    --jh-green: #48c493;
-    --jh-red: #ff6b78;
-    --jh-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
-}
+/* 这里原有的蓝灰深色令牌块已被「Ink + Volt 工作台」一节完全覆盖，删除。 */
 
 body.theme-dark,
 body.theme-dark .jh-json-tool {
@@ -2272,7 +2238,7 @@ body.theme-dark .jh-raw-source-fallback-pre {
 
 body.theme-dark .jh-input-pane .CodeMirror-gutters {
     background: #1d2430;
-    border-right-color: var(--jh-line-soft);
+    border-right-color: var(--jh-border-control);
 }
 
 body.theme-dark .jh-input-pane .CodeMirror-linenumber {
@@ -2473,88 +2439,14 @@ body.theme-dark .jh-tableview-kv td:first-child {
  * keeps the formatter's DOM and CodeMirror contract intact while replacing
  * the legacy blue-gray card language with the extension's new dark-first
  * workbench system.
+ *
+ * 页面层只留这一页真正特有的东西：字体族。圆角、阴影、等宽字体都取自令牌层，
+ * 颜色一律来自 jh-tokens.css 的语义令牌（现在挂在 :root 与 body.theme-dark 上），
+ * 页面不再抄一份 —— 抄的这份永远跟不上令牌层改值，「两套配色」就是这么长出来的：
+ * 此前 html.jh-jf 与 content-script.css 各有一份深色令牌，取值不同，谁后加载谁赢。
  */
 html.jh-jf {
-    --jh-bg: #0d120f;
-    --jh-surface: #151c17;
-    --jh-surface-raised: #1b251d;
-    --jh-surface-soft: #202c22;
-    --jh-line: #304233;
-    --jh-line-strong: #526652;
-    --jh-line-soft: #263529;
-    --jh-text: #eef5e9;
-    --jh-muted: #a0afa0;
-    --jh-faint: #758576;
-    --jh-accent: #6fdfae;
-    --jh-accent-strong: #3ecf95;
-    --jh-accent-soft: rgba(56, 201, 143, 0.14);
-    --jh-accent-ink: #172315;
-    --jh-success: #38c98f;
-    --jh-danger: #ef8586;
-    --jh-danger-soft: rgba(239, 133, 134, 0.13);
-    --jh-warning: #e0a662;
-    --jh-warning-soft: rgba(224, 166, 98, 0.13);
-    --jh-radius: 16px;
-    --jh-radius-sm: 10px;
-    --jh-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-    --jh-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.16);
-    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
     --jh-sans: "Avenir Next", "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
-    color-scheme: dark;
-}
-
-html.jh-jf body.theme-default {
-    --jh-bg: #eef3ed;
-    --jh-surface: #f8fbf7;
-    --jh-surface-raised: #ffffff;
-    --jh-surface-soft: #e4ece2;
-    --jh-line: #c8d5c5;
-    --jh-line-strong: #9dad98;
-    --jh-line-soft: #dbe5d8;
-    --jh-text: #172218;
-    --jh-muted: #5e6d61;
-    --jh-faint: #7d8b7e;
-    --jh-accent: #4edd9d;
-    --jh-accent-strong: #22a877;
-    --jh-accent-soft: rgba(78, 211, 156, 0.24);
-    --jh-accent-ink: #172315;
-    --jh-success: #0f8a5f;
-    --jh-danger: #ba535a;
-    --jh-danger-soft: rgba(186, 83, 90, 0.12);
-    --jh-warning: #a66c2c;
-    --jh-warning-soft: rgba(166, 108, 44, 0.12);
-    --jh-shadow: 0 18px 42px rgba(39, 58, 39, 0.08);
-    --jh-shadow-soft: 0 10px 26px rgba(39, 58, 39, 0.06);
-    color-scheme: light;
-}
-
-html.jh-jf body.theme-dark {
-    --jh-bg: #0d120f;
-    --jh-surface: #151c17;
-    --jh-surface-raised: #1b251d;
-    --jh-surface-soft: #202c22;
-    --jh-line: #304233;
-    --jh-line-strong: #526652;
-    --jh-line-soft: #263529;
-    --jh-text: #eef5e9;
-    --jh-muted: #a0afa0;
-    --jh-faint: #758576;
-    --jh-accent: #6fdfae;
-    --jh-accent-strong: #3ecf95;
-    --jh-accent-soft: rgba(56, 201, 143, 0.14);
-    --jh-accent-ink: #172315;
-    --jh-success: #38c98f;
-    --jh-danger: #ef8586;
-    --jh-danger-soft: rgba(239, 133, 134, 0.13);
-    --jh-warning: #e0a662;
-    --jh-warning-soft: rgba(224, 166, 98, 0.13);
-    --jh-radius: 16px;
-    --jh-radius-sm: 10px;
-    --jh-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-    --jh-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.16);
-    --jh-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    --jh-sans: "Avenir Next", "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
-    color-scheme: dark;
 }
 
 html.jh-jf,
@@ -2687,7 +2579,7 @@ html.jh-jf .jh-window-note-chip,
 html.jh-jf .jh-window-note-popover,
 html.jh-jf .jh-window-note-editor input,
 html.jh-jf .jh-window-note-editor button {
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -2700,7 +2592,7 @@ html.jh-jf .jh-window-note-chip {
 html.jh-jf .jh-window-note-trigger:hover,
 html.jh-jf .jh-window-note-trigger:focus-visible,
 html.jh-jf .jh-window-note-control.has-note .jh-window-note-trigger {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-accent-soft) !important;
     color: var(--jh-accent) !important;
 }
@@ -2731,7 +2623,7 @@ html.jh-jf .jh-link-action {
 
 html.jh-jf .jh-link-action:hover,
 html.jh-jf .jh-link-action:focus-visible {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-accent-soft) !important;
     color: var(--jh-text) !important;
     transform: translateY(-1px);
@@ -2739,7 +2631,7 @@ html.jh-jf .jh-link-action:focus-visible {
 
 html.jh-jf .jh-mode-switch {
     padding: 3px;
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     border-radius: 999px;
     background: var(--jh-surface-soft) !important;
 }
@@ -2781,7 +2673,7 @@ html.jh-jf .jh-command-group {
 }
 
 html.jh-jf .jh-command-primary {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-accent-soft) !important;
 }
 
@@ -2816,14 +2708,14 @@ html.jh-jf #btnUpDown:focus-visible,
 html.jh-jf .jh-segmented > button:focus-visible,
 html.jh-jf .jh-switch:focus-within,
 html.jh-jf .jh-radio-pill:focus-within {
-    outline: 2px solid var(--jh-accent) !important;
+    outline: 2px solid var(--jh-border-focus) !important;
     outline-offset: 2px;
 }
 
 html.jh-jf .jh-btn-primary,
 html.jh-jf .jh-jsonpath-trigger,
 html.jh-jf .jsonpath-header-btn:not(.xjf-btn-examples) {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-accent) !important;
     color: var(--jh-accent-ink) !important;
 }
@@ -2837,7 +2729,7 @@ html.jh-jf .jsonpath-header-btn:not(.xjf-btn-examples):hover {
 }
 
 html.jh-jf .jh-btn-secondary {
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -2846,7 +2738,7 @@ html.jh-jf #btnLeftRight.selected,
 html.jh-jf #btnUpDown.selected,
 html.jh-jf .jh-segmented > button.selected,
 html.jh-jf .jh-radio-pill input:checked + span {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-accent) !important;
     color: var(--jh-accent-ink) !important;
 }
@@ -2879,7 +2771,7 @@ html.jh-jf .jh-switch-ui::after {
 }
 
 html.jh-jf .jh-switch input:checked + .jh-switch-ui {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-accent) !important;
 }
 
@@ -2956,7 +2848,7 @@ html.jh-jf .jh-pane-actions > .jh-pane-tool-action,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn {
     height: 30px;
     padding: 0 12px;
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     border-radius: 9px;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-muted) !important;
@@ -2968,7 +2860,7 @@ html.jh-jf .jh-pane-actions > .jh-pane-tool-action:hover,
 html.jh-jf .jh-pane-actions > .jh-pane-tool-action:focus-visible,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:hover,
 html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:focus-visible {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-accent-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -3023,7 +2915,7 @@ html.jh-jf .jh-input-pane .CodeMirror-scroll {
 }
 
 html.jh-jf .jh-input-pane .CodeMirror-gutters {
-    border-right: 1px solid var(--jh-line);
+    border-right: 1px solid var(--jh-border-control);
     background: var(--jh-surface) !important;
 }
 
@@ -3033,7 +2925,7 @@ html.jh-jf .jh-input-pane .CodeMirror-linenumber {
 }
 
 html.jh-jf .jh-input-pane .CodeMirror-cursor {
-    border-left-color: var(--jh-accent);
+    border-left-color: var(--jh-accent-text);
 }
 
 html.jh-jf .jh-input-pane .CodeMirror-selected,
@@ -3086,7 +2978,7 @@ html.jh-jf .jh-empty-mark {
     width: fit-content;
     margin-bottom: 18px;
     padding: 5px 8px;
-    border: 1px solid var(--jh-accent);
+    border: 1px solid var(--jh-accent-text);
     border-radius: 7px;
     background: var(--jh-accent-soft);
     color: var(--jh-accent);
@@ -3177,7 +3069,7 @@ html.jh-jf .jsonpath-modal-close {
 
 html.jh-jf .jsonpath-modal-close:hover,
 html.jh-jf .jsonpath-modal-close:focus-visible {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     background: var(--jh-accent-soft) !important;
     color: var(--jh-text) !important;
 }
@@ -3212,7 +3104,7 @@ html.jh-jf .jsonpath-query-panel label {
 html.jh-jf .jsonpath-header-input,
 html.jh-jf .xjf-input {
     min-height: 36px;
-    border-color: var(--jh-line) !important;
+    border-color: var(--jh-border-control) !important;
     border-radius: 9px;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
@@ -3221,7 +3113,7 @@ html.jh-jf .xjf-input {
 
 html.jh-jf .jsonpath-header-input:focus,
 html.jh-jf .xjf-input:focus {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-border-focus) !important;
     box-shadow: 0 0 0 3px var(--jh-accent-soft) !important;
 }
 
@@ -3262,7 +3154,7 @@ html.jh-jf .jh-tableview-meta code {
 }
 
 html.jh-jf .jsonpath-example-item:hover {
-    border-color: var(--jh-accent) !important;
+    border-color: var(--jh-accent-text) !important;
     background: var(--jh-accent-soft) !important;
     transform: translateY(-1px);
 }

@@ -2,8 +2,8 @@
 
 /* 全局样式 */
 .panel-body {
-    background: #f8f9fa;
-    color: #2c3540;
+    background: var(--jh-surface-card);
+    color: var(--jh-text-1);
     padding: 30px;
     border-radius: 8px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
@@ -14,20 +14,20 @@
 .row.x-tips {
     font-family: 'Consolas', monospace;
     font-size: 14px;
-    color: #6c757d;
+    color: var(--jh-text-2);
     font-style: italic;
     margin-bottom: 30px;
     padding: 15px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     border-radius: 6px;
-    border-left: 4px solid #12a874;
+    border-left: 4px solid var(--jh-accent-text);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 /* 单选按钮组样式 */
 .mod-radios {
     font-size: 14px;
-    background: #ffffff;
+    background: var(--jh-surface-input);
     padding: 15px 20px;
     border-radius: 6px;
     margin-bottom: 20px;
@@ -44,22 +44,22 @@
     font-weight: normal;
     font-size: 14px;
     padding: 6px 16px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.2s ease;
-    color: #666;
+    color: var(--jh-text-2);
 }
 
 .mod-radios input[type="radio"]:checked + label {
-    background: #12a874;
-    color: #fff;
-    border-color: #12a874;
+    background: var(--jh-accent);
+    color: var(--jh-text-on-accent);
+    border-color: var(--jh-accent-text);
 }
 
 .mod-radios label:hover {
-    border-color: #12a874;
-    color: #12a874;
+    border-color: var(--jh-accent-text);
+    color: var(--jh-accent-text);
 }
 
 /* 输入框组样式 */
@@ -70,22 +70,22 @@
 .mod-value label {
     margin-right: 15px;
     font-size: 15px;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 .mod-value .x-input {
     display: inline-block;
     width: 400px;
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    color: #2c3540;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-divider);
+    color: var(--jh-text-1);
     padding: 8px 12px;
     border-radius: 6px;
     transition: all 0.2s ease;
 }
 
 .mod-value .x-input:focus {
-    border-color: #12a874;
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
     outline: none;
 }
@@ -94,9 +94,9 @@
 select.x-select {
     display: inline-block;
     width: 114px;
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    color: #2c3540;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-divider);
+    color: var(--jh-text-1);
     padding: 8px;
     border-radius: 6px;
     cursor: pointer;
@@ -104,7 +104,7 @@ select.x-select {
 }
 
 select.x-select:focus {
-    border-color: #12a874;
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
     outline: none;
 }
@@ -118,24 +118,24 @@ select.x-select:focus {
     cursor: pointer;
     user-select: none;
     padding: 8px 20px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 20px;
     transition: all 0.2s ease;
-    color: #666;
-    background: #ffffff;
+    color: var(--jh-text-2);
+    background: var(--jh-surface-input);
 }
 
 .radix-tips:hover {
-    background: #12a874;
-    color: #ffffff;
-    border-color: #12a874;
+    background: var(--jh-accent);
+    color: var(--jh-text-on-accent);
+    border-color: var(--jh-accent-text);
     box-shadow: 0 2px 6px rgba(52, 152, 219, 0.2);
 }
 
 /* 禁用状态的输入框样式 */
 .x-input[readonly] {
-    background: #f8f9fa;
-    color: #495057;
+    background: var(--jh-surface-card);
+    color: var(--jh-text-2);
     cursor: not-allowed;
 }
 

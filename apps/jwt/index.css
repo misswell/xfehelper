@@ -15,28 +15,31 @@
 }
 
 body.jh-modern.jwt-tool-surface {
-    --jwt-bg: #eef1ea;
-    --jwt-surface: #f9fbf6;
-    --jwt-surface-soft: #e9efe1;
-    --jwt-input: #f2f5ec;
-    --jwt-line: #d2dccb;
-    --jwt-line-strong: #b3c1ab;
-    --jwt-text: #1a2318;
-    --jwt-muted: #5d6b58;
-    --jwt-faint: #899483;
-    --jwt-accent: #4edd9d;
-    --jwt-accent-strong: #4e7d0f;
-    --jwt-accent-ink: #17230e;
-    --jwt-focus: rgba(119, 174, 50, 0.35);
-    --jwt-header-ink: #4f7d0c;
+    /* 结构色一律引用语义令牌，靛蓝主题下同一套别名会自动换成靛蓝取值。 */
+    --jwt-bg: var(--jh-bg);
+    --jwt-surface: var(--jh-panel);
+    --jwt-surface-soft: var(--jh-subtle);
+    --jwt-input: var(--jh-surface-input);
+    --jwt-line: var(--jh-line);
+    --jwt-line-strong: var(--jh-line-strong);
+    --jwt-text: var(--jh-text);
+    --jwt-muted: var(--jh-muted);
+    --jwt-faint: var(--jh-faint);
+    --jwt-accent: var(--jh-accent);
+    --jwt-accent-strong: var(--jh-accent-text);
+    --jwt-accent-ink: var(--jh-accent-on);
+    --jwt-focus: var(--jh-border-focus);
+    --jwt-focus-ring: var(--jh-ring);
+    /* JWT 的三段结构是业务语义色，由本页定义，但各自都要 ≥ 4.5:1。 */
+    --jwt-header-ink: #3f6407;
     --jwt-header-bg: rgba(146, 202, 40, 0.22);
     --jwt-payload-ink: #2c5fd6;
     --jwt-payload-bg: rgba(72, 118, 224, 0.14);
-    --jwt-sig-ink: #9c6410;
+    --jwt-sig-ink: #7a4c05;
     --jwt-sig-bg: rgba(196, 138, 42, 0.16);
-    --jwt-ok-ink: #3c7a12;
+    --jwt-ok-ink: #2f620d;
     --jwt-ok-bg: rgba(146, 202, 40, 0.16);
-    --jwt-warn-ink: #9c6410;
+    --jwt-warn-ink: #7a4c05;
     --jwt-warn-bg: rgba(196, 138, 42, 0.16);
     --jwt-danger-ink: #b3382e;
     --jwt-danger-bg: rgba(179, 56, 46, 0.12);
@@ -55,19 +58,6 @@ body.jh-modern.jwt-tool-surface {
 }
 
 body.jh-modern.jwt-tool-surface.theme-dark {
-    --jwt-bg: #0f140d;
-    --jwt-surface: #161d13;
-    --jwt-surface-soft: #1e2819;
-    --jwt-input: #121a10;
-    --jwt-line: #2d3b27;
-    --jwt-line-strong: #4c5f44;
-    --jwt-text: #edf3e4;
-    --jwt-muted: #a3b096;
-    --jwt-faint: #75836c;
-    --jwt-accent: #6fdfae;
-    --jwt-accent-strong: #6fdfae;
-    --jwt-accent-ink: #17230e;
-    --jwt-focus: rgba(56, 201, 143, 0.32);
     --jwt-header-ink: #6fdfae;
     --jwt-header-bg: rgba(56, 201, 143, 0.13);
     --jwt-payload-ink: #82aaff;
@@ -301,15 +291,24 @@ a:focus-visible {
 
 .jwt-token-editor {
     position: relative;
-    border: 1px solid var(--jwt-line);
+    /* 输入框的描边属于「控件边界」，不能借用分隔线的低对比取值 */
+    border: 1px solid var(--jwt-line-strong);
     border-radius: var(--jwt-control-radius);
     background: var(--jwt-input);
     overflow: hidden;
 }
 
 .jwt-token-editor:focus-within {
-    border-color: var(--jwt-line-strong);
-    box-shadow: 0 0 0 3px var(--jwt-focus);
+    border-color: var(--jwt-focus);
+    box-shadow: 0 0 0 3px var(--jwt-focus-ring);
+}
+
+/* 焦点描边要落在真正拿到焦点的那一层：着色层和 textarea 叠在同一张卡里，
+   只给卡片换边框时，键盘用户仍要自己判断哪一侧才是输入区。outline-offset
+   取负，描边贴在卡片内沿，不会在外面撑出第二个矩形。 */
+.jwt-token-input:focus {
+    outline: 2px solid var(--jwt-focus);
+    outline-offset: -2px;
 }
 
 .jwt-token-view,
@@ -358,7 +357,9 @@ a:focus-visible {
 }
 
 .jwt-token-input::selection {
-    background: var(--jwt-payload-bg);
+    /* 这层 textarea 的文字是透明的，字由身后的着色层画出来。选区若用不透明色，
+       会整块盖住着色层，选中反而看不见代码；所以只能用透明薄层。 */
+    background: var(--jh-selection-bg);
 }
 
 .jwt-seg-dot {
@@ -490,7 +491,7 @@ a:focus-visible {
 
 .jwt-copy {
     padding: 4px 11px;
-    border: 1px solid var(--jwt-line);
+    border: 1px solid var(--jwt-line-strong);
     border-radius: 999px;
     background: transparent;
     color: var(--jwt-muted);
@@ -638,7 +639,7 @@ a:focus-visible {
 .jwt-field select,
 .jwt-field textarea {
     width: 100%;
-    border: 1px solid var(--jwt-line);
+    border: 1px solid var(--jwt-line-strong);
     border-radius: var(--jwt-control-radius);
     background: var(--jwt-input);
     color: var(--jwt-text);

@@ -3,7 +3,7 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 13px;
-    color: #2c3540;
+    color: var(--jh-text-1);
     margin: 0 auto;
     background-color: #f5f7fa;
 }
@@ -14,7 +14,7 @@ body {
 
 /* 页面基本信息样式 */
 .info-card {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     padding: 15px;
@@ -28,21 +28,21 @@ body {
 }
 
 .info-item label {
-    color: #666;
+    color: var(--jh-text-2);
     min-width: 100px;
     margin-bottom: 0;
 }
 
 .info-item span {
-    color: #2c3540;
+    color: var(--jh-text-1);
     word-break: break-all;
 }
 
 .update-time {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid #eee;
-    color: #999;
+    border-top: 1px solid var(--jh-border-divider);
+    color: var(--jh-text-2);
     font-size: 12px;
     text-align: right;
 }
@@ -53,7 +53,7 @@ body {
 }
 
 .performance-card {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     padding: 15px;
@@ -72,23 +72,23 @@ body {
     padding: 15px;
     border-radius: 6px;
     text-align: center;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     transition: all 0.3s ease;
 }
 
 .metric-item.text-success {
-    background: #d4edda;
-    border: 1px solid #c3e6cb;
+    background: var(--jh-success-bg);
+    border: 1px solid var(--jh-border-divider);
 }
 
 .metric-item.text-warning {
-    background: #fff3cd;
+    background: var(--jh-warning-bg);
     border: 1px solid #ffeeba;
 }
 
 .metric-item.text-danger {
-    background: #f8d7da;
-    border: 1px solid #f5c6cb;
+    background: var(--jh-danger-bg);
+    border: 1px solid var(--jh-border-divider);
 }
 
 .metric-value {
@@ -99,7 +99,7 @@ body {
 
 .metric-label {
     font-size: 13px;
-    color: #666;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
 }
 
@@ -132,17 +132,17 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 8px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 4px;
 }
 
 .timing-label {
-    color: #666;
+    color: var(--jh-text-2);
 }
 
 .timing-value {
     font-weight: 500;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 /* 内存使用样式 */
@@ -155,18 +155,18 @@ body {
 }
 
 .memory-label {
-    color: #666;
+    color: var(--jh-text-2);
     margin-bottom: 5px;
 }
 
 .memory-value {
     font-weight: 500;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 .memory-bar {
     height: 20px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 10px;
     position: relative;
     overflow: hidden;
@@ -191,19 +191,19 @@ body {
 /* 详细信息区域样式 */
 .detail-card {
     margin-bottom: 20px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .card-header {
     padding: 15px;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 
 .card-header h3 {
@@ -232,7 +232,7 @@ body {
 }
 
 .table th {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     font-weight: 600;
     padding: 10px;
 }
@@ -303,26 +303,26 @@ body {
 .performance-section {
     margin: 25px 0;
     padding: 20px;
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 10px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
 .performance-section h3 {
     margin: 0 0 20px;
-    color: #2c3540;
+    color: var(--jh-text-1);
     font-size: 18px;
     font-weight: 600;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid var(--jh-border-divider);
     padding-bottom: 10px;
 }
 
 .suggestion-item {
     margin-bottom: 20px;
     padding: 20px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
-    background: #fff;
+    background: var(--jh-surface-input);
     transition: all 0.3s ease;
 }
 
@@ -351,15 +351,15 @@ body {
 }
 
 .category-info {
-    background: #e6f7f0;
-    color: #0d9668;
+    background: var(--jh-success-bg);
+    color: var(--jh-accent-text);
 }
 
 .suggestion-title {
     margin: 10px 0;
     font-size: 16px;
     font-weight: 600;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 .suggestion-description {
@@ -383,7 +383,7 @@ body {
 
 .suggestion-list li::before {
     content: "•";
-    color: #666;
+    color: var(--jh-text-2);
     position: absolute;
     left: -15px;
 }

@@ -2,8 +2,6 @@ html,
 body {
     min-height: 100%;
     margin: 0;
-    background: #f3f6fb;
-    color: #1a2028;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -11,73 +9,121 @@ body {
     display: none;
 }
 
+/* -------------------------------------------------------------------------
+ * 令牌别名
+ *
+ * TOTP 过去在 :root 写死一整套深色，浅色态等于把近白文字压在近白卡片上。
+ * 现在整族 --totp-* 只做一件事：转发语义令牌。明暗与主题由 js-helper.css /
+ * jh-theme.css 的 canonical 决定，页面不再自带第二套配色。
+ * 别名声明在 body 上、和 canonical 同层，var() 才能按当前明暗解析。
+ * ------------------------------------------------------------------------- */
+body.jh-modern {
+    --totp-bg: var(--jh-surface-page);
+    --totp-surface: var(--jh-surface-card);
+    --totp-surface-soft: var(--jh-surface-soft);
+    --totp-input: var(--jh-surface-input);
+    --totp-line: var(--jh-border-divider);
+    --totp-line-strong: var(--jh-border-control);
+    --totp-text: var(--jh-text-1);
+    --totp-muted: var(--jh-text-2);
+    --totp-faint: var(--jh-text-3);
+    --totp-accent: var(--jh-accent);
+    --totp-accent-text: var(--jh-accent-text);
+    --totp-accent-ink: var(--jh-accent-on);
+    --totp-danger: var(--jh-danger);
+    --totp-ring: var(--jh-ring);
+    --totp-shadow: var(--jh-shadow);
+    --totp-radius: 16px;
+}
+
 .totp-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    gap: 16px;
+    padding: 18px 24px 28px;
+    background: var(--totp-bg);
+    color: var(--totp-text);
 }
 
 .totp-header {
-    min-height: 56px;
+    min-height: 68px;
     padding: 0 18px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    border-bottom: 1px solid #dfe7f3;
-    background: #ffffff;
+    gap: 16px;
+    border: 1px solid var(--totp-line);
+    border-radius: 20px;
+    background: var(--totp-surface);
+    box-shadow: var(--totp-shadow);
 }
 
 .totp-brand {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #334155;
+    color: var(--totp-text);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 850;
 }
 
 .totp-brand img {
-    width: 16px;
-    height: 16px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--totp-line-strong);
+    border-radius: 9px;
 }
 
 .totp-header h1 {
     flex: 1;
     margin: 0;
-    font-size: 18px;
+    font-size: clamp(18px, 2vw, 25px);
     line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: var(--totp-text);
+}
+
+.totp-header h1::before {
+    content: "SECURE WORKSPACE";
+    display: block;
+    margin-bottom: 4px;
+    color: var(--totp-accent-text);
+    font: 800 9px/1 var(--jh-mono, ui-monospace, monospace);
+    letter-spacing: 0.18em;
 }
 
 .totp-layout {
     flex: 1;
     display: grid;
     grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
-    gap: 14px;
-    padding: 14px;
+    gap: 16px;
     min-height: 0;
 }
 
 .totp-vault-panel {
-    margin: 14px 14px 0;
-    padding: 14px;
+    margin: 0;
+    padding: 20px 22px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+    gap: 22px;
     align-items: center;
-    border: 1px solid #cbd7ea;
-    border-radius: 8px;
-    background: #ffffff;
+    border: 1px solid var(--totp-line);
+    border-radius: 20px;
+    background: var(--totp-surface);
+    box-shadow: var(--totp-shadow);
 }
 
 .totp-vault-copy h2 {
     margin: 0 0 5px;
-    color: #1a2028;
-    font-size: 16px;
+    color: var(--totp-text);
+    font-size: 20px;
+    letter-spacing: -0.025em;
 }
 
 .totp-vault-copy p {
     margin: 0;
-    color: #64748b;
+    color: var(--totp-muted);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -91,27 +137,28 @@ body {
 .totp-vault-actions input {
     height: 36px;
     box-sizing: border-box;
-    border: 1px solid #cbd7ea;
-    border-radius: 7px;
+    border: 1px solid var(--totp-line-strong);
+    border-radius: 12px;
     padding: 0 10px;
-    background: #ffffff;
-    color: #1a2028;
+    background: var(--totp-input);
+    color: var(--totp-text);
     font: inherit;
 }
 
 .totp-pane {
-    border: 1px solid #dfe7f3;
-    border-radius: 8px;
-    background: #ffffff;
+    border: 1px solid var(--totp-line);
+    border-radius: 20px;
+    background: var(--totp-surface);
+    box-shadow: var(--totp-shadow);
     overflow: hidden;
 }
 
-.totp-form-pane {
-    padding: 14px;
+.totp-form-pane,
+.totp-list-pane {
+    padding: 20px;
 }
 
 .totp-list-pane {
-    padding: 14px;
     overflow: auto;
 }
 
@@ -121,15 +168,18 @@ body {
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--totp-line);
 }
 
 .totp-pane-head h2 {
     margin: 0;
     font-size: 15px;
+    color: var(--totp-text);
 }
 
 .totp-pane-head span {
-    color: #64748b;
+    color: var(--totp-muted);
     font-size: 12px;
 }
 
@@ -137,7 +187,7 @@ body {
     display: grid;
     gap: 5px;
     margin-bottom: 10px;
-    color: #475569;
+    color: var(--totp-muted);
     font-size: 12px;
     font-weight: 700;
 }
@@ -147,10 +197,10 @@ body {
 .totp-field textarea {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid #cbd7ea;
-    border-radius: 7px;
-    background: #ffffff;
-    color: #1a2028;
+    border: 1px solid var(--totp-line-strong);
+    border-radius: 12px;
+    background: var(--totp-input);
+    color: var(--totp-text);
     font: inherit;
     font-weight: 500;
 }
@@ -167,6 +217,15 @@ body {
     resize: vertical;
 }
 
+.totp-vault-actions input:focus,
+.totp-field input:focus,
+.totp-field select:focus,
+.totp-field textarea:focus {
+    outline: 0;
+    border-color: var(--totp-accent-text);
+    box-shadow: 0 0 0 3px var(--totp-ring);
+}
+
 .totp-field-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -178,20 +237,36 @@ body {
 .totp-ghost-button,
 .totp-remove-button,
 .totp-code {
-    border: 1px solid #cbd7ea;
-    border-radius: 7px;
-    background: #ffffff;
-    color: #1a2028;
+    border: 1px solid var(--totp-line-strong);
+    border-radius: 12px;
+    background: var(--totp-surface-soft);
+    color: var(--totp-text);
     cursor: pointer;
     font-weight: 800;
+    transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.totp-secondary-button,
+.totp-ghost-button {
+    height: 34px;
+    padding: 0 12px;
 }
 
 .totp-primary-button {
     width: 100%;
     height: 38px;
-    border-color: #0d9668;
-    background: #0d9668;
-    color: #ffffff;
+    border-color: var(--totp-accent-text);
+    background: var(--totp-accent-text);
+    color: var(--totp-surface);
+}
+
+.totp-primary-button:hover,
+.totp-secondary-button:hover,
+.totp-ghost-button:hover,
+.totp-remove-button:hover,
+.totp-code:hover {
+    transform: translateY(-1px);
+    border-color: var(--totp-accent-text);
 }
 
 .totp-primary-button:disabled,
@@ -203,21 +278,15 @@ body {
     opacity: 0.56;
 }
 
-.totp-secondary-button,
-.totp-ghost-button {
-    height: 34px;
-    padding: 0 12px;
-}
-
 .totp-uri-box {
     margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px solid #edf2f7;
+    border-top: 1px solid var(--totp-line);
 }
 
 .totp-security-note {
     margin: 12px 0 0;
-    color: #64748b;
+    color: var(--totp-muted);
     font-size: 12px;
 }
 
@@ -226,12 +295,12 @@ body {
     display: grid;
     place-content: center;
     gap: 6px;
-    color: #64748b;
+    color: var(--totp-muted);
     text-align: center;
 }
 
 .totp-empty strong {
-    color: #1a2028;
+    color: var(--totp-text);
 }
 
 .totp-account {
@@ -239,10 +308,11 @@ body {
     grid-template-columns: minmax(0, 1fr) minmax(150px, 220px) auto;
     align-items: center;
     gap: 12px;
-    padding: 12px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    padding: 14px;
     margin-bottom: 10px;
+    border: 1px solid var(--totp-line);
+    border-radius: var(--totp-radius);
+    background: var(--totp-surface-soft);
 }
 
 .totp-account-meta {
@@ -259,9 +329,13 @@ body {
     white-space: nowrap;
 }
 
+.totp-account-meta strong {
+    color: var(--totp-text);
+}
+
 .totp-account-meta span,
 .totp-account-meta code {
-    color: #64748b;
+    color: var(--totp-muted);
     font-size: 12px;
 }
 
@@ -270,280 +344,66 @@ body {
     gap: 6px;
 }
 
+/* 当前口令是本页唯一的关键读数：底色走输入面，字色走强调色的「作为文字」档。 */
 .totp-code {
-    height: 42px;
-    border-color: #b7c8df;
-    background: #f8fafc;
-    font-size: 24px;
-    letter-spacing: 0;
+    min-height: 52px;
+    border-color: var(--totp-line-strong);
+    background: var(--totp-input);
+    color: var(--totp-accent-text);
+    font: 900 28px/1 var(--jh-mono, ui-monospace, monospace);
+    letter-spacing: 0.12em;
 }
 
 .totp-progress {
-    height: 5px;
+    height: 6px;
     border-radius: 999px;
-    background: #e2e8f0;
+    background: var(--totp-surface-soft);
     overflow: hidden;
 }
 
 .totp-progress span {
     display: block;
     height: 100%;
-    background: #1f8a70;
+    background: var(--totp-accent-text);
     transition: width 0.2s linear;
 }
 
 .totp-code-box small {
-    color: #64748b;
+    color: var(--totp-muted);
     text-align: right;
 }
 
 .totp-remove-button {
     height: 34px;
     padding: 0 10px;
-    color: #b4232c;
+    color: var(--totp-danger);
 }
 
 .totp-notice {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 24px;
+    bottom: 24px;
     max-width: 320px;
     padding: 10px 12px;
-    border-radius: 8px;
-    background: #1a2028;
-    color: #ffffff;
-    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--jh-ink);
+    border-radius: 12px;
+    background: var(--jh-ink);
+    color: var(--jh-ink-text);
+    box-shadow: var(--totp-shadow);
     font-size: 13px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
+    .totp-page {
+        padding: 12px;
+    }
+
     .totp-vault-panel,
     .totp-layout {
         grid-template-columns: 1fr;
     }
 
     .totp-account {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* -------------------------------------------------------------------------
- * Ink + Volt pass
- *
- * TOTP is intentionally a little quieter than the generator tools: the
- * security story should feel calm and trustworthy while the current code is
- * still easy to scan.  Keep the existing DOM/API contracts and only reshape
- * the visual layer here.
- * ------------------------------------------------------------------------- */
-:root {
-    --totp-bg: #101611;
-    --totp-surface: #182019;
-    --totp-surface-soft: #202b20;
-    --totp-line: #334234;
-    --totp-line-strong: #536552;
-    --totp-text: #eff4e9;
-    --totp-muted: #a2afa0;
-    --totp-accent: #6fdfae;
-    --totp-accent-ink: #172315;
-    --totp-danger: #ef8586;
-    --totp-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
-}
-
-body.jh-modern,
-body.jh-modern .totp-page {
-    background:
-        radial-gradient(circle at 92% -10%, rgba(56, 201, 143, 0.14), transparent 28rem),
-        radial-gradient(circle at 0% 32%, rgba(88, 127, 91, 0.12), transparent 26rem),
-        var(--totp-bg) !important;
-    color: var(--totp-text) !important;
-}
-
-body.jh-modern .totp-page {
-    min-height: 100dvh;
-    padding: 18px 24px 28px;
-    gap: 16px;
-}
-
-body.jh-modern .totp-header,
-body.jh-modern .totp-vault-panel,
-body.jh-modern .totp-pane {
-    border: 1px solid var(--totp-line) !important;
-    border-radius: 20px !important;
-    background: color-mix(in srgb, var(--totp-surface) 94%, transparent) !important;
-    box-shadow: var(--totp-shadow) !important;
-}
-
-body.jh-modern .totp-header {
-    min-height: 68px;
-    padding: 0 18px;
-    gap: 16px;
-}
-
-body.jh-modern .totp-brand,
-body.jh-modern .totp-header h1,
-body.jh-modern .totp-vault-copy h2,
-body.jh-modern .totp-pane-head h2,
-body.jh-modern .totp-field,
-body.jh-modern .totp-account-meta strong,
-body.jh-modern .totp-empty strong {
-    color: var(--totp-text) !important;
-}
-
-body.jh-modern .totp-brand {
-    font-weight: 850;
-}
-
-body.jh-modern .totp-brand img {
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--totp-line-strong);
-    border-radius: 9px;
-}
-
-body.jh-modern .totp-header h1 {
-    margin-right: auto;
-    font-size: clamp(18px, 2vw, 25px);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-}
-
-body.jh-modern .totp-header h1::before {
-    content: "SECURE WORKSPACE";
-    display: block;
-    margin-bottom: 4px;
-    color: var(--totp-accent);
-    font: 800 9px/1 var(--jh-mono, ui-monospace, monospace);
-    letter-spacing: 0.18em;
-}
-
-body.jh-modern .totp-vault-panel {
-    margin: 0;
-    padding: 20px 22px;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
-    gap: 22px;
-}
-
-body.jh-modern .totp-vault-copy p,
-body.jh-modern .totp-pane-head span,
-body.jh-modern .totp-security-note,
-body.jh-modern .totp-empty,
-body.jh-modern .totp-account-meta span,
-body.jh-modern .totp-account-meta code,
-body.jh-modern .totp-code-box small {
-    color: var(--totp-muted) !important;
-}
-
-body.jh-modern .totp-vault-copy h2 {
-    font-size: 20px;
-    letter-spacing: -0.025em;
-}
-
-body.jh-modern .totp-vault-actions input,
-body.jh-modern .totp-field input,
-body.jh-modern .totp-field select,
-body.jh-modern .totp-field textarea {
-    border-color: var(--totp-line-strong) !important;
-    border-radius: 12px !important;
-    background: #111a12 !important;
-    color: var(--totp-text) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-body.jh-modern .totp-vault-actions input:focus,
-body.jh-modern .totp-field input:focus,
-body.jh-modern .totp-field select:focus,
-body.jh-modern .totp-field textarea:focus {
-    outline: 0;
-    border-color: var(--totp-accent) !important;
-    box-shadow: 0 0 0 3px rgba(56, 201, 143, 0.14) !important;
-}
-
-body.jh-modern .totp-primary-button,
-body.jh-modern .totp-secondary-button,
-body.jh-modern .totp-ghost-button,
-body.jh-modern .totp-remove-button,
-body.jh-modern .totp-code {
-    border-color: var(--totp-line-strong) !important;
-    border-radius: 12px !important;
-    background: var(--totp-surface-soft) !important;
-    color: var(--totp-text) !important;
-    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-}
-
-body.jh-modern .totp-primary-button {
-    border-color: var(--totp-accent) !important;
-    background: var(--totp-accent) !important;
-    color: var(--totp-accent-ink) !important;
-}
-
-body.jh-modern .totp-primary-button:hover,
-body.jh-modern .totp-secondary-button:hover,
-body.jh-modern .totp-ghost-button:hover,
-body.jh-modern .totp-remove-button:hover,
-body.jh-modern .totp-code:hover {
-    transform: translateY(-1px);
-    border-color: var(--totp-accent) !important;
-}
-
-body.jh-modern .totp-form-pane,
-body.jh-modern .totp-list-pane {
-    padding: 20px;
-}
-
-body.jh-modern .totp-pane-head {
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--totp-line);
-}
-
-body.jh-modern .totp-uri-box {
-    border-top-color: var(--totp-line) !important;
-}
-
-body.jh-modern .totp-account {
-    padding: 14px;
-    border-color: var(--totp-line) !important;
-    border-radius: 16px;
-    background: linear-gradient(145deg, rgba(32, 43, 32, 0.86), rgba(24, 32, 25, 0.96));
-}
-
-body.jh-modern .totp-code {
-    min-height: 52px;
-    border-color: rgba(56, 201, 143, 0.32) !important;
-    background: #111a12 !important;
-    color: var(--totp-accent) !important;
-    font: 900 28px/1 var(--jh-mono, ui-monospace, monospace);
-    letter-spacing: 0.12em;
-}
-
-body.jh-modern .totp-progress {
-    height: 6px;
-    background: #101611 !important;
-}
-
-body.jh-modern .totp-progress span {
-    background: var(--totp-accent) !important;
-}
-
-body.jh-modern .totp-remove-button {
-    color: var(--totp-danger) !important;
-}
-
-body.jh-modern .totp-notice {
-    right: 24px;
-    bottom: 24px;
-    border: 1px solid var(--totp-line-strong);
-    border-radius: 12px;
-    background: var(--totp-surface-soft);
-    color: var(--totp-text);
-}
-
-@media (max-width: 860px) {
-    body.jh-modern .totp-page {
-        padding: 12px;
-    }
-
-    body.jh-modern .totp-vault-panel,
-    body.jh-modern .totp-layout {
         grid-template-columns: 1fr;
     }
 }

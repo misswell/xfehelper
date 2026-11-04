@@ -14,7 +14,7 @@
     height: 44px;
     margin: 6px 12px 8px;
     padding: 0 0 8px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--jh-border-divider);
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
@@ -27,20 +27,20 @@
 
 .json-examples span {
     font-size: 14px;
-    color: #666;
+    color: var(--jh-text-2);
     margin-right: 0;
 }
 
 .json-examples a {
     display: inline-block;
     margin-right: 0;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     text-decoration: none;
     font-size: 14px;
 }
 
 .json-examples a:hover {
-    color: #0a7a55;
+    color: var(--jh-accent-text);
     text-decoration: underline;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .json-diff-summary-heading span {
-    color: #64748b;
+    color: var(--jh-text-2);
     font-size: 12px;
 }
 
@@ -104,8 +104,8 @@
     justify-content: center;
     border: 1px solid #d9e9e1;
     border-radius: 999px;
-    background: #f8fafc;
-    color: #64748b;
+    background: var(--jh-surface-input);
+    color: var(--jh-text-2);
     font-size: 16px;
     font-weight: 700;
     line-height: 1;
@@ -115,8 +115,8 @@
 .json-diff-summary-close:hover,
 .json-diff-summary-close:focus {
     border-color: #8fccb2;
-    background: #ecf6f1;
-    color: #0d9668;
+    background: var(--jh-success-bg);
+    color: var(--jh-accent-text);
     outline: 0;
 }
 
@@ -140,7 +140,7 @@
     padding: 3px 8px;
     border: 1px solid #e2e8f0;
     border-radius: 6px;
-    background: #fff;
+    background: var(--jh-surface-input);
     font-size: 12px;
 }
 
@@ -169,14 +169,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
     color: #0f172a;
-    background: #ecf6f1;
+    background: var(--jh-success-bg);
     border-radius: 4px;
     padding: 2px 4px;
     white-space: nowrap;
 }
 
 .json-diff-from {
-    color: #64748b;
+    color: var(--jh-text-2);
 }
 
 .json-diff-value {
@@ -232,7 +232,7 @@ body.jh-modern.theme-dark .json-diff-value {
     align-items: center;
     border: 1px solid #d9e9e1;
     border-radius: 999px;
-    background: #f7f9fc;
+    background: var(--jh-bg);
     padding: 2px;
 }
 
@@ -248,8 +248,8 @@ body.jh-modern.theme-dark .json-diff-value {
 }
 
 .mode-button.active {
-    background: #0d9668;
-    color: #fff;
+    background: var(--jh-accent);
+    color: var(--jh-text-on-accent);
     box-shadow: 0 4px 12px rgba(31, 111, 235, 0.22);
 }
 
@@ -266,7 +266,7 @@ body.jh-modern.theme-dark .json-diff-value {
     padding: 0 12px;
     border: 1px solid #d9e9e1;
     border-radius: 6px;
-    background: #fff;
+    background: var(--jh-surface-input);
     color: #334155;
     font-size: 13px;
     font-weight: 700;
@@ -276,7 +276,7 @@ body.jh-modern.theme-dark .json-diff-value {
 .diff-action-button:hover,
 .diff-action-button:focus {
     border-color: #8fccb2;
-    background: #f7f9fc;
+    background: var(--jh-bg);
     outline: 0;
 }
 
@@ -285,22 +285,22 @@ body.jh-modern.theme-dark .json-diff-value {
 }
 
 .diff-action-button:disabled {
-    color: #9aa4b2;
+    color: var(--jh-text-2);
     cursor: not-allowed;
     opacity: 0.6;
     transform: none;
 }
 
 .diff-action-primary {
-    border-color: #0d9668;
-    background: #0d9668;
-    color: #fff;
+    border-color: var(--jh-accent-text);
+    background: var(--jh-accent);
+    color: var(--jh-text-on-accent);
 }
 
 .diff-action-primary:hover,
 .diff-action-primary:focus {
-    border-color: #0a7a55;
-    background: #0a7a55;
+    border-color: var(--jh-border-focus);
+    background: var(--jh-accent);
 }
 
 /* =============================================================================
@@ -487,9 +487,9 @@ html body.jh-tool--json-diff .json-diff-summary * {
     text-decoration: none;
     -webkit-user-select: none;
     user-select: none;
-    color: #333;
+    color: var(--jh-text-1);
     float: right;
-    background-color: #f3f8f5;
+    background-color: var(--jh-accent-soft);
     padding: 5px 10px;
     border-radius: 15px;
     border: 1px solid #cdeadd;
@@ -511,8 +511,8 @@ html body.jh-tool--json-diff .json-diff-summary * {
 
 .panel-title>a.x-other-tools .tool-market-badge {
     display: inline-block;
-    background-color: #3bbd8b;
-    color: white;
+    background-color: var(--jh-success);
+    color: var(--jh-text-on-ink);
     padding: 2px 6px;
     border-radius: 10px;
     margin-left: 5px;
@@ -521,8 +521,8 @@ html body.jh-tool--json-diff .json-diff-summary * {
 }
 
 .panel-title>a.x-other-tools:hover {
-    color: #333;
-    background-color: #e6f7f0;
+    color: var(--jh-text-1);
+    background-color: var(--jh-success-bg);
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     transform: translateY(-1px);
 }

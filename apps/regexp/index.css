@@ -10,15 +10,15 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #fff !important;
-    color: #333 !important;
+    background: var(--jh-surface-input) !important;
+    color: var(--jh-text-1) !important;
     line-height: 1.4;
 }
 
 /* Panel样式 */
 .panel {
     margin-bottom: 20px;
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
     border: 1px solid transparent;
     border-radius: 4px;
     -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.05);
@@ -26,7 +26,7 @@ body {
 }
 
 .panel-default {
-    border-color: #ddd;
+    border-color: var(--jh-border-divider);
 }
 
 .panel-heading {
@@ -34,9 +34,9 @@ body {
     border-bottom: 1px solid transparent;
     border-top-left-radius: 3px;
     border-top-right-radius: 3px;
-    color: #333;
-    background-color: #f5f5f5;
-    border-color: #ddd;
+    color: var(--jh-text-1);
+    background-color: var(--jh-surface-card);
+    border-color: var(--jh-border-divider);
 }
 
 .panel-title {
@@ -47,12 +47,12 @@ body {
 }
 
 .x-a-high {
-    color: #0d9668;
+    color: var(--jh-accent-text);
     text-decoration: none;
 }
 
 .x-a-high:hover {
-    color: #0a7a55;
+    color: var(--jh-accent-text);
     text-decoration: underline;
 }
 
@@ -65,12 +65,12 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
 }
 
 /* 新版正则分类区域美化 */
 .category-section {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     margin-bottom: 24px;
@@ -80,7 +80,7 @@ body {
 .category-title {
     font-size: 18px;
     font-weight: bold;
-    color: #333;
+    color: var(--jh-text-1);
     margin-bottom: 14px;
     letter-spacing: 1px;
 }
@@ -97,14 +97,14 @@ body {
     border-radius: 6px;
     padding: 8px 18px;
     font-size: 15px;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     cursor: pointer;
     margin-bottom: 8px;
     transition: background 0.2s, box-shadow 0.2s, color 0.2s;
     outline: none;
 }
 .regex-item:hover, .regex-item:focus {
-    background: #e6f7f0;
+    background: var(--jh-success-bg);
     color: #0d47a1;
     box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
     border-color: #7ddcb4;
@@ -126,8 +126,8 @@ body {
 /* 正则项目和工具提示样式 */
 .regex-item {
     padding: 0.5rem;
-    background-color: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background-color: var(--jh-surface-card);
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.9rem;
@@ -137,8 +137,8 @@ body {
 }
 
 .regex-item:hover {
-    background-color: #12a874;
-    color: #fff;
+    background-color: var(--jh-accent);
+    color: var(--jh-text-on-accent);
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
@@ -206,7 +206,7 @@ body {
 
 .modal-content {
     position: relative;
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
     margin: 2rem auto;
     padding: 1.5rem;
     width: 700px;
@@ -223,11 +223,11 @@ body {
     top: 1rem;
     font-size: 1.5rem;
     cursor: pointer;
-    color: #666;
+    color: var(--jh-text-2);
 }
 
 .close:hover {
-    color: #e74c3c;
+    color: var(--jh-danger);
 }
 
 .regex-versions {
@@ -238,7 +238,7 @@ body {
 }
 
 .version {
-    background-color: #f8f9fa;
+    background-color: var(--jh-surface-card);
     padding: 0.8rem;
     border-radius: 4px;
 }
@@ -246,14 +246,14 @@ body {
 .version h3 {
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 pre {
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
     padding: 0.5rem;
     border-radius: 4px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     font-size: 0.85rem;
     overflow-x: auto;
 }
@@ -261,8 +261,8 @@ pre {
 .copy-btn {
     margin-top: 0.5rem;
     padding: 0.3rem 0.8rem;
-    background-color: #12a874;
-    color: #fff;
+    background-color: var(--jh-accent);
+    color: var(--jh-text-on-accent);
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -271,24 +271,24 @@ pre {
 }
 
 .copy-btn:hover {
-    background-color: #0c7a54;
+    background-color: var(--jh-accent-text);
 }
 
 .regex-description {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--jh-border-divider);
 }
 
 .regex-description h3 {
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
-    color: #2c3540;
+    color: var(--jh-text-1);
 }
 
 .regex-description p {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--jh-text-2);
     line-height: 1.5;
 }
 
@@ -345,7 +345,7 @@ pre {
 .search-box input {
     width: 100%;
     padding: 15px 45px 15px 20px;
-    border: 2px solid #12a874;
+    border: 2px solid var(--jh-accent-text);
     border-radius: 25px;
     font-size: 16px;
     transition: all 0.3s ease;
@@ -357,7 +357,7 @@ pre {
 .search-box input:focus {
     border-color: #0c7a54;
     box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
-    background-color: #ffffff;
+    background-color: var(--jh-surface-input);
     transform: translateY(-1px);
 }
 
@@ -370,20 +370,20 @@ pre {
     right: 20px;
     top: 50%;
     transform: translateY(-50%);
-    color: #12a874;
+    color: var(--jh-accent-text);
     font-size: 20px;
     pointer-events: none;
     transition: all 0.3s ease;
 }
 
 .search-box input:focus + .search-icon {
-    color: #0c7a54;
+    color: var(--jh-accent-text);
 }
 
 /* 搜索结果高亮样式 */
 .regex-item.highlight {
-    background-color: #fff3cd;
-    border-color: #12a874;
+    background-color: var(--jh-warning-bg);
+    border-color: var(--jh-accent-text);
     box-shadow: 0 2px 4px rgba(52, 152, 219, 0.15);
     transform: translateY(-1px);
 }
@@ -407,7 +407,7 @@ pre {
 
 /* 正则可视化调试区域样式 */
 .regex-visual-debugger {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     padding: 1.2rem 1rem 1rem 1rem;
@@ -415,9 +415,9 @@ pre {
 }
 .regex-visual-debugger h2 {
     font-size: 1.1rem;
-    color: #0d9668;
+    color: var(--jh-accent-text);
     margin-bottom: 0.8rem;
-    border-left: 4px solid #0d9668;
+    border-left: 4px solid var(--jh-accent-text);
     padding-left: 0.6rem;
 }
 .visual-debugger-form {
@@ -428,21 +428,21 @@ pre {
 .visual-debugger-form input[type="text"] {
     flex: 1;
     padding: 0.5rem 0.8rem;
-    border: 1.5px solid #12a874;
+    border: 1.5px solid var(--jh-accent-text);
     border-radius: 4px;
     font-size: 1rem;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     transition: border-color 0.2s;
 }
 .visual-debugger-form input[type="text"]:focus {
-    border-color: #0d9668;
-    background: #fff;
+    border-color: var(--jh-border-focus);
+    background: var(--jh-surface-input);
 }
 #visualTestText {
     width: 100%;
     min-height: 60px;
     font-size: 1rem;
-    border: 1.5px solid #e9ecef;
+    border: 1.5px solid var(--jh-border-divider);
     border-radius: 4px;
     padding: 0.6rem 0.8rem;
     margin-bottom: 0.5rem;
@@ -450,11 +450,11 @@ pre {
     transition: border-color 0.2s;
 }
 #visualTestText:focus {
-    border-color: #0d9668;
-    background: #fff;
+    border-color: var(--jh-border-focus);
+    background: var(--jh-surface-input);
 }
 .match-position {
-    color: #888;
+    color: var(--jh-text-2);
     font-size: 12px;
 }
 .visual-debugger-actions {
@@ -464,8 +464,8 @@ pre {
     margin-bottom: 0.5rem;
 }
 #visualTestBtn {
-    background: #12a874;
-    color: #fff;
+    background: var(--jh-accent);
+    color: var(--jh-text-on-accent);
     border: none;
     border-radius: 4px;
     padding: 0.4rem 1.2rem;
@@ -474,16 +474,16 @@ pre {
     transition: background 0.2s;
 }
 #visualTestBtn:hover {
-    background: #0d9668;
+    background: var(--jh-accent);
 }
 .visual-error-msg {
-    color: #e74c3c;
+    color: var(--jh-danger);
     font-size: 0.95rem;
     min-width: 120px;
 }
 .visual-result {
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--jh-surface-card);
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     min-height: 36px;
     padding: 0.7rem 0.8rem;
@@ -493,7 +493,7 @@ pre {
     word-break: break-all;
 }
 .visual-result .visual-match {
-    background: #fff3cd;
+    background: var(--jh-warning-bg);
     color: #d35400;
     border-radius: 3px;
     padding: 0 2px;
@@ -507,7 +507,7 @@ pre {
 }
 .visual-group {
     background: #e3f6fc;
-    color: #0a7a55;
+    color: var(--jh-accent-text);
     border-radius: 2px;
     margin-right: 4px;
     padding: 0 3px;
@@ -518,16 +518,16 @@ pre {
     min-width: 180px;
     max-width: 260px;
     padding: 0.5rem 0.8rem;
-    border: 1.5px solid #12a874;
+    border: 1.5px solid var(--jh-accent-text);
     border-radius: 4px;
     font-size: 1rem;
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     transition: border-color 0.2s;
     margin-right: 0.5rem;
 }
 .visual-debugger-form select#visualRegexPreset:focus {
-    border-color: #0d9668;
-    background: #fff;
+    border-color: var(--jh-border-focus);
+    background: var(--jh-surface-input);
 }
 
 .visual-flags-group {
@@ -539,8 +539,8 @@ pre {
 .flag-btn {
     display: flex;
     align-items: center;
-    background: #f8f9fa;
-    border: 1.5px solid #12a874;
+    background: var(--jh-surface-card);
+    border: 1.5px solid var(--jh-accent-text);
     border-radius: 4px;
     padding: 0.2rem 0.7rem;
     font-size: 1rem;
@@ -554,16 +554,16 @@ pre {
     margin-right: 3px;
 }
 .flag-btn:hover {
-    background: #e6f7f0;
-    border-color: #0d9668;
+    background: var(--jh-success-bg);
+    border-color: var(--jh-accent-text);
 }
 .flag-btn input[type="checkbox"]:checked + span,
 .flag-btn input[type="checkbox"]:checked {
     font-weight: bold;
-    color: #0d9668;
+    color: var(--jh-accent-text);
 }
 .flag-desc {
-    color: #888;
+    color: var(--jh-text-2);
     font-size: 0.92em;
     margin-left: 0.5rem;
 }
@@ -577,15 +577,15 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f8f9fa;
-    color: #333;
+    background-color: var(--jh-surface-card);
+    color: var(--jh-text-1);
     line-height: 1.6;
 }
 
 /* 头部样式 */
 .header {
-    background: linear-gradient(135deg, #38c98f 0%, #0a7a55 100%);
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     padding: 20px 0;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
@@ -615,7 +615,7 @@ body {
 
 .tool-market-badge {
     background: #ff6b6b;
-    color: white;
+    color: var(--jh-text-on-ink);
     padding: 2px 8px;
     border-radius: 10px;
     font-size: 12px;
@@ -632,15 +632,15 @@ body {
 /* Tab切换样式 */
 .tab-container {
     background: white;
-    border: 1px solid #ddd;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     margin-bottom: 20px;
 }
 
 .tab-header {
     display: flex;
-    background: #f5f5f5;
-    border-bottom: 1px solid #ddd;
+    background: var(--jh-surface-card);
+    border-bottom: 1px solid var(--jh-border-divider);
     border-top-left-radius: 3px;
     border-top-right-radius: 3px;
 }
@@ -652,27 +652,27 @@ body {
     background: transparent;
     cursor: pointer;
     font-size: 14px;
-    color: #666;
+    color: var(--jh-text-2);
     transition: all 0.2s ease;
     position: relative;
 }
 
 .tab-btn:hover {
-    background: #e6e6e6;
-    color: #0d9668;
+    background: var(--jh-surface-soft);
+    color: var(--jh-accent-text);
 }
 
 .tab-btn.active {
-    background: #fff !important;
-    color: #0d9668 !important;
-    border-bottom: 2px solid #0d9668 !important;
+    background: var(--jh-surface-input) !important;
+    color: var(--jh-accent-text) !important;
+    border-bottom: 2px solid var(--jh-accent-text) !important;
 }
 
 .tab-content {
     display: none;
     padding: 20px;
     min-height: 500px;
-    background: #fff;
+    background: var(--jh-surface-input);
 }
 
 .tab-content.active {
@@ -681,16 +681,16 @@ body {
 
 /* 正则可视化调试区域 */
 .regex-visual-debugger {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 30px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .regex-visual-debugger h2 {
     margin-top: 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-size: 20px;
     margin-bottom: 20px;
 }
@@ -706,7 +706,7 @@ body {
 .visual-debugger-form select,
 .visual-debugger-form input[type="text"] {
     padding: 8px 12px;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--jh-border-control);
     border-radius: 4px;
     font-size: 14px;
 }
@@ -731,7 +731,7 @@ body {
     align-items: center;
     gap: 5px;
     padding: 5px 10px;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--jh-border-control);
     border-radius: 4px;
     background: white;
     cursor: pointer;
@@ -740,7 +740,7 @@ body {
 }
 
 .flag-btn:hover {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
 }
 
 .flag-btn input[type="checkbox"] {
@@ -749,14 +749,14 @@ body {
 
 .flag-desc {
     font-size: 12px;
-    color: #6c757d;
+    color: var(--jh-text-2);
     margin-left: 10px;
 }
 
 .visual-debugger-form textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--jh-border-control);
     border-radius: 4px;
     font-family: 'Courier New', monospace;
     font-size: 14px;
@@ -772,8 +772,8 @@ body {
 
 .visual-debugger-actions button {
     padding: 8px 16px;
-    background: #38c98f;
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -786,13 +786,13 @@ body {
 }
 
 .visual-error-msg {
-    color: #dc3545;
+    color: var(--jh-danger);
     font-size: 14px;
 }
 
 .visual-result {
     background: white;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     padding: 15px;
     min-height: 100px;
@@ -812,7 +812,7 @@ body {
 .search-box input {
     width: 100%;
     padding: 12px 40px 12px 16px;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--jh-border-divider);
     border-radius: 25px;
     font-size: 16px;
     transition: border-color 0.3s ease;
@@ -820,7 +820,7 @@ body {
 
 .search-box input:focus {
     outline: none;
-    border-color: #38c98f;
+    border-color: var(--jh-border-focus);
 }
 
 .search-icon {
@@ -829,7 +829,7 @@ body {
     top: 50%;
     transform: translateY(-50%);
     font-size: 18px;
-    color: #6c757d;
+    color: var(--jh-text-2);
 }
 
 /* 正则表达式分类样式 */
@@ -847,11 +847,11 @@ body {
 
 .category h2 {
     margin-top: 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-size: 18px;
     margin-bottom: 15px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #e9ecef;
+    border-bottom: 2px solid var(--jh-border-divider);
 }
 
 .regex-list {
@@ -862,8 +862,8 @@ body {
 
 .regex-item {
     padding: 12px 16px;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--jh-surface-card);
+    border: 1px solid var(--jh-border-divider);
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -872,8 +872,8 @@ body {
 }
 
 .regex-item:hover {
-    background: #38c98f;
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
 }
@@ -909,7 +909,7 @@ body {
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
-    color: #aaa;
+    color: var(--jh-text-2);
 }
 
 .close:hover {
@@ -924,15 +924,15 @@ body {
 }
 
 .version {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     padding: 15px;
     border-radius: 6px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .version h3 {
     margin-top: 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-size: 16px;
     margin-bottom: 10px;
 }
@@ -948,8 +948,8 @@ body {
 }
 
 .copy-btn {
-    background: #38c98f;
-    color: white;
+    background: var(--jh-accent);
+    color: var(--jh-accent-on);
     border: none;
     padding: 6px 12px;
     border-radius: 4px;
@@ -963,15 +963,15 @@ body {
 }
 
 .regex-description {
-    background: #f8f9fa;
+    background: var(--jh-surface-card);
     padding: 15px;
     border-radius: 6px;
-    border-left: 4px solid #38c98f;
+    border-left: 4px solid var(--jh-accent-text);
 }
 
 .regex-description h3 {
     margin-top: 0;
-    color: #495057;
+    color: var(--jh-text-2);
     font-size: 16px;
     margin-bottom: 10px;
 }
@@ -1029,12 +1029,12 @@ html {
 .mod-regexp {
     margin: 0 auto;
     padding: 0;
-    background: #FFF;
+    background: var(--jh-surface-input);
 }
 
 #srcWrapper {
-    background: #fff;
-    border: 1px solid #ccc;
+    background: var(--jh-surface-input);
+    border: 1px solid var(--jh-border-control);
     min-height: 50px;
     position: relative;
     border-radius: 4px;
@@ -1062,7 +1062,7 @@ html {
     font-size: 14px;
     margin: 0;
     padding: 0;
-    background: #fff;
+    background: var(--jh-surface-input);
     color: #fff;
 }
 
@@ -1115,7 +1115,7 @@ html {
 
 .panel-subtitle {
     font-size: 16px;
-    color: #333;
+    color: var(--jh-text-1);
     margin-bottom: 10px;
 }
 
@@ -1138,29 +1138,29 @@ html {
 .table td {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--jh-border-divider);
 }
 
 .table th {
-    background-color: #f8f9fa;
+    background-color: var(--jh-surface-card);
     font-weight: 600;
 }
 
 .table-striped tbody tr:nth-child(odd) {
-    background-color: #f8f9fa;
+    background-color: var(--jh-surface-card);
 }
 
 .table-hover tbody tr:hover {
-    background-color: #e9ecef;
+    background-color: var(--jh-surface-soft);
 }
 
 .table-bordered {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .table-bordered th,
 .table-bordered td {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--jh-border-divider);
 }
 
 .table-condensed th,
@@ -1169,9 +1169,9 @@ html {
 }
 
 .active {
-    background: #fff !important;
-    color: #0d9668 !important;
-    border-color: #0d9668 !important;
+    background: var(--jh-surface-input) !important;
+    color: var(--jh-accent-text) !important;
+    border-color: var(--jh-accent-text) !important;
 }
 
 .num {
@@ -1262,7 +1262,7 @@ html {
     width: 20px;
     height: 20px;
     border: 3px solid #f3f3f3;
-    border-top: 3px solid #38c98f;
+    border-top: 3px solid var(--jh-accent-text);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -1274,11 +1274,11 @@ html {
 
 /* 成功/错误提示 */
 .success {
-    color: #28a745;
+    color: var(--jh-success);
 }
 
 .error {
-    color: #dc3545;
+    color: var(--jh-danger);
 }
 
 /* 滚动条样式 */
@@ -1306,8 +1306,8 @@ html {
 [style*="background-color: #12a874"],
 [style*="background: #12a874"],
 [style*="background-color: #12a874"] {
-    background: #fff !important;
-    background-color: #fff !important;
+    background: var(--jh-surface-input) !important;
+    background-color: var(--jh-surface-input) !important;
 }
 
 /* 正则输入框和文本内容输入框固定高度 */

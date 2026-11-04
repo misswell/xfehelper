@@ -70,9 +70,8 @@ body.jh-modern .jh-str-summary {
     padding: 24px;
     border: 1px solid rgba(91, 91, 245, 0.16);
     border-radius: 20px;
-    background:
-        linear-gradient(160deg, rgba(91, 91, 245, 0.07), rgba(91, 91, 245, 0.03)),
-        #ffffff;
+    background: linear-gradient(160deg, rgba(91, 91, 245, 0.07), rgba(91, 91, 245, 0.03)),
+        var(--jh-surface-input);
     box-shadow: 0 18px 40px rgba(91, 91, 245, 0.08);
 }
 
@@ -130,7 +129,7 @@ body.jh-modern .jh-str-textarea {
 }
 
 body.jh-modern .jh-str-textarea:focus {
-    border-color: var(--jh-primary);
+    border-color: var(--jh-border-focus);
     box-shadow: 0 0 0 3px var(--jh-primary-soft);
     outline: none;
 }
@@ -246,7 +245,7 @@ body.jh-modern .jh-str-group {
     padding: 22px;
     border: 1px solid var(--jh-line);
     border-radius: 18px;
-    background: #fff;
+    background: var(--jh-surface-input);
 }
 
 body.jh-modern .jh-str-cards {

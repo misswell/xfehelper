@@ -2,20 +2,20 @@
 
 /* 基础样式 */
 :root {
-    --primary-color: #38c98f;
-    --hover-color: #0a7a55;
+    --primary-color: var(--jh-accent-text);
+    --hover-color: var(--jh-accent-text);
     --error-color: #f44336;
     --success-color: #4caf50;
     --panel-bg: #f5f5f5;
-    --border-color: #ddd;
+    --border-color: var(--jh-border-divider);
 }
 
 body {
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     margin: 0;
     padding: 0;
-    color: #333;
-    background-color: #f8f9fa;
+    color: var(--jh-text-1);
+    background-color: var(--jh-surface-card);
 }
 
 #pageContainer {
@@ -32,7 +32,7 @@ body {
 }
 
 .main-inner {
-    background: #fff;
+    background: var(--jh-surface-input);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     padding: 20px;
@@ -64,7 +64,7 @@ body {
 }
 
 .x-panel-title {
-    background: #e9ecef;
+    background: var(--jh-surface-soft);
     padding: 10px 15px;
     font-weight: bold;
     border-bottom: 1px solid var(--border-color);
@@ -89,7 +89,7 @@ body {
 }
 
 .upload-zone p {
-    color: #666;
+    color: var(--jh-text-2);
     line-height: 1.6;
 }
 
@@ -233,7 +233,7 @@ body {
 .action-buttons .btn-reset {
     flex: 2;
     background-color: #e0e0e0;
-    color: #333;
+    color: var(--jh-text-1);
     font-weight: bold;
     padding: 10px 15px;
     border: none;
@@ -279,7 +279,7 @@ body {
 }
 
 .result-zone p {
-    color: #666;
+    color: var(--jh-text-2);
 }
 
 /* 错误信息样式 */
@@ -313,7 +313,7 @@ body {
 
 .error-suggestion, .warning-suggestion {
     font-style: italic;
-    color: #666;
+    color: var(--jh-text-2);
     margin-top: 5px;
 }
 
@@ -323,15 +323,15 @@ body {
     border-radius: 4px;
     padding: 15px;
     margin-bottom: 15px;
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
 }
 
 .file-info-panel h3 {
     margin-top: 0;
     margin-bottom: 10px;
     font-size: 16px;
-    color: #333;
-    border-bottom: 1px solid #eee;
+    color: var(--jh-text-1);
+    border-bottom: 1px solid var(--jh-border-divider);
     padding-bottom: 8px;
 }
 
@@ -348,7 +348,7 @@ body {
 .info-label {
     font-weight: bold;
     width: 100px;
-    color: #666;
+    color: var(--jh-text-2);
 }
 
 .size-increase {
@@ -413,13 +413,13 @@ body {
 
 .loading-message {
     margin: 10px 0;
-    color: #333;
+    color: var(--jh-text-1);
     font-size: 16px;
 }
 
 .loading-spinner {
     border: 3px solid #f3f3f3;
-    border-top: 3px solid #38c98f;
+    border-top: 3px solid var(--jh-accent-text);
     border-radius: 50%;
     width: 30px;
     height: 30px;
@@ -434,7 +434,7 @@ body {
 
 .progress-bar {
     height: 10px;
-    background: #f3f3f3;
+    background: var(--jh-surface-soft);
     border-radius: 5px;
     margin-top: 10px;
     overflow: hidden;
@@ -442,7 +442,7 @@ body {
 
 .progress-fill {
     height: 100%;
-    background: #38c98f;
+    background: var(--jh-accent);
     transition: width 0.3s;
 }
 
@@ -478,13 +478,13 @@ body {
 }
 
 .btn-cancel {
-    background-color: #f5f5f5;
-    color: #333;
+    background-color: var(--jh-surface-card);
+    color: var(--jh-text-1);
 }
 
 .btn-continue {
-    background-color: #ff5722;
-    color: white;
+    background-color: var(--jh-danger);
+    color: var(--jh-text-on-ink);
 }
 
 /* 文件大小警告对话框样式 */
@@ -493,7 +493,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #fff;
+    background-color: var(--jh-surface-input);
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     padding: 20px;
@@ -506,7 +506,7 @@ body {
     margin-bottom: 20px;
     font-size: 14px;
     line-height: 1.5;
-    color: #333;
+    color: var(--jh-text-1);
 }
 
 .warning-actions {
@@ -516,14 +516,14 @@ body {
 }
 
 .btn-cancel {
-    background-color: #f0f0f0;
-    color: #333;
-    border: 1px solid #ddd;
+    background-color: var(--jh-surface-soft);
+    color: var(--jh-text-1);
+    border: 1px solid var(--jh-border-divider);
 }
 
 .btn-continue {
     background-color: #F44336;
-    color: white;
+    color: var(--jh-text-on-ink);
     border: 1px solid #D32F2F;
 }
 

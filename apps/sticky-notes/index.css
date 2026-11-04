@@ -21,11 +21,11 @@
 .x-toolbox .x-line {
 	font-size: 12px;
 	margin-left: 10px;
-	color: #bbb;
+	color: var(--jh-text-2);
 }
 .x-wrapper {
 	position: relative;
-	color: #666;
+	color: var(--jh-text-2);
 }
 .x-wrapper .x-sidebar {
 	position: absolute;
@@ -33,8 +33,8 @@
 	top:0;
 	width: 300px;
 	bottom: 0;
-	background: #fefefe;
-	border-right: 1px solid #ddd;
+	background: var(--jh-surface-input);
+	border-right: 1px solid var(--jh-border-divider);
 }
 .x-wrapper #main {
 	margin-left:300px;
@@ -45,7 +45,7 @@
 	background: #f1f1f1;
 	padding: 2px 10px;
 	text-align: right;
-	border-bottom: 1px solid #ccc;
+	border-bottom: 1px solid var(--jh-border-control);
 }
 .x-sidebar .x-tools a{
 	color:#48b;
@@ -58,8 +58,8 @@
 }
 .x-sidebar ul li {
 	padding: 5px 10px;
-	background-color: #fff;
-	border-bottom: 1px solid #eee;
+	background-color: var(--jh-surface-input);
+	border-bottom: 1px solid var(--jh-border-divider);
 	cursor: default;
 	font-size: 14px;
 	overflow: hidden;
@@ -73,14 +73,14 @@
 	right: 10px;
 }
 .x-sidebar ul li:hover {
-	background: #f5f5f5;
+	background: var(--jh-surface-card);
 	color: #48b;
 }
 
 
 #folders li>i {
 	margin-left: 5px;
-	color:#bbb;
+	color: var(--jh-text-2);
 }
 #folders li a {
 	font-size: 12px;
@@ -98,7 +98,7 @@
 .x-btn-min {
 	font-size: 12px;
 	padding: 2px;
-	color: #444;
+	color: var(--jh-text-1);
 }
 .x-btn-min:hover {
 	color:#000;
@@ -116,11 +116,11 @@ textarea{overflow:auto;}
 /* common styles end */
 
 
-body{background:#f9f9f9;color:#fff;padding:0;}
+body{background: var(--jh-surface-card);color:#fff;padding:0;}
 
 h1{float:left; margin-right:30px; line-height:20px;color:#f6f6f6;text-shadow: 1px 1px 5px #fff;filter: dropshadow(color=#fff, offx=1, offy=1);}
 
-.topsection{border-right:1px solid #999;height:40px;padding:0 10px;width:auto;display:inline;}
+.topsection{border-right:1px solid var(--jh-text-3);height:40px;padding:0 10px;width:auto;display:inline;}
 .topsection img{margin-top:7px;float:left;margin-right:3px;}
 .topsection a{float:left;display:inline;}
 
@@ -201,7 +201,7 @@ footer{
 	-webkit-box-shadow:inset 0 0 10px #cccccc;
 	box-shadow:inset 0 0 10px #cccccc;
 	background:#f8f7f7;
-	color:#333;
+	color: var(--jh-text-1);
 	padding:5px;
 	font-size:0.9em;
 	border:1px solid #e7e7e7;
@@ -210,7 +210,7 @@ footer{
 input:focus,textarea:focus,select:focus{border:1px solid #fafafa;-webkit-box-shadow:0 0 6px #000;-moz-box-shadow:0 0 5px #000;box-shadow:0 0 5px #000;}
 
 .tip{
-	background:#fff;
+	background: var(--jh-surface-input);
 	font-size:13px;
 	padding-left:25px;
 	padding-top:3px;
@@ -258,7 +258,7 @@ input:focus,textarea:focus,select:focus{border:1px solid #fafafa;-webkit-box-sha
 	margin-left: -80px;
 	color:#000;
 	padding: 5px;
-	border: 2px solid #ccc;
+	border: 2px solid var(--jh-border-control);
 	opacity: .9;
 	background-color: #ddd;
 	background-image: -webkit-linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0));
@@ -301,7 +301,7 @@ input:focus,textarea:focus,select:focus{border:1px solid #fafafa;-webkit-box-sha
 
 .tooltip span:before
 {
-	border-top-color: #ccc;
+	border-top-color: var(--jh-border-control);
 	bottom: -8px;
 }
 
