@@ -405,7 +405,9 @@ describe('json-format settings regression guards', () => {
         expect(popupHtml).toContain('XFeHelper 模式切换');
         expect(popupHtml).toContain("@click=\"setUiMode('lite')\"");
         expect(popupHtml).toContain("@click=\"setUiMode('omni')\"");
-        expect(popupHtml).toContain("v-if=\"uiMode !== 'lite'\" class=\"jh-search\"");
+        // Lite 是默认模式，搜索框不再跟着模式藏起来（点图标就能搜，含拼音/首字母）。
+        expect(popupHtml).toContain('<div class="jh-search">');
+        expect(popupHtml).not.toContain("v-if=\"uiMode !== 'lite'\" class=\"jh-search\"");
         expect(popupSource).toContain("const JH_UI_MODE = 'JH_UI_MODE';");
         expect(popupSource).toContain("const JH_POPUP_UI_MODE = 'JH_POPUP_UI_MODE';");
         expect(popupSource).toContain("this.uiMode = String(meta[JH_POPUP_UI_MODE] || meta[JH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';");

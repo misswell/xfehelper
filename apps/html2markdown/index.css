@@ -85,7 +85,7 @@ body.jh-modern #pageContainer .jh-tool-header-actions .x-switch {
     border: 1px solid var(--jh-line);
     border-radius: 7px;
     background: var(--jh-surface-input);
-    color: #334155;
+    color: var(--jh-text-2);
     font-size: 12px;
     font-weight: 750;
     line-height: 1;
@@ -183,7 +183,7 @@ body.jh-modern .editor-toolbar a {
     height: 27px;
     margin: 0;
     border-radius: 6px;
-    color: #334155 !important;
+    color: var(--jh-text-2) !important;
     line-height: 27px;
 }
 
@@ -227,7 +227,7 @@ body.jh-modern .editor-toolbar a.active {
     border: 1px solid transparent;
     border-radius: 5px;
     background: transparent;
-    color: #334155;
+    color: var(--jh-text-2);
     font-size: 12px;
     font-weight: 650;
     line-height: 28px;
@@ -267,10 +267,10 @@ body.jh-modern .editor-toolbar a.active {
     width: 88px;
     min-width: 88px;
     padding: 0 22px 0 8px;
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 5px;
     background: var(--jh-surface-input);
-    color: #334155;
+    color: var(--jh-text);
     font-size: 12px;
     font-weight: 750;
     outline: 0;
@@ -462,7 +462,7 @@ body.jh-modern .editor-toolbar a.active {
 }
 
 .toolbar-action {
-    border-color: #dbe3ef;
+    border-color: var(--jh-border-divider);
     background: var(--jh-surface-input);
 }
 
@@ -517,8 +517,9 @@ body.jh-modern .mod-editor {
 
 body.jh-modern .mod-editor .CodeMirror {
     height: 100%;
+    border: 1px solid var(--jh-border-control) !important;
     background: var(--jh-surface-input);
-    color: #1f2937;
+    color: var(--jh-text);
     font-family: var(--jh-mono);
     font-size: 13px;
     line-height: 1.55;
@@ -647,7 +648,7 @@ body.jh-modern .mod-markdown > .markdown-body table td {
     flex: 0 0 auto;
     display: inline-flex;
     padding: 2px;
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     background: var(--jh-surface-input);
 }
@@ -657,7 +658,7 @@ body.jh-modern .mod-markdown > .markdown-body table td {
     flex: 0 0 auto;
     border: 0;
     background: transparent;
-    color: #475569;
+    color: var(--jh-text-2);
     font-weight: 750;
     cursor: pointer;
 }
@@ -673,7 +674,7 @@ body.jh-modern .mod-markdown > .markdown-body table td {
 
 .status-action-button {
     padding: 0 9px;
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--jh-border-divider);
     background: var(--jh-surface-input);
 }
 
@@ -816,13 +817,13 @@ body.jh-modern .mod-markdown.mode-h2m > .markdown-body {
 body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-xdemo,
 body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-other-tools {
     border-color: var(--jh-line);
-    background: #1d242e;
+    background: var(--jh-surface-raised);
     color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-switch {
     border-color: var(--jh-line);
-    background: #222934;
+    background: var(--jh-surface-soft);
     color: var(--jh-text);
 }
 
@@ -830,8 +831,8 @@ body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-xdemo:hover,
 body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-other-tools:hover,
 body.jh-modern.theme-dark #pageContainer .jh-tool-header-actions .x-switch:hover {
     border-color: var(--jh-accent-text);
-    background: #272f3a;
-    color: #cbe9db;
+    background: var(--jh-surface-raised);
+    color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark .mod-toolbar {
@@ -846,7 +847,7 @@ body.jh-modern.theme-dark .editor-toolbar a {
 body.jh-modern.theme-dark .editor-toolbar a:hover,
 body.jh-modern.theme-dark .editor-toolbar a.active {
     border-color: var(--jh-line-strong);
-    background: #272f3a;
+    background: var(--jh-surface-raised);
 }
 
 body.jh-modern.theme-dark .toolbar-button {
@@ -854,20 +855,20 @@ body.jh-modern.theme-dark .toolbar-button {
 }
 
 body.jh-modern.theme-dark .toolbar-symbol {
-    color: #e2e8f0;
+    color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark .toolbar-select {
     border-color: var(--jh-line);
-    background: #222934;
+    background: var(--jh-surface-soft);
     color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark .toolbar-button:hover,
 body.jh-modern.theme-dark .toolbar-button:focus {
     border-color: var(--jh-line-strong);
-    background: #272f3a;
-    color: #cbe9db;
+    background: var(--jh-surface-raised);
+    color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark .toolbar-button:disabled,
@@ -880,26 +881,25 @@ body.jh-modern.theme-dark .toolbar-button:disabled:focus {
 
 body.jh-modern.theme-dark .toolbar-action {
     border-color: var(--jh-line);
-    background: #222934;
+    background: var(--jh-surface-soft);
 }
 
 body.jh-modern.theme-dark .mod-editor,
-body.jh-modern.theme-dark .mod-editor .CodeMirror,
 body.jh-modern.theme-dark .mod-markdown > .markdown-body {
-    background: #191f27 !important;
+    background: var(--jh-surface-input) !important;
     color: var(--jh-text) !important;
 }
 
 body.jh-modern.theme-dark .mod-statusbar {
     border-top-color: var(--jh-line);
-    background: rgba(25, 35, 50, 0.98);
+    background: var(--jh-surface-soft);
     color: var(--jh-muted);
 }
 
 body.jh-modern.theme-dark .status-view-switch,
 body.jh-modern.theme-dark .status-action-button {
     border-color: var(--jh-line);
-    background: #222934;
+    background: var(--jh-surface-soft);
     color: var(--jh-text);
 }
 
@@ -912,17 +912,17 @@ body.jh-modern.theme-dark .status-action-button:hover,
 body.jh-modern.theme-dark .status-action-button:focus,
 body.jh-modern.theme-dark .status-view-switch button:not(.active):hover,
 body.jh-modern.theme-dark .status-view-switch button:not(.active):focus {
-    background: #272f3a;
-    color: #cbe9db;
+    background: var(--jh-surface-raised);
+    color: var(--jh-text);
 }
 
 body.jh-modern.theme-dark .status-notice {
-    color: #7ddcb4;
+    color: var(--jh-success);
 }
 
 body.jh-modern.theme-dark .mod-editor .CodeMirror-gutters {
     border-right-color: var(--jh-line);
-    background: #1a212b !important;
+    background: var(--jh-surface-soft) !important;
 }
 
 body.jh-modern.theme-dark .mod-editor .CodeMirror-linenumber {

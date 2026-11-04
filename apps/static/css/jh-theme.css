@@ -29,7 +29,7 @@ html[data-jh-theme="indigo"] body.jh-modern {
     --jh-text-on-accent: #ffffff;
     --jh-text-on-ink: #ffffff;
 
-    --jh-surface-page: #ffffff;
+    --jh-surface-page: #f1f1f5;
     --jh-surface-card: #ffffff;
     --jh-surface-soft: #f6f6f8;
     --jh-surface-input: #ffffff;
@@ -166,9 +166,13 @@ html[data-jh-theme="indigo"] body.jh-modern.theme-dark {
 /* =============================================================================
  * 2. 设置页 / 弹窗（body 没有 jh-modern，令牌挂在 html 上）
  *    明暗钩子统一到 data-theme，同时保留历史 dark-mode / .dark-mode 两条。
+ *    不要再排除 html.jh-jf：注入面板根本不加载这张表（它自带的副本在
+ *    json-format/content-script.css 里），而 JSON 格式化页与简易 Postman 页
+ *    的 html 恰好带着 jh-jf 这个类。排除的结果是 html 留在经典取值、body
+ *    读到靛蓝取值，同一页两套配色（实测 html #edf2ec / body #ffffff）。
  * ========================================================================== */
 
-html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not([data-theme="dark"]):not(.dark-mode) {
+html[data-jh-theme="indigo"]:not([dark-mode="on"]):not([data-theme="dark"]):not(.dark-mode) {
     --jh-text-1: #0a0a0b;
     --jh-text-2: #4a4f58;
     --jh-text-3: #555a63;
@@ -176,7 +180,7 @@ html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not([data-theme="
     --jh-text-disabled: #8a8a93;
     --jh-text-on-accent: #ffffff;
     --jh-text-on-ink: #ffffff;
-    --jh-surface-page: #ffffff;
+    --jh-surface-page: #f1f1f5;
     --jh-surface-card: #ffffff;
     --jh-surface-soft: #f6f6f8;
     --jh-surface-input: #ffffff;
@@ -218,7 +222,7 @@ html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not([data-theme="
     --jh-line: var(--jh-border-divider);
     --jh-line-soft: var(--jh-border-divider);
     --jh-line-strong: var(--jh-border-control);
-    --jh-accent-dark: var(--jh-accent-hover);
+    --jh-accent-dark: var(--jh-accent-text);
     --jh-green: var(--jh-success);
     --jh-green-soft: var(--jh-success-bg);
     --jh-red: var(--jh-danger);
@@ -242,9 +246,9 @@ html[data-jh-theme="indigo"]:not(.jh-jf):not([dark-mode="on"]):not([data-theme="
     --jh-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 }
 
-html[data-jh-theme="indigo"]:not(.jh-jf)[dark-mode="on"],
-html[data-jh-theme="indigo"]:not(.jh-jf)[data-theme="dark"],
-html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode {
+html[data-jh-theme="indigo"][dark-mode="on"],
+html[data-jh-theme="indigo"][data-theme="dark"],
+html[data-jh-theme="indigo"].dark-mode {
     --jh-text-1: #f2f2f5;
     --jh-text-2: #c9cad2;
     --jh-text-3: #b6b7c1;
@@ -293,7 +297,7 @@ html[data-jh-theme="indigo"]:not(.jh-jf).dark-mode {
     --jh-line: var(--jh-border-divider);
     --jh-line-soft: var(--jh-border-divider);
     --jh-line-strong: var(--jh-border-control);
-    --jh-accent-dark: var(--jh-accent-hover);
+    --jh-accent-dark: var(--jh-accent-text);
     --jh-green: var(--jh-success);
     --jh-green-soft: var(--jh-success-bg);
     --jh-red: var(--jh-danger);
@@ -383,7 +387,7 @@ html[data-jh-theme="indigo"].jh-jf body.theme-dark {
     color-scheme: dark;
 }
 
-html[data-jh-theme="indigo"].jh-jf body.theme-default {
+html[data-jh-theme="indigo"].jh-jf:not([dark-mode="on"]):not([data-theme="dark"]):not(.dark-mode) body.theme-default {
     --jh-text-1: #0a0a0b;
     --jh-text-2: #4a4f58;
     --jh-text-3: #555a63;
@@ -391,7 +395,7 @@ html[data-jh-theme="indigo"].jh-jf body.theme-default {
     --jh-text-disabled: #8a8a93;
     --jh-text-on-accent: #ffffff;
     --jh-text-on-ink: #ffffff;
-    --jh-surface-page: #ffffff;
+    --jh-surface-page: #f1f1f5;
     --jh-surface-card: #ffffff;
     --jh-surface-raised: #ffffff;
     --jh-surface-soft: #f6f6f8;
@@ -659,11 +663,13 @@ html[data-jh-theme="indigo"] .diff-action-primary:focus {
 
 /* 生成结果区保留深色终端面，但换成中性墨色而不是墨绿 */
 html[data-jh-theme="indigo"] body.jh-tool--mock-data .result-content {
+    --jh-terminal-ink: #e6e6f0;
+    --jh-terminal-ink-soft: rgba(230, 230, 240, 0.78);
     background: #0f0f12 !important;
 }
 
 html[data-jh-theme="indigo"] body.jh-tool--mock-data .result-content pre {
-    color: #e6e6f0 !important;
+    color: var(--jh-terminal-ink) !important;
 }
 
 /* 7.4 JSON diff 的对比条与动作按钮 */
@@ -946,66 +952,13 @@ html[data-jh-theme="indigo"] body.jh-modern.theme-dark #chart-wrapper:empty {
 }
 
 /* =============================================================================
- * 8.9 工具面板工具栏：拆掉「灰底容器 + 白输入框」的双层嵌套
- *     index.css 的兜底规则同时给 .jh-toolbar 与 .jh-search-box 铺了
- *     surface-soft，又给内部 input 铺了 surface；父盒子只有横向内边距，
- *     子输入框又是同高 40px，于是白框四角直接压住灰底圆角，露出生硬的
- *     双层边。这里回落成一行单层细描边控件。
+ * 8.9 工具面板工具栏
+ *     这一节原先只为靛蓝抄了一遍「单层控件」规则（工具栏不铺底、搜索框自己一处
+ *     描边、input 退透明），并把焦点光环写成 rgba(91,91,245,.14) 这类字面量——
+ *     于是经典主题继续留着「灰底托白框 + 双层边框」，同一套界面在两个主题下说
+ *     两种话。取值本来就该来自令牌层，所以副本已删除，规则统一写在
+ *     options/index.css 的控件组里，两个主题共用。
  * ========================================================================== */
-
-html[data-jh-theme="indigo"] .jh-toolbar {
-    gap: 12px !important;
-    padding: 0 !important;
-    border-color: transparent !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-}
-
-html[data-jh-theme="indigo"] .jh-search-box {
-    height: 40px !important;
-    padding: 0 14px !important;
-    border: 1px solid var(--jh-border-control) !important;
-    border-radius: var(--jh-radius-sm) !important;
-    background: var(--jh-surface) !important;
-}
-
-/* 输入框退成透明，边框与圆角交给外层 .jh-search-box 一处负责 */
-html[data-jh-theme="indigo"] .jh-search-box input {
-    height: 100% !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-}
-
-html[data-jh-theme="indigo"] .jh-search-box:focus-within {
-    border-color: var(--jh-border-focus) !important;
-    box-shadow: 0 0 0 3px rgba(91, 91, 245, 0.14) !important;
-}
-
-html[data-jh-theme="indigo"][dark-mode="on"] .jh-search-box:focus-within {
-    box-shadow: 0 0 0 3px rgba(139, 139, 255, 0.18) !important;
-}
-
-/* 同一行的下拉、清除按钮、分段控件统一到同一档圆角与同一条描边。
-   它们是控件不是分隔线，所以按 -control 档取值：分隔线档压在卡片上只有 1.2:1，
-   下拉框看起来像没有边界。 */
-html[data-jh-theme="indigo"] .jh-toolbar .jh-select,
-html[data-jh-theme="indigo"] .jh-toolbar .jh-clear-filter,
-html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle {
-    border-color: var(--jh-border-control) !important;
-    border-radius: var(--jh-radius-sm) !important;
-}
-
-/* 分段控件的选中块跟着轨道走小圆角，不要做成胶囊 */
-html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle button {
-    border-radius: 7px !important;
-}
-
-html[data-jh-theme="indigo"] .jh-toolbar .jh-view-toggle button.active {
-    border-radius: 7px !important;
-    box-shadow: none !important;
-}
 
 
 

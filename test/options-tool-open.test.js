@@ -80,7 +80,7 @@ describe('点击工具标题打开工具', () => {
         expect(styles).toContain('cursor: pointer');
         expect(styles).toContain('text-overflow: ellipsis');
         expect(styles).toContain(':hover');
-        expect(styles).toContain('color: var(--jh-accent)');
+        expect(styles).toContain('color: var(--jh-accent-text)');
         expect(styles).toContain(':active');
         expect(styles).toContain('color: var(--jh-accent-dark)');
     });
@@ -113,5 +113,23 @@ describe('点击工具标题打开工具', () => {
 
     it('wires the title button into the page keyboard-focus ring', () => {
         expect(optionsCss).toContain('.tool-title-button:focus-visible,');
+    });
+
+    it('renders an explicit open action in the tool card actions', () => {
+        const actions = sourceBetween(optionsHtml, '<div class="tool-actions">', '</div>');
+
+        expect(actions).toContain('class="btn btn-xs btn-open"');
+        expect(actions).toContain('v-if="isToolOpenable(tool)"');
+        expect(actions).toContain('@click="openToolFromList(tool)"');
+        expect(actions).toContain('打开');
+    });
+
+    it('styles the open action as the primary action in every theme', () => {
+        const styles = sourceBetween(optionsCss, '.btn-open {', '.btn-info {');
+
+        expect(styles).toContain('background: var(--jh-accent)');
+        expect(styles).toContain('color: var(--jh-accent-on)');
+        expect(styles).toContain('border-color: var(--jh-accent-text)');
+        expect(optionsCss).toContain('.btn-success,\n.btn-open,');
     });
 });

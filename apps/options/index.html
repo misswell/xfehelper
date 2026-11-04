@@ -75,7 +75,7 @@
             <div class="jh-toolbar">
                 <div class="jh-search-box">
                     <span class="jh-search-icon" aria-hidden="true"></span>
-                    <input type="text" v-model="searchKey" placeholder="搜索工具名称、用途或命令" @input="handleSearch">
+                    <input type="text" v-model="searchKey" placeholder="搜索工具名称、用途、拼音或首字母" @input="handleSearch">
                 </div>
                 <select v-model="currentCategory" @change="handleCategoryChange(currentCategory)" class="jh-select" aria-label="选择工具分类">
                     <option value="">全部分类</option>
@@ -147,6 +147,13 @@
                         </div>
                     </div>
                     <div class="tool-actions">
+                        <button class="btn btn-xs btn-open"
+                                v-if="isToolOpenable(tool)"
+                                :title="isInPageTool(tool) ? '该工具直接在网页上运行' : '打开 ' + tool.name"
+                                :data-tool="tool.key"
+                                @click="openToolFromList(tool)">
+                            打开
+                        </button>
                         <button :class="['btn', tool.installed ? 'btn-danger' : 'btn-success', 'btn-xs']"
                                 @click="tool.installed ? uninstallTool(tool.key) : installTool(tool.key)"
                                 :disabled="tool.systemInstalled && tool.installed"

@@ -159,7 +159,7 @@ body.jh-modern .jh-str-dot {
 }
 
 body.jh-modern .jh-str-cur strong {
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-family: var(--jh-mono);
     font-weight: 800;
 }
@@ -188,7 +188,7 @@ body.jh-modern .jh-str-metric-key {
 }
 
 body.jh-modern .jh-str-metric-value {
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-family: var(--jh-mono);
     font-size: 26px;
     font-weight: 800;
@@ -280,7 +280,7 @@ body.jh-modern .jh-str-card-value {
 
 body.jh-modern .jh-str-card-label {
     margin-top: 6px;
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-size: 13px;
     font-weight: 800;
 }

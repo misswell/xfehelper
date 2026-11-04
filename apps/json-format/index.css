@@ -180,7 +180,7 @@ html.jh-jf input[type="reset"]:focus {
 .jh-window-note-control.has-note .jh-window-note-trigger {
     border-color: rgba(13, 150, 104, 0.24);
     background: rgba(238, 245, 255, 0.9);
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
 }
 
 .jh-window-note-icon {
@@ -278,7 +278,7 @@ html.jh-jf input[type="reset"]:focus {
 .jh-window-note-editor button:hover,
 .jh-window-note-editor button:focus {
     border-color: rgba(13, 150, 104, 0.24);
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
 }
 
 .jh-mode-note {
@@ -516,7 +516,7 @@ button.jh-link-action {
 
 .jh-link-action:hover,
 .jh-link-action:focus {
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
     border-color: rgba(13, 150, 104, 0.42);
     background: var(--jh-accent-soft);
 }
@@ -627,7 +627,7 @@ html.jh-jf .jh-btn-primary:focus {
 }
 
 html.jh-jf .jh-btn-secondary {
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
 }
 
 .jh-segmented {
@@ -758,7 +758,7 @@ html.jh-jf .jh-command-bar > .x-split {
 }
 
 .jh-jsonpath-trigger {
-    color: var(--jh-accent) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 html.jh-jf .jh-pane-actions > .jh-pane-tool-action,
@@ -1002,7 +1002,7 @@ html.jh-jf .jh-pane-actions .jh-option-bar .xjf-btn:focus {
 }
 
 .jh-json-tool .jh-lite-sort-trigger strong {
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
     font: inherit;
 }
 
@@ -1391,7 +1391,7 @@ html.jh-jf .mod-json .callback-name {
     width: 14px;
     height: 14px;
     display: inline-block;
-    border: 2px solid #c9d4e5;
+    border: 2px solid var(--jh-border-divider);
     border-top-color: var(--jh-accent-text);
     border-radius: 50%;
     animation: jh-json-spin 0.8s linear infinite;
@@ -1414,7 +1414,7 @@ html.jh-jf .mod-json .callback-name {
 .jh-empty-state {
     max-width: 360px;
     padding: 34px 28px;
-    border: 1px dashed #c9d4e5;
+    border: 1px dashed var(--jh-border-divider);
     border-radius: var(--jh-radius);
     background: linear-gradient(180deg, var(--jh-surface-input), var(--jh-surface-input));
 }
@@ -1428,7 +1428,7 @@ html.jh-jf .mod-json .callback-name {
     border: 1px solid rgba(13, 150, 104, 0.22);
     border-radius: 16px;
     background: var(--jh-accent-soft);
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
     font-family: var(--jh-mono);
     font-size: 14px;
     font-weight: 800;
@@ -2594,7 +2594,7 @@ html.jh-jf .jh-window-note-trigger:focus-visible,
 html.jh-jf .jh-window-note-control.has-note .jh-window-note-trigger {
     border-color: var(--jh-border-focus) !important;
     background: var(--jh-accent-soft) !important;
-    color: var(--jh-accent) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 html.jh-jf .jh-window-note-popover {
@@ -2789,7 +2789,7 @@ html.jh-jf .jh-lite-sort-options {
 }
 
 html.jh-jf .jh-lite-sort-trigger strong {
-    color: var(--jh-accent) !important;
+    color: var(--jh-accent-text) !important;
 }
 
 html.jh-jf .jh-workspace {
@@ -2981,7 +2981,7 @@ html.jh-jf .jh-empty-mark {
     border: 1px solid var(--jh-accent-text);
     border-radius: 7px;
     background: var(--jh-accent-soft);
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
     font-family: var(--jh-mono);
     font-size: 11px;
     font-weight: 800;
@@ -3150,7 +3150,7 @@ html.jh-jf .jh-tableview-meta code {
     border-color: var(--jh-line);
     border-radius: 6px;
     background: var(--jh-accent-soft);
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
 }
 
 html.jh-jf .jsonpath-example-item:hover {

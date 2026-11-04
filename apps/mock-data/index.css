@@ -206,7 +206,7 @@ body {
 }
 
 .panel {
-    background: white;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
     overflow: hidden;
@@ -324,7 +324,7 @@ body {
 .result-content {
     flex: 1;
     overflow: auto;
-    background: white;
+    background: var(--jh-surface-card);
 }
 
 .result-content pre {
@@ -388,7 +388,7 @@ body {
 .data-type-tabs {
     display: flex;
     gap: 2px;
-    background: #f1f3f4;
+    background: transparent;
     border-radius: 6px;
     padding: 3px;
 }
@@ -942,7 +942,7 @@ body.theme-dark .result-content pre {
 }
 
 body.theme-dark .data-type-tabs {
-    background: var(--jh-surface-soft);
+    background: transparent;
 }
 
 body.theme-dark .data-tab {

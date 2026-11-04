@@ -2,8 +2,9 @@ import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
 import Settings from './settings.js';
 import Usage from '../background/usage.js';
-import { moveToolInOrder, applySavedToolOrder, parseSavedToolOrder } from './tool-order.js';
+import { moveToolInOrder, applySavedToolOrder, parseSavedToolOrder } from '../static/js/jh-tool-order.js';
 import { isToolOpenable as toolIsOpenable, isInPageTool as toolRunsInPage, buildToolOpenRequest } from './tool-open.js';
+import { matchPinyin } from '../static/js/jh-pinyin.js';
 
 const JH_UI_MODE = 'JH_UI_MODE';
 const JH_OPTIONS_UI_MODE = 'JH_OPTIONS_UI_MODE';
@@ -192,9 +193,10 @@ new Vue({
             // 搜索过滤
             if (this.searchKey) {
                 const key = this.searchKey.toLowerCase();
-                result = result.filter(tool => 
-                    (tool.name || '').toLowerCase().includes(key) || 
-                    (tool.tips || '').toLowerCase().includes(key)
+                result = result.filter(tool =>
+                    (tool.name || '').toLowerCase().includes(key) ||
+                    (tool.tips || '').toLowerCase().includes(key) ||
+                    matchPinyin(key, tool.name || '')
                 );
             }
 

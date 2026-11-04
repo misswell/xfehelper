@@ -643,7 +643,11 @@ describe('颜色对比度门禁', () => {
             }
             const source = fs.readFileSync(path.resolve(cssFile), 'utf8');
             collectRules(source).forEach(rule => {
-                if (!/data-jh-theme="indigo"/.test(rule.selector)) {
+                // :not([data-jh-theme="indigo"]) 是「排除靛蓝」，不是「只在靛蓝生效」：
+                // 令牌层的经典深色块要靠它挡住 body 钩子渗进靛蓝，按字面匹配会把它误判成
+                // 靛蓝作用域里写死了经典绿。
+                const scoped = rule.selector.replace(/:not\([^)]*\)/g, '');
+                if (!/data-jh-theme="indigo"/.test(scoped)) {
                     return;
                 }
                 legacy.forEach(pattern => {
@@ -728,6 +732,33 @@ describe('颜色对比度门禁', () => {
             });
         }
         expect(offenders.join('\n'), '页面层重新定义语义令牌').toBe('');
+    });
+
+    it('挂在 body 上的令牌块必须限定主题', () => {
+        // 自定义属性是按元素往下继承的：主题层把靛蓝的取值挂在 html 上，令牌层的
+        // 经典深色却挂在 body.theme-dark / body.dark-mode 上。两个主题同时命中 body
+        // 时，body 整棵子树都会继承经典深色的值，于是靛蓝·深色里夹出整片经典配色
+        // （实测设置页面板底 #182019、控件描边 #66786a，而同页 html 上读的是靛蓝值）。
+        // 所以 body 档的令牌块必须自己说清楚「我是哪个主题」。
+        const LAYER = ['apps/static/css/jh-tokens.css', 'apps/static/css/jh-theme.css'];
+        const offenders = [];
+        for (const cssFile of LAYER) {
+            const source = fs.readFileSync(path.resolve(cssFile), 'utf8');
+            collectRules(source).forEach(rule => {
+                const declaresTokens = parseDeclarations(rule.body)
+                    .some(decl => decl.prop.startsWith('--jh-'));
+                if (!declaresTokens) {
+                    return;
+                }
+                // 逐个选择器片段检查：命中 body.<class> 却没写 data-jh-theme 限定
+                rule.selector.split(',').forEach(part => {
+                    if (/(^|[\s>+])body\./.test(part) && !/data-jh-theme/.test(part)) {
+                        offenders.push(`${cssFile}: ${part.trim().slice(0, 70)}`);
+                    }
+                });
+            });
+        }
+        expect(offenders.join('\n'), 'body 档令牌块未限定主题，会渗进另一套主题').toBe('');
     });
 
     it('焦点指示用焦点色，不借用强调色的实心填充', () => {

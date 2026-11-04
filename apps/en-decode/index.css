@@ -85,7 +85,7 @@ body.jh-modern .mod-endecode .encode-count {
 
 body.jh-modern .mod-endecode .encode-count {
     font-family: var(--jh-mono);
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
 }
 
 body.jh-modern .mod-endecode #srcText,

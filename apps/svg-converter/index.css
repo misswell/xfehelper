@@ -97,15 +97,15 @@ body {
     display: inline-block;
     padding: 6px 12px;
     margin: 5px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--jh-accent);
+    color: var(--jh-accent-on);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
 }
 
 .btn-upload:hover {
-    background-color: var(--hover-color);
+    background-color: var(--jh-accent-hover);
 }
 
 .load-url, .paste-content {
@@ -204,8 +204,8 @@ body {
     display: block;
     width: 100%;
     padding: 10px 15px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--jh-accent);
+    color: var(--jh-accent-on);
     font-weight: bold;
     border: none;
     border-radius: 4px;
@@ -215,7 +215,7 @@ body {
 }
 
 .btn-convert:hover {
-    background-color: var(--hover-color);
+    background-color: var(--jh-accent-hover);
 }
 
 /* 操作按钮容器 */
@@ -232,25 +232,25 @@ body {
 
 .action-buttons .btn-reset {
     flex: 2;
-    background-color: #e0e0e0;
+    background-color: var(--jh-surface-soft);
     color: var(--jh-text-1);
     font-weight: bold;
     padding: 10px 15px;
-    border: none;
+    border: 1px solid var(--jh-border-control);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
 }
 
 .action-buttons .btn-reset:hover {
-    background-color: #c0c0c0;
+    background-color: var(--jh-surface-raised);
 }
 
 /* 一般按钮样式 */
 .btn {
     padding: 8px 15px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--jh-accent);
+    color: var(--jh-accent-on);
     font-weight: 500;
     border: none;
     border-radius: 4px;
@@ -260,7 +260,7 @@ body {
 }
 
 .btn:hover {
-    background-color: var(--hover-color);
+    background-color: var(--jh-accent-hover);
 }
 
 .download-btn {
@@ -402,7 +402,8 @@ body {
 }
 
 .loading-container {
-    background: white;
+    background: var(--jh-surface-card);
+    border: 1px solid var(--jh-line);
     padding: 20px;
     border-radius: 4px;
     text-align: center;
@@ -452,7 +453,8 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: white;
+    background: var(--jh-surface-card);
+    border: 1px solid var(--jh-line);
     padding: 20px;
     border-radius: 4px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);

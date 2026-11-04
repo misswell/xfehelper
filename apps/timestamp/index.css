@@ -123,7 +123,7 @@ body.jh-modern #jh-timestamp-upgrade-tip {
 }
 
 body.jh-modern .jh-tip-link {
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-size: 14px;
     font-weight: 900;
     animation: none;

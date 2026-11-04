@@ -350,19 +350,20 @@ pre {
     font-size: 16px;
     transition: all 0.3s ease;
     outline: none;
-    background-color: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 6px rgba(52, 152, 219, 0.1);
+    background-color: var(--jh-surface-input);
+    color: var(--jh-text);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 }
 
 .search-box input:focus {
-    border-color: #0c7a54;
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    border-color: var(--jh-border-focus);
+    box-shadow: 0 0 0 3px var(--jh-ring);
     background-color: var(--jh-surface-input);
     transform: translateY(-1px);
 }
 
 .search-box input::placeholder {
-    color: #95a5a6;
+    color: var(--jh-text-3);
 }
 
 .search-box .search-icon {
@@ -631,7 +632,7 @@ body {
 
 /* Tab切换样式 */
 .tab-container {
-    background: white;
+    background: var(--jh-surface-card);
     border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     margin-bottom: 20px;
@@ -663,7 +664,7 @@ body {
 }
 
 .tab-btn.active {
-    background: var(--jh-surface-input) !important;
+    background: var(--jh-accent-soft) !important;
     color: var(--jh-accent-text) !important;
     border-bottom: 2px solid var(--jh-accent-text) !important;
 }
@@ -733,14 +734,14 @@ body {
     padding: 5px 10px;
     border: 1px solid var(--jh-border-control);
     border-radius: 4px;
-    background: white;
+    background: var(--jh-surface-card);
     cursor: pointer;
     font-size: 14px;
     transition: all 0.3s ease;
 }
 
 .flag-btn:hover {
-    background: var(--jh-surface-card);
+    background: var(--jh-surface-soft);
 }
 
 .flag-btn input[type="checkbox"] {
@@ -791,7 +792,7 @@ body {
 }
 
 .visual-result {
-    background: white;
+    background: var(--jh-surface-input);
     border: 1px solid var(--jh-border-divider);
     border-radius: 4px;
     padding: 15px;
@@ -839,7 +840,7 @@ body {
 }
 
 .category {
-    background: white;
+    background: var(--jh-surface-card);
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -891,7 +892,7 @@ body {
 }
 
 .modal-content {
-    background-color: white;
+    background-color: var(--jh-surface-card);
     margin: 5% auto;
     padding: 20px;
     border-radius: 8px;
@@ -1120,7 +1121,7 @@ html {
 }
 
 .wrapper {
-    background: white;
+    background: var(--jh-surface-card);
     border-radius: 8px;
 }
 

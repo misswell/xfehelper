@@ -17,7 +17,7 @@
     border:none;
 }
 .row .checkbox span {
-    color:#ccc;
+    color: var(--jh-text-2);
     padding:0 5px;
 }
 .row .checkbox .form-control {

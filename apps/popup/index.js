@@ -4,6 +4,8 @@
 
 import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
+import { matchPinyin } from '../static/js/jh-pinyin.js';
+import { moveToolInOrder } from '../static/js/jh-tool-order.js';
 
 const POPUP_RECENT_TOOLS = 'popup_recent_tools';
 const USER_USAGE_DATA_KEY = 'JH_USER_USAGE_DATA';
@@ -123,7 +125,12 @@ new Vue({
         activeToolKey: '',
         searchKey: '',
         isLoading: true,
-        uiMode: 'lite'
+        uiMode: 'lite',
+        draggedToolKey: '',
+        dropTargetKey: '',
+        reorderHint: '',
+        reorderHintOk: true,
+        reorderHintTimer: 0
     },
 
     computed: {
@@ -137,6 +144,16 @@ new Vue({
             return this.installedTools.length;
         },
 
+        canReorderRows() {
+            // 只有 Lite 的空搜索态是一列完整的已安装工具序列，拖动才和存储顺序一一对应。
+            // Omni 把同一批工具切成最近使用/收藏/全部三组，搜索又是子集：
+            // 在那种视图里拖动一处会挪动别处的位置，看着像在排序、其实排序错了东西，
+            // 所以宁可不开放（和 options 的 canReorderTools 同一个立场）。
+            return this.uiMode === 'lite'
+                && !this.normalizedSearchKey
+                && this.installedTools.length > 1;
+        },
+
         normalizedSearchKey() {
             return this.normalizeText(this.searchKey);
         },
@@ -146,7 +163,10 @@ new Vue({
             if (!keyword) return this.installedTools;
 
             return this.installedTools.filter(tool => {
-                return tool.searchText.indexOf(keyword) !== -1;
+                // 原始子串覆盖中文、英文名与别名；拼音通道只补「记不住英文名、
+                // 只记得工具叫什么」那种输入（油猴脚本 → youhou / yhjb）。
+                return tool.searchText.indexOf(keyword) !== -1
+                    || matchPinyin(keyword, tool.name);
             });
         },
 
@@ -257,6 +277,7 @@ new Vue({
         if (this.panelKeydownHandler) {
             document.removeEventListener('keydown', this.panelKeydownHandler, true);
         }
+        clearTimeout(this.reorderHintTimer);
     },
 
     methods: {
@@ -620,6 +641,10 @@ new Vue({
             if (event.key === 'ArrowDown') {
                 event.__fhPopupHandled = true;
                 event.preventDefault();
+                if (event.shiftKey && this.canReorderRows) {
+                    this.moveActiveTool(1);
+                    return;
+                }
                 this.selectRelativeTool(1);
                 return;
             }
@@ -627,6 +652,10 @@ new Vue({
             if (event.key === 'ArrowUp') {
                 event.__fhPopupHandled = true;
                 event.preventDefault();
+                if (event.shiftKey && this.canReorderRows) {
+                    this.moveActiveTool(-1);
+                    return;
+                }
                 this.selectRelativeTool(-1);
                 return;
             }
@@ -655,6 +684,111 @@ new Vue({
                     activeRow.scrollIntoView({ block: 'nearest' });
                 }
             });
+        },
+
+        currentInstalledOrder() {
+            return this.installedTools.map(tool => tool.key);
+        },
+
+        handleRowDragStart(event, toolKey) {
+            if (!this.canReorderRows) {
+                event.preventDefault();
+                return;
+            }
+
+            this.draggedToolKey = toolKey;
+            this.dropTargetKey = '';
+            if (event.dataTransfer) {
+                event.dataTransfer.effectAllowed = 'move';
+                // 不给 data 就没人愿意把这块内容丢进来：Firefox 尤其认这一条
+                event.dataTransfer.setData('text/plain', toolKey);
+            }
+        },
+
+        handleRowDragOver(event, toolKey) {
+            if (!this.canReorderRows || !this.draggedToolKey || toolKey === this.draggedToolKey) {
+                return;
+            }
+            // 不 preventDefault 就不会有 drop
+            event.preventDefault();
+            if (event.dataTransfer) {
+                event.dataTransfer.dropEffect = 'move';
+            }
+            this.dropTargetKey = toolKey;
+        },
+
+        handleRowDrop(event, toolKey) {
+            event.preventDefault();
+
+            const draggedKey = this.draggedToolKey;
+            this.clearRowDragState();
+
+            if (!this.canReorderRows || !draggedKey || draggedKey === toolKey) {
+                return;
+            }
+
+            const current = this.currentInstalledOrder();
+            const next = moveToolInOrder(current, draggedKey, toolKey);
+            if (next === current) return;
+
+            this.persistToolOrder(next);
+        },
+
+        handleRowDragEnd() {
+            this.clearRowDragState();
+        },
+
+        clearRowDragState() {
+            this.draggedToolKey = '';
+            this.dropTargetKey = '';
+        },
+
+        // 键盘等价路径：Shift+↑↓ 把当前行上下挪一格，和鼠标拖动写同一份顺序
+        moveActiveTool(step) {
+            const keys = this.currentInstalledOrder();
+            const index = keys.indexOf(this.activeToolKey);
+            const targetIndex = index + step;
+
+            if (index === -1 || targetIndex < 0 || targetIndex >= keys.length) {
+                return;
+            }
+
+            this.persistToolOrder(moveToolInOrder(keys, keys[index], keys[targetIndex]));
+        },
+
+        async persistToolOrder(order) {
+            // 先落本地状态，行立刻按新顺序排好，不等存储回调
+            const nextTools = {};
+            order.forEach(toolKey => {
+                if (this.toolsById[toolKey]) {
+                    nextTools[toolKey] = this.toolsById[toolKey];
+                }
+            });
+            Object.keys(this.toolsById).forEach(toolKey => {
+                if (!nextTools[toolKey]) {
+                    nextTools[toolKey] = this.toolsById[toolKey];
+                }
+            });
+            this.toolsById = nextTools;
+
+            try {
+                // 键名和 options 的工具库共用，这里只写已安装工具：
+                // options 那边会把保存顺序套回它自己的默认序，多余的 key 补在末尾，不会丢工具。
+                await chrome.storage.local.set({ tool_custom_order: JSON.stringify(order) });
+                this.showReorderHint('顺序已保存', true);
+            } catch (error) {
+                console.error('保存工具顺序失败:', error);
+                this.showReorderHint('保存排序失败', false);
+            }
+        },
+
+        showReorderHint(message, ok) {
+            clearTimeout(this.reorderHintTimer);
+            this.reorderHint = message;
+            this.reorderHintOk = ok;
+            this.reorderHintTimer = setTimeout(() => {
+                this.reorderHint = '';
+            }, 1800);
         },
 
         async rememberTool(toolName) {

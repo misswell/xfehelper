@@ -10,7 +10,7 @@
 
 /* 标签页容器样式 */
 .tab-container {
-    background: white;
+    background: var(--jh-surface-card);
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     border-radius: 0 0 8px 8px;
 }
@@ -37,7 +37,7 @@
 .nav-tabs > li.active > a,
 .nav-tabs > li.active > a:hover,
 .nav-tabs > li.active > a:focus {
-    background: white;
+    background: var(--jh-accent-soft);
     color: var(--jh-text-2);
     border: none;
     border-bottom: 3px solid var(--jh-border-focus);
@@ -90,7 +90,7 @@
 }
 
 .current-time-display label {
-    color: white;
+    color: var(--jh-accent-on);
     font-weight: 600;
     margin-bottom: 8px;
     display: block;
@@ -100,8 +100,8 @@
 }
 
 .time-display {
-    background: rgba(255,255,255,0.9);
-    border: 2px solid rgba(255,255,255,0.5);
+    background: var(--jh-surface-input);
+    border: 2px solid var(--jh-border-control);
     color: var(--jh-text-1);
     font-weight: 700;
     cursor: pointer;
@@ -112,17 +112,17 @@
 }
 
 .time-display:hover {
-    background: white;
-    border-color: rgba(255,255,255,0.8);
+    background: var(--jh-surface-raised);
+    border-color: var(--jh-border-control);
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
 .time-display:focus {
-    background: white;
-    border-color: rgba(255,255,255,0.8);
+    background: var(--jh-surface-raised);
+    border-color: var(--jh-border-focus);
     color: var(--jh-text-1);
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    box-shadow: 0 0 0 3px var(--jh-ring);
     outline: none;
 }
 
@@ -307,7 +307,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     border: 2px solid;
-    background: white;
+    background: var(--jh-surface-card);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
@@ -462,8 +462,8 @@
 .time-item .time-display {
     font-family: 'Monaco', 'Consolas', monospace;
     font-size: 13px;
-    background: var(--jh-surface-card);
-    border: 2px solid #e2e8f0;
+    background: var(--jh-surface-input);
+    border: 2px solid var(--jh-border-divider);
     color: var(--jh-text-1);
     font-weight: 600;
     cursor: pointer;
@@ -540,8 +540,8 @@
 .result-item .result-value {
     font-family: 'Monaco', 'Consolas', monospace;
     font-size: 13px;
-    background: white;
-    border: 2px solid #e2e8f0;
+    background: var(--jh-surface-input);
+    border: 2px solid var(--jh-border-divider);
     color: var(--jh-text-1);
     font-weight: 600;
     cursor: pointer;
@@ -1060,7 +1060,7 @@
 
 /* 时间计算器样式 */
 .calc-section {
-    background: white;
+    background: var(--jh-surface-card);
     border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     padding: 20px;
@@ -1085,7 +1085,7 @@
 .human-readable {
     margin-top: 15px;
     padding: 10px;
-    background: white;
+    background: var(--jh-surface-card);
     border-left: 4px solid #28a745;
     color: var(--jh-text-2);
 }
@@ -1116,7 +1116,7 @@
 }
 
 .results-table-container {
-    background: white;
+    background: var(--jh-surface-card);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -1159,7 +1159,7 @@
 }
 
 .clock-item {
-    background: white;
+    background: var(--jh-surface-card);
     border: 1px solid var(--jh-border-divider);
     border-radius: 8px;
     padding: 15px;
@@ -1234,7 +1234,7 @@
 
 /* 底部面板样式 */
 .bottom-panel {
-    background: white;
+    background: var(--jh-surface-card);
     border-top: 1px solid var(--jh-border-divider);
     padding: 20px 30px;
     margin-top: 30px;

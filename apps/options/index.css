@@ -52,7 +52,7 @@ button {
     --jh-radius: 8px;
     --jh-motion: 180ms cubic-bezier(0.16, 1, 0.3, 1);
     --jh-surface: var(--jh-surface-card);
-    --jh-accent-dark: var(--jh-accent-hover);
+    --jh-accent-dark: var(--jh-accent-text);
     --jh-green: var(--jh-success);
     --jh-green-soft: var(--jh-success-bg);
     --jh-red: var(--jh-danger);
@@ -61,21 +61,15 @@ button {
     --jh-amber-soft: var(--jh-warning-bg);
 }
 
+/* 页面底与侧栏的「颜色」只在文件末尾的令牌段写一次（见下方 .jh-console /
+   .jh-sidebar）。这里原先抄过一套蓝灰字面量（rgba(47,111,237) 的页头光晕、
+   rgba(255,255,255,.74) 与深蓝 rgba(23,32,51,.76) 的侧栏），它们不跟主题与
+   明暗走，是「同一界面两套配色」的旧根源；副本删掉，只留布局。 */
 .jh-console {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 248px minmax(0, 1fr);
     color: var(--jh-text);
-    background:
-        radial-gradient(circle at 12% -4%, rgba(47, 111, 237, 0.09), transparent 26rem),
-        linear-gradient(180deg, var(--jh-surface-card) 0%, var(--jh-bg) 36%);
-}
-
-html[dark-mode="on"] .jh-console,
-html.dark-mode .jh-console {
-    background:
-        radial-gradient(circle at 12% -4%, rgba(117, 167, 255, 0.12), transparent 26rem),
-        linear-gradient(180deg, var(--jh-surface-card) 0%, var(--jh-bg) 36%);
 }
 
 .jh-sidebar {
@@ -86,7 +80,6 @@ html.dark-mode .jh-console {
     flex-direction: column;
     gap: 12px;
     padding: 18px 14px;
-    background: rgba(255, 255, 255, 0.74);
     border-right: 1px solid var(--jh-line-soft);
     backdrop-filter: blur(16px);
     overflow-y: auto;
@@ -95,11 +88,6 @@ html.dark-mode .jh-console {
 .jh-sidebar-head {
     display: grid;
     gap: 12px;
-}
-
-html[dark-mode="on"] .jh-sidebar,
-html.dark-mode .jh-sidebar {
-    background: rgba(23, 32, 51, 0.76);
 }
 
 .jh-main {
@@ -678,7 +666,6 @@ html.dark-mode .jh-side-actions .jh-side-action {
 .jh-view-toggle button.active {
     color: var(--jh-accent-dark);
     background: var(--jh-surface);
-    box-shadow: 0 4px 12px rgba(32, 48, 79, 0.08);
 }
 
 .jh-clear-filter {
@@ -782,7 +769,7 @@ html.dark-mode .jh-side-actions .jh-side-action {
 }
 
 .tool-info h3 .tool-title-button:hover {
-    color: var(--jh-accent);
+    color: var(--jh-accent-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -859,6 +846,19 @@ html.dark-mode .jh-side-actions .jh-side-action {
 .btn-success {
     color: var(--jh-accent-on);
 background: var(--jh-accent);
+}
+
+/* 卡片上的主操作：和标题点击走同一套打开链路，但给一个显式可点的入口。 */
+.btn-open {
+    color: var(--jh-accent-on);
+    background: var(--jh-accent);
+    border-color: var(--jh-accent-text);
+    font-weight: 800;
+}
+
+.btn-open:hover {
+    background: var(--jh-accent-hover);
+    border-color: var(--jh-accent-text);
 }
 
 .btn-danger {
@@ -1733,17 +1733,14 @@ html body {
     color: var(--jh-text) !important;
 }
 
+/* 页头光晕走 wash 令牌 --bg-grad-1：它在四个主题状态里各有取值（经典是薄荷、
+   靛蓝是靛紫，深浅两档的透明度也不同），所以这一条规则就够了，不必再为深色
+   抄一条 rgba 副本。 */
 .jh-console {
     min-height: 100dvh !important;
     color: var(--jh-text) !important;
     background:
-        radial-gradient(circle at 12% -4%, rgba(78, 211, 156, 0.18), transparent 28rem),
-        var(--jh-bg) !important;
-}
-
-html[dark-mode="on"] .jh-console {
-    background:
-        radial-gradient(circle at 12% -4%, rgba(56, 201, 143, 0.1), transparent 28rem),
+        radial-gradient(circle at 12% -4%, var(--bg-grad-1), transparent 28rem),
         var(--jh-bg) !important;
 }
 
@@ -1775,16 +1772,20 @@ html[dark-mode="on"] .jh-console {
     box-shadow: none !important;
 }
 
+/* 分段控件：轨道用控件档圆角，滑块用「轨道圆角 − 轨道内边距」，两层弧线才对得上。
+   轨道留 soft 底色是有意为之——它内部的选中块要浮在轨道上，轨道若和卡片同色，
+   选中块就没有承托；但它脚下的工具栏已经不再铺底色，所以这一层 soft 是唯一的
+   一层，不再和灰底叠成双层。 */
 .jh-mode-switch,
 .jh-view-toggle {
-    border-color: var(--jh-border-control) !important;
-    border-radius: 999px !important;
+    border: 1px solid var(--jh-border-control) !important;
+    border-radius: var(--jh-radius-sm) !important;
     background: var(--jh-surface-soft) !important;
 }
 
 .jh-mode-switch button,
 .jh-view-toggle button {
-    border-radius: 999px !important;
+    border-radius: calc(var(--jh-radius-sm) - 3px) !important;
     color: var(--jh-muted) !important;
 }
 
@@ -1832,9 +1833,10 @@ html[dark-mode="on"] .jh-console {
     color: var(--jh-muted) !important;
 }
 
+/* 侧栏与页脚是「行」，透明底 + hover 才浮出底色；工具栏里的 .jh-clear-filter
+   是控件，跟着下面那一组控件走，不在这组里。 */
 .jh-side-section button,
 .jh-side-action,
-.jh-clear-filter,
 .jh-page-footer-links a {
     border-color: transparent !important;
     background: transparent !important;
@@ -1844,7 +1846,6 @@ html[dark-mode="on"] .jh-console {
 .jh-side-section button:hover,
 .jh-side-section button.active,
 .jh-side-action:hover,
-.jh-clear-filter:hover,
 .jh-page-footer-links a:hover {
     border-color: var(--jh-line) !important;
     background: var(--jh-surface-soft) !important;
@@ -1863,39 +1864,70 @@ html[dark-mode="on"] .jh-console {
     gap: 20px !important;
 }
 
-/* 只给真正的控件铺底色。.jh-section-head / .setting-number-control /
- * .setting-action-row 在各自的基础样式里都是纯布局行（无底色、无边框），
- * 被并进这一组后会凭空多出一层圆角底色：标题行没有内边距，13px 圆角
- * 直接把文字切掉；数字控件的底色又和内部白底输入框叠成双层。 */
-.jh-toolbar,
+/* 单层控件语言：工具栏只是布局行，不铺底色也不描边，控件直接落在卡片上。
+ * 这一组兜底原先同时给 .jh-toolbar 铺 surface-soft、又给行内的搜索框与下拉铺
+ * 同族底色——灰底托白框，40px 的控件正好压住外层 13px 的圆角，两条边框叠成
+ * 双层边；分段控件的轨道也取 soft，和它脚下的灰底是同一个值，看起来像直接在
+ * 灰底上消失了。容器与子控件同色就等于没有分层。
+ * .jh-section-head / .setting-action-row 这些纯布局行不在本组里：它们没有内边距，
+ * 铺上圆角底色只会把文字切掉。 */
+.jh-toolbar {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+/* 同一行的控件共用一档圆角、一条描边、一个底色。描边走 control 档（≥3:1），
+   不是 divider 档——divider 压在卡片上只有 1.2:1，控件看起来像没有边界。 */
 .jh-search-box,
 .jh-select,
+.jh-clear-filter {
+    border: 1px solid var(--jh-border-control) !important;
+    border-radius: var(--jh-radius-sm) !important;
+    background: var(--jh-surface) !important;
+    color: var(--jh-text) !important;
+}
+
+/* 边框与圆角由外层盒子一处负责，里面的 input 退成透明 */
+.jh-search-box input {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--jh-text) !important;
+}
+
+/* 次要控件的悬停：底色走 accent-soft，文字必须走 accent-text，
+   不能是 accent-hover——亮绿字压在浅绿 tint 上只有 1.9:1。 */
+.jh-clear-filter:hover {
+    border-color: var(--jh-border-focus) !important;
+    background: var(--jh-accent-soft) !important;
+    color: var(--jh-accent-text) !important;
+}
+
 .setting-permission-summary {
-    border-color: var(--jh-line) !important;
-    border-radius: 13px !important;
+    border: 1px solid var(--jh-line) !important;
+    border-radius: var(--jh-radius-sm) !important;
     background: var(--jh-surface-soft) !important;
     color: var(--jh-text) !important;
 }
 
-.jh-toolbar {
-    padding: 12px 14px !important;
-}
-
+/* 焦点：描边走 focus 档，光环用 ring 令牌，不再拿 accent-soft 兼职 */
 .jh-search-box:focus-within,
 .jh-select:focus,
 .setting-number-control input:focus {
     border-color: var(--jh-border-focus) !important;
-    box-shadow: 0 0 0 3px var(--jh-accent-soft) !important;
+    box-shadow: 0 0 0 3px var(--jh-ring) !important;
 }
 
-.jh-search-box input,
-.jh-select,
+/* 设置面板里真正自己就是控件的输入框：它们不是包着 input 的壳，
+   所以自己承担描边与底色，取值与上面同一档。 */
 .setting-number-control input,
 .settings-content input[type="text"],
 .settings-content input[type="number"],
 .settings-content select {
-    border-color: var(--jh-line-strong) !important;
-    border-radius: 11px !important;
+    border-color: var(--jh-border-control) !important;
+    border-radius: var(--jh-radius-sm) !important;
     background: var(--jh-surface) !important;
     color: var(--jh-text) !important;
 }
@@ -1908,7 +1940,7 @@ html[dark-mode="on"] .jh-console {
 .setting-info-row,
 .setting-action-row {
     border-color: var(--jh-line) !important;
-    border-radius: 13px !important;
+    border-radius: var(--jh-radius) !important;
     background: var(--jh-surface) !important;
     color: var(--jh-text) !important;
 }
@@ -1919,7 +1951,7 @@ html[dark-mode="on"] .jh-console {
 .setting-toggle-row:hover {
     border-color: var(--jh-accent-text) !important;
     background: var(--jh-surface-soft) !important;
-    box-shadow: 0 10px 24px rgba(39, 58, 39, 0.08) !important;
+    box-shadow: var(--jh-shadow-soft) !important;
 }
 
 .tool-icon,
@@ -1934,16 +1966,18 @@ html[dark-mode="on"] .jh-console {
     color: var(--jh-text) !important;
 }
 
+/* 按钮与同一行的输入框、下拉共用控件档圆角，页面上只留「块」与「控件」两档 */
 .btn,
 .a-btn,
 .settings-content button {
     min-height: 40px;
-    border-radius: 11px !important;
+    border-radius: var(--jh-radius-sm) !important;
     font-weight: 800;
     transition: transform var(--jh-motion), background-color var(--jh-motion), border-color var(--jh-motion);
 }
 
 .btn-success,
+.btn-open,
 .btn-info,
 .jh-page-footer .btn-success,
 .settings-footer .btn-success {

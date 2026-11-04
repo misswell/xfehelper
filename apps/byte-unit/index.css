@@ -165,7 +165,7 @@ body.jh-modern .jh-byte-preset {
 body.jh-modern .jh-byte-preset:hover {
     border-color: rgba(13, 150, 104, 0.24);
     background: var(--jh-primary-soft);
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     transform: translateY(-1px);
 }
 
@@ -178,7 +178,7 @@ body.jh-modern .jh-byte-result-main {
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.92);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-family: var(--jh-mono);
     font-size: 22px;
     font-weight: 800;
@@ -259,7 +259,7 @@ body.jh-modern .jh-byte-table tbody > tr > td {
 
 body.jh-modern .jh-byte-table tbody > tr > td:last-child {
     cursor: pointer;
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
     font-family: var(--jh-mono);
     font-weight: 700;
 }

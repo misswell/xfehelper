@@ -102,7 +102,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #d9e9e1;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 999px;
     background: var(--jh-surface-input);
     color: var(--jh-text-2);
@@ -114,7 +114,7 @@
 
 .json-diff-summary-close:hover,
 .json-diff-summary-close:focus {
-    border-color: #8fccb2;
+    border-color: var(--jh-border-control);
     background: var(--jh-success-bg);
     color: var(--jh-accent-text);
     outline: 0;
@@ -230,7 +230,7 @@ body.jh-modern.theme-dark .json-diff-value {
 .compare-mode-switch {
     display: inline-flex;
     align-items: center;
-    border: 1px solid #d9e9e1;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 999px;
     background: var(--jh-bg);
     padding: 2px;
@@ -264,10 +264,10 @@ body.jh-modern.theme-dark .json-diff-value {
 .diff-action-button {
     height: 30px;
     padding: 0 12px;
-    border: 1px solid #d9e9e1;
+    border: 1px solid var(--jh-border-divider);
     border-radius: 6px;
     background: var(--jh-surface-input);
-    color: #334155;
+    color: var(--jh-text-1);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -275,7 +275,7 @@ body.jh-modern.theme-dark .json-diff-value {
 
 .diff-action-button:hover,
 .diff-action-button:focus {
-    border-color: #8fccb2;
+    border-color: var(--jh-border-control);
     background: var(--jh-bg);
     outline: 0;
 }

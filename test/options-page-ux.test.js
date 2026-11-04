@@ -193,16 +193,40 @@ describe('options page UX policy', () => {
 
     it('never gives layout rows a control fill, which clipped text at the rounded corners', () => {
         const optionsCss = readSource('apps/options/index.css');
-        // 找到铺「控件底色」的那组选择器：同时含 .jh-toolbar 与 .jh-search-box
-        const group = sourceBetween(optionsCss, '.jh-toolbar,\n.jh-search-box', '}');
 
-        expect(group).toContain('.jh-select');
-        expect(group).toContain('background: var(--jh-surface-soft) !important;');
+        // 工具栏是布局行：不铺底、不描边。它一旦带上 surface-soft，行内的搜索框与
+        // 分段控件要么和它同色（等于没有边界），要么白框压在灰底上叠成双层边。
+        const toolbar = sourceBetween(optionsCss, '.jh-toolbar {\n    padding: 0 !important;', '}');
+        expect(toolbar).toContain('background: transparent !important;');
+        expect(toolbar).toContain('border: 0 !important;');
 
-        // 这三个是纯布局行：基础样式里本就没有底色和边框。套上圆角底色后，
-        // 标题行的文字会被 13px 圆角切掉，数字控件会和内部白底输入框叠成双层。
+        // 同一行控件只有一处底色与描边：surface + control 档描边 + 控件档圆角。
+        // 分隔线档压在卡片上只有 1.2:1，控件看起来像没有边界。
+        const controls = sourceBetween(optionsCss, '.jh-search-box,\n.jh-select,\n.jh-clear-filter {', '}');
+        expect(controls).toContain('border: 1px solid var(--jh-border-control) !important;');
+        expect(controls).toContain('border-radius: var(--jh-radius-sm) !important;');
+        expect(controls).toContain('background: var(--jh-surface) !important;');
+
+        // 包着 input 的壳只描边一次，input 自己退成透明
+        const inner = sourceBetween(optionsCss, '.jh-search-box input {', '}');
+        expect(inner).toContain('border: 0 !important;');
+        expect(inner).toContain('background: transparent !important;');
+
+        // 焦点环走 ring 令牌，不再拿 accent-soft 兼职
+        const focus = sourceBetween(optionsCss, '.jh-search-box:focus-within,\n.jh-select:focus,', '}');
+        expect(focus).toContain('box-shadow: 0 0 0 3px var(--jh-ring) !important;');
+
+        // 这些纯布局行不许再被并进控件组：标题行没有内边距，铺上圆角底色会切掉文字
         ['.jh-section-head', '.setting-number-control', '.setting-action-row'].forEach(selector => {
-            expect(group, selector).not.toContain(selector);
+            expect(controls, selector).not.toContain(selector);
         });
+
+        // 旧的「容器 + 控件同族底色」写法整体退场
+        expect(optionsCss).not.toContain('.jh-toolbar,\n.jh-search-box');
+
+        // 取值全部来自令牌层，靛蓝不再单独抄一份工具栏副本（副本自带硬编码光环）
+        const themeCss = readSource('apps/static/css/jh-theme.css');
+        expect(themeCss).not.toContain('indigo"] .jh-search-box');
+        expect(themeCss).not.toContain('indigo"] .jh-toolbar');
     });
 });

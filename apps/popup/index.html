@@ -28,14 +28,14 @@
                 </div>
             </header>
 
-            <div v-if="uiMode !== 'lite'" class="jh-search">
+            <div class="jh-search">
                 <span class="jh-search-icon" aria-hidden="true"></span>
                 <input
                     ref="searchInput"
                     v-model.trim="searchKey"
                     type="search"
                     class="jh-search-input"
-                    placeholder="搜索工具、命令或用途"
+                    placeholder="搜索工具、拼音或首字母"
                     autocomplete="off"
                     spellcheck="false"
                     aria-label="搜索 XFeHelper 工具"
@@ -74,9 +74,18 @@
                             :key="group.key + '-' + tool.key"
                             type="button"
                             class="jh-tool-row"
-                            :class="{ 'is-active': tool.key === activeToolKey }"
+                            :class="{
+                                'is-active': tool.key === activeToolKey,
+                                'is-dragging': draggedToolKey === tool.key,
+                                'is-drop-target': dropTargetKey === tool.key
+                            }"
+                            :draggable="canReorderRows ? 'true' : 'false'"
                             role="option"
                             :aria-selected="tool.key === activeToolKey ? 'true' : 'false'"
+                            @dragstart="handleRowDragStart($event, tool.key)"
+                            @dragover="handleRowDragOver($event, tool.key)"
+                            @drop="handleRowDrop($event, tool.key)"
+                            @dragend="handleRowDragEnd"
                             @click="runHelper(tool.key)"
                             @mouseenter="handleToolHover(tool.key)"
                         >
@@ -95,7 +104,10 @@
             </main>
 
             <footer class="jh-footer">
-                <span>{{ uiMode === 'lite' ? 'Enter 打开' : '↑↓ 选择 · Enter 打开' }}</span>
+                <span class="jh-footer-status"
+                      :class="{ 'is-ok': reorderHint && reorderHintOk, 'is-error': reorderHint && !reorderHintOk }"
+                      role="status"
+                      aria-live="polite">{{ reorderHint || (uiMode === 'lite' ? 'Enter 打开' : '↑↓ 选择 · Enter 打开') }}</span>
                 <nav aria-label="XFeHelper快捷操作">
                     <button type="button" @click="openOptionsPage">{{ uiMode === 'lite' ? '更多' : '工具库' }}</button>
                     <button type="button" @click="openOptionsPage">设置</button>

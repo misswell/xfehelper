@@ -93,6 +93,9 @@
     --jh-subtle: var(--jh-surface-soft);
     --jh-accent-strong: var(--jh-accent-hover);
     --jh-accent-ink: var(--jh-accent-on);
+    /* 历史名专指「当文字用的强调色」，必须转发到 ink 级；转发到 hover 会在
+       经典浅色下得到 #3ecf95 这种填充级亮绿，白底上只有 1.9:1。 */
+    --jh-accent-dark: var(--jh-accent-text);
     --jh-text: var(--jh-text-1);
     --jh-muted: var(--jh-text-2);
     --jh-faint: var(--jh-text-3);
@@ -122,14 +125,20 @@
 
 /* 2. 经典主题 · 深色
    每个入口的明暗钩子不一样（工具页写 body.theme-dark + html[dark-mode]，设置页
-   与 popup 还额外挂 body.dark-mode / html.dark-mode），所以这里把它们全部收下。
+   与 popup 还额外挂 body.dark-mode / html.dark-mode），所以 html 档的钩子全部收下。
+   body 档的钩子必须再限定「不是靛蓝主题」：自定义属性是按元素往下继承的，靛蓝的
+   取值挂在 html 上，只要 body 被这一套经典深色命中，它下面每一个节点就都继承经典
+   墨绿，于是靛蓝·深色里整片夹出经典配色（实测设置页面板底 #182019、控件描边
+   #66786a，而同一页 html 上的令牌明明读的是靛蓝 #121215 / #6f7a88）。
+   实测所有入口切深色时都会同时写 html 的 data-theme / dark-mode，body 档只是兜底，
+   收窄它不会漏掉任何一个入口。
    注入到网页的面板不走这条路，它自带一份取值相同的副本，见
    json-format/content-script.css。 */
 :root[dark-mode="on"],
 :root[data-theme="dark"],
 :root.dark-mode,
-body.theme-dark,
-body.dark-mode {
+html:not([data-jh-theme="indigo"]) body.theme-dark,
+html:not([data-jh-theme="indigo"]) body.dark-mode {
     --jh-text-1: #eff4e9;
     --jh-text-2: #c3cec2;
     --jh-text-3: #b3bfb2;
@@ -183,6 +192,9 @@ body.dark-mode {
     --jh-subtle: var(--jh-surface-soft);
     --jh-accent-strong: var(--jh-accent-hover);
     --jh-accent-ink: var(--jh-accent-on);
+    /* 历史名专指「当文字用的强调色」，必须转发到 ink 级；转发到 hover 会在
+       经典浅色下得到 #3ecf95 这种填充级亮绿，白底上只有 1.9:1。 */
+    --jh-accent-dark: var(--jh-accent-text);
     --jh-text: var(--jh-text-1);
     --jh-muted: var(--jh-text-2);
     --jh-faint: var(--jh-text-3);

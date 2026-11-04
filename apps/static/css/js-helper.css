@@ -38,17 +38,12 @@ body.jh-modern.theme-dark .result-section,
 body.jh-modern.theme-dark .input-section,
 body.jh-modern.theme-dark .option-group,
 body.jh-modern.theme-dark .template-selection,
-body.jh-modern.theme-dark .editor-panel,
 body.jh-modern.theme-dark .advanced-options,
 body.jh-modern.theme-dark .x-panel,
 body.jh-modern.theme-dark .x-section,
 body.jh-modern.theme-dark .mod-timestamp,
-body.jh-modern.theme-dark .mod-radios,
-body.jh-modern.theme-dark .row.x-tips,
 body.jh-modern.theme-dark .encode-card,
 body.jh-modern.theme-dark .encode-actions,
-body.jh-modern.theme-dark .tab-content,
-body.jh-modern.theme-dark .category-section,
 body.jh-modern.theme-dark .visual-result,
 body.jh-modern.theme-dark .color-module,
 body.jh-modern.theme-dark .global-alpha-slider,
@@ -62,17 +57,11 @@ body.jh-modern.theme-dark .parse-results-module,
 body.jh-modern.theme-dark .input-zone,
 body.jh-modern.theme-dark .output-zone,
 body.jh-modern.theme-dark .result-content,
-body.jh-modern.theme-dark .info-card,
-body.jh-modern.theme-dark .performance-section,
-body.jh-modern.theme-dark .performance-card,
-body.jh-modern.theme-dark .main-inner,
-body.jh-modern.theme-dark .tab-header,
 body.jh-modern.theme-dark .nav-tabs,
 body.jh-modern.theme-dark .mod-toolbar,
 body.jh-modern.theme-dark .tbl-editor,
 body.jh-modern.theme-dark .x-sidebar,
 body.jh-modern.theme-dark .x-sidebar .x-tools,
-body.jh-modern.theme-dark .special-layout,
 body.jh-modern.theme-dark .preview-container {
     border-color: var(--jh-line) !important;
     background: var(--jh-panel) !important;
@@ -588,7 +577,7 @@ body.jh-modern .jh-brand {
 }
 
 body.jh-modern .jh-brand:hover .jh-brand-name {
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
 }
 
 body.jh-modern .jh-brand-mark {
@@ -1469,7 +1458,7 @@ body.jh-modern label {
 body.jh-modern .x-xdemo,
 body.jh-modern .reg_link,
 body.jh-modern a {
-    color: var(--jh-primary);
+    color: var(--jh-primary-deep);
 }
 
 body.jh-modern .x-xdemo {
@@ -1667,14 +1656,11 @@ body.jh-modern .result-section,
 body.jh-modern .input-section,
 body.jh-modern .option-group,
 body.jh-modern .template-selection,
-body.jh-modern .editor-panel,
 body.jh-modern .advanced-options,
 body.jh-modern .x-panel,
 body.jh-modern .x-section,
 body.jh-modern .encode-card,
 body.jh-modern .encode-actions,
-body.jh-modern .tab-content,
-body.jh-modern .category-section,
 body.jh-modern .visual-result,
 body.jh-modern .color-module,
 body.jh-modern .mod-inputs,
@@ -1686,20 +1672,41 @@ body.jh-modern .parse-results-module,
 body.jh-modern .input-zone,
 body.jh-modern .output-zone,
 body.jh-modern .result-content,
-body.jh-modern .info-card,
-body.jh-modern .performance-section,
-body.jh-modern .performance-card,
-body.jh-modern .main-inner,
-body.jh-modern .tab-header,
 body.jh-modern .mod-toolbar,
 body.jh-modern .tbl-editor,
-body.jh-modern .special-layout,
 body.jh-modern .preview-container {
     border-color: var(--jh-line) !important;
     border-radius: var(--jh-radius) !important;
     background: var(--jh-panel) !important;
     color: var(--jh-text) !important;
     box-shadow: var(--jh-shadow) !important;
+}
+
+/* 卡片里再套卡片时，内层改走凹面并去掉阴影。四套主题里 --jh-subtle 都比
+   --jh-panel 深/高一级，直接叠同色会让内层整片消失（实测 page-timing 的三张卡、
+   svg-converter 的 main-inner、regexp 的 category-section 都与父级同色）。 */
+body.jh-modern .info-card,
+body.jh-modern .performance-section,
+body.jh-modern .performance-card,
+body.jh-modern .main-inner,
+body.jh-modern .mod-radios,
+body.jh-modern .row.x-tips {
+    border-color: var(--jh-line) !important;
+    border-radius: var(--jh-radius-sm) !important;
+    background: var(--jh-subtle) !important;
+    color: var(--jh-text) !important;
+    box-shadow: none !important;
+}
+
+/* 纯结构层（滚动区、标签条、分组容器）不承担底色，直接继承外层卡片，
+   避免「容器套容器」多出一层同色圆角；描边交给页面自己的分隔线。 */
+body.jh-modern .tab-header,
+body.jh-modern .tab-content,
+body.jh-modern .editor-panel,
+body.jh-modern .special-layout,
+body.jh-modern .category-section {
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 body.jh-modern .panel-body,
@@ -1868,6 +1875,17 @@ body.jh-modern .jh-btn:not(.jh-btn-primary) {
     background: var(--jh-btn-secondary-bg) !important;
     color: var(--jh-btn-secondary-ink) !important;
     box-shadow: none !important;
+}
+
+/* 页面自带 .btn { border: none } 时，只补 border-color 会得到同色无边界的按钮 */
+body.jh-modern .btn-default,
+body.jh-modern .btn-secondary,
+body.jh-modern .btn-outline,
+body.jh-modern .btn-action,
+body.jh-modern .btn-copy,
+body.jh-modern .jh-btn:not(.jh-btn-primary) {
+    border-width: 1px !important;
+    border-style: solid !important;
 }
 
 body.jh-modern .btn-warning {
@@ -3348,6 +3366,8 @@ html body.jh-tool--mock-data .result-header h4 {
 html body.jh-tool--mock-data .result-content {
     flex: 1 1 auto;
     min-height: 520px;
+    --jh-terminal-ink: #d8f2af;
+    --jh-terminal-ink-soft: rgba(216, 242, 175, 0.78);
     background: #111a12 !important;
 }
 
@@ -3355,8 +3375,19 @@ html body.jh-tool--mock-data .result-content pre {
     min-height: 100%;
     margin: 0 !important;
     padding: 20px !important;
-    color: #d8f2af !important;
+    color: var(--jh-terminal-ink) !important;
     font: 13px/1.75 var(--jh-mono);
+}
+
+/* 空状态也落在同一块深色终端面上，必须跟着用终端墨色；
+   主题墨色在这里会变成「近黑底 + 深色字」，浅色主题下几乎不可读。 */
+html body.jh-tool--mock-data .result-content .empty-result,
+html body.jh-tool--mock-data .result-content .empty-text p {
+    color: var(--jh-terminal-ink-soft) !important;
+}
+
+html body.jh-tool--mock-data .result-content .empty-text h5 {
+    color: var(--jh-terminal-ink) !important;
 }
 
 /* Page Monkey: make the script catalogue read like a small product surface,
@@ -3405,7 +3436,7 @@ html body.jh-tool--page-monkey .jh-stat-icon {
     border: 1px solid var(--jh-line);
     border-radius: 12px;
     background: var(--jh-surface-soft) !important;
-    color: var(--jh-primary) !important;
+    color: var(--jh-primary-deep) !important;
     font: 800 11px/1 var(--jh-mono);
 }
 
@@ -3457,7 +3488,7 @@ html body.jh-tool--svg-converter .main-inner {
     padding: 18px !important;
     border-color: var(--jh-line) !important;
     border-radius: 22px !important;
-    background: var(--jh-panel) !important;
+    background: var(--jh-subtle) !important;
 }
 
 html body.jh-tool--svg-converter .mod-table,
@@ -3515,6 +3546,11 @@ html body.jh-tool--svg-converter .result-zone {
 html body.jh-tool--svg-converter .upload-zone p,
 html body.jh-tool--svg-converter .result-zone p {
     color: var(--jh-muted) !important;
+}
+
+/* 通用 label 规则强制 theme ink，会把强调色底的「点击上传」压成浅色字。 */
+html body.jh-tool--svg-converter .upload-zone .btn-upload {
+    color: var(--jh-accent-on) !important;
 }
 
 html body.jh-tool--svg-converter .converter-box {
@@ -3704,6 +3740,15 @@ html body.jh-tool--sticky-notes .x-sidebar ul li.x-selected {
     color: var(--jh-primary-ink) !important;
 }
 
+/* 选中/悬停行是强调色底，行内计数与操作链接原先各自写了文字色，
+   在强调底上会掉到 1:1 附近；统一跟随该行的 on-accent 墨色。 */
+html body.jh-tool--sticky-notes .x-sidebar ul li:hover > i,
+html body.jh-tool--sticky-notes .x-sidebar ul li.x-selected > i,
+html body.jh-tool--sticky-notes .x-sidebar ul li:hover > a,
+html body.jh-tool--sticky-notes .x-sidebar ul li.x-selected > a {
+    color: inherit !important;
+}
+
 html body.jh-tool--sticky-notes .x-wrapper #main {
     min-height: calc(100dvh - 180px);
     margin-left: 280px;
@@ -3801,7 +3846,7 @@ html body.jh-tool--poster-maker .preview-header {
 
 html body.jh-tool--poster-maker .panel-tab.active {
     border-bottom-color: var(--jh-accent-text) !important;
-    color: var(--jh-primary) !important;
+    color: var(--jh-primary-deep) !important;
 }
 
 html body.jh-tool--poster-maker .category-btn,

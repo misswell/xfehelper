@@ -253,6 +253,33 @@ button {
     font-weight: 620;
 }
 
+/* Lite 模式以前没有搜索行，宽度与高度都按「无搜索行」排布；这里给紧凑档，
+   让搜索只占一行的高度，不挤占 460px 的最大高度预算。 */
+.jh-popup.is-lite-mode .jh-search {
+    height: 30px;
+    margin: 6px 8px 4px;
+    padding: 0 8px 0 9px;
+    gap: 6px;
+    border-radius: 8px;
+}
+
+.jh-popup.is-lite-mode .jh-search-input {
+    height: 28px;
+    font-size: 12px;
+}
+
+.jh-popup.is-lite-mode .jh-search-icon {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+}
+
+.jh-popup.is-lite-mode .jh-search kbd {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+}
+
 .jh-popup.is-lite-mode .jh-command-list {
     flex: 0 1 auto;
     padding: 3px 5px 6px;
@@ -418,8 +445,8 @@ html[dark-mode="on"] .jh-popup.is-lite-mode .jh-search {
 }
 
 .jh-search:focus-within {
-    border-color: rgba(47, 111, 237, 0.48);
-    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
+    border-color: var(--jh-border-focus);
+    box-shadow: 0 0 0 3px var(--jh-ring);
     background: var(--jh-surface-input);
 }
 
@@ -967,6 +994,35 @@ html[dark-mode="on"] .jh-popup {
     border-color: var(--jh-accent-text) !important;
     background: var(--jh-popup-accent) !important;
     color: var(--jh-popup-accent-ink) !important;
+}
+
+/* 拖动排序：整行可拖，落点用强调色标出来。
+   Lite 的扁平行在别处把边框和底色写成 transparent !important，这里必须同权重覆盖。 */
+.jh-tool-row[draggable="true"] {
+    cursor: grab;
+}
+
+.jh-tool-row[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.jh-tool-row.is-dragging {
+    opacity: 0.55;
+}
+
+.jh-popup .jh-tool-row.is-drop-target,
+.jh-popup.is-lite-mode .jh-tool-row.is-drop-target {
+    border-color: var(--jh-accent-text) !important;
+    border-bottom-color: var(--jh-accent-text) !important;
+    background: var(--jh-accent-soft) !important;
+}
+
+.jh-footer-status.is-ok {
+    color: var(--jh-success);
+}
+
+.jh-footer-status.is-error {
+    color: var(--jh-danger);
 }
 
 .jh-tool-meta kbd,

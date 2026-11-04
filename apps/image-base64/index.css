@@ -93,7 +93,7 @@ form {display: none}
     font-size: 12px;
 }
 #sizeOri,#sizeBase {
-    color: #600;
+    color: var(--jh-text-2);
     font-style: italic;
 }
 .mod-base64image .x-panel{
@@ -365,7 +365,7 @@ form {display: none}
 }
 
 #sizeOri, #sizeBase {
-    color: #600;
+    color: var(--jh-text-2);
     font-style: italic;
 }
 

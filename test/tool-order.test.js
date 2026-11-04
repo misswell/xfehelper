@@ -3,7 +3,7 @@ import {
     moveToolInOrder,
     applySavedToolOrder,
     parseSavedToolOrder
-} from '../apps/options/tool-order.js';
+} from '../apps/static/js/jh-tool-order.js';
 
 describe('tool order helpers', () => {
     describe('moveToolInOrder', () => {
