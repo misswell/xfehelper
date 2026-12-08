@@ -60,6 +60,33 @@ describe('jwt tool registration', () => {
         expect(js).not.toContain('eval(');
         expect(html).not.toMatch(/<script(?![^>]*src=)[^>]*>/);
     });
+
+    it('opens empty and keeps the sample behind an explicit button', () => {
+        const js = readSource('apps/jwt/index.js');
+        const html = readSource('apps/jwt/index.html');
+
+        expect(html).toContain('<textarea id="tokenInput"');
+        expect(html).not.toMatch(/id="tokenInput"[^>]*>\s*eyJ/);
+        // 首屏不再把示例 Token 塞进输入框
+        expect(js).not.toContain('tokenInput.value = currentParseSampleToken;');
+        expect(js).toContain('$(\'btnSample\').addEventListener(\'click\', loadSample);');
+    });
+
+    it('wires the paste and clear header actions', () => {
+        const js = readSource('apps/jwt/index.js');
+        const html = readSource('apps/jwt/index.html');
+        const css = readSource('apps/jwt/index.css');
+
+        expect(html).toContain('id="btnPaste"');
+        expect(html).toContain('id="btnClear"');
+        expect(js).toContain("btnPaste.addEventListener('click', pasteFromClipboard);");
+        expect(js).toContain("btnClear.addEventListener('click', clearAll);");
+        expect(js).toContain('function clearAll()');
+        expect(js).toContain('function pasteFromClipboard()');
+        expect(js).toContain('tokenInput.value = \'\';');
+        expect(js).toContain('keyInput.value = \'\';');
+        expect(css).toContain('.jwt-quiet-button');
+    });
 });
 
 describe('jwt-core parseJwt', () => {

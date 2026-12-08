@@ -169,9 +169,11 @@ a:focus-visible {
 
 .jwt-header-actions {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     justify-self: end;
-    gap: 12px;
+    gap: 8px 12px;
 }
 
 .jwt-local-state {
@@ -209,6 +211,27 @@ a:focus-visible {
 .jwt-ghost-button:hover {
     border-color: var(--jwt-accent-strong);
     background: var(--jwt-header-bg);
+}
+
+.jwt-quiet-button {
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--jwt-control-radius);
+    background: transparent;
+    color: var(--jwt-muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.jwt-quiet-button:hover {
+    color: var(--jwt-accent-strong);
+    background: var(--jwt-header-bg);
+}
+
+.jwt-quiet-button:active {
+    transform: translateY(1px);
 }
 
 /* ------------------------------------------------------------------ main */
@@ -252,6 +275,11 @@ a:focus-visible {
     margin-top: 2px;
     font-size: 12px;
     color: var(--jwt-muted);
+}
+
+.jwt-pane-sub[data-hint="1"] {
+    color: var(--jwt-accent-strong);
+    font-weight: 600;
 }
 
 .jwt-alg-chip {
@@ -745,6 +773,7 @@ a:focus-visible {
 
     .jwt-header-actions {
         justify-self: end;
+        max-width: 100%;
     }
 
     .jwt-main {
@@ -786,6 +815,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     .jwt-ghost-button,
+    .jwt-quiet-button,
     .jwt-copy,
     .jwt-primary-button {
         transition: none;
