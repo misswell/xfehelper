@@ -405,7 +405,9 @@ describe('json-format settings regression guards', () => {
         expect(popupHtml).toContain('XFeHelper 模式切换');
         expect(popupHtml).toContain("@click=\"setUiMode('lite')\"");
         expect(popupHtml).toContain("@click=\"setUiMode('omni')\"");
-        expect(popupHtml).toContain("v-if=\"uiMode !== 'lite'\" class=\"jh-search\"");
+        // 搜索框在 Lite 与 Omni 下都要在：Lite 只是省掉分组与最近使用，不省搜索
+        expect(popupHtml).toContain('class="jh-search"');
+        expect(popupHtml).not.toContain("v-if=\"uiMode !== 'lite'\"");
         expect(popupSource).toContain("const JH_UI_MODE = 'JH_UI_MODE';");
         expect(popupSource).toContain("const JH_POPUP_UI_MODE = 'JH_POPUP_UI_MODE';");
         expect(popupSource).toContain("this.uiMode = String(meta[JH_POPUP_UI_MODE] || meta[JH_UI_MODE] || '').toLowerCase() === 'omni' ? 'omni' : 'lite';");

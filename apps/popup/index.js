@@ -4,6 +4,7 @@
 
 import Awesome from '../background/awesome.js'
 import MSG_TYPE from '../static/js/common.js';
+import { buildPinyinIndex } from '../static/js/pinyin-index.js';
 
 const POPUP_RECENT_TOOLS = 'popup_recent_tools';
 const USER_USAGE_DATA_KEY = 'JH_USER_USAGE_DATA';
@@ -471,7 +472,8 @@ new Vue({
                     tool.name,
                     tips,
                     menuText,
-                    TOOL_ALIASES[toolName]
+                    TOOL_ALIASES[toolName],
+                    buildPinyinIndex(tool.name)
                 ].join(' '))
             };
         },

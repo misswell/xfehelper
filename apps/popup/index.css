@@ -238,6 +238,25 @@ button {
     gap: 0;
 }
 
+.jh-popup.is-lite-mode .jh-search {
+    margin: 6px 6px 4px;
+    height: 34px;
+    padding: 0 8px 0 9px;
+    border-radius: 9px;
+}
+
+.jh-popup.is-lite-mode .jh-search-input {
+    height: 30px;
+    font-size: 12px;
+}
+
+.jh-popup.is-lite-mode .jh-search kbd {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 8px;
+}
+
 .jh-popup.is-lite-mode .jh-mode-switch {
     padding: 1px;
     gap: 1px;

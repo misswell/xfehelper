@@ -1,4 +1,5 @@
 import Awesome from '../background/awesome.js'
+import { buildPinyinIndex } from '../static/js/pinyin-index.js';
 import MSG_TYPE from '../static/js/common.js';
 import Settings from './settings.js';
 import Usage from '../background/usage.js';
@@ -192,9 +193,10 @@ new Vue({
             // 搜索过滤
             if (this.searchKey) {
                 const key = this.searchKey.toLowerCase();
-                result = result.filter(tool => 
-                    (tool.name || '').toLowerCase().includes(key) || 
-                    (tool.tips || '').toLowerCase().includes(key)
+                result = result.filter(tool =>
+                    (tool.name || '').toLowerCase().includes(key) ||
+                    (tool.tips || '').toLowerCase().includes(key) ||
+                    buildPinyinIndex(tool.name).indexOf(key) !== -1
                 );
             }
 

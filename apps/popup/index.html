@@ -28,17 +28,17 @@
                 </div>
             </header>
 
-            <div v-if="uiMode !== 'lite'" class="jh-search">
+            <div class="jh-search">
                 <span class="jh-search-icon" aria-hidden="true"></span>
                 <input
                     ref="searchInput"
                     v-model.trim="searchKey"
                     type="search"
                     class="jh-search-input"
-                    placeholder="搜索工具、命令或用途"
+                    placeholder="搜索工具、拼音或首字母"
                     autocomplete="off"
                     spellcheck="false"
-                    aria-label="搜索 XFeHelper 工具"
+                    aria-label="搜索 XFeHelper 工具，支持拼音与首字母"
                     @input="syncActiveTool"
                 />
                 <kbd>/</kbd>
