@@ -1,7 +1,7 @@
 {
   "name": "XFeHelper 前端开发工具箱",
   "short_name": "XFeHelper",
-  "version": "2026.12.8",
+  "version": "2026.12.8.1",
   "manifest_version": 3,
   "description": "面向前端开发者的本地工具箱：JSON 处理、编码解码、代码美化、页面调试等 30 余款离线工具，开箱即用。",
   "icons": {
