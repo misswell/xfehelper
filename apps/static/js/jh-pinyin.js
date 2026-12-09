@@ -38,15 +38,13 @@ const ASCII_WORD = /[a-z0-9]/i;
  *   initials 汉字取音节首字母、连续英文/数字段取段首字母：网页油猴工具 → wyhj gj 去掉分隔 → wyhjgj
  * 未收录的汉字直接跳过（不猜读音），所以它不会贡献任何形态，也不会误命中。
  */
-export function pinyinForms(text) {
-    const full = [];
-    const initials = [];
+export function pinyinParts(text) {
+    const parts = [];
     let run = '';
 
     const flush = () => {
         if (!run) return;
-        full.push(run);
-        initials.push(run.charAt(0));
+        parts.push(run);
         run = '';
     };
 
@@ -59,12 +57,19 @@ export function pinyinForms(text) {
         if (!HAN.test(char)) continue;
         const syllable = PINYIN[char];
         if (!syllable) continue;
-        full.push(syllable);
-        initials.push(syllable.charAt(0));
+        parts.push(syllable);
     }
     flush();
 
-    return { full: full.join(''), initials: initials.join('') };
+    return parts;
+}
+
+export function pinyinForms(text) {
+    const parts = pinyinParts(text);
+    return {
+        full: parts.join(''),
+        initials: parts.map(part => part.charAt(0)).join('')
+    };
 }
 
 /**
@@ -84,4 +89,4 @@ export function matchPinyin(query, text) {
     return (full && full.includes(key)) || (initials && initials.includes(key));
 }
 
-export default { pinyinForms, matchPinyin };
+export default { pinyinParts, pinyinForms, matchPinyin };

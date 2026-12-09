@@ -60,6 +60,33 @@ describe('jwt tool registration', () => {
         expect(js).not.toContain('eval(');
         expect(html).not.toMatch(/<script(?![^>]*src=)[^>]*>/);
     });
+
+    it('opens empty and keeps the sample behind an explicit button', () => {
+        const js = readSource('apps/jwt/index.js');
+        const html = readSource('apps/jwt/index.html');
+
+        expect(html).toContain('<textarea id="tokenInput"');
+        expect(html).not.toMatch(/id="tokenInput"[^>]*>\s*eyJ/);
+        // 首屏不再把示例 Token 塞进输入框
+        expect(js).not.toContain('tokenInput.value = currentParseSampleToken;');
+        expect(js).toContain('$(\'btnSample\').addEventListener(\'click\', loadSample);');
+    });
+
+    it('wires the paste and clear header actions', () => {
+        const js = readSource('apps/jwt/index.js');
+        const html = readSource('apps/jwt/index.html');
+        const css = readSource('apps/jwt/index.css');
+
+        expect(html).toContain('id="btnPaste"');
+        expect(html).toContain('id="btnClear"');
+        expect(js).toContain("btnPaste.addEventListener('click', pasteFromClipboard);");
+        expect(js).toContain("btnClear.addEventListener('click', clearAll);");
+        expect(js).toContain('function clearAll()');
+        expect(js).toContain('function pasteFromClipboard()');
+        expect(js).toContain('tokenInput.value = \'\';');
+        expect(js).toContain('keyInput.value = \'\';');
+        expect(css).toContain('.jwt-quiet-button');
+    });
 });
 
 describe('jwt-core parseJwt', () => {
@@ -292,30 +319,27 @@ describe('jwt workbench clear action', () => {
     const js = readSource('apps/jwt/index.js');
     const css = readSource('apps/jwt/index.css');
 
-    it('renders a clear button in the header actions, disabled until there is input', () => {
+    it('renders an always-available clear button in the header actions', () => {
         expect(html).toContain('id="btnClear"');
-        expect(html).toMatch(/id="btnClear"[^>]*disabled>/);
+        expect(html).not.toMatch(/id="btnClear"[^>]*disabled>/);
+        expect(html).toContain('class="jwt-quiet-button"');
     });
 
     it('clears the token and key, cancels pending work, then rerenders and refocuses', () => {
-        const body = js.slice(js.indexOf('function clearWorkbench() {'), js.indexOf('function bindEvents() {'));
+        const body = js.slice(js.indexOf('function clearAll() {'), js.indexOf('function copyText('));
 
         expect(body).toContain('clearTimeout(renderTimerId)');
         expect(body).toContain('clearTimeout(verifyTimerId)');
         expect(body).toContain("tokenInput.value = ''");
         expect(body).toContain("keyInput.value = ''");
-        expect(body).toContain('currentParse = null');
         expect(body).toContain('render();');
         expect(body).toContain('tokenInput.focus()');
     });
 
-    it('keeps the clear button available whenever either field has content', () => {
-        const body = js.slice(js.indexOf('function updateClearButton() {'), js.indexOf('function clearWorkbench() {'));
-
-        expect(body).toContain('tokenInput.value.trim()');
-        expect(body).toContain('keyInput.value.trim()');
-        expect(js).toContain("$('btnClear').addEventListener('click', clearWorkbench)");
-        expect(css).toContain('.jwt-ghost-button:disabled');
+    it('binds clear directly and reports the result through the pane subtitle', () => {
+        expect(js).toContain("btnClear.addEventListener('click', clearAll)");
+        expect(js).toContain("flashPaneSub(hadContent ? '已清空 Token 与密钥' : '当前没有内容可清空')");
+        expect(css).toContain('.jwt-quiet-button');
     });
 });
 
@@ -331,17 +355,16 @@ describe('jwt workbench paste action', () => {
     });
 
     it('reads the clipboard only on click and overwrites the token input', () => {
-        const body = js.slice(js.indexOf('function pasteToken() {'), js.indexOf('function bindEvents() {'));
+        const body = js.slice(js.indexOf('function pasteFromClipboard() {'), js.indexOf('function clearAll()'));
 
         expect(body).toContain('navigator.clipboard.readText()');
-        expect(body).toContain("tokenInput.value = value");
+        expect(body).toContain('tokenInput.value = text.trim()');
         expect(body).toContain('render();');
-        expect(body).toContain('updateClearButton();');
         expect(body).toContain('tokenInput.focus()');
-        expect(body).toContain("flashButton(button, '剪贴板为空')");
-        expect(body).toContain("flashButton(button, '读取失败')");
+        expect(body).toContain("flashPaneSub('剪贴板是空的，先复制一段 JWT')");
+        expect(body).toContain('flashPaneSub(pasteHint())');
 
-        expect(js).toContain("$('btnPaste').addEventListener('click', pasteToken)");
+        expect(js).toContain("btnPaste.addEventListener('click', pasteFromClipboard)");
         expect(js.match(/navigator\.clipboard\.readText\(\)/g)).toHaveLength(1);
     });
 });

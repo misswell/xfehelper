@@ -23,12 +23,19 @@
     const verifyStatus = $('verifyStatus');
     const keyKind = $('keyKind');
     const keyInput = $('keyInput');
+    const btnPaste = $('btnPaste');
+    const btnClear = $('btnClear');
+    const paneSub = document.querySelector('.jwt-pane-sub');
+    const PANE_SUB_DEFAULT = paneSub ? paneSub.textContent : '';
+    const IS_MAC = /Mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '');
+    const PASTE_SHORTCUT = IS_MAC ? '⌘V' : 'Ctrl+V';
 
     let currentParse = null;
     let currentParseSampleToken = '';
     let renderTimerId = null;
     let verifyTimerId = null;
     let verifyRunId = 0;
+    let paneSubTimerId = null;
 
     const JSON_TOKEN_RE = /("(?:\\u[0-9a-fA-F]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
 
@@ -245,6 +252,64 @@
         }, 1200);
     }
 
+    /** 面板副标题当临时提示位用，不额外占版面，也不影响解析状态 */
+    function flashPaneSub(text) {
+        if (!paneSub) {
+            return;
+        }
+        clearTimeout(paneSubTimerId);
+        paneSub.textContent = text;
+        paneSub.dataset.hint = '1';
+        paneSubTimerId = setTimeout(() => {
+            paneSub.textContent = PANE_SUB_DEFAULT;
+            delete paneSub.dataset.hint;
+        }, 2600);
+    }
+
+    function pasteHint() {
+        return '请按 ' + PASTE_SHORTCUT + ' 粘贴';
+    }
+
+    /**
+     * 粘贴：优先读剪贴板；扩展未声明 clipboardRead 时浏览器会直接拒绝，
+     * 此时把焦点交给输入框并提示快捷键，保证按钮每次点击都有反馈。
+     */
+    function pasteFromClipboard() {
+        tokenInput.focus();
+
+        if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
+            flashPaneSub(pasteHint());
+            return;
+        }
+
+        navigator.clipboard.readText().then(text => {
+            if (!text || !text.trim()) {
+                flashPaneSub('剪贴板是空的，先复制一段 JWT');
+                return;
+            }
+            tokenInput.value = text.trim();
+            clearTimeout(renderTimerId);
+            render();
+            flashPaneSub('已从剪贴板粘贴');
+            tokenInput.focus();
+        }).catch(() => {
+            flashPaneSub(pasteHint());
+        });
+    }
+
+    /** 清空输入框、密钥与结果，回到初始状态 */
+    function clearAll() {
+        const hadContent = Boolean(tokenInput.value || keyInput.value);
+
+        clearTimeout(renderTimerId);
+        clearTimeout(verifyTimerId);
+        tokenInput.value = '';
+        keyInput.value = '';
+        render();
+        tokenInput.focus();
+        flashPaneSub(hadContent ? '已清空 Token 与密钥' : '当前没有内容可清空');
+    }
+
     function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             return navigator.clipboard.writeText(text);
@@ -307,49 +372,10 @@
         tokenInput.focus();
     }
 
-    function updateClearButton() {
-        $('btnClear').disabled = !(tokenInput.value.trim() || keyInput.value.trim());
-    }
-
-    function clearWorkbench() {
-        clearTimeout(renderTimerId);
-        clearTimeout(verifyTimerId);
-        tokenInput.value = '';
-        keyInput.value = '';
-        currentParse = null;
-        render();
-        updateClearButton();
-        tokenInput.focus();
-    }
-
-    // 只在用户点「粘贴」时读一次剪贴板，覆盖当前 Token；不监听、不保存。
-    function pasteToken() {
-        const button = $('btnPaste');
-        if (!navigator.clipboard || !navigator.clipboard.readText) {
-            flashButton(button, '请手动粘贴');
-            return;
-        }
-
-        navigator.clipboard.readText().then(text => {
-            const value = String(text || '').trim();
-            if (!value) {
-                flashButton(button, '剪贴板为空');
-                return;
-            }
-            tokenInput.value = value;
-            render();
-            updateClearButton();
-            tokenInput.focus();
-        }).catch(() => {
-            flashButton(button, '读取失败');
-        });
-    }
-
     function bindEvents() {
         tokenInput.addEventListener('input', () => {
             clearTimeout(renderTimerId);
             renderTimerId = setTimeout(render, TOKEN_RENDER_DELAY);
-            updateClearButton();
         });
 
         tokenInput.addEventListener('scroll', () => {
@@ -359,13 +385,12 @@
             }
         });
 
-        $('btnPaste').addEventListener('click', pasteToken);
         $('btnSample').addEventListener('click', loadSample);
-        $('btnClear').addEventListener('click', clearWorkbench);
+        btnPaste.addEventListener('click', pasteFromClipboard);
+        btnClear.addEventListener('click', clearAll);
         $('btnVerify').addEventListener('click', runVerify);
 
         keyInput.addEventListener('input', () => {
-            updateClearButton();
             if (currentParse && currentParse.ok) {
                 scheduleVerify(VERIFY_RENDER_DELAY);
             }
@@ -386,16 +411,13 @@
     async function init() {
         bindEvents();
 
+        // 打开即空白，示例 Token 只由「示例 Token」按钮显式载入
         try {
             currentParseSampleToken = await buildSampleToken();
-            if (!tokenInput.value.trim()) {
-                tokenInput.value = currentParseSampleToken;
-            }
         } catch {
             currentParseSampleToken = '';
         }
         render();
-        updateClearButton();
     }
 
     init();
