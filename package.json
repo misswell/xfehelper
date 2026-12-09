@@ -1,6 +1,6 @@
 {
   "name": "xfehelper",
-  "version": "2026.12.8.1",
+  "version": "2026.12.9",
   "description": "XFeHelper 前端开发工具箱",
   "main": "index.js",
   "overrides": {
